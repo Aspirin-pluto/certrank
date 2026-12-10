@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+_tmp/
+_tmp_*/
+code/experiments/scratch/out/
+code/experiments/scratch/notes/
+code/results/sensitivity_*/
+*.aux
+*.log
+*.out
+*.synctex.gz

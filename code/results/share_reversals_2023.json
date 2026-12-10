@@ -1,0 +1,19 @@
+{
+ "top_ten": {
+  "SBVA-sbva_cadical": 284,
+  "Kissat_MAB_prop_pr-no_sym": 272,
+  "Kissat_MAB_prop": 270,
+  "Kissat_MAB_prop-no_sym": 267,
+  "SBVA-sbva_kissat": 262,
+  "MapleCaDiCaL_PPD-500_500": 260,
+  "PReLearn-kissat-PReLearn-tern-kissat.sh": 259,
+  "PReLearn-kissat-PReLearn-kissat.sh": 258,
+  "MapleCaDiCaL_LBD-990_275": 257,
+  "MapleCaDiCaL_LBD-990_500": 257
+ },
+ "pairs": 45,
+ "reversals": 25,
+ "clearing_two_points": 13,
+ "depth_median": 3.0,
+ "depth_min": 2.0000000000000018
+}

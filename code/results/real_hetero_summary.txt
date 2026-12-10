@@ -1,0 +1,7 @@
+pairs=268  kinds={'A_wins_all_budgets': 229, 'B_wins_all_budgets': 0, 'sign_reversal': 1, 'undecided': 38}
+abstain=0.142 decided=0.858 reversal=0.004
+naive unsupported=39 (0.145) contradicted=0 (0.000)
+median ambiguity/effect (undecided) = 7.115
+  2022: pairs=100 cloud=2 main=50 ctrl1000={'undecided': 49, 'A_wins_all_budgets': 50, 'B_wins_all_budgets': 0, 'sign_reversal': 1}
+  2023: pairs=126 cloud=3 main=42 ctrl1000={'undecided': 125, 'A_wins_all_budgets': 1, 'B_wins_all_budgets': 0, 'sign_reversal': 0}
+  2024: pairs=42 cloud=3 main=14 ctrl1000={'undecided': 18, 'A_wins_all_budgets': 24, 'B_wins_all_budgets': 0, 'sign_reversal': 0}
