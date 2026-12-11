@@ -1,0 +1,86 @@
+% generated from 10_Appendix.md
+\section{Reproduction and regression record}
+\subsection{Test inventory}
+The artifact ships a unit-test suite over six modules, including a dedicated regression file for the boundary hazards below. All tests are green on a machine with only \texttt{numpy} (Python 3.11).
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+module & tests & what it pins \\
+\midrule
+\texttt{tests/test\_core.py} & 18 & interval algebra, envelope bounds, four-state rule, exactness on exhaustive small archives, \texttt{k*} vs brute force, the union bound, the 2{$\times$} family, single-sided covers and their chain structure, policy safety \\
+\texttt{tests/test\_sat2023.py} & 10 & 2022/2023/2024 loaders, sentinel handling, \texttt{min(t, H)} conversion, censoring construction, the headline reversal, PAR-2 ordering \\
+\texttt{tests/test\_lowerbound.py} & 4 & the structured family: exact \texttt{k*} = m + N + {$\lfloor$}m/10{$\rfloor$} + 1, the scanning strategy, the ratio tending to 2 \\
+\texttt{tests/test\_noise\_predict.py} & 6 & the value-table predictor, abstention without signal, the "learn {$\equiv$} cheapest" degeneracy \\
+\texttt{tests/test\_ingest.py} & 5 & CSV parsing, canonical schema, column tolerance \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The five rows total 43 tests; \texttt{tests/test\_audit\_regressions.py} adds the five regression tests referred to above, for 48 in the shipped suite. Run them with \texttt{python -m unittest discover -s tests -q} from \texttt{code/} (8.6 s in the reported run).
+
+\subsection{Four implementation hazards, as regression cases}
+\emph{Hazard 1: equality is undecided.} A record censored at cap \emph{c} together with a window lower end \emph{a} = \emph{c} makes L or U evaluate to exactly 0 at the breakpoint \emph{c}. The rule requires Lm > {$\varepsilon$} ({$\varepsilon$} = 10\textsuperscript{$-$}\textsuperscript{9}), not Lm {$\ge$} 0. The test builds the archive in which the non-strict version would certify a comparison that the extremal completion falsifies.
+
+\emph{Hazard 2: clipping before rounding.} In the regression a value that a unit conversion can produce, 1.0000000004 s, is passed to the archive constructor. Endpoints clipped to [\emph{a}, H] and then rounded to nine decimals move to 1.0, outside the window; the envelope is then evaluated where the functional is undefined and returns a garbage value. The regression rounds first and clips afterwards, and asserts that the archive remains decided.
+
+\emph{Hazard 3: the positivity test must be strict, and shared with the rule.} The A-wins test is min over h of L(h) > {$\varepsilon$} and the B-wins test is max over h of U(h) < -{$\varepsilon$}, both strict and sharing the same {$\varepsilon$}. A covering routine that short-circuits on the non-strict version reports k\emph{ = 0 on archives the rule calls undecided. Because the two tests are the same comparison on the same numbers, the implementation asks the rule itself whether the archive is already decided and only then returns zero. A boundary test pins the equivalence: k} = 0 must hold if and only if the reported state is not undecided.
+
+\emph{Hazard 4: the chain argument needs a common horizon.} The dominance chain that makes k* computable on one side assumes that every record's censoring point is the same cap c, the horizon H being common by construction. An archive whose caps differ (a log cut at several caps) silently breaks the prefix argument. The implementation checks the condition, falls back to exhaustive search at at most twenty records, and raises otherwise rather than return a number it cannot justify. The reversal counter is treated the same way. Beyond sixteen censored records the exact enumeration is 2\textasciicircum{}m, so the routine warns that it is returning a greedy upper bound, and a bracket call reports (lower bound, upper bound, exact?) instead of a silent point estimate.
+
+\subsection{Data provenance}
+The three benchmarks are the main tracks of the SAT Competition, downloaded from the competition's official "Detailed Results" pages:
+
+\begin{itemize}
+  \item 2022: \texttt{sc2022-detailed-results.zip} (2.2 MB, 19 CSVs). All tracks cap each run at 5 000 s and mark a run that did not finish with a 10 000 s sentinel; the largest genuine runtime in \texttt{main-seq} is 4 998.57 s. The canonical form has 400 instances {$\times$} 50 solvers and is produced by \texttt{scripts/convert\_sat2022.py}.
+  \item 2023: \texttt{sc2023-detailed-results.zip} (169 KB). \texttt{results\_main\_detailed.csv} is 400 {$\times$} 42 plus a verdict column; runs are capped at 5 000 s and the sentinel for an unfinished run is 10 000.0.
+  \item 2024: \texttt{detailed\_results.zip} (86 KB). \texttt{detailed\_main.csv} is 400 {$\times$} 14 plus a verdict column, with the same cap and sentinel convention.
+\end{itemize}
+
+Section 6.11 also uses the cloud tracks of the same three editions: \texttt{sc2022/main-clo.csv} (400 {$\times$} 2), \texttt{sc2023/results\_cloud\_detailed.csv} (400 {$\times$} 3) and \texttt{sc2024/detailed\_cloud.csv} (400 {$\times$} 3). An unfinished run carries a 2 000 sentinel and the largest genuine runtime is 992.0 s, which fixes the cloud cap at 1 000 s. The instance hashes align with the main-track tables in all three years.
+
+In all three main tracks, a solved run's released value equals its runtime, \texttt{min(t, 5000)}, and a timed-out run carries the 10 000 sentinel and no per-instance timeout. The canonical CSVs used by the code are the ones shipped in the verification archive (about 500 KB total).
+
+\subsection{Commands behind the tables}
+From \texttt{code/}:
+
+\begin{verbatim}
+python -m unittest discover -s tests -q          # 48 tests
+python experiments/real_runner.py --year 2023 \
+    --A SBVA-sbva_cadical --B Kissat_MAB_prop \
+    --n 80 --scenarios 20 --inst_seed 0 --out results/real_board_2023_v4.csv
+python experiments/real_hetero.py                    # Section 6.11, 268 cross-track pairs
+python experiments/strict_cap_control.py             # Section 6.11, Table 6, all three variants (--a 1 --out results/sensitivity_a1 and --a 45 --out results/sensitivity_a45 for the sensitivity counts)
+python experiments/control_nosignal.py --year 2023   # honest accounting
+python experiments/consolidate.py                    # cross_dataset_summary.md
+python experiments/ablation_ordering.py --year 2023  # the ordering ablation
+python experiments/stats_paired.py                   # bootstrap intervals
+python experiments/union_tightness.py                # union bound, 3000 archives
+\end{verbatim}
+
+The \texttt{--year} flag selects the adapter, and the same runner produces Tables 1 and 2 of Section 6 for the three datasets (files \texttt{board\_2022.csv}, \texttt{board\_2023.csv}, \texttt{board\_2024.csv} in \texttt{results/}).
+
+\subsection{Third-party reproduction}
+A standalone verification archive (66 files, including the canonical data, the test suite and a README with the seven claims and their expected values) was handed to an independent evaluation. Its report reproduced the tests of the then-current suite, the sixty-scenario headline figures, and the cross-check of \texttt{k*} against an independently solved MILP. It also identified three defects that are fixed in the present version:
+
+\begin{enumerate}
+  \item The \texttt{win\_B} decision path had been mapped to a single-budget condition; the four-state rule now tests the maximum of U against {$-$}{$\varepsilon$} at every breakpoint, and the regression in \texttt{test\_core.py} uses an archive with \emph{A} ahead only below the cap.
+  \item Breakpoints were rounded and left unclipped (Hazard 2 above); the implementation now rounds first and clips second, and the regression pins it.
+  \item The non-signal baseline in the honest accounting had counted both-censored records as informative; the accounting now splits the bill and reports 62.6\% / 70.5\% / 55.8\% of the naive budget as spent on records that cannot change a verdict.
+\end{enumerate}
+
+The report is retained with the artifact. Its remaining criticisms, that the censoring is simulated, that the benchmarks are one domain, and that the billed time is not wall time, are the limitations stated in Section 7.2 and are not contested.
+
+\subsection{Why there is no wall-clock experiment}
+The paper's headline percentages are ratios of old-cap sums. A hardware factor that multiplies every re-verification by the same constant cancels from the ratio, so a slower or busier machine changes the seconds in Table 2 but not the savings in it. A wall-clock study can therefore test only one thing that matters: whether the cost multiplier is \emph{correlated with difficulty}, that is, whether expensive records are disproportionately expensive to re-verify. That question cannot be answered at the scale a laptop affords. A sub-second instance whose re-verification is dominated by process start-up and I/O yields an estimate of overhead, not of the price of a record. A re-verification priced by its realised runtime is a different objective, on which the decision is no longer priceable in advance (Section 6.4).
+
+We therefore state the accounting as an axiom rather than validate it with a bench, scope every ordering claim to cap-billed, and report the restart and resume accountings as directional sensitivity (Section 6.4). Section 6.9 measures wall time, but on one machine and one instance family. A cluster-scale study at competition horizons, with the cost multiplier estimated per record and regressed on difficulty, is the experiment that would settle the question for the benchmarks, and it is left to future work.
+
+\subsection{The measured cost of one re-verification}
+Section 1.3 takes the price of a record to be its old cap, a funding floor rather than a measured runtime. The claim behind that choice is a decomposition: a re-verification is a process that starts a solver and gives it a cap, so its realised cost is a fixed start-up constant plus min(t, cap) for the cap granted to the re-run. Granting a cap below the true runtime would leave the record censored again, so the floor is what the accounting charges; only the data-dependent term can be recovered from a log, and the constant is a property of the harness. Here is the constant, measured rather than assumed.
+
+On the machine used for these experiments, a Python-driven re-verification that imports a SAT solver library and solves a three-variable formula costs 0.114 s. The measurement is five runs: cadical 0.1385 / 0.1040 / 0.1066 / 0.1046 / 0.1181 s, with a solver time below the timer's resolution, and glucose 0.113 s on average. A compiled solver binary would be faster, because most of the cost is interpreter start-up and library import, so 0.114 s is an upper bound for this pipeline.
+
+What the number buys is a scaling statement. The caps in the main scenarios of the three competition archives are drawn from 10 s to 3 600 s, so the constant is 1.1\% of the smallest cap and 0.003\% of the largest; in the measured families of Sections 6.9 and 6.10 the caps run from 0.02 s to 2 s against the same 0.114 s constant, so the constant is between 5.7\% and 570\% of a cap and the ordering there is the subject of the next paragraph. The data-dependent part of the price is therefore min(t, cap) to within one part in a hundred, and the ordering and the percentages of Sections 6.1 to 6.8 stand unchanged, while in Sections 6.9 and 6.10, where the cap and the constant are of the same order, the price ordering there is partly a property of the billing rather than of the measurement. The constant dominates only when the archive's caps are below a second. That is exactly the regime in which a wall-clock study of a CLI-driven benchmark finds much smaller savings. There the price of a record is nearly the same constant for every record, the ordering loses its purchase, and the right policy degenerates to "buy as few records as possible". The two regimes are not in conflict; they are the two ends of the same formula, and the three competition archives sit at the end where the cap is the price.
+
+A full wall-clock replication on the competition track would need the competition's own solver binaries and a cluster. It was not attempted, and the paper does not claim that its percentages transfer to a billing system without it.
