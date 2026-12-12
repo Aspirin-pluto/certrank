@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the manuscript below."
+title: "Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped Logs: Minimum Re-Verification and the Price of a Record"
+type: software
+authors:
+  - family-names: "Li"
+    given-names: "Ruilin"
+    affiliation: "Xinjiang University"
+    email: "2840580454@qq.com"
+repository-code: "https://github.com/Aspirin-pluto/certrank"
+url: "https://github.com/Aspirin-pluto/certrank"
+license: MIT
+version: "2026-12-13"
+date-released: "2026-12-13"
+keywords:
+  - certified comparison
+  - censored runtime
+  - algorithm benchmarking
+  - SAT competition
+  - minimum re-verification
+preferred-citation:
+  type: article
+  title: "Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped Logs: Minimum Re-Verification and the Price of a Record"
+  authors:
+    - family-names: "Li"
+      given-names: "Ruilin"
+      affiliation: "Xinjiang University"
+  year: 2026

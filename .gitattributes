@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Data files are byte-exact copies of the converted competition tables.
+*.csv -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+
+# Build products.
+*.aux -text
+*.log -text
+*.out -text
+*.toc -text
