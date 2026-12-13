@@ -16,7 +16,7 @@ Section references are to `paper/manuscript.pdf`.
 | `stats_paired.csv` | `experiments/stats_paired.py` | §6.6 |
 | `union_tightness.csv` | `experiments/union_tightness.py` | §6.10 |
 | `ablation_ordering.csv`, `ablation_ordering_2022/2023/2024.csv` | `experiments/ablation_ordering.py` | §6.9 |
-| `control_nosignal.csv`, `control_nosignal_2022/2023/2024.csv` | `experiments/control_nosignal.py` | §6.4 |
+| `control_nosignal_2022/2023/2024.csv` | `experiments/control_nosignal.py` | §6.4 |
 | `corr_caps_2022/2023/2024.csv` | `experiments/corr_caps.py` | §6.5 |
 | `ip_board.csv`, `ip_times.csv` | `experiments/ip_domain.py` | §3.6, §5.4, §6.7 |
 | `mip_board.csv`, `mip_times.csv` | `experiments/mip_domain.py` | §3.6, §5.4, §6.7 |

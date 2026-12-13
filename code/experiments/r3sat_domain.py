@@ -24,9 +24,10 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = str(ROOT / "_site")
-sys.path.insert(0, SITE)
-os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
-sys.path.insert(0, ROOT)
+if os.path.isdir(SITE):
+    sys.path.insert(0, SITE)
+    os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
+sys.path.insert(0, str(ROOT))
 
 import numpy as np                      # noqa: E402
 

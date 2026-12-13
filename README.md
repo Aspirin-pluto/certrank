@@ -84,8 +84,10 @@ python experiments/real_runner.py --year 2023 \
     --n 80 --scenarios 20 --inst_seed 0 --out results/real_board_2023_v4.csv
 ```
 
-`make tables-extra` covers the hardness-domain experiments; it needs HiGHS (`highspy`) and PySAT in
-`_site/` and is not needed for any table above.
+`make tables-extra` covers the domain experiments behind Tables 4 and 5. It needs solver bindings
+that the core package does not: install them with `pip install -r requirements-extra.txt`
+(HiGHS and GLPK for the 0-1 programming runs, PySAT for the CNF runs). Nothing in it is needed
+for Tables 1-3.
 
 `code/experiments/README.md` maps each script to the output it writes. Raw logs are converted to
 the canonical CSVs by `code/scripts/`; `data/raw/` already holds the converted files.

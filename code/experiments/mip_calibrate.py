@@ -14,11 +14,20 @@ import os
 import sys
 import time
 
-sys.path.insert(0, str(ROOT / "_site"))
-os.environ["PATH"] = str(ROOT / "_site") + os.pathsep + os.environ.get("PATH", "")
+SITE = str(ROOT / "_site")
+if os.path.isdir(SITE):
+    sys.path.insert(0, SITE)
+    os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
 
 import numpy as np                      # noqa: E402
-import highspy                          # noqa: E402
+
+try:                                    # noqa: E402
+    import highspy
+except ImportError as exc:              # pragma: no cover
+    raise SystemExit(
+        "the MIP calibration needs highspy: "
+        "pip install -r requirements-extra.txt (" + str(exc) + ")"
+    )
 
 OUT = str(ROOT / "data/raw/mip")
 os.makedirs(OUT, exist_ok=True)

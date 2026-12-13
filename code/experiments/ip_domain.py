@@ -20,16 +20,23 @@ import sys
 import time
 
 SITE = str(ROOT / "_site")
-sys.path.insert(0, SITE)
-os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
+if os.path.isdir(SITE):
+    sys.path.insert(0, SITE)
+    os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
 
 import numpy as np                      # noqa: E402
-import highspy                          # noqa: E402
-import swiglpk as glp                   # noqa: E402
+
+try:                                    # noqa: E402
+    import highspy
+    import swiglpk as glp
+except ImportError as exc:              # pragma: no cover
+    raise SystemExit(
+        "the 0-1 programming domain needs highspy and swiglpk: "
+        "pip install -r requirements-extra.txt (" + str(exc) + ")"
+    )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(HERE))
 
 from certrank import (  # noqa: E402
     REVERSAL, UNDECIDED, WIN_A, Archive, full_replay_cost,
