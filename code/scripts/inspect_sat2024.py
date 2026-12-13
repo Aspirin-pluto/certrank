@@ -1,9 +1,12 @@
 """解压并检查 SAT 2024 detailed_main.csv 与 meta.csv 的格式。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import os
 import zipfile
 import csv
 
-OUT = r"F:\数模转论文\data\raw\sc2024"
+OUT = str(ROOT / "data/raw/sc2024")
 z = os.path.join(OUT, "detailed_results.zip")
 with zipfile.ZipFile(z) as zf:
     zf.extractall(OUT)

@@ -25,5 +25,5 @@ Section references are to `paper/manuscript.pdf`.
 | `board.csv`, `board_n6.csv`, `board_n24.csv`, `board_p04.csv`, `board_p06.csv` | `experiments/runner.py` | §6.7–6.8 |
 | `cross_dataset_summary.md` | `experiments/consolidate.py` | §6.7 |
 
-`results/` holds only what the manuscript cites. Working outputs of exploratory scripts are written
-to `code/experiments/scratch/out/`, which is not tracked.
+`results/` holds only what the manuscript cites. Exploratory scripts write to the console and keep
+their working output out of the repository.

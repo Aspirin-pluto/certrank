@@ -1,10 +1,13 @@
 """列出并解压 SAT 2023 详细结果 zip，打印内部文件清单与首屏。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import os
 import sys
 import zipfile
 
-ZIP = r"F:\数模转论文\data\raw\sc2023-detailed-results.zip"
-OUT = r"F:\数模转论文\data\raw\sc2023"
+ZIP = str(ROOT / "data/raw/sc2023-detailed-results.zip")
+OUT = str(ROOT / "data/raw/sc2023")
 
 
 def main():

@@ -1,10 +1,13 @@
 """下载 SAT Competition 2024 逐实例结果与元数据。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import os
 import urllib.request
 import zipfile
 
 BASE = "https://satcompetition.github.io/2024/downloads"
-OUT = r"F:\数模转论文\data\raw\sc2024"
+OUT = str(ROOT / "data/raw/sc2024")
 os.makedirs(OUT, exist_ok=True)
 
 files = {

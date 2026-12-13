@@ -1,10 +1,13 @@
 """下载 SAT Competition 2022 逐实例结果并检查格式。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import os
 import urllib.request
 import zipfile
 import csv
 
-OUT = r"F:\数模转论文\data\raw\sc2022"
+OUT = str(ROOT / "data/raw/sc2022")
 os.makedirs(OUT, exist_ok=True)
 z = os.path.join(OUT, "sc2022-detailed-results.zip")
 url = "https://satcompetition.github.io/2022/downloads/sc2022-detailed-results.zip"

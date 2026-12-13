@@ -1,7 +1,10 @@
 """探索 SAT 2023 主轨：求解器排名 + 反转配对检索。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import sys
 
-sys.path.insert(0, r"F:\数模转论文\code")
+sys.path.insert(0, str(ROOT / "code"))
 
 from certrank.sat2023 import Sat2023
 

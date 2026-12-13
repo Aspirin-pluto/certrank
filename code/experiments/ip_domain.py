@@ -11,12 +11,15 @@ Outputs
     results/ip_times.csv   one row per (instance, engine)
     results/ip_board.csv   one row per (scenario, strategy)
 """
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import csv
 import os
 import sys
 import time
 
-SITE = r"F:\数模转论文\_site"
+SITE = str(ROOT / "_site")
 sys.path.insert(0, SITE)
 os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
 

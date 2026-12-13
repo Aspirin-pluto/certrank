@@ -3,12 +3,15 @@
 2022 格式：hash, benchmark, verified-result, claimed-result, <50 求解器>（无 vresult、无独立 meta）。
 规范格式：results_main_detailed.csv（hash, <求解器>, vresult）+ bench_meta.csv（hash,author,family,filename）。
 """
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import csv
 import os
 import shutil
 
-SRC = r"F:\数模转论文\data\raw\sc2022\main-seq.csv"
-OUT = r"F:\数模转论文\data\raw\sc2022"
+SRC = str(ROOT / "data/raw/sc2022/main-seq.csv")
+OUT = str(ROOT / "data/raw/sc2022")
 CANON = os.path.join(OUT, "results_main_detailed.csv")
 META = os.path.join(OUT, "bench_meta.csv")
 

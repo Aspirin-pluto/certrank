@@ -1,11 +1,14 @@
 """SAT 2024 主轨探索：规模、PAR-2、反转对。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import os
 import numpy as np
 
 from certrank.sat2023 import Sat2023
 
-MAIN = r"F:\数模转论文\data\raw\sc2024\detailed_main.csv"
-META = r"F:\数模转论文\data\raw\sc2024\meta.csv"
+MAIN = str(ROOT / "data/raw/sc2024/detailed_main.csv")
+META = str(ROOT / "data/raw/sc2024/meta.csv")
 
 d = Sat2023(main_csv=MAIN, meta_csv=META, limit=5000.0)
 print(f"实例 {d.n_inst}，求解器 {d.n_solv}")

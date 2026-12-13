@@ -1,12 +1,15 @@
 """SAT 2022 主轨探索：规模、PAR-2、反转对。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import numpy as np
 
 from certrank.sat2023 import Sat2023
 from certrank.certify import REVERSAL
 
 d = Sat2023(
-    main_csv=r"F:\数模转论文\data\raw\sc2022\results_main_detailed.csv",
-    meta_csv=r"F:\数模转论文\data\raw\sc2022\bench_meta.csv",
+    main_csv=str(ROOT / "data/raw/sc2022/results_main_detailed.csv"),
+    meta_csv=str(ROOT / "data/raw/sc2022/bench_meta.csv"),
     limit=5000.0,
 )
 print(f"实例 {d.n_inst}，求解器 {d.n_solv}")

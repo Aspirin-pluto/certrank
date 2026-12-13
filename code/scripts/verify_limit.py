@@ -1,8 +1,11 @@
 """确认 main 轨真实时限：统计 10000.0 哨兵以外、>5000 的真实用时。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import csv
 import os
 
-BASE = r"F:\数模转论文\data\raw\sc2023"
+BASE = str(ROOT / "data/raw/sc2023")
 path = os.path.join(BASE, "results_main_detailed.csv")
 with open(path, newline="", encoding="utf-8-sig") as fh:
     rd = csv.reader(fh)

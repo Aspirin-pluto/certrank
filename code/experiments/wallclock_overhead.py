@@ -6,13 +6,16 @@ measured cost is (process start + library import) + min(t, cap).  This script
 measures the constant on this machine with a real installed solver, so the
 paper can quote a measured number instead of an assumption.
 """
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import os
 import subprocess
 import sys
 import time
 
 PY = sys.executable
-SITE = r"F:\数模转论文\_site"
+SITE = str(ROOT / "_site")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SITE)
 

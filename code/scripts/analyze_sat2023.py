@@ -1,8 +1,11 @@
 """分析 SAT 2023 详细结果：实例数、求解器数、超时哨兵、nolimit 完整性。"""
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import csv
 import os
 
-BASE = r"F:\数模转论文\data\raw\sc2023"
+BASE = str(ROOT / "data/raw/sc2023")
 
 
 def stats(path):

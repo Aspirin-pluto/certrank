@@ -12,6 +12,9 @@
 """
 from __future__ import annotations
 
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+
 import csv
 import json
 import os
@@ -19,12 +22,12 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, r"F:\数模转论文\code")
+sys.path.insert(0, str(ROOT / "code"))
 from certrank.archive import Archive
 from certrank.certify import certify, WIN_A, WIN_B, REVERSAL, UNDECIDED
 
-RAW = r"F:\数模转论文\data\raw"
-OUT = r"F:\数模转论文\code\results"
+RAW = str(ROOT / "data/raw")
+OUT = str(ROOT / "code/results")
 
 # 哨兵 = 2 x cap（主赛道 10000/5000 已由数据确认；云赛道 2000 且 (1000,1200) 无值 -> cap 1000）
 CAP = {"cloud": 1000.0, "main": 5000.0}

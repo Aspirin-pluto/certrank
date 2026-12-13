@@ -5,6 +5,9 @@ pip is unusable here (its own temp handling is denied by the sandbox), but a
 wheel is just a zip: fetch it, extract it, put its bundled DLLs next to the
 extension modules.
 """
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import glob
 import json
 import os
@@ -13,7 +16,7 @@ import sys
 import urllib.request
 import zipfile
 
-SITE = r"F:\数模转论文\_site"
+SITE = str(ROOT / "_site")
 WHL = os.path.join(SITE, "whl")
 os.makedirs(WHL, exist_ok=True)
 

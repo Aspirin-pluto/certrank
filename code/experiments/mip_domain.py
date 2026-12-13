@@ -10,13 +10,16 @@ Outputs
     results/mip_times.csv   one row per (instance, solver)
     results/mip_board.csv   one row per (scenario, strategy)
 """
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import csv
 import os
 import sys
 import time
 
-sys.path.insert(0, r"F:\数模转论文\_site")
-os.environ["PATH"] = r"F:\数模转论文\_site" + os.pathsep + os.environ.get("PATH", "")
+sys.path.insert(0, str(ROOT / "_site"))
+os.environ["PATH"] = str(ROOT / "_site") + os.pathsep + os.environ.get("PATH", "")
 
 import numpy as np                      # noqa: E402
 import highspy                          # noqa: E402

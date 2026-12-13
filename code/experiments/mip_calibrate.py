@@ -7,17 +7,20 @@ censored when it hits the cap without proving optimality.  Time is wall-clock
 seconds measured inside the process, and the harness constant measured in
 Appendix A.7 is added when a re-verification is priced.
 """
+
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
 import os
 import sys
 import time
 
-sys.path.insert(0, r"F:\数模转论文\_site")
-os.environ["PATH"] = r"F:\数模转论文\_site" + os.pathsep + os.environ.get("PATH", "")
+sys.path.insert(0, str(ROOT / "_site"))
+os.environ["PATH"] = str(ROOT / "_site") + os.pathsep + os.environ.get("PATH", "")
 
 import numpy as np                      # noqa: E402
 import highspy                          # noqa: E402
 
-OUT = r"F:\数模转论文\data\raw\mip"
+OUT = str(ROOT / "data/raw/mip")
 os.makedirs(OUT, exist_ok=True)
 
 

@@ -56,7 +56,8 @@ code/
 data/
   raw/sc2022, sc2023, sc2024   competition result tables, long format
   README.md, SHA256SUMS        provenance, caps, checksums
-Makefile                  test / tables / pdf / clean
+docs/                     derivation notes, experiment log, provenance of the numbers
+Makefile                  test / tables / tables-extra / boards / pdf / clean
 ```
 
 ## 5. Reproduce
@@ -70,9 +71,11 @@ make test       # 48 unit tests, about 10 s
 make tables     # regenerates every CSV/JSON in code/results that the manuscript cites
 ```
 
-`make tables` runs the analyses behind Tables 1–6 (about ten minutes on one core; the heaviest
-steps are `control_nosignal.py` and `union_tightness.py`). The three instance boards are produced
-by the runner and stay fixed across those analyses:
+`make tables` runs the analyses behind Tables 1–6 in about sixteen minutes on one core; the
+three `control_nosignal.py` runs take about eleven of those minutes, `stats_paired.py` about one,
+and `union_tightness.py` about one and a half. The three instance boards are
+produced by the runner and stay fixed across those analyses; `make boards` regenerates them under
+the names the analyses read:
 
 ```bash
 cd code
@@ -80,6 +83,9 @@ python experiments/real_runner.py --year 2023 \
     --A SBVA-sbva_cadical --B Kissat_MAB_prop \
     --n 80 --scenarios 20 --inst_seed 0 --out results/real_board_2023_v4.csv
 ```
+
+`make tables-extra` covers the hardness-domain experiments; it needs HiGHS (`highspy`) and PySAT in
+`_site/` and is not needed for any table above.
 
 `code/experiments/README.md` maps each script to the output it writes. Raw logs are converted to
 the canonical CSVs by `code/scripts/`; `data/raw/` already holds the converted files.

@@ -21,5 +21,8 @@ repository root). Each writes into `results/`; the mapping is repeated in `resul
 | `mip_calibrate.py` | calibration of the MILP formulation against the LP bound | console |
 | `reversal_pairs_2023.py` | exploratory: pairs whose mean-capped order reverses between the two endpoints | console |
 
-`scratch/` holds the probes and one-off checks used while developing; nothing in `results/` depends
-on it. `scratch/out/` is not tracked.
+Four scripts call an external solver rather than only the shipped logs: `ip_domain.py`,
+`mip_domain.py`, `r3sat_domain.py` and `mip_calibrate.py` import HiGHS (`highspy`) and PySAT from
+`_site/` at the repository root, and `wallclock_overhead.py` needs a POSIX `time`. The unit tests
+and `make tables` do not touch them; `make tables-extra` does. Every other script here reads only
+`data/raw/` and writes only to `results/`.
