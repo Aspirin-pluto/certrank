@@ -1,5 +1,5 @@
 % generated from 03_Formal_Model.md
-\# 3 Notation and the archive model
+\section{Notation and the archive model}
 
 \subsection{Runs, records, archives}
 Fix two solvers A and B and a set of \emph{n} instances. For instance \emph{i}, let \emph{t}\textsuperscript{A}\textsubscript{i}, \emph{t}\textsuperscript{B}\textsubscript{i} {$\in$} (0, H] be the runtimes that the two solvers require to solve it. Here H is the deployment horizon, the largest budget at which the comparison is of interest, and [a, H] is the window of budgets over which the comparison is reported: a bounds the budgets, not the runtimes, so a run faster than a enters the comparison at its measured runtime (we use a = 1 s and H = 5000 s, except in Sections 6.9 and 6.10, which use a = 0.01 s, with caps up to 2 s in 6.9 and 0.4 s in 6.10 and horizons of 15 s and 4 s, and in Section 6.11, which uses a = 30 s). A runtime of H denotes "did not finish within the horizon".
