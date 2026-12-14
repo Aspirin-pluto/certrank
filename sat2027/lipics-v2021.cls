@@ -1256,3 +1256,5 @@ pdfsubject={LIPIcs, Vol.\@SeriesVolume, \@EventShortTitle; Copyright (C) \ifx\au
 \fi
 \theoremstyle{plain}
 \endinput
+%%
+%% End of file `lipics-v2021.cls'.

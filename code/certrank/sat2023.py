@@ -1,15 +1,9 @@
-"""SAT Competition 2023 主轨逐实例运行时间 → 异质截断档案适配器（真实公开数据）。
+"""Adapter for SAT Competition 2023 main-track data.
 
-数据源：https://satcompetition.github.io/2023/downloads.html
-  sc2023-detailed-results.zip → results_main_detailed.csv（400 实例 × 42 求解器）
-  墙钟时限 5000s；超时哨兵 10000.0（真实用时 ≥ 5000，部署区间内记作 H）。
-  bench_meta.csv 提供 hash → 文件名（实例名）。
-
-异质截断（旧日志结构）是模拟的：对每条记录抽一个旧限时 cap（log-uniform 于 [a, H]），
-真值 t > cap 则该条记录被截断为 [cap, H]（lo=cap, hi=H），否则精确 [t, t]。
-这对应预算调度器 / adaptive capping 产生的异质日志——"真实运行时 + 公开说明的合成截断"，
-与会议纪要"合成数据须说明方式且与问题背景一致"的要求对齐。
-"""
+Reads the detailed-results and benchmark-metadata CSV files, reconstructs
+true run times from the timeout sentinel, and builds archives under simulated
+heterogeneous caps. Helpers expose solved masks, hardness and family labels,
+PAR-2 values and rankings."""
 
 import csv
 import os

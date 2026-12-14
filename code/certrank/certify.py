@@ -1,19 +1,11 @@
-"""判定层：把"旧日志能不能定论"写成可检查的四态判定。
+"""Four-state decision rule for a capped archive.
 
-记号
-  g(x, h) = min(x, h)
-  D(h)    = (1/n) * sum_i [ g(t_Bi, h) - g(t_Ai, h) ]      D>0 表示 A 在该预算上更快
-  L(h)    = (1/n) * sum_i [ g(lo_Bi, h) - g(hi_Ai, h) ]     D 的下界（所有相容补全）
-  U(h)    = (1/n) * sum_i [ g(hi_Bi, h) - g(lo_Ai, h) ]     D 的上界
-
-判定（引理 1）
-  所有相容补全都是 A 全段严格胜出  <=>  min_h L(h) > 0
-  所有相容补全都是 B 全段严格胜出  <=>  max_h U(h) < 0
-  所有相容补全都出现严格反转      <=>  max_h L(h) > 0 且 min_h U(h) < 0
-  其余情况：未定（弃权）
-
-F 为全部记录端点与部署区间端点组成的有限集，L、U 在 F 外不可能先改变符号。
-"""
+With g(x, h) = min(x, h) and D(h) = mean_i [g(t_Bi, h) - g(t_Ai, h)],
+the lower envelope L uses slow A and fast B, and the upper envelope U uses
+fast A and slow B. Every compatible completion lies between L and U and both
+bounds are attained. certify() evaluates the envelopes at all record and
+window endpoints; between consecutive endpoints the envelopes are affine, so
+checking this finite set is exact."""
 
 from dataclasses import dataclass
 import numpy as np
@@ -65,6 +57,8 @@ class Decision:
 
 
 def certify(arc, eps: float = 0.0) -> Decision:
+    if not np.isfinite(eps) or eps < 0:
+        raise ValueError("eps must be finite and nonnegative")
     F = arc.fold_points()
     L = np.array([d_lower(arc, h) for h in F])
     U = np.array([d_upper(arc, h) for h in F])

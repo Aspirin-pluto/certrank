@@ -1,116 +1,76 @@
-% 01_intro.tex --- Section 1
 \section{Introduction}\label{sec:intro}
+Suppose a SAT solver will be given thirteen minutes per instance. Is the
+winner at the competition timeout a good choice? Consider
+\texttt{SBVA-sbva\_cadical} ($A$) and \texttt{Kissat\_MAB\_prop} ($B$) on
+the 400 main-track instances of the 2023 SAT Competition~\cite{sc2023}.
+At 766.3 seconds, $B$ uses 32.25 fewer seconds per instance on average
+when unfinished runs are charged the budget. At 5\,000 seconds, $A$ uses
+165.42 fewer. On $[1,5000]$ the ordering changes once, at 1\,557.40 seconds.
+The source table determines this entire curve. No run needs to be repeated.
 
-\subsection{Who is faster?}\label{sec:intro-who}
-Consider two solvers from the 2023 SAT Competition main track,
-SBVA-\texttt{sbva\_cadical} and \texttt{Kissat\_MAB\_prop}. At the $5\,000\,$s
-horizon the first wins: over the $400$ instances its mean capped runtime is
-$165.4\,$s lower. Below about $1\,557\,$s the second wins. Both statements hold,
-so ``which solver is faster'' depends on the budget, a deployment decision rather
-than a property of a solver. Every record of this log was cut at the same cap, so
-the log determines both statements and the reversal is certified
-(Section~\ref{sec:cert-twosided}).
+Now replace one side of the comparison with a cloud entry. The cloud track
+allows 1\,000 seconds and uses parallel resources. A run still unfinished at
+that limit might finish a second later or consume the entire deployment
+horizon. Charging every such run 5\,000 seconds chooses one continuation.
+A ranking obtained that way can depend entirely on the choice. For example,
+in 2022 the mean advantage of cloud entry \texttt{paracooba} over
+\texttt{LStech-Maple-HyWalk} at 5\,000 seconds could be anywhere between
+$-25.69$ and $+1\,764.31$ seconds. Yet the same records force a positive
+advantage at an earlier budget. How much more evidence would settle this case?
 
-The interesting case is a log whose records were cut at \emph{different} caps: the
-cloud and main tracks of one competition, an adaptive-capping run, or two campaigns
-with different time limits. There the same comparison can become undecided. In the
-archive we study the envelope of the budget-averaged difference spans
-$[-3{,}402,+2{,}909]\,$s at the horizon, so nothing above $2\,$s is certified and
-the log establishes no sign at all (Section~\ref{sec:exp-main}). Aggregate
-rankings---solves at a cutoff, or averaged penalised runtimes---project this curve
-onto one point and thereby fix a sign the data may not support. Each record is an
-interval, and the order at a budget is a statement about \emph{all} admissible
-completions.
+Which conclusion we can prove depends on what the queries reveal. Of the 179 unfinished
+cloud runs, three sufficiently fast completions could already establish a
+uniform cloud win. Even the most informative outcomes would require 177
+queries to establish a reversal. Both counts concern the same archive.
+Each is a sharp lower bound for its own conclusion. Neither requires guessing
+how long any unfinished run actually took.
 
-\subsection{Re-running everything is the wrong price}\label{sec:intro-rerun}
-Running the censored records to completion removes the ambiguity, and it is what a
-careful audit would do, but in the archives we study $55.8\%$ to $70.5\%$ of the
-naive replay bill goes to records whose \emph{true} contribution to $D$ is zero at
-every budget, because both solvers fail within the horizon
-(Section~\ref{sec:exp-accounting}). Such a record is not automatically useless to a
-certificate---re-verifying it can tighten an envelope, and
-Appendix~\ref{app:counter} gives an archive in which exactly that decides---but no
-truth-only accounting would charge it, so replaying everything is a generous
-baseline and a poor plan.
+We study these questions for a fixed set of instances and a specified interval
+of budgets. The unit of information is one solver run on one instance.
+A query discloses its horizon-capped time. This model applies directly when
+a finer log exists and only a coarsened version has been released. It also
+describes a deterministic replay if the original execution can be reproduced.
+A fresh, noisy timing measurement needs separate assumptions.
 
-\paragraph{The object we study.}
-An \emph{archive} fixes, for each instance and solver, an interval
-$[\text{lo}_i,\text{hi}_i]$ containing the true runtime: a point for a completed
-run, $[c_i,H]$ for a censored one. We ask for a procedure that returns the same
-cross-budget order for every runtime vector consistent with the archive: ``A wins
-at every budget'', ``B wins at every budget'', ``the sign reverses'', or
-``undecided''. Soundness is against \emph{all} completions, so a decision is
-certified without estimating a runtime. A re-run is not uniformly priced: in
-practice it costs the old horizon, because a run cut at $c$ cannot be declared
-finished until $c$ seconds are funded. And the buyer does not know which record is
-informative, so a purchase policy is blind against an oracle count it cannot
-compute (Section~\ref{sec:minverify}).
+Figure~\ref{fig:framework} illustrates why an auditor can sometimes stop
+early. Revealing just one of two unfinished runs fixes the sign of the
+mean difference at two budgets. The gap at larger budgets remains uncertain, but the
+two signs already prove a reversal.
 
-\subsection{Contributions}\label{sec:intro-contrib}
-\begin{enumerate}
-  \item \textbf{A sound four-state certification rule.}  Two envelopes $L\le U$,
-    computed from interval endpoints alone, bracket the sign of the budget-averaged
-    difference; the decision reads their extrema at at most $4n+2$ breakpoints, runs
-    in $O(n\log n)$, and is exact on those bounds: it concludes when every
-    consistent completion supports the conclusion beyond a tolerance $\varepsilon$,
-    and abstains exactly when none does. It agrees with the truth on all sixty
-    constructed scenarios and on exhaustive small tables, and a one-sided rule is
-    unsound once the sign changes inside the window
-    (Section~\ref{sec:cert-twosided}).
-
-  \item \textbf{The minimum re-verification problem.}  For a log $\mathcal{A}$ and
-    the true completion $\mathbf{t}$, $k^\ast(\mathcal{A},\mathbf{t})$ is the fewest
-    re-runs that make the decision determinate: an oracle benchmark for a blind
-    buyer, not an archive statistic. With a shared cap and a one-sided conclusion
-    the problem has a chain structure and is solved exactly; reversals are
-    sandwiched between $\max(k_L^{\exists},k_U^{\exists})$ and
-    $\bigl|S_L\cup S_U\bigr|$; without a common cap the general problem contains a
-    minimum test cover~\cite{debontridder2003}. On $3\,000$ small reversal archives
-    the union bound equals the optimum in $88.8\%$ of cases; on the sixty main
-    scenarios the bracket is reported in Appendix~\ref{sec:tightness}.
-
-  \item \textbf{A price model for re-verification.}  Under old-horizon accounting,
-    cheapest-first spends $0.9\%$, $16.9\%$ and $25.5\%$ of the full-replay bill on
-    the 2022--2024 main tracks with no wrong decision, against $28.1\%$, $66.5\%$
-    and $77.5\%$ under restart billing
-    (Section~\ref{sec:exp-accounting}). Records and money are different objectives:
-    on the sixty scenarios the count advantage over round-robin is within noise
-    while the bill advantage is systematic, and over the $40$ elite pairs that need
-    records the count advantage is small but significant---$3.8\%$, pair-clustered
-    interval $[2.6,4.8]\%$, $p<10^{-5}$---against $8.7\%$ on the bill. A controlled
-    ablation shows a $3.4$--$106\times$ bill gap between price-ordered and
-    instance-ordered selection, and the pattern reappears on measured short runs, on
-    all $45$ elite pairs and a real two-cap archive
-    (Appendices~\ref{app:extra} and~\ref{app:twocap}).
-
-  \item \textbf{The price of blindness.}  On a constructed family any deterministic
-    blind policy can be forced to buy $m+2N+q$ re-runs while the clairvoyant optimum
-    needs $m+N+q$, so the ratio approaches $2$ ($1.981$ at $N=256$); the argument is
-    an adversary sketch, stated as a proposition with the empirical gap as the main
-    evidence (Section~\ref{sec:minverif-family}).
-\end{enumerate}
-
-Figure~\ref{fig:framework} draws these four steps.
-
-\begin{figure}[t]
+\begin{figure}[tb]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_framework.pdf}
-\caption{The loop the paper closes. (a) Each published record is an interval: a run
-cut at $c_i$ is known only on $[c_i,H]$. (b) Two envelopes bracket the
-budget-averaged difference over \emph{all} completions consistent with the log;
-the interval is always non-empty because $L\le U$. (c) The four-state rule decides
-exactly on those envelopes. (d) When it abstains, the buyer re-verifies the
-cheapest censored record at the price of its old cap, and the interval is refined
-by the reveal.}
-\label{fig:framework}
+\caption{Certifying a reversal on three instances, with budgets from 20 to
+100 seconds and zero tolerance. The gap is the mean capped time of $B$
+minus that of $A$. Top, the lower and upper bounds $L,U$ leave the outcome
+open. Bottom, learning that $A$ took 85 seconds on row 2 fixes the
+gap at $+5$ seconds at budget 20 and $-5$ at budget 70. Every possible
+time for $B$ on row 3 preserves both signs.}\label{fig:framework}
 \end{figure}
 
-\subsection{Scope and roadmap}\label{sec:intro-scope}
-\emph{Scope.}  Savings are old-horizon; restart and resume billings give smaller
-positive savings. The union bound is feasible, not an identity: tight on the main
-scenarios, but on small random archives the lower bound can sit four records below
-the optimum. Censoring in the main experiment is constructed from true runtimes;
-Appendix~\ref{app:price} adds a wall-clock re-run measurement, and
-Appendix~\ref{app:twocap} a published archive with genuinely different caps. All
-experiments are on SAT, and we claim no wider cross-domain validity. Budget dependence itself is not new~\cite{vangelder2011,hansen2021}; what
-is new is treating a fixed archive as data with a price.
+\paragraph*{Contributions.}
+\begin{enumerate}
+\item We give a complete decision procedure for three strict assertions about
+the whole budget window. A pair of common extremal completions makes two
+witness budgets sufficient even when the definition permits the witnesses
+to depend on the completion.
+\item We prove NP-completeness of finding a reversal certificate within a
+query limit, even when all unknown records have the same interval and belong
+to one solver. We give an exact integer dynamic programme and a tight
+factor-two guarantee for a simpler offline construction.
+\item We separate a minimum certificate for a known completion from the best
+case visible in a log and from the cost of discovering a certificate. A
+single exceptional run can force an unbounded gap for randomised as well as
+deterministic search.
+\item We audit all 268 within-year cloud--main pairs in three releases,
+derive attainable query thresholds for the 38 undecided cases, and test
+purchase orders separately on deliberately censored main-track tables.
+The advantage of sorting by cap depends on the accounting and the cap assignment.
+\end{enumerate}
+
+Section~\ref{sec:related} places the problem in solver evaluation and query
+complexity. Sections~\ref{sec:model}--\ref{sec:cert} define the comparison and
+prove the decision rule. Section~\ref{sec:minverify} studies the information
+needed to settle an open comparison. Section~\ref{sec:exp} tests the predictions
+and policies. Section~\ref{sec:disc} discusses their scope.
+Appendix~\ref{app:avail} describes the accompanying code and data.

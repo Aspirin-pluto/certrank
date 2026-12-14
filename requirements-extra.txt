@@ -1,5 +1,0 @@
-# Only needed for `make tables-extra` (the 0-1 programming, MIP and CNF domains).
-# The shipped results were produced with highspy 1.16.1, swiglpk 5.0 and python-sat 1.9.
-highspy>=1.7
-swiglpk>=5.0
-python-sat>=1.8

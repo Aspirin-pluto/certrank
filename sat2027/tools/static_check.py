@@ -1,7 +1,7 @@
 """Static sanity checks for the LIPIcs manuscript (no LaTeX installation needed)."""
 import os, re, sys, glob
 
-ROOT = r"F:\数模转论文\sat2027"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN = os.path.join(ROOT, "main.tex")
 BIB = os.path.join(ROOT, "refs.bib")
 
@@ -76,20 +76,15 @@ for p in files:
     if depth != 0:
         errors.append(f"{rel}: EOF brace depth {depth}")
 
-    # math delimiter parity per line (heuristic: unescaped $)
-    for n, line in enumerate(lines, 1):
-        dollars = 0
-        i = 0
-        while i < len(line):
-            if line[i] == "\\":
-                i += 2; continue
-            if line[i] == "$":
-                dollars += 1
-            i += 1
-        if dollars % 2 == 1:
-            warnings.append(f"{rel}:{n}: odd number of $ on line")
+    if len(re.findall(r"(?<!\\)\$", text)) % 2:
+        errors.append(f"{rel}: unpaired dollar sign")
+    for fig in re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}",text):
+        if not os.path.isfile(os.path.join(ROOT,fig)):
+            errors.append(f"{rel}: missing {fig}")
 
     for m in re.finditer(r"\\label\{([^}]+)\}", text):
+        if m.group(1).strip() in labels:
+            errors.append(f"{rel}: duplicate {m.group(1)}")
         labels.setdefault(m.group(1).strip(), rel)
     for m in re.finditer(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", text):
         for k in m.group(1).split(","):

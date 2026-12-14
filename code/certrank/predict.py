@@ -1,15 +1,8 @@
-"""板块 5：学习型选记录（训练集估"下一次查询价值"）。
+"""Binned value tables for learning-based query order.
 
-审计第 5 节的第 C 条策略：用留出训练数据预测"下一次核验价值"。这里把它写成
-可复现的最小版本：
-
-1. 在训练场景上，把每条截断记录按 (solver, cap 分桶) 归类；
-2. 统计"单独揭示这条记录时给最小余量带来的真实增量"的均值；
-3. 在评估场景上贪心取估计增量最大的记录。
-
-注意：这张表只学"哪一类记录通常值钱"，不学具体实例的真值；评估时仍然只看已读
-日志，因此它是可执行的盲策略，不是事后最优。
-"""
+Training scenarios estimate the expected gain from revealing a record of a
+given solver and cap bucket; evaluation ranks the observed (capped) records
+by that estimate. Only the observed log is used at decision time."""
 
 from .cover import gain_vector, items_of
 

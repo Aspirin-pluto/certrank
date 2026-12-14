@@ -1,16 +1,11 @@
-"""补查层：最少补查条数 k* 的精确求解（先见最优）与下界。
+"""Minimum re-verification in the known-completion setting.
 
-购买对象是一条记录（不是一次运行）。单价相同，故 k* = 0-1 覆盖的最优基数：
-
-    min  sum_j x_j
-    s.t. L(h) + sum_j x_j * gain_j(h) >= eps    对每个 h in F
-         x_j in {0,1}
-
-有结构时：
-  A 类记录（补全上界）gain_A(h) = (h - t_j)_+          只依赖 t_j，全体构成一条链
-  B 类记录（补全下界）gain_B(h) = min(t_j,h) - min(c_j,h)  同一旧限时 c 内成链
-单位价格下链内增益随 t 单调，最优解取各链前缀。
-"""
+A purchase reveals one record. With duplicate unit prices the minimum number
+of purchases is a 0-1 covering problem; for a common horizon and unit prices,
+gains form chains ordered by record time and an optimum is a prefix of each
+chain. Reversal certificates are built from one-sided prefix minima and the
+union bound; brute-force and side-specific helpers are kept for tests and
+upper/lower brackets."""
 
 from dataclasses import dataclass
 from itertools import product
@@ -59,11 +54,11 @@ def _ok(L0, G, mask, eps):
     return bool(np.all(L0 + G[mask].sum(axis=0) > eps))
 
 
-def _already_decided(arc) -> bool:
+def _already_decided(arc, eps) -> bool:
     """与 certify() 逐字一致的「档案已决」判定。
 
     否则 k*=0 与 UNDECIDED 会在 ε 边界上分歧：k* 说「不用补查」，规则说「未决」。"""
-    return certify(arc).kind != UNDECIDED
+    return certify(arc, eps).kind != UNDECIDED
 
 
 def _has_common_horizon(arc) -> bool:
@@ -76,8 +71,10 @@ def k_star_bruteforce(arc, tA, tB, eps: float = 1e-9, limit_items: int = 20):
     F = _augmented_fold_points(arc, tA, tB)
     L0, G, its = constraints(arc, tA, tB, F)
     m = len(its)
-    if _already_decided(arc):
+    if _already_decided(arc, eps):
         return 0
+    if m > limit_items:
+        raise ValueError("Subset limit exceeded")
     if m == 0:
         return 0 if np.all(L0 > eps) else None
     best = None
@@ -105,7 +102,7 @@ def k_star_chain(arc, tA, tB, eps: float = 1e-9):
             return k_star_bruteforce(arc, tA, tB, eps)
         raise ValueError("k_star_chain 需要共同上界 H（所有 hi == arc.H）；异质上界请用 "
                          "k_star_bruteforce(m<=20) 或单侧下界 k_star_side_l/u。")
-    if _already_decided(arc):
+    if _already_decided(arc, eps):
         return 0
     F = _augmented_fold_points(arc, tA, tB)
     L0, G, its = constraints(arc, tA, tB, F)
@@ -147,17 +144,29 @@ def k_star_at(arc, tA, tB, h: float, eps: float = 1e-9):
     L0, G, its = constraints(arc, tA, tB, F)
     if L0[0] > eps:
         return 0
-    order = np.argsort(-G[:, 0])
+    order = np.argsort(-G[:, 0], kind="stable")
     need = eps - L0[0]
     got = 0.0
     for k, j in enumerate(order, start=1):
         got += G[j, 0]
-        if got >= need:
+        if got > need:
             return k
     return None
 
 
 def k_star(arc, tA, tB, eps: float = 1e-9, method: str = "auto"):
+    from .archive import Archive, complete_to_archive
+    from .certify import WIN_B, REVERSAL
+    verdict = certify(complete_to_archive(tA,tB,arc.a,arc.H),eps).kind
+    if verdict == UNDECIDED:
+        return None
+    if certify(arc,eps).kind == verdict:
+        return 0
+    if verdict == WIN_B:
+        arc = Archive(arc.B_lo,arc.B_hi,arc.A_lo,arc.A_hi,arc.a,arc.H)
+        tA,tB = tB,tA
+    if verdict == REVERSAL:
+        return k_star_reversal_bruteforce(arc,tA,tB,eps)
     m = len(items_of(arc))
     if method == "brute" or (method == "auto" and m <= 16):
         return k_star_bruteforce(arc, tA, tB, eps)
@@ -205,7 +214,7 @@ def k_star_reversal_bruteforce(arc, tA, tB, eps: float = 1e-9, limit_items: int 
     from itertools import combinations
     m = len(its)
     if m > limit_items:
-        return None
+        raise ValueError("Subset limit exceeded")
     for k in range(1, m + 1):
         for comb in combinations(range(m), k):
             cur = arc.copy()
@@ -293,11 +302,11 @@ def _side_u_at(arc, tA, tB, h: float, eps: float):
             red = (g(arc.B_hi[it.i], h) - g(float(tB[it.i]), h)) / n
         reds.append(float(red))
     need = u0 + eps
-    order = np.argsort(-np.asarray(reds))
+    order = np.argsort(-np.asarray(reds), kind="stable")
     got = 0.0
     for k, j in enumerate(order, start=1):
         got += reds[j]
-        if got >= need:
+        if got > need:
             return k
     return None
 
@@ -312,9 +321,6 @@ def _augmented_fold_points(arc, tA, tB):
         v = float(v)
         if arc.a - 1e-12 <= v <= arc.H + 1e-12:
             pts.append(v)
-    # 先 round 去重再裁剪：避免 a=1.0000000004 等部署下端被 round 到域外（1.0），
-    # 导致 L/U 在域外求值（与 Archive.fold_points 同一修复）。
-    pts = np.unique(np.round(pts, 9))
     return np.unique(np.clip(pts, arc.a, arc.H))
 
 
@@ -354,28 +360,28 @@ def k_star_reversal_lb(arc, tA, tB, eps: float = 1e-9):
 # ---------------- 反转的精确上下界（并集上界 + 单侧最优集合） ----------------
 
 def _side_l_items_at(arc, tA, tB, h: float, eps: float):
-    """单预算点 h 上使 L(h) >= eps 的最少补查集合（贪心精确）。"""
+    """单预算点 h 上使 L(h) > eps 的最少补查集合（贪心精确）。"""
     F = np.array([h], dtype=float)
     L0, G, its = constraints(arc, tA, tB, F)
-    if L0[0] >= eps:
+    if L0[0] > eps:
         return []
     need = eps - L0[0]
-    order = np.argsort(-G[:, 0])
+    order = np.argsort(-G[:, 0], kind="stable")
     got = 0.0
     out = []
     for j in order:
         out.append(its[j])
         got += G[j, 0]
-        if got >= need:
+        if got > need:
             return out
     return None
 
 
 def _side_u_items_at(arc, tA, tB, h: float, eps: float):
-    """单预算点 h 上使 U(h) <= -eps 的最少补查集合（贪心精确）。"""
+    """单预算点 h 上使 U(h) < -eps 的最少补查集合（贪心精确）。"""
     n = arc.n
     u0 = d_upper(arc, h)
-    if u0 <= -eps:
+    if u0 < -eps:
         return []
     its = items_of(arc)
     reds = []
@@ -386,13 +392,13 @@ def _side_u_items_at(arc, tA, tB, h: float, eps: float):
             red = (g(arc.B_hi[it.i], h) - g(float(tB[it.i]), h)) / n
         reds.append(float(red))
     need = u0 + eps
-    order = np.argsort(-np.asarray(reds))
+    order = np.argsort(-np.asarray(reds), kind="stable")
     got = 0.0
     out = []
     for j in order:
         out.append(its[j])
         got += reds[j]
-        if got >= need:
+        if got > need:
             return out
     return None
 

@@ -1,76 +1,38 @@
-\section{Related work}
-\label{sec:related}
+\section{Related work}\label{sec:related}
+\paragraph*{Comparing solvers across budgets.}
+Van Gelder~\cite{vangelder2011} studies how timeouts and ties affect SAT
+rankings. Performance profiles~\cite{dolan2002} report performance over a
+range of factors relative to the best solver. Our horizontal axis is a common
+time allowance. At any fixed allowance, a capped mean is the area under the
+empirical fraction of unfinished runs up to that allowance. This identity
+explains why a solver that discharges many instances early can lose its
+advantage later. We ask which statements about that area survive every
+completion of a particular table.
 
-\paragraph{Censored logs and budget dependence.}
-That solver comparisons depend on the cutoff is an old observation. Van Gelder's
-reports discuss solving power relative to a time limit~\cite{vangelder2011};
-Hansen's taxonomy for benchmarking platforms shows how the treatment of unfinished
-runs changes the comparison in continuous optimisation~\cite{hansen2021}, and the
-same care is needed on SAT logs; Ambrosini reaches the same conclusion from optimisation
-benchmarking~\cite{ambrosini2026}; Knopov and Shvai formalise the sample-size side
-with an equivalence test~\cite{knopov2026}; and the BISS line targets the cost of
-evaluation by choosing a subset that preserves the ranking at $44\%$ of the
-cost~\cite{matricon2025}. These works establish the phenomenon: the sign of a
-comparison depends on the budget, and unfinished runs are not neutral. They respond
-by changing the evaluation design---a subset, a different aggregation, a
-structure-aware selection---and none treats an already-collected log as a
-constraint system whose admissible completions can be ruled in or out, or asks
-which records must be re-run before a ranking claim becomes assertable. Evaluation
-design presupposes that new runs can be afforded, whereas the archives we study
-already exist.
+\paragraph*{Selecting new runs.}
+Algorithm selection libraries such as ASlib~\cite{bischl2016} provide runtime
+matrices and features for choosing algorithms. Model-based configuration,
+racing and successive budget allocation~\cite{smac,irace,hyperband} use
+observations to allocate subsequent evaluations. Fuchs et
+al.~\cite{fuchs2025} use active learning for SAT solver benchmarking.
+Matricon et al.~\cite{matricon2025} study ranking variants on few benchmarks,
+and the Sustainable Benchmarking Tool~\cite{iser2026} puts reduced-cost
+evaluation into a solver development workflow. A subset that predicts a
+ranking well can still admit a completion that reverses it. Our stopping
+criterion checks the residual uncertainty after each purchase. Any of these
+selection mechanisms could in principle propose the next record.
 
-\paragraph{Racing, sample complexity, and selection.}
-A second line, descending from the algorithm selection
-problem~\cite{rice1976}, asks how many evaluations are needed to distinguish
-algorithms. Racing stops a configuration early when it is statistically
-dominated~\cite{lopezibanez2016}, adaptive capping truncates expensive
-runs~\cite{hutter2011}, Hyperband allocates a fixed budget across
-configurations~\cite{li2018}, and best-arm identification covers the non-stochastic
-case in which a run may never terminate~\cite{jamieson2016}; how many runs detect a
-difference in means is studied empirically~\cite{campelo2020,kalyanakrishnan2012},
-and censored-runtime models appear in portfolio learning~\cite{gagliolo2006}. The
-closest recent work turns cost reduction into a selection problem: active learning
-over a benchmark library predicts a new solver's rank after about $10\%$ of the
-full cost~\cite{fuchs2025}, and the Sustainable Benchmarking Tool packages such
-schemes for solver developers~\cite{iser2026}. Both decide which instances to run;
-we decide which existing records to re-run, so the lines are complementary. The
-same holds for benchmark construction~\cite{bischl2016,bischl2023,kotthoff2014,hoos2013},
-where the output is a set of instances or a solver choice and evaluation is assumed
-affordable. Both lines assume fresh runs at uniform cost; here the runs are already
-drawn and a re-run's price is its old horizon, which is what makes ``buy the
-cheapest record'' non-vacuous, and the number of re-runs and the billed budget rank
-strategies differently (Section~\ref{sec:exp}).
-
-\paragraph{Auditing and certifying.}
-A third line audits practice. Dehghani et al.\ show that the benchmark suite can
-change the apparent winner~\cite{dehghani2021}; Agarwal et al.\ argue for
-confidence intervals rather than point estimates~\cite{agarwal2021}; the
-competition tables we use are the official detailed results~\cite{sc2022a,sc2023a,sc2024a},
-whose aggregation is the PAR-2 convention, and performance profiles have been
-examined for what they do not reveal~\cite{dolan2002,gould2016}; B\"ohme et al.\
-examine threats to validity~\cite{boehme2022}. These works assume the measurements
-are complete or their distribution is known. Separately, the certifying-algorithms
-programme separates computing an answer from checking it~\cite{blum1995,mcconnell2011};
-the statistical analogue is partial identification, which reports a set of values
-consistent with the data~\cite{tamer2010}. We certify a different object: a
-certifying algorithm checks that an answer meets a specification, whereas we check
-that a comparison holds for every completion, and the witness is a set of re-runs.
-The four-state output is a certificate plus an explicit refusal, and the refusal is
-not an admission of weakness: when the archive does not determine the sign, no
-sound procedure may assert one.
-
-\paragraph{Estimation versus certification.}
-Profiles, PAR-2 and censored-runtime models answer an \emph{estimation} question
-and report a number; we answer a \emph{certification} question: what does the log,
-with no assumption beyond termination, force? An estimator may be wrong with stated
-probability; a certificate may not be wrong at all, and when no completion agrees on
-the sign the only sound output is abstention. Partial identification is the closest
-statistical relative~\cite{tamer2010}, but the estimand here is a sign at every budget
-rather than a parameter, and the price of extra data is the re-run of a named record
-rather than a fresh sample. What is new is not one ingredient but the question---not
-how many runs to make, but how few records, and which, make the claim
-assertable. The residual gap to the offline optimum comes from the price of the
-records rather than from cap-level indistinguishability
-(Section~\ref{sec:minverif-family}): holding the candidate set fixed and varying only
-the ordering signal, the cost signal spends $3.4$ to $106$ times less billed budget
-than instance difficulty (Section~\ref{sec:exp-accounting}).
+\paragraph*{Certificates and priced information.}
+Partial identification~\cite{tamer2010} describes sets of values consistent
+with observed restrictions. Certifying algorithms~\cite{mcconnell2011}
+separate an answer from its checkable evidence. Here the evidence consists of
+logged intervals and any additional point values. The priced information
+model of Charikar et al.~\cite{charikar} already compares a query strategy
+with a cheapest proof on the same input. Stochastic Boolean function
+evaluation~\cite{deshpande} instead uses an input distribution to evaluate
+expected cost. Schl\"oter~\cite{schloeter} studies offline verification with
+interval-valued knapsack profits. These precedents motivate our oracle
+benchmark. The structure specific to capped times is that one reveal splits
+an interval's width between two gains, and the two gains may be needed at
+different budgets. This coupling drives the reduction in
+Theorem~\ref{thm:hard}.

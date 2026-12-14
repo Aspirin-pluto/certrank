@@ -26,22 +26,26 @@ Conventions:
   solvers are kept so that the files stay a faithful copy of the published tables.
 - Runtimes are in seconds, wall clock, as published.
 
-Conversion scripts are `code/scripts/` (2023) and the top-level `code/*.py`
-(2022, 2024); every number in the paper can be recomputed offline from the
-committed CSVs.
+`experiments/audit.py` reads these CSVs directly; every number in the paper
+can be recomputed offline from the committed files.
 
 ## Random 3-SAT CNFs
 
 | Directory | Files | Purpose |
 |---|---|---|
-| `r3sat/` | 40 DIMACS CNFs (`i*.cnf`) | small pilot set for the random-3-SAT binding domain (`code/experiments/r3sat_domain.py`) |
-| `r3sat120/` | 120 DIMACS CNFs (`b*.cnf`, 180–300 variables, clause/variable ratio 4.267) | wall-clock price study (`experiments/real_price_big.py`); generated deterministically by that script |
+| `r3sat/` | 40 DIMACS CNFs (`i*.cnf`) | pilot set from the small random-3-SAT binding study; retained with the released data |
+| `r3sat120/` | 120 DIMACS CNFs (`b*.cnf`, 180–300 variables, clause/variable ratio 4.267) | formulas behind the recorded 120-run timing study (`results/short_wall.csv`, `results/short_proxy.csv`) |
+
+The twelve fresh timing runs of `experiments/bench_clock.py` generate their
+own formulas and write only to the path given on the command line.
 
 ## Checksums
 
 `SHA256SUMS` lists every file under `data/` except this README and the checksum
 file itself, with paths relative to the repository root (`sha256sum -c
-data/SHA256SUMS` from the root).
+data/SHA256SUMS` from the root). `data_sha256.json` at the repository root
+records the SHA-256 of all 196 inputs and is checked by
+`experiments/reproduce.py`.
 
 ## Licence
 

@@ -1,7 +1,4 @@
-"""夹具层：审计文件里的可复核小例 + 随机档案生成器。
-
-所有夹具都是"可手算"的：用来给判定器与补查求解器上单元测试。
-"""
+"""Hand-checkable fixtures and random archive generators used by tests."""
 
 import numpy as np
 

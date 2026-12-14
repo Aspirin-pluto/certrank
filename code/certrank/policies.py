@@ -1,4 +1,10 @@
-"""策略层与指标层：盲查策略、两序扫描基线、事后最优对照。"""
+"""Query policies and cost summaries for the hidden-completion setting.
+
+Policies receive the archive and the list of items and reveal records one at
+a time; each Result records whether the final verdict matches the truth and
+the number and cap cost of queries. Ordering policies implement the
+round-robin, cheapest-first and related baselines, and the oracle policies
+provide post-hoc comparisons."""
 
 from dataclasses import dataclass, field
 import numpy as np
@@ -15,7 +21,7 @@ class Result:
     bought: list = field(default_factory=list)
     truth: object = None
     total_cost: float = 0.0   # 购买的计费预算（条数 × 各记录旧限时）
-    realised: float = 0.0     # 实际耗时口径：每次补查 min(真值, 旧限时)
+    realised: float = 0.0     # 实际耗时口径：每次补查 min(真值, H)
 
     @property
     def correct(self):
@@ -24,9 +30,9 @@ class Result:
         return self.decision.kind == self.truth.kind
 
 
-def _truth(arc, tA, tB):
+def _truth(arc, tA, tB, eps):
     from .archive import complete_to_archive
-    return certify(complete_to_archive(tA, tB, arc.a, arc.H))
+    return certify(complete_to_archive(tA, tB, arc.a, arc.H), eps)
 
 
 # ---------------- 盲查策略（不得读真值） ----------------
@@ -209,7 +215,7 @@ def policy_oracle_density(arc, its, rng, tA, tB):
 
 def run(strategy, arc: Archive, tA, tB, eps: float = 1e-9, max_cost=None, seed=0):
     rng = np.random.default_rng(seed)
-    truth = _truth(arc, tA, tB)
+    truth = _truth(arc, tA, tB, eps)
     cur = arc.copy()
     bought = []
     spent = 0.0

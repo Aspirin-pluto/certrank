@@ -1,14 +1,9 @@
-"""板块 6：旧结论审计（把"表面断言""真值结论""只看两端"分开数）。
+"""Outcome counts on paired complete archives.
 
-审计第 4 节的 304/56/15 都来自同一套数法，这里写成可复算函数。对完整档案
-（tA,tB 已知）有 L=U=D，于是三个口径都能直接用 D(h) 的符号描述：
-
-* 表面断言：把旧限时当成完成时间，D_cap 在整段预算上恒正；
-* 真值反转：D 在折点集合上既有正又有负（正负两个见证）；
-* 两端漏判：真值反转，但只在 h ∈ {a, H} 两端取点时看不出反转。
-
-注意这里不预设"A 是赢家"：只数符号，正负对称。
-"""
+For each pair the capped-surface verdict, the true reversal test and the
+two-endpoint test are computed separately, so that what the end constraints
+hide is visible. Signs are counted symmetrically; no solver is assumed to be
+the winner."""
 
 import numpy as np
 

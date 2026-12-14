@@ -1,121 +1,110 @@
-"""Independent re-derivation of the paper's headline numbers.
-
-Run from anywhere:  python experiments/reproduce.py [--full]
-
-Every check recomputes a number from the raw competition tables (or the
-committed result CSV where the raw run is too slow) and compares it with the
-value printed in the paper. Exit code is 0 only if all checks pass.
-"""
-import csv
-import json
-import os
-import sys
-
+"""Read-only checks of published claims. With --full, recompute all non-timing outputs."""
+import argparse, hashlib, tempfile, subprocess, sys, json, math, platform
+from pathlib import Path
+from datetime import datetime,timezone
 import numpy as np
+from audit import ROOT,read,tally,truth_pair,roots,S,H,certify_ticks
+from summarize import summarize,select
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "code"))
-sys.path.insert(0, os.path.join(ROOT, "code", "experiments"))
-
-from certrank.archive import Archive, complete_to_archive  # noqa: E402
-from certrank.certify import certify, WIN_A, WIN_B, REVERSAL, UNDECIDED  # noqa: E402
-from certrank.sat2023 import Sat2023  # noqa: E402
-
-RES = os.path.join(ROOT, "code", "results")
-RAW = os.path.join(ROOT, "data", "raw")
-checks = []
-
-
-def check(name, got, want, tol):
-    ok = abs(float(got) - float(want)) <= tol
-    checks.append({"check": name, "got": round(float(got), 6),
-                   "want": want, "tol": tol, "pass": bool(ok)})
-    print(("PASS " if ok else "FAIL ") + f"{name}: got {got:.6g} want {want}")
-
-
-def check_eq(name, got, want):
-    ok = got == want
-    checks.append({"check": name, "got": got, "want": want, "pass": bool(ok)})
-    print(("PASS " if ok else "FAIL ") + f"{name}: got {got} want {want}")
-
-
-def read_price():
-    path = os.path.join(RES, "real_price_big.csv")
-    with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
-
-
+def same(x,y):
+    if isinstance(y,dict):
+        return x.keys()==y.keys() and all(same(x[k],v) for k,v in y.items())
+    if isinstance(y,(list,tuple)):
+        return len(x)==len(y) and all(same(a,b) for a,b in zip(x,y))
+    if isinstance(y,(float,int)):
+        return math.isclose(float(x),y,abs_tol=1e-7,rel_tol=1e-12)
+    return x==y
 def main():
-    # 1. headline 2023 reversal and exactness of the shared-cap log
-    sat = Sat2023(limit=5000.0)
-    A, B = "SBVA-sbva_cadical", "Kissat_MAB_prop"
-    arc, ta, tb = sat.make_archive(A, B, np.full(sat.n_inst, 5000.0),
-                                   np.full(sat.n_inst, 5000.0), 30.0)
-    d = certify(arc, eps=0.5)
-    D5000 = float(np.mean(np.minimum(tb, 5000) - np.minimum(ta, 5000)))
-    D766 = float(np.mean(np.minimum(tb, 766.3) - np.minimum(ta, 766.3)))
-    check("2023 pair D(5000)", D5000, 165.4, 0.1)
-    check("2023 pair D(766.3)", D766, -32.3, 0.1)
-    check_eq("2023 pair rule state", d.kind, REVERSAL)
-
-    # 2. two-cap archive at full scale (2022-2024, 268 pairs, 400 instances)
-    import real_hetero  # noqa: F401  (module runs nothing on import)
-
-    with open(os.path.join(RES, "real_hetero.json"), encoding="utf-8") as f:
-        het = json.load(f)["_overall"]
-    if "--full" in sys.argv:
-        # recompute from raw tables
-        import importlib
-        rh = importlib.import_module("real_hetero")
-        rh.main()
-        with open(os.path.join(RES, "real_hetero.json"), encoding="utf-8") as f:
-            het = json.load(f)["_overall"]
-    check_eq("two-cap pairs", het["n_pairs"], 268)
-    check_eq("two-cap A-wins", het["kinds"][WIN_A], 229)
-    check_eq("two-cap reversals", het["kinds"][REVERSAL], 1)
-    check_eq("two-cap abstentions", het["kinds"][UNDECIDED], 38)
-    check_eq("two-cap naive unsupported", het["naive_unsupported"], 39)
-    check("two-cap abstain rate", het["abstain_rate"], 0.142, 0.002)
-
-    # 3. paired statistics at full scale (45 pairs, 4 cap draws)
-    import stats_ci  # noqa: F401
-
-    with open(os.path.join(RES, "stats_ci.json"), encoding="utf-8") as f:
-        st = json.load(f)
-    v = st["vs_round_robin"]["cheapest"]
-    check("stats records ratio", v["records_ratio_mean"], 0.9622, 0.002)
-    check("stats billed ratio", v["billed_ratio_mean"], 0.9130, 0.003)
-    check_eq("stats pairs counted", st["pairs_counted"], 40)
-
-    # 4. wall-clock price per tier (120 instances, one uncapped run each);
-    # the published ratio is the true runtime over the cap, among censored records.
-    rows = read_price()
-    by_cap = {}
-    for r in rows:
-        if int(r["censored"]) and int(r["resolved"]):
-            by_cap.setdefault(float(r["cap"]), []).append(float(r["T"]) / float(r["cap"]))
-    med = {c: float(np.median(v)) for c, v in by_cap.items()}
-    want = {0.05: 6.1, 0.1: 3.2, 0.2: 4.8, 0.5: 3.1, 1.0: 2.4, 2.0: 2.5, 4.0: 1.5}
-    for c in sorted(by_cap):
-        check(f"wall-clock ratio at {c:g}s", med[c], want[c], 0.06)
-    check_eq("wall-clock instances", len({r["inst"] for r in rows}), 120)
-
-    # 5. toy examples from the text
-    toy = Archive(np.array([2.0, 10.0]), np.array([10.0, 10.0]),
-                  np.array([2.0, 10.0]), np.array([10.0, 10.0]), 2.0, 10.0)
-    check_eq("toy undecided example", certify(toy, eps=0.0).kind, UNDECIDED)
-    rev = Archive(np.array([5.0]), np.array([5.0]),
-                  np.array([10.0]), np.array([10.0]), 6.0, 10.0)
-    check_eq("toy one-sided example", certify(rev, eps=0.0).kind, WIN_A)
-
-    n_fail = sum(1 for c in checks if not c["pass"])
-    out = {"n_checks": len(checks), "n_fail": n_fail, "checks": checks}
-    with open(os.path.join(RES, "reproduce_log.json"), "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=1)
-    print(f"\n{len(checks) - n_fail}/{len(checks)} checks passed")
-    return 0 if n_fail == 0 else 1
-
-
-if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O so that all experiment assertions are active")
+    p=argparse.ArgumentParser()
+    p.add_argument('--full',action='store_true')
+    args=p.parse_args()
+    print(sys.argv,platform.platform(),sys.version,np.__version__,datetime.now(timezone.utc),flush=True)
+    shipped=ROOT/'results'
+    results=[]
+    def check(name,x,want=True):
+        ok=same(x,want)
+        results.append(ok)
+        print('PASS' if ok else 'FAIL',name,('' if ok else f'got {str(x)[:120]} expected {str(want)[:120]}'))
+    manifest=json.loads((ROOT/'data_sha256.json').read_text())
+    check('input hashes',len(manifest)==196 and all(hashlib.sha256((ROOT/k).read_bytes()).hexdigest()==h for k,h in manifest.items()))
+    with tempfile.TemporaryDirectory() as td:
+        out=Path(td) if args.full else shipped
+        if args.full:
+            subprocess.run([sys.executable,str(ROOT/'experiments/audit.py'),'--out',td],check=True)
+            for f in sorted(out.glob('*.csv')):
+                check('regenerated '+f.name,read(f)==read(shipped/f.name))
+            check('regenerated audit.json',json.loads((out/'audit.json').read_text()),json.loads((shipped/'audit.json').read_text()))
+        x=json.loads((out/'audit.json').read_text())
+        d=summarize(out)
+        check('regenerated summary from rows and recorded clocks',d,json.loads((shipped/'summary.json').read_text()))
+        t,_=truth_pair(2023)
+        for h,w in [(5000,165.420383835),(766.3,-32.248661165)]:
+            check(f'D({h})',np.diff(np.minimum(t,round(h*S)),axis=1).mean()/S,w)
+        check('full crossing',roots(t),[1557.40086663])
+        check('subset crossing',roots(t[np.random.default_rng(0).choice(400,80,False)]),[1396.3068452])
+        check('zero queries',certify_ticks(t,t,S,H),'R')
+        raw=x['raw']
+        check('all main pairs',len(read(out/'main_pairs.csv')),2177)
+        check('opposite PAR-2 signs',[raw[str(y)][1] for y in (2022,2023,2024)],[41,35,10])
+        c=read(out/'cross_pairs.csv')
+        check('pairs',len(c),268)
+        for k,expected in [('state',[229,0,1,38]),('at_H',[229,0,0,39]),('par_H',[220,0,0,48]),
+                           ('rebase',[75,0,1,192]),('truncate',[14,0,1,253]),('no_lower',[3,0,0,265])]:
+            check(k,tally(r[k] for r in c),expected)
+        check('endpoint ambiguity by score',raw['unsupported'],dict(state=39,at_H=39,par_H=48))
+        q=select(c,state='?')
+        check('same hidden records',all(r['cloud']=='paracooba' and r['timeouts']=='179' for r in q))
+        for k,w in [('best_A',[3,25.5,41]),('best_R',[139,154.5,177])]:
+            z=[int(r[k]) for r in q]
+            check(k,[min(z),np.median(z),max(z)],w)
+        check('at most ten queries',sum(int(r['best_A'])<=10 for r in q),3)
+        check('paired threshold sums', [int(r['best_R'])+int(r['best_A']) for r in q], [180]*38)
+        check('smallest paired threshold gap',min(int(r['best_R'])-int(r['best_A']) for r in q),98)
+        check('sensitivity',len(read(out/'sensitivity.csv')),6700)
+        check('window change',raw['grid']['1/0'],[4,0,235,29])
+        check('margin change',raw['grid']['30/0.5'],[228,0,0,40])
+        check('sample-size results',[r[2] for r in raw['subsets']],[377,399,473])
+        check('DP and subsets',x['oracle'],dict(kept=3000,tries=8719,hit=2656,coupled=1619,coupled_hit=1275,maxgap=3,slack=4,reductions=173))
+        check('one free witness per scenario',all(min(int(r['kL']),int(r['kU']))==0 and r['lower']==r['upper'] for r in read(out/'primary.csv')))
+        for y,k,num,bill,f in [('2022',18.05,36.10,361,39035),('2023',44.85,74.4,8814.5,52014.5),('2024',57.65,91.75,14125,55405)]:
+            check(y+' oracle and policy',[d[y]['upper'],*d[y]['cheap'][:2],d[y]['full']],[k,num,bill,f])
+            check(y+' count contrast spans zero',d[y]['diff'][0][1]<=0<=d[y]['diff'][0][2])
+        check('tie sensitivity',d['2023']['hard_high'][2]<0<d['2023']['hard_high_restored'])
+        v=d['elite']
+        check('full panel',v['truth'],[84,8,56,32])
+        check('no contradictions',all(r[s+'_state']==r['truth'] for r in read(out/'elite.csv') for s in ('cheap','rr','random')))
+        check('active pairs',v['pairs'],40)
+        for k,w in [('vs_rr',[3.55964314,8.16654214]),('vs_random',[19.66803158,41.43569955])]:
+            check(k,[i[0] for i in v[k][:2]],w)
+        for k,w in [('rr',1.98472443),('rr_bill',3.78947343),('rr_time',2.23966979)]:
+            check('new draws '+k,v['batch'][k][0][0],w)
+        for y,delta in [('2022',.45676888),('2024',1.71246062)]:
+            check(y+' top-ten cap saving',d['other_years'][y]['_bill'][0],delta)
+        check('witness budgets',[float(select(c,state='R')[0][k]) for k in ['h_maxL','h_minU']],[1796.92,30])
+        check('separate bills at half budget',v['half_budget'],[980,850,160])
+        check('deduplicated bills',v['shared_ci'][0],-.08453725)
+        for row,t,w in zip(d['short'],[6.101,3.193,4.764,3.115,2.4374,2.50135,1.48855],
+                              [6.180856,3.242056,4.022451,3.121327,2.430656,2.501951,1.487263]):
+            check('T/c and wall/c at '+str(row[0]),[row[2],round(row[5],6)],[t,w])
+        check('observed process outcomes',d['long'],[12,7,3,2])
+        check('timeout at 30 s',d['long_tiers'][2],[30,7,4])
+        from certrank.ticks import bands
+        lo = np.array([[5,20],[25,40],[70,85]],dtype=np.int64)
+        hi = np.array([[5,20],[100,40],[70,100]],dtype=np.int64)
+        check('illustration before query',certify_ticks(lo,hi,20,100),'?')
+        lo[1,0] = hi[1,0] = 85
+        h, lower, upper = bands(lo, hi, 20, 100)
+        check('illustration with one remaining interval',certify_ticks(lo,hi,20,100),'R')
+        check('illustration witness margins',[lower[h==20].item()/3,upper[h==70].item()/3],[5,-5])
+        recent = [r for r in read(out/'elite.csv') if int(r['seed'])>=4]
+        check('decision curves at zero and full budget',
+              [[sum(r['truth']!='?' and float(r[arm+'_bill'])<=f*float(r['full']) for r in recent)
+                for f in (0,1)] for arm in ('cheap','rr','random')],[[160,1184]]*3)
+        check('family ratio',517/261,1.9808429118773947)
+    print(f'{sum(results)}/{len(results)} checks passed')
+    return int(not all(results))
+if __name__=='__main__':
     sys.exit(main())
+

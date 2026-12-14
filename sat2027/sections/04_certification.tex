@@ -1,90 +1,61 @@
-\section{Certifying the comparison}
-\label{sec:cert}
+\section{Certification on a continuous budget window}\label{sec:cert}
+Define $L$ by giving $A$ its slowest time and $B$ its fastest on every row.
+Interchanging fast and slow gives $U$. In the notation of~\eqref{eq:D},
+\begin{equation}\label{eq:LU}
+ L(h)=D(h;u^A,l^B),\qquad U(h)=D(h;l^A,u^B).
+\end{equation}
+Each term is monotone in its time, with opposite signs for the two solvers.
+Hence $L(h)\le D(h;\mathbf t)\le U(h)$. Both extremes are attained by fixed
+completions, simultaneously for all $h$. The budget at which one evaluates a
+bound has no effect on which completion attains it.
 
-\subsection{The rule}
-\label{sec:cert-rule}
+Let $F$ contain $a,H$ and all record endpoints in $[a,H]$. There are at most
+$4n+2$ distinct points. Both envelopes are affine between consecutive points
+because the only kink in $\min(t,h)$ occurs at $h=t$. An interior completion
+can have additional kinks, so $F$ need not suffice to reconstruct its curve.
+Algorithm~\ref{alg:cert} uses only the envelopes.
 
-The rule is a four-way test on the two envelopes, evaluated on the breakpoint set
-of Lemma~\ref{lem:breakpoints}; Algorithm~\ref{alg:cert} states it.
-
-\begin{algorithm}[t]
-\caption{Certifying a comparison from the archive}
-\label{alg:cert}
-\KwIn{archive $\mathcal{A}$, tolerance $\varepsilon$, window $[a,H]$}
-\KwOut{one of the four states of Definition~\ref{def:certified}}
-$F\gets$ sorted endpoints of \eqref{eq:breakpoints}, clipped to $[a,H]$\\
-$L_m\gets\min_{h\in F}L(h)$, \quad $L_M\gets\max_{h\in F}L(h)$\\
-$U_m\gets\min_{h\in F}U(h)$, \quad $U_M\gets\max_{h\in F}U(h)$\\
-\eIf{$L_m>\varepsilon$}{\Return{$A$-wins}}
-{\eIf{$U_M<-\varepsilon$}{\Return{$B$-wins}}
- {\eIf{$L_M>\varepsilon$ \textnormal{and} $U_m<-\varepsilon$}{\Return{reversal}}
-  {\Return{undecided}}}}
+\begin{algorithm}[tb]
+\caption{Certificate and witness budgets for a fixed archive}\label{alg:cert}
+\KwIn{intervals $\Arc$, window $[a,H]$, tolerance $\eps$}
+Sort and deduplicate $F$. Evaluate $L,U$ on $F$ using~\eqref{eq:LU}\;
+$p\gets\arg\max_F L$, $q\gets\arg\min_F U$\;
+\lIf{$\min_F L>\eps$}{\Return{$A$ with its minimum margin}}
+\lIf{$\max_F U<-\eps$}{\Return{$B$ with its minimum margin}}
+\lIf{$L(p)>\eps$ and $U(q)<-\eps$}{\Return{$(\Rev,p,q)$}}
+\Return{$\Und$}\;
 \end{algorithm}
 
-The ordering matters: the first two cases take precedence and cannot fire
-together with a reversal (Section~\ref{sec:cert-exact}). \emph{Undecided is a
-result, not a failure}: it says the archive does not force a conclusion, exactly
-the situation in which re-verification has purchase.
-
-\subsection{Exactness}
-\label{sec:cert-exact}
-
-\begin{theorem}[Soundness and completeness]
-\label{thm:exact}
-For every $\varepsilon>0$ and every archive $\mathcal{A}$:
-(1)~$\mathrm{CERT}(\mathcal{A})=\text{$A$-wins}$ \emph{iff}
-$D(h;\mathbf{t})>\varepsilon$ for every $h\in[a,H]$ and every
-$\mathbf{t}\in C(\mathcal{A})$;
-(2)~$\mathrm{CERT}(\mathcal{A})=\text{$B$-wins}$ \emph{iff}
-$D(h;\mathbf{t})<-\varepsilon$ for every $h\in[a,H]$ and every
-$\mathbf{t}\in C(\mathcal{A})$;
-(3)~$\mathrm{CERT}(\mathcal{A})=\text{reversal}$ \emph{iff} every
-$\mathbf{t}\in C(\mathcal{A})$ has $D(h;\mathbf{t})>\varepsilon$ and
-$D(h';\mathbf{t})<-\varepsilon$ for some $h,h'\in[a,H]$.
+\begin{theorem}[Common witnesses]\label{thm:exact}
+For every product archive and every $\eps\ge0$, Algorithm~\ref{alg:cert}
+returns $A$, $B$ or $\Rev$ if and only if every completion supports the
+corresponding assertion. Otherwise it returns $\Und$. Its running time is
+$O(n\log n)$ with $O(n)$ space in the arithmetic model.
 \end{theorem}
+\begin{proof}
+For $A$, necessity follows by testing the completion attaining $L$.
+Sufficiency follows by bounding every completion below by $L$. The proof for
+$B$ uses $U$. Suppose every completion reverses. In particular, the completion
+attaining $L$ must take a value above $\eps$ somewhere, and the completion
+attaining $U$ must take a value below $-\eps$ somewhere. Their extrema occur
+on $F$. Conversely, the two budgets returned by the algorithm establish both
+inequalities for \emph{every} completion. The alternatives are disjoint.
 
-With $\varepsilon=0$ the three statements are exact; we state them for
-$\varepsilon>0$ because the implementation compares against a tolerance, and the
-tolerance can only move an archive from decided to undecided, never to a wrong
-decision.
+For each of the four endpoint lists, sort its values $x_1\le\cdots\le x_n$.
+At budget $h$ let $j$ count the values at most $h$. The sum of the capped
+values is $\sum_{i\le j}x_i+(n-j)h$. In increasing order of $h$, each list
+advances at most $n$ times. Sorting dominates. The implementation uses
+prefix sums and binary search for $j$, with the same overall bound.
+\end{proof}
 
-The three statements follow from Lemma~\ref{lem:envelope} alone: each bound
-is attained, and the extremal completions that hit them are the only
-witnesses needed (Appendix~\ref{app:proofs}).
+A query can only increase $L$ and decrease $U$. Thus a certified assertion
+survives all further consistent reveals. In Figure~\ref{fig:framework}, the first
+query collapses the band through budget 85. More generally, both bounds
+can move at once. For one row with $B=20$ and $A\in[10,100]$, the gap
+at budget 50 lies in $[-30,10]$. Learning $A=30$ fixes it at $-10$.
 
-The rule is \emph{exact}, not merely sound: it decides whenever the archive
-forces the conclusion, and it abstains only when some completion falsifies it.
-The four states are disjoint: $L_m>\varepsilon$ implies $L\le U$ gives $U>0$
-everywhere, so a reversal cannot also fire. And undecided does not mean ``nobody
-wins'': take two instances, all four records censored at cap $2$, $H=10$, and
-window $a=2$. The completion $((2,2),(10,10))$ gives $D=-4$ at every budget in
-$[2,10]$, so $A$ is ahead throughout; the completion $((10,10),(2,2))$ gives
-$D=+4$ throughout, so $B$ is ahead; the completion $((2,10),(10,2))$ gives $D=0$.
-Every completion here is decisive, yet different completions support different
-verdicts, so no state fires and the rule abstains.
-
-\subsection{Two-sidedness is necessary}
-\label{sec:cert-twosided}
-
-A natural single-sided rule checks the sign at the largest budget only. On the
-released 2023 main-track log every record shares the cap $H=5{,}000$, so the
-envelopes coincide, $L\equiv U$, and the values are exact rather than bounded:
-$D(5000)=+165.4\,$s and $D(766.3)=-32.3\,$s, with the sign changing at
-$1{,}557\,$s. Every completion has SBVA ahead at the horizon and Kissat ahead
-below $767\,$s, so this log already certifies the reversal and $k^\ast=0$. A rule
-reading only the horizon reports ``$A$ wins'', which is true at that budget and
-false as a statement about the window: a one-sided verdict is a one-budget
-verdict, not a certified comparison. The reversal required \emph{two} checks
-against \emph{different} sides of the envelope, which is why the definition is
-two-sided and why the record count for a reversal splits into two cover problems.
-When caps are not shared the same rule may abstain instead, because $L$ and $U$
-diverge (Figure~\ref{fig:envelopes})---the regime in which a purchase is needed.
-
-\subsection{Cost}
-\label{sec:cert-cost}
-
-Constructing $F$ costs $O(n\log n)$; evaluating $L$ and $U$ by direct summation
-costs $O(n^2)$ (about $1.3$ million additions at $n=400$), and a sweep-line
-evaluation reduces this to $O(n\log n)$, which is what the real-data runner uses;
-the two agree to machine precision. The decision is therefore negligible against
-the cost of a single re-verification.
+An apparently neutral row can still matter.
+Take $[a,H]=[3,10]$, $\eps=0$, one known pair $(1,2)$ and another with
+$A=10$, $B\in[2,10]$. The second row has true times $(10,10)$ and contributes
+zero. Before the query $2L(10)=1+2-10=-7$, while $2U=1$ throughout. Revealing
+$B=10$ certifies $A$ on the entire window.

@@ -1,92 +1,162 @@
 # certrank
 
-Code, data, and the SAT 2027 (LIPIcs) manuscript for
+Code, data, and the manuscript for
 
-**Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped Logs:
-Minimum Re-Verification and the Price of a Record** — Ruilin Li,
+**Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped
+Logs: Minimum Re-Verification and the Price of a Record** — Ruilin Li,
 Xinjiang University.
 
-A solver comparison read off a time-capped log is not a sample of runtimes: a
-record cut at a cap $c$ is known only on $[c,H]$, and when caps differ across
-runs the log can fail to decide a comparison — or decide it differently at
-different budgets. This repository treats the log as a constraint system: it
-computes envelopes $L,U$ over all consistent completions, a four-state rule
-that is exact on those bounds, the minimum re-verification $k^\ast$, a price
-model in cap-seconds, and blind purchasing policies evaluated on real SAT
-Competition archives.
+A solver comparison read off a time-capped log is a statement about a set of
+possible completions, not a sample of runtimes. A run stopped at its cap `c`
+is known only on `[c, H]`; when caps differ across runs, the same table can
+support different conclusions at different budgets. This repository treats
+the log as a box of completions. It computes exact envelopes for the mean
+capped difference, a decision rule for uniform wins and reversals over a
+continuous budget window, the minimum number of records that must be
+re-verified, sharp best-case thresholds for the two-cap case, and query
+policies with separate bills in queries, cap-seconds, restart time and
+resume time. The code, the competition tables and the fixed-panel
+experiments behind the manuscript are all here; nothing in the deterministic
+pipeline needs network access or solver binaries.
 
-## Results at a glance
+## What the paper establishes
 
-- **Certified comparisons.** On the 2023 main track (400 instances, shared
-  5,000 s cap) the headline pair has $D(5000)=+165.4$ s and $D(766.3)=-32.3$ s,
-  reversing at 1,557 s; the rule certifies the reversal and $k^\ast=0$.
-- **Cheapest-first.** 60/60 synthetic heterogeneous scenarios decided with no
-  wrong decision; the $k^\ast$ bracket coincides with the exact value in all 60
-  scenarios. Mean records bought 36.10 / 74.40 / 91.75 against offline minima
-  18.05 / 44.85 / 57.65 (2022/2023/2024); cap-seconds saved against full replay
-  99.1% / 83.1% / 74.5%.
-- **Elite ten (all 45 pairs × 4 cap draws = 180 scenarios).** Cheapest-first
-  settles 148 (32 are information-theoretically undecided), with no false
-  conclusion. Paired over the 40 pairs needing at least one record: 3.8% fewer
-  records than round-robin (95% CI [2.6, 4.8]%, Wilcoxon $p=3\times10^{-6}$) and
-  8.7% fewer cap-seconds ([6.3, 10.9]%, $p=2\times10^{-6}$); against random,
-  19.7% fewer records and 41.4% fewer cap-seconds.
-- **Real two-cap archive (2023 main vs cloud, 268 paired records).** The rule
-  decides 230 (214 A-wins, 15 B-wins, 1 reversal), abstains on 38 (all
-  involving *paracooba*), and the single reversal needs $k^\ast=4$.
-- **Wall-clock price (120 CNFs).** Realised/billed ratio about 6 at a 0.05 s
-  cap and 1.5 at 4 s: a cap-second is an ex-ante commitment unit, not a
-  wall-clock forecast.
-- `python experiments/reproduce.py` re-derives **22 headline numbers** and
-  checks them against the paper (22/22 passed).
+- **Exact decisions on a budget window.** For `n` matched instances and two
+  solver configurations, two extremal completions bound the mean difference
+  `D(h)` for every budget `h`. Evaluating the bounds on at most `4n + 2`
+  record and window endpoints decides whether every completion supports an A
+  win, a B win or a reversal, or abstains. The rule is exact for every
+  product archive and runs in `O(n log n)` time.
+- **Audit of the published two-track archive.** Over all 268 within-year
+  cloud–main pairs in SAT Competition 2022–2024 with `[a, H] = [30, 5000]`
+  and tolerance 0, the released tables settle 229 cloud wins, no
+  main-track wins and one reversal, and leave 38 pairs open. The reversal
+  (2022, `paracooba` vs `glucose-reboot`) needs no query: `L(1796.92) =
+  130.88` s and `U(30) = -0.07741` s. The 38 open pairs all share the same
+  179 unfinished `paracooba` records; the sharp best-case thresholds are
+  3–41 queries (median 25.5) for a cloud win and 139–177 (median 154.5)
+  for a reversal, with a per-pair sum of 180.
+- **Offline certificates and online search.** For a reversal, the union of
+  two independently computed one-sided witness sets is at most twice the
+  optimum, and the factor is tight. Finding a reversal certificate within a
+  query limit is NP-complete even when all uncertain intervals are identical
+  on one side. On integer ticks an exact pseudo-polynomial dynamic programme
+  solves the offline problem. On 3,000 small reversal archives the DP and
+  exhaustive enumeration agree, and the union rule is optimal in 2,656 cases
+  (88.53%). Without knowledge of the completion, discovery can cost far
+  more than the certificate: one exceptional record among `N` can make the
+  optimum 1 while any deterministic strategy needs `N` queries in the worst
+  case.
+- **Query order.** In 180 deliberately censored scenarios from the 2023 top
+  ten (45 pairs × 4 cap assignments), all policies return the same 148
+  decisions as full disclosure (84 A wins, 8 B wins, 56 reversals) and
+  exhaust the remaining 32. On the 40 pairs that need purchases,
+  cheapest-first uses 3.56% fewer queries and 8.17% fewer cap-seconds than
+  round-robin, and 19.67% / 41.44% fewer than random. On a fixed panel of
+  1,440 comparisons the 2023 cap bill falls by 3.79% [3.33, 4.28] against
+  round-robin; deduplicating records across comparisons removes the
+  advantage (−0.085%).
+- **Price versus wall clock.** A cap-second is an ex-ante commitment unit,
+  not a wall-clock forecast. On 120 short random 3-SAT runs the median
+  realised wall time divided by a retrospective cap falls from 6.18 at
+  0.05 s to 1.49 at 4 s. Twelve fresh runs with a 120 s ceiling finished
+  (3 SAT, 2 UNSAT) or timed out (7). These observations are reported as
+  such and are not a policy comparison.
+
+`python experiments/reproduce.py` re-derives the headline numbers directly
+from `data/` and the shipped tables (**63 checks**); `--full` also rebuilds
+every deterministic table in a temporary directory and compares all fields
+(**76 checks**).
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib`, `sections/01–09`, `figs/`, `lipics-v2021.cls` (v3.1.3), `tools/static_check.py`, `manuscript.pdf` |
-| `code/certrank/` | library: archive, envelopes, four-state rule, minimum cover/re-verification, price model, policies |
-| `code/experiments/` | experiment drivers for the paper's tables and the extra binding domains |
-| `code/results/` | shipped outputs and the mapping to the paper (see `code/results/README.md`) |
-| `code/scripts/`, `code/tests/` | data conversion scripts (2023) and 48 unit tests |
-| `experiments/` | reproduction harness, paired bootstrap, elite stress test, wall-clock study, figure scripts |
-| `data/` | SAT Competition 2022–2024 tables, two CNF sets, checksums |
-| `docs/` | reasoning and derivations behind the rules |
+| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib`, `sections/01–09`, six vector figures in `figs/`, official `lipics-v2021.cls` (v3.1.3), `tools/static_check.py`, `manuscript.pdf` |
+| `code/certrank/` | Library: archives, floating-point reference rule, minimum re-verification and covers, policies and ledgers; `ticks.py` is the canonical integer implementation |
+| `code/tests/` | 62 unit tests |
+| `experiments/` | `reproduce.py` (published checks), `audit.py` (fixed-panel audit), `summarize.py` (table summaries), `plots.py` (six figures), `bench_clock.py` (fresh timing runs) |
+| `results/` | Fixed-panel outputs and their map to the manuscript: see `results/README.md` |
+| `data/` | SAT Competition 2022–2024 result tables, 160 DIMACS CNFs, conventions in `data/README.md`; `data_sha256.json` at the root pins all 196 inputs |
+| `docs/` | `derivations.md`: the reasoning the rules implement |
 
 ## Quick start
 
-Python 3.10+; NumPy 2.x (developed on Python 3.14.7 / NumPy 2.5.3).
+The pinned environment is Python 3.12 with NumPy 2.3.5, Matplotlib 3.11.2
+and pycosat 0.6.6 (`requirements.txt`). Only NumPy is needed for the checks
+and the audit; Matplotlib and pycosat are used by the plotting and timing
+scripts.
 
 ```bash
 pip install -r requirements.txt
-python -m unittest discover -s code/tests -q   # 48 tests, a few seconds
-python experiments/reproduce.py                 # 22/22 checks, a few seconds
-python experiments/reproduce.py --full          # also re-derives the 268-pair table (~1 min)
+
+python experiments/reproduce.py          # 63 checks, a few seconds
+python experiments/reproduce.py --full   # 76 checks, rebuilds every table (< 1 min)
+
+cd code && python -m unittest discover -s tests -q && cd ..   # 62 tests
+python sat2027/tools/static_check.py     # manuscript labels / refs / citations
 ```
 
-Or with `make`: `make test`, `make reproduce`, `make reproduce-full`,
-`make tables` (about 16 min), `make boards`. The extra binding domains need
-`pip install -r requirements-extra.txt`.
+The same commands are available through `make test`, `make reproduce` and
+`make reproduce-full`. `make audit` writes the full audit tables to
+`scratch/full`, `make summarize` writes `scratch/full/summary.json`, and
+`make figures` redraws the six figures into `scratch/figs` from the shipped
+`results/`; the three can be combined:
+
+```bash
+make audit summarize figures
+```
+
+Fresh timing observations are produced separately and never overwrite the
+shipped ones:
+
+```bash
+make clock-smoke   # one short process (~seconds)
+make clock         # 12 processes, up to about 24 minutes; resumable
+```
+
+`make pdf` builds the manuscript with a full TeX Live installation.
 
 ## Manuscript
 
-The sources are in `sat2027/` and use the official `lipics-v2021.cls` v3.1.3.
-Upload the directory to Overleaf with `main.tex` as the main document and
-compile pdfLaTeX → BibTeX → pdfLaTeX twice; `make pdf` runs the same locally
-with a TeX Live installation. `sat2027/manuscript.pdf` was compiled on
-Overleaf on 2026-12-14. The paper is single-blind.
+The sources are in `sat2027/`: `main.tex` inputs the nine sections,
+`refs.bib` holds the 18 references, and `figs/` holds the six figures as
+vector PDFs. Build with pdfLaTeX → BibTeX → pdfLaTeX twice, or upload the
+directory to Overleaf with `main.tex` as the main document.
+`sat2027/manuscript.pdf` is the compiled manuscript; the paper is
+single-blind. `python sat2027/tools/static_check.py` checks section labels,
+references, citations and bibliography entries across the source (0 errors,
+0 warnings on the committed sources).
 
 ## Data
 
-`data/raw/` holds the 2022–2024 SAT Competition result tables in long format
-with metadata; `data/r3sat/` holds 40 random 3-SAT CNFs and `data/r3sat120/`
-the 120 CNFs of the wall-clock study. `data/README.md` gives the file map and
-conventions; `data/SHA256SUMS` checks every data file.
+`data/raw/` holds the published 2022–2024 SAT Competition result tables in
+long format; `data/r3sat/` holds 40 random 3-SAT CNFs and `data/r3sat120/`
+the 120 CNFs of the short-run timing study (180–300 variables). The caps,
+timeout sentinels and conversion conventions are documented in
+`data/README.md`. `data_sha256.json` records the SHA-256 of all 196 inputs,
+and `data/SHA256SUMS` covers the files under `data/` (verify with
+`sha256sum -c data/SHA256SUMS` from the repository root).
+
+## Reproducibility notes
+
+The deterministic pipeline (checks, audit tables, summaries and figures) runs
+from the committed data and shipped tables alone. Recorded process times
+(`short_wall.csv`, `short_proxy.csv`, `clock.csv`) are observations, and
+their summaries are reproducible from those files; fresh timing runs in
+`bench_clock.py` depend on the machine and are not part of the checks. The
+canonical certification routine is the integer implementation in
+`code/certrank/ticks.py`; the floating-point modules are reference code used
+for tests and small examples. All reported comparisons concern a fixed panel
+and a specified budget window and tolerance; they are not distributional
+claims.
 
 ## Licence
 
-MIT (see `LICENSE`). The competition data are distributed for research use;
-cite the corresponding SAT Competition reports.
+MIT (see `LICENSE`), except `sat2027/`, which includes the Dagstuhl
+`lipics-v2021` class file, licence and logos under their own terms. The
+competition data are distributed for research use; cite the corresponding
+SAT Competition reports.
 
 ## Citation
 

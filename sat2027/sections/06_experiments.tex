@@ -1,157 +1,285 @@
-\section{The price of a record, and what it buys}\label{sec:exp}
+\section{Experiments}\label{sec:exp}
+We separate what a released table already establishes from what a query
+policy could discover if longer runs were available. All competition
+calculations use integer microseconds parsed from the decimal entries.
+We compare unnormalised sums with $n\eps$, avoiding floating-point decisions
+at equality.
 
-\subsection{Data: two archives, one design}\label{sec:exp-data}
-We use the main tracks of three SAT competitions: 2022 ($400$ instances $\times$
-$50$ sequential solvers), 2023 ($400\times42$) and 2024 ($400\times14$). A cell is
-a solver's verdict and, when it solved, its runtime; the releases are nearly
-complete and mark censoring with a sentinel. The 2023 and 2024 releases cap each
-run at $5\,000\,$s; the 2022 detailed-results table states no explicit limit, its
-largest genuine runtime is $4\,998.57\,$s, and we treat it as a $5\,000\,$s cap as
-well.
+\subsection{What do the released tables establish?}\label{sec:released}
+The 2022--2024 main tracks contain 50, 42 and 14 solver columns. The cloud
+tracks contain 2, 3 and 3. In each year both tables have the same 400 distinct
+instance hashes. We use every within-year cloud--main combination, with
+cloud as $A$. The resource limits are 1\,000 seconds on 100 cloud machines
+and 5\,000 seconds on the main track~\cite{sc2022,sc2023,sc2024}.
+All measured values within their limits enter as points. We interpret
+the 2\,000 and 10\,000 penalty entries as unresolved through the respective
+limits. This interpretation is conditional on the absence of unreported
+early failures. We compare the recorded configurations, including their
+hardware, and draw no inference about relative engine speed on equal hardware.
+As a stress test we widen every penalty entry on both tracks to $[0,H]$.
+Discarding all timeout lower bounds leaves only three uniform cloud wins
+and 265 open pairs on the primary window. This extreme case illustrates
+the dependence on the failure model.
 
-\paragraph{The released log is a shared-cap archive.}
-Every record of a released single-track log is cut at the horizon, so
-$L\equiv U$, the values are exact, and the comparison is certified outright: on
-the full 2023 benchmark the headline pair (SBVA-\texttt{sbva\_cadical} against
-\texttt{Kissat\_MAB\_prop}) has $D(5000)=+165.4\,$s and $D(766.3)=-32.3\,$s with
-the sign changing at $1\,557\,$s, so the reversal is certified and $k^\ast=0$
-(Section~\ref{sec:cert-twosided})---no purchase is needed, and no purchase
-experiment can be run on this archive.
-
-\paragraph{The heterogeneous archive is constructed, deliberately.}
-The object of the rest of this section is a log cut at \emph{different} caps,
-built from the same released runtimes so the truth stays known: for every
-(instance, solver) record independently we draw a cap uniformly from
-$\{10,60,600,3600\}\,$s and truncate above it. Every decision is checked against
-ground truth. A \emph{scenario} is one cap draw; we use twenty per dataset over a
-fixed eighty-instance subsample ($\texttt{inst\_seed}=0$), $160$ records per
-archive, with draws and subsample fixed in advance.
-
-\paragraph{Two further archives.}
-Section~\ref{sec:exp-main} also uses an \emph{elite} archive over forty-five pairs
-(four draws each, caps from $\{500,1250,2500,4000\}\,$s, $a=30\,$s,
-$\varepsilon=0.5$) and a real two-track archive (2023 main and cloud tracks of one
-solver that disagree; Appendix~\ref{app:extra}).
-
-\subsection{Strategies}\label{sec:exp-strategies}
-Each strategy sees the same archive, re-verifies one record at a time and stops
-when the rule decides; an exhausted budget is an abstention. \emph{Cheapest} (ours)
-reveals the pending record of \emph{smallest old cap}, ties by instance
-index---price-ordered selection with no lookahead. \emph{Round\_robin} alternates
-sides, taking the cheapest pending record on each. \emph{Random} draws uniformly;
-\emph{expensive} reverses the price order. \emph{Widest} takes the longest interval,
-which for censored records $[c,H]$ is the same order as the cap, so it coincides
-with \emph{cheapest} and is not tabulated. \emph{Hard\_easy} and \emph{hard\_hard}
-order by an external difficulty feature---the fraction of \emph{other} solvers that
-solve the instance within its cap---and buy easier or harder instances first, ties
-broken by cost; they are instance selection done as well as a blind policy can do
-it, and exist to answer ``isn't this just instance selection?''.
-
-Subset selection (BISS) selects \emph{instances} and preserves a ranking, whereas
-here the decision variable is a \emph{record}; the arms are blind policies over
-records whose price is known before the purchase.
-
-\subsection{Main results}\label{sec:exp-main}
-\emph{Sixty scenarios.} On the sixty synthetic scenarios (twenty per dataset) the
-headline pair's truth reverses, so the only sound states are \emph{reversal} or
-\emph{undecided}; every strategy decides all sixty, with no wrong decision.
-Table~\ref{tab:records} reports the records bought and Table~\ref{tab:bill} the
-billed cap-seconds; Figure~\ref{fig:records-bill}, in Appendix~\ref{app:extra},
-plots both.
-
-\begin{table}[t]
+\begin{table}[tb]
 \centering
-\caption{Mean number of re-verified records per scenario ($n=80$ instances,
-$160$ records per archive, twenty scenarios per dataset). The $k^*_{\mathrm{ub}}$
-column is the feasible union-bound count; Appendix~\ref{sec:tightness} reports the
-matching lower bound where one exists and the bracket otherwise.}
-\label{tab:records}
-\small
+\caption{Published two-cap comparisons with $H=5000$. The first three rows
+partition the primary window by year. The remaining rows pool the same 268
+pairs under different windows or tolerances. All times are seconds.}
+\label{tab:cross}
 \begin{tabular}{lrrrrrrr}
 \toprule
-dataset & $k^*_{\mathrm{ub}}$ & cheapest & round\_robin & hard\_easy & hard\_hard & random & expensive \\
+Release & $a$ & $\eps$ & Pairs & $A$ & $B$ & $\Rev$ & $\Und$\\
 \midrule
-2022 & 18.05 & 36.10 & 35.25 & 78.25 & 83.80 & 87.30 & 91.85 \\
-2023 & 44.85 & 74.40 & 74.75 & 79.80 & 84.25 & 84.85 & 85.45 \\
-2024 & 57.65 & 91.75 & 92.45 & 100.85 & 103.10 & 103.20 & 103.85 \\
+2022 &30&0&100&61&0&1&38\\
+2023 &30&0&126&126&0&0&0\\
+2024 &30&0&42&42&0&0&0\\
+\midrule
+All &30&0&268&229&0&1&38\\
+All &1&0&268&4&0&235&29\\
+All &45&0&268&229&0&0&39\\
+All &30&0.1&268&229&0&0&39\\
+All &30&0.5&268&228&0&0&40\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
+On $[30,5000]$ at $\eps=0$, the logs settle 230 of 268 comparisons
+(Table~\ref{tab:cross}). The only reversal pairs \texttt{paracooba} with
+\texttt{glucose-reboot} in 2022. Its positive witness reaches
+$L(1796.92)=130.88$ seconds, while $U(30)=-0.07741$ seconds. This certificate
+costs $k^*=0$. It disappears at tolerance 0.1. Allowing budgets down to
+one second produces 235 reversals, many with small early margins.
+Choosing the window after inspecting the outcomes could change the
+substantive interpretation of the audit.
+
+\paragraph*{What is missing in the other 38 comparisons?}
+Each involves the same 179 unfinished \texttt{paracooba} records. We verified
+the hypotheses of Theorem~\ref{thm:best} for each pair. There are two
+possible strict outcomes, a cloud win and a reversal. The best-case query
+counts range from 3 to 41 (median 25.5) for a win and from 139 to 177
+(median 154.5) for a reversal. At most ten queries could establish a win
+in only three pairs and a reversal in none. We checked these bounds by
+substituting the favourable endpoint into exactly the stated number of
+records and then one fewer. No unobserved cloud times enter the calculation.
+
+\begin{figure}[tb]
 \centering
-\caption{Mean billed cap-seconds per scenario (mean over scenarios of the
-per-scenario sum), with the saving against full replay of all censored records in
-parentheses (full replay: 39\,035 / 52\,014.5 / 55\,405 cap-seconds).}
-\label{tab:bill}
-\small
-\begin{tabular}{lrrrrrr}
+\includegraphics[width=\linewidth]{figs/fig_envelopes.pdf}
+\caption{Mean difference in seconds as the budget varies. Left, the 2023
+main-track pair from Section~\ref{sec:intro} crosses at 1\,557.40 seconds
+on all 400 instances and at 1\,396.31 on the fixed 80-instance subset.
+Right, the two 2022 tracks for \texttt{paracooba} versus
+\texttt{LStech-Maple-HyWalk}. The bounds coincide through 1\,000 seconds.
+At the horizon the interval is $[-25.69,1764.31]$ seconds.
+The panels have different vertical scales.}\label{fig:envelopes}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_thresholds.pdf}
+\caption{Best-case query counts for the 38 open comparisons in 2022.
+Each vertical segment joins the two thresholds for one main-track solver
+against \texttt{paracooba}. The smallest gap is 98 queries. All pairs
+share the same 179 unknown times. Each endpoint assumes answers favourable
+to its own conclusion.}\label{fig:thresholds}
+\end{figure}
+
+The band in Figure~\ref{fig:envelopes}(b) gives the leftmost pair in
+Figure~\ref{fig:thresholds}. Its two thresholds are 3 and 177.
+The two thresholds sum to 180 for every pair. They come closest when
+the main solver is \texttt{Kissat\_MAB-HyWalk}. Even there a reversal
+requires at least 139 favourable answers, compared with 41 for a cloud win.
+The vertical separation therefore measures the extra evidence needed
+for a reversal under the most favourable answers to each question.
+
+\paragraph*{One budget and two scores.}
+Replacing each cloud timeout by $H$ gives the lower difference $L(H)$
+for the capped mean. For 39 pairs the resulting strict sign is not forced
+even at $H$. A comparison of that sign with a uniform-window assertion
+also fails on 39 pairs, including the certified reversal. The two questions
+differ. To isolate aggregation, keep $H$ fixed and charge an unresolved
+run $2H$ for PAR-2. A missing cloud score can lie in $[c,H]$ for a solve, or equal $2H$
+for a timeout. Its extrema are $c$ and $2H$. Using a separate completion indicator
+at $H$, 220 pairs have a forced cloud advantage and 48 admit no strict
+PAR-2 order. These are hypothetical common-horizon scores. The competitions
+used their own track limits.
+
+Within each main track the horizon resolves every capped time. Using only
+strictly opposite signs as disagreements, capped mean and PAR-2 disagree
+on 41 of 1\,225 pairs in 2022, 35 of 861 in 2023 and 10 of 91 in 2024.
+The 2023 example in Figure~\ref{fig:envelopes} compares the first and
+third entries by PAR-2. Both signs occur on 377, 399 and 473 of 500
+uniform subsets of sizes 40, 80 and 200, respectively, on $[1,5000]$.
+This measures sensitivity to the instance panel. The original certificate
+remains a statement about all 400 rows.
+
+\subsection{When does combining two witnesses cost extra?}
+We generated small integer archives with at most ten unknown records,
+retaining 3\,000 whose truth reverses. The dynamic programme and a separate
+subset enumeration using direct capped sums agreed in every case.
+The union in Proposition~\ref{prop:union} was optimal on 2\,656
+($88.53\%$). Among the 1\,619 archives that initially lacked both witnesses
+it was optimal on 1\,275 ($78.75\%$). The largest excess was three queries.
+The maximum of the single-side minima fell short of the optimum by up to
+four. Appendix~\ref{app:details} specifies the generator and tie rules.
+
+\subsection{What does a record order save?}
+We hide parts of released main-track times so every answer is known.
+Table~\ref{tab:design} distinguishes the three designs.
+
+\begin{table}[tb]
+\centering
+\caption{Query experiments. One comparison is a solver pair under one cap
+assignment. The last design uses each year's own ten leading PAR-2 entries.
+All 45 comparisons from an assignment stay together for resampling.}
+\label{tab:design}
+\begin{tabular}{lrrrrl}
 \toprule
-dataset & cheapest & round\_robin & hard\_easy & hard\_hard & random & expensive \\
+Panel & Rows & $a$ & $\eps$ & Comparisons & Cap sharing \\
 \midrule
-2022 & 361 (99.1\%) & 415 (98.9\%) & 17\,222 (55.9\%) & 38\,201 (2.1\%) & 36\,476 (6.6\%) & 39\,007 (0.1\%) \\
-2023 & 8\,814.5 (83.1\%) & 11\,532.5 (77.8\%) & 32\,218.5 (38.1\%) & 51\,505.5 (1.0\%) & 47\,743 (8.2\%) & 51\,957.5 (0.1\%) \\
-2024 & 14\,125 (74.5\%) & 17\,995 (67.5\%) & 47\,911.5 (13.5\%) & 54\,265 (2.1\%) & 52\,594.5 (5.1\%) & 55\,375.5 (0.1\%) \\
+Selected pairs &80&1&0&$3\times20$& Independent records\\
+2023 top ten &400&30&0.5&$45\times4$& By pair position\\
+Annual top ten &400&30&0.5&$3\times45\times32$& By solver\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Two observations. First, \textbf{records and money move differently}:
-\emph{cheapest} and \emph{round\_robin} buy almost the same number of records
-(2022: 36.10 against 35.25, so the hedge even buys fewer) while the bill differs
-by up to $31\%$ on 2023, because the two strategies buy records of different
-price. Second, \textbf{instance selection does not help}: the hardness orderings
-decide after \emph{more} records in every dataset, and their bill is $3.4$ to
-$106$ times larger.
+An interrupted run with $t>c$ becomes $[c,H]$, with $H=5000$.
+We stop at the first strict certificate or after the last unknown record.
+Cheapest-first orders by increasing old cap, equivalently decreasing width
+for these archives. Round-robin alternates sides, always taking the cheapest
+remaining record on the chosen side. It starts afresh on the side with more
+unknowns, choosing $A$ on a tie, and uses the remaining side after exhaustion.
+Random samples uniformly without replacement. The fixed orders allow
+binary search for the first decisive prefix by monotonicity. We verify the
+state at that prefix against the fully observed curve and check its
+predecessor whenever the prefix is nonempty.
 
-\emph{Forty-five pairs at once.} The headline pair is the widest of the
-twenty-three reversals among the 2023 top ten, which invites the objection that the
-pattern is chosen. We therefore run the purchase on \emph{every} pair of the 2023
-top ten ($45$ pairs) under four independent cap draws. Of the $180$ scenarios,
-$148$ are decided by the cheapest policy and $32$ have a truth that is itself
-undecided, so the policy cannot be wrong---and is not, in any of the $148$. Over
-the draws, cheapest spends $14.09\times10^6$ cap-seconds against $15.05\times10^6$
-for round-robin and $23.47\times10^6$ for random, while the naive full replay costs
-$28.97\times10^6$; the record counts are $225.5$ against $233.4$ and $279.0$
-(medians $239$ against $256$ and $301.5$). Paired over the $40$ pairs that need
-any record at all ($5$ are already decided and are excluded), cheapest buys
-$3.8\%$ fewer records than round-robin (pair-clustered $95\%$ bootstrap interval
-$[2.6,4.8]\%$, Wilcoxon $p=3\times10^{-6}$, ahead in $28$ of the $40$) and pays
-$8.7\%$ less ($[6.3,10.9]\%$ fewer cap-seconds, $p=2\times10^{-6}$, the same
-$28$ pairs); against random it buys $19.7\%$ fewer records
-($[14.2,25.7]\%$) and pays $41.4\%$ less ($[32.1,50.6]\%$).
+\begin{table}[tb]
+\centering
+\caption{Three selected pairs. Each row averages 20 cap assignments on 80
+instances. Counts are queries. Bills sum old caps in seconds. The last
+column gives the cheapest-first bill divided by replay of all uncertain
+records, using the ratio of mean bills.}\label{tab:small}
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Count}&\multicolumn{3}{c}{Bill}&\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Year &$k^*$& Cheap & Altern. & Cheap & Altern. & All & Share\\
+\midrule
+2022&18.05&36.10&35.25&361&415&39\,035&0.92\%\\
+2023&44.85&74.40&74.75&8\,814.5&11\,532.5&52\,014.5&16.95\%\\
+2024&57.65&91.75&92.45&14\,125&17\,995&55\,405&25.49\%\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\emph{A real two-track archive.} Finally, a published archive with genuinely
-different caps: the 2023 main and cloud tracks, paired record by record, $268$
-records over $134$ instances, of which $21$ cloud-side records carry no runtime of
-their own and are replaced by the main-track run of the same instance. The rule
-decides $230$ ($214$ $A$-wins, $15$ $B$-wins, $1$ reversal) and abstains on $38$,
-all involving the solver \emph{paracooba}; the single reversal needs $k^\ast=4$
-records. A blind purchase settles it in $19.5$ records on average, against $24$
-(round-robin), $44$ (random) and $60$ (expensive); $74$ of the $268$ records cost
-at most $60$ cap-seconds. The archive is real, small, and mostly decided---exactly
-the regime in which the price model says the purchase is cheap.
+\paragraph*{Selected pairs.}
+For each year we use one pair with a reversal on a fixed 80-instance
+subset, $a=1$, $\eps=0$. Each record independently receives a uniform cap
+from $\{10,60,600,3600\}$. All 60 archives already contain one witness,
+positive in 2022 and negative in the other two years. Thus a single-side
+minimum gives the exact offline count in every row of Table~\ref{tab:small}.
+The cap savings against full replay are 99.08\%, 83.05\% and 74.51\%.
+Charging restart times instead raises the share spent to 28.05\%,
+66.53\% and 77.45\%. In 2022 the cheaper cap order actually costs
+\emph{more} restart time than round-robin, 55\,408 versus 53\,809 seconds.
+None of the three paired 95\% bootstrap intervals for the count difference
+excludes zero (Appendix~\ref{app:details}).
 
-\subsection{Accountings, ablation, significance}\label{sec:exp-accounting}
-The headline compares our bill with replaying every censored record, a generous
-baseline: charging a record only when its true contribution to $D$ is nonzero
-anywhere in the window leaves signal sub-bills of $14\,584$ / $15\,366$ /
-$24\,491\,$s on which \emph{cheapest} saves $97.5\%$ / $42.6\%$ / $42.3\%$, and a
-both-censored record can still decide a certificate
-(Appendix~\ref{app:counter}). The spend is $0.9\%$ / $16.9\%$ / $25.5\%$
-cap-billed but $28.1\%$ / $66.5\%$ / $77.5\%$ restart, so the direction survives
-the accounting and the level does not; every ordering claim is scoped to
-cap-billed. Holding the candidate set and the greedy rule fixed and varying only
-the ordering key gives the ablation: on 2024 counts differ by at most $13\%$ while
-the bill differs $3.4$--$3.8\times$, so the gain is in the prices, not in looking
-at fewer instances. Against \emph{round\_robin} the sixty-scenario count advantage
-is not significant in any dataset while the pair-level advantage over forty pairs
-is; the bill advantage is significant on 2023 and 2024 and touches zero on 2022.
-The claim is therefore \emph{the same records, bought more cheaply}
-(Appendix~\ref{app:signif}).
+\paragraph*{All pairs among the 2023 top ten.}
+We use PAR-2 to select ten solvers, all 400 instances and the 45 unordered
+pairs. With $a=30$, $\eps=0.5$ and caps drawn uniformly from
+$\{500,1250,2500,4000\}$, four draws per pair yield 180 scenarios.
+Twenty reverse before any purchase. After full disclosure there are 84
+$A$ wins, eight $B$ wins, 56 reversals and 32 curves satisfying none of
+the assertions. Each policy returns the same 148 decisions with zero
+contradictions and exhausts the remaining 32 archives. This agreement is
+an implementation check on Theorem~\ref{thm:exact}.
 
-\subsection{Where the remaining checks live}\label{sec:checks}
-Tightness and the adverse regime (Table~\ref{tab:adverse}), the elite pairs, the
-wall-clock measurement and the regression tests are in
-Appendices~\ref{app:extra}--\ref{app:tests}; code and data are in
-Appendix~\ref{app:avail}.
+\begin{table}[tb]
+\centering
+\caption{All 180 scenarios, including zero purchases and exhaustion. Times
+are mean seconds per comparison. Restart charges the hidden capped times.
+The full-replay row uses every unknown record.}\label{tab:elite}
+\begin{tabular}{lrrrr}
+\toprule
+Order & Mean count & Median count & Cap bill & Restart\\
+\midrule
+Cheapest-first &225.54&239&313\,094&956\,613\\
+Round-robin &232.91&255&332\,808&991\,411\\
+Random &279.01&301.5&521\,467&1\,229\,427\\
+Full replay &\multicolumn{2}{c}{all unknowns}&643\,857&1\,516\,051\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:elite} averages scenarios. A different summary first averages
+the four draws within each pair, then averages the relative reduction
+$1-\overline C_{\rm cheap}/\overline C_{\rm comparator}$ over the 40 pairs
+that need queries. This gives 3.56\% fewer queries and an 8.17\% smaller
+bill than round-robin. Against random the reductions are 19.67\% and
+41.44\%. These pairs share solvers and the same four cap patterns.
+
+\paragraph*{Independent cap assignments on a fixed panel.}
+We generated 32 further assignments, each with one independent cap per
+solver and instance, reused whenever that solver appears. For each assignment
+we sum each policy's costs across 45 separately purchased comparisons
+and take the relative reduction. The mean over assignments against
+round-robin is 1.98\% for counts, 3.79\% for bills and 2.24\% for restarts.
+Percentile intervals from 20\,000 bootstrap samples of \emph{whole assignments}
+are $[1.75,2.23]$, $[3.33,4.28]$ and $[1.98,2.51]$ percent, respectively.
+Dropping each solver in turn gives bill reductions from 3.35\% to 4.51\%.
+The intervals describe cap randomisation conditional on these solvers and
+instances. Summing separate purchases allows repeated payment for the same
+record.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_billing.pdf}
+\caption{Query order and payment rules. (a) Of 1\,440 comparisons on the
+2023 panel, 160 are decided immediately and 1\,184 by full disclosure.
+Markers show the counts at half of each pair's full cap bill.
+(b) Mean bill reduction for cheapest-first relative to round-robin.
+Bars show 95\% percentile intervals from resampling 32 entire cap
+assignments per year. The last row charges each record only once across
+the 45 stopping prefixes in an assignment.}\label{fig:billing}
+\end{figure}
+
+Figure~\ref{fig:billing}(a) shows how many comparisons each order settles
+as the available budget increases.
+With a separate cap budget of half the full bill for each comparison,
+cheapest-first settles 980 of the 1\,440 cases, round-robin 850 and random
+160. We count an initial decision at zero cost and include exhaustion in
+the denominator. Of these cases, 160 were initially decided and 256 remained open after full disclosure. Cheapest-first has a smaller bill than round-robin in
+735 cases, the same bill in 471 and a larger bill in 234.
+
+Repeating the 32-assignment design with each year's own ten best PAR-2
+entries gives smaller savings. Across 1\,440 comparisons per release,
+the mean relative bill reduction is 0.46\% in 2022 and 1.71\% in 2024,
+with whole-assignment intervals $[0.32,0.60]$ and $[1.43,2.00]$ percent.
+The numbers still open after full disclosure are 736 and 576, respectively.
+Such cases force both orders to pay the full bill.
+
+\paragraph*{When a record can be reused.}
+Within each of the 32 assignments, take the union of the 45 stopping
+prefixes for each order. A solver--instance record in that union is charged
+once. Mean bills become 3\,157\,195 seconds for cheapest-first and
+3\,154\,570 for round-robin, against 3\,197\,195 for full replay.
+The mean relative saving over round-robin is now $-0.085\%$.
+Figure~\ref{fig:billing}(b) shows how caching removes the advantage. This calculation retains the
+independently chosen prefixes. A joint adaptive policy could use a reveal
+from one comparison to change a later choice in another.
+
+\paragraph*{A counterexample to a general policy recommendation.}
+In a stress test with shared per-instance caps, we rank instances by the
+number of other solvers that solved them. Assign the largest caps to the
+hardest quarter and the smallest to the easiest quarter. On the 2023
+pair, cheapest-first spends 2.75\% more than round-robin across 20 new
+subsets. Assigning the smallest caps to that quarter instead saves 2.84\%.
+These figures break price ties in hard-to-easy row order. Restoring the
+original sample order within ties changes the former result to a saving
+of 2.70\%. The 2024 small-cap-on-hard case still costs 1.64\% more with
+the restored order.
+Appendix~\ref{app:details} includes both directions and the shuffled control.

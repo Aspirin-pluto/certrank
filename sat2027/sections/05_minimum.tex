@@ -1,164 +1,192 @@
-\section{The minimum re-verification}
-\label{sec:minverify}
+\section{Minimum re-verification}\label{sec:minverify}
+Write $\cert$ for the algorithm's state. For a fixed truth define
+\[
+ k^*(\Arc,\mathbf t)=\min\{|S|:\cert(\Arc[S;\mathbf t])\ne\Und\},
+ \qquad \min\varnothing=\infty .
+\]
+If the full truth supports none of the three assertions, no subset can
+certify one. Otherwise any successful subset certifies that unique
+assertion. A minimum cost certificate minimises $\sum_{j\in S}c_j$ in place
+of $|S|$. Both minima may depend on hidden times. We first give a result
+that an auditor can use \emph{before} obtaining them.
 
-\subsection{Definition and decomposition}
-\label{sec:minverif-decomp}
+\subsection{Sharp thresholds from a two-cap archive}
+Suppose $B$ is fully observed to $H$. All uncertainty is in $m$ records of
+$A$ with the same interval $[c,H]$, and all remaining $A$ times are at most
+$c$. Assume $a<c<H$, $\eps=0$, $L>0$ on $[a,c]$ and $L(H)<0<U(H)$.
+Define $b_P$ as the smallest number of queries that could certify assertion
+$P$ for \emph{some} possible query answers.
 
-For an archive $\mathcal{A}$, the true completion $\mathbf{t}$, and a target
-conclusion $P\in\{\text{$A$-wins},\text{$B$-wins},\text{reversal}\}$,
-\begin{equation}
-  \label{eq:kstarP}
-  k^*(\mathcal{A},\mathbf{t},P)=\min\{|S| :
-  \mathrm{CERT}\bigl(\mathcal{A}[S;\mathbf{t}]\bigr)=P\}.
-\end{equation}
-When $P$ is the conclusion the archive already forces, $k^*=0$; when
-$\mathrm{CERT}(\mathcal{A})$ is undecided, $k^*$ is the smallest number of records
-whose re-verification settles the matter. It is this number, not the size of the
-archive, that the practitioner pays. Everything in this section is an oracle
-quantity: both $k^*$ and the bounds below are evaluated at the true completion,
-and the buyer's policy in Section~\ref{sec:exp} is a blind algorithm judged against
-them.
-
-The sides do not decouple: one reveal can move both envelopes
-(Appendix~\ref{app:proofs} gives a two-record example in which revealing the
-censored record raises the lower bound and lowers the upper one at once), so the
-two requirements must be solved together.
-
-Two facts make the problem finite (Appendix~\ref{app:proofs}). First, $L$ is
-monotone under reveals: revealing an $A$-record replaces $u_i^A$ by
-$t_i^A\le u_i^A$, so $L$ can only rise and $U$ only fall, and no reveal destroys a
-witness another established. Second, it suffices to test the finite set $F^+$ of
-logged endpoints plus realised runtimes, on which each side's requirement is a
-finite system. With a common cap the records of one solver form a \emph{dominance
-chain}: among sets of fixed size, the prefix of smallest realised runtimes
-dominates every other choice for the lower envelope. The implementation enumerates
-prefixes over the distinct cap tiers---the price order a buyer can see, not the
-runtime order the oracle knows---which is exhaustive over prefix-shaped sets;
-Section~\ref{sec:tightness} reports the excess where a matching lower bound exists.
-Without a common cap dominance fails and the general problem contains a minimum test
-cover, NP-hard~\cite{debontridder2003}; we do not solve it.
-
-\subsection{The two-sided cover}
-\label{sec:minverif-cover}
-
-The two kinds of conclusion need different quantifiers. A \emph{one-sided}
-conclusion is universal: $A$-wins requires $L(h)>\varepsilon$ at \emph{every}
-budget, so its minimum is
-\begin{equation}
-  \label{eq:kLforall}
-  k_L^{\forall}(\mathcal{A})=\min\bigl\{|S| :
-  \textstyle\min_{h\in F^+}L(h;\mathcal{A}[S;\mathbf{t}])>\varepsilon\bigr\},
-\end{equation}
-and $B$-wins is the same statement for $U$. A \emph{reversal} is existential on
-each side: it needs some budget with $L(h)>\varepsilon$ and some, possibly
-different, budget with $U(h)<-\varepsilon$, so
-\begin{equation}
-  \label{eq:kexists}
-  k_L^{\exists}(\mathcal{A})=\min\{|S| :
-  \textstyle\max_{h\in F^+}L(h;\mathcal{A}[S;\mathbf{t}])>\varepsilon\},\qquad
-  k_U^{\exists}(\mathcal{A})=\min\{|S| :
-  \textstyle\min_{h\in F^+}U(h;\mathcal{A}[S;\mathbf{t}])<-\varepsilon\}.
-\end{equation}
-The existential versions are exact and cheap: fix one breakpoint $h$, sort the
-available gains there, take the shortest prefix that clears the deficit, and
-minimise over $h\in F^+$. The universal version is the harder cover, solved here
-by prefix enumeration.
-
-For the lower side, revealing $A$-record $i$ raises $nL(h)$ by
-\begin{equation}
-  \label{eq:gains}
-  g_i(h)=\min(u^A_i,h)-\min(t^A_i,h),
-\end{equation}
-which is zero below $t^A_i$, affine with slope one in between and constant above
-it; on the upper side the gains are $\min(u^B_i,h)-\min(t^B_i,h)$ for a $B$ record
-and $\min(t^A_i,h)-\min(l^A_i,h)$ for an $A$ record, with the sign reversed. Read at
-a single budget each side is a cardinality cover solved exactly by sorting; read at
-all budgets at once it is a ramp cover. Because a reversal certificate must satisfy
-both requirements, and because a set that satisfies one keeps satisfying it as
-records are revealed,
-\begin{equation}
-  \label{eq:bracket-reversal}
-  \max\bigl(k_L^{\exists},k_U^{\exists}\bigr)\ \le\
-  k^*(\text{reversal})\ \le\ \bigl|S_L\cup S_U\bigr|,
-\end{equation}
-where $S_L$ and $S_U$ are the sets selected by the two single-side solves. The
-left side is a lower bound and the right side a feasible certificate and what a
-buyer pays; equality certifies the offline optimum. Ties in the prefix enumeration
-can produce different unions, and two optimal sets need not overlap optimally, so
-the gap is not always zero. For one-sided conclusions across several caps the same
-argument gives a bracket; when every record shares one cap the dominance chain is
-total and the bracket collapses. The per-budget charging bound (\texttt{ref\_lb} in
-the artifact) bounds $k_L^{\forall}$, hence $k_L^{\exists}$; the applicable lower
-bound for a reversal is $\max(k_L^{\exists},k_U^{\exists})$, reported in
-Appendix~\ref{sec:tightness} alongside the union bound. Where the two agree the
-optimum is certified; elsewhere we report the bracket.
-
-\subsection{A structured family and the price of blindness}
-\label{sec:minverif-family}
-
-The following family makes the gap between knowing and not knowing explicit. Fix
-integers $m\ge2$ and $N\ge1$, and set $a=1$, $c=10$, $H=100$, with strict signs
-throughout. There are three kinds of instances: $m$ \emph{easy} instances with
-$t^A=1$, $t^B=2$, logged as completed records; $m$ \emph{hard} instances with
-$t^A=30$, $t^B=20$, both censored at $10$ so both records read $[10,100]$; and
-$N$ \emph{noise} instances with $t^A=30$, $t^B=100$, whose records also read
-$[10,100]$. Every hidden instance thus presents the \emph{same} interval on both
-sides, so the archive cannot tell a hard instance from a noise one.
-
-\begin{proposition}
-\label{prop:kstar-family}
-Let $q=\lfloor m/10\rfloor+1$. For this family $k^*=m+N+q$.
-\end{proposition}
-
-The asymmetry is the point: an $A$-reveal on a hidden instance is worth twice a
-$B$-reveal, so the optimum pays for \emph{every} $A$ record and only a few $B$
-records. Figure~\ref{fig:blindness} plots the ratio against $N$.
-
-\begin{proposition}[Price of blindness]
-\label{thm:blindness}
-On this family any deterministic policy that sees only the archive can be forced
-to buy $m+2N+q$ records in the worst case, while the optimum is $m+N+q$. The
-ratio tends to $2$ as $N$ grows with $m$ fixed; at $m=4$ it is $1.44$ $(N=4)$,
-$1.76$ $(N=16)$, $1.93$ $(N=64)$ and $1.981$ $(N=256)$.
-\end{proposition}
-
-\begin{proof}[Proof sketch]
-A negative witness needs $U(30)<0$: with $x$ $A$-records and $b$ hard $B$-records
-revealed, $(2m+N)\,U(30)=21m+20N-20x-10b$, so an $A$-reveal is worth twenty units
-and a $B$-reveal ten; revealing all $m+N$ hidden $A$-records and $q$ $B$-records
-gives $m-10q<0$, and no set of $E=m+N+q-1$ records gains enough. The complete
-argument and its scope are in Appendix~\ref{app:proofs}.
+\begin{theorem}\label{thm:best}
+In this setting the sharp best-case thresholds are
+\[
+ b_A=\left\lfloor\frac{-nL(H)}{H-c}\right\rfloor+1,\qquad
+ b_{\Rev}=\left\lfloor\frac{nU(H)}{H-c}\right\rfloor+1 .
+\]
+A compatible completion can also leave the comparison undecided after all
+$m$ queries.
+\end{theorem}
+\begin{proof}
+Each query raises $nL(H)$ by at most $H-c$. For any chosen $k$ records,
+answers $c$ maximise the lower envelope at all budgets. The resulting
+lower envelope on $[c,H]$ is concave, since the capped $B$ terms are concave
+and the subtracted $A$ terms there are constant or linear. Its minimum is
+at an endpoint, and the value at $c$ is positive. This proves the first
+threshold. For a reversal we already have a positive witness. Answers $H$
+minimise the upper envelope pointwise. This best attainable upper envelope
+is again concave on $[c,H]$ and its sum at $H$ decreases by $k(H-c)$.
+The strict negative test gives the second threshold. Finally, vary all
+hidden times together from $c$ to $H$. The minimum of the completed curve
+varies continuously from positive to negative, so at some completion it
+equals zero. The positive witness remains.
 \end{proof}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=.78\textwidth]{figs/fig_blindness.pdf}
-\caption{The constructed family and the price of blindness ($m=4$, $q=1$).
-\textbf{(a)} the three kinds of instances and the adversary's answers. \textbf{(b)}
-the worst-case number of records any archive-blind deterministic policy must pay,
-$m+2N+q$, divided by the omniscient optimum $m+N+q$, as a function of $N$; the gap
-widens with $N$ and the ratio approaches $2$.}
-\label{fig:blindness}
-\end{figure}
+In particular $b_A+b_{\Rev}$ is either $m+1$ or $m+2$, by
+$n(U(H)-L(H))=m(H-c)$. The second case occurs exactly when the two
+unrounded ratios are integers. These bounds describe possibility. A policy
+cannot choose the answers. Small perturbations above $c$ preserve a strict
+winning certificate, so the favourable win count is also attainable if
+an interruption means the runtime strictly exceeds $c$.
 
-\emph{Randomisation.} The factor-two statement is worst-case and deterministic; it
-does not survive randomisation in expectation. If the policy reveals all $A$
-records and then inspects $B$ in a uniformly random order, the expected number of
-$B$ queries needed to meet $q$ hard records is $q(m+N+1)/(m+1)$, so the expected
-ratio is
-\begin{equation}
-  \label{eq:ratio}
-  1+\frac{qN}{(m+1)(m+N+q)},
-\end{equation}
-about $1.196$ at $m=4$, $N=256$, decreasing in $m$. We therefore claim the factor
-two only for deterministic policies, and only on this family.
+\subsection{Offline certificates and a two-sided cover}
+Let $F^+$ add all realised times in the window to $F$. This single set of at
+most $6n+2$ points works for every revealed subset. For record $j$ write
+$x_j(h)$ for the increase in $nL$ and $y_j(h)$ for the decrease in $nU$.
+With $d(v,w)=r(w,h)-r(v,h)$, suppressing the budget, these gains are
+\[
+ (x_j,y_j)=
+ \begin{cases}
+ (d(t_j,u_j),d(l_j,t_j))&\text{on side }A,\\
+ (d(l_j,t_j),d(t_j,u_j))&\text{on side }B.
+ \end{cases}
+\]
+They are nonnegative, additive across records and sum to the observable
+width $d(l_j,u_j)$ at that budget. The split is hidden.
 
-\subsection{What the proposition does and does not say}
-\label{sec:minverif-reading}
+\paragraph*{Uniform wins.}
+For $A$ we need $nL(h)+\sum_{j\in S}x_j(h)>n\eps$ for every $h\in F^+$.
+When all uncertain records have upper endpoint $H$, smaller $A$ times
+dominate larger ones at every budget. Within a group of $B$ records having
+the same lower endpoint, larger $B$ times dominate smaller ones. Exchanging
+any selected record for a dominating one in the same group preserves
+feasibility. Thus some minimum count solution is a prefix on each list.
+With $d$ distinct $B$ caps, at most $(m+1)^{d+1}$ prefix tuples suffice,
+where $m$ now counts all uncertain records. This is polynomial for fixed $d$,
+including a single shared cap. Swap the solver roles for a $B$ win.
+The argument concerns unit counts. A prefix exchange can change prices.
 
-The statement is about the \emph{problem}, not about our algorithm: it says a
-blind policy can pay nearly twice the optimum, not that ours is query-optimal. On
-the benchmarks the measured gap, $1.2$--$1.9$ times the feasible count
-(Table~\ref{tab:elite}), comes from the price of the records---a cheap record is a
-short horizon, and a short horizon is a weak instrument---not from cap-level
-indistinguishability, and we do not claim the proposition explains it.
+\paragraph*{Reversals.}
+Let $S_L$ be a minimum set making $L$ exceed $\eps$ somewhere and $S_U$
+a minimum set making $U$ fall below $-\eps$ somewhere. At any given budget,
+sort gains in decreasing order and take the shortest prefix strictly clearing
+the deficit. No smaller set can contribute more. Minimising over $F^+$
+therefore gives each single-witness minimum in polynomial time.
+
+\begin{proposition}\label{prop:union}
+If the truth reverses, then
+\[
+ \max(|S_L|,|S_U|)\le k^*\le |S_L\cup S_U|\le 2k^* .
+\]
+If either witness already exists, the union is optimal. The factor two is
+attainable for independently chosen single-witness optima.
+\end{proposition}
+\begin{proof}
+Any joint certificate satisfies both subproblems. The union preserves both
+witnesses by monotonicity and has size at most the sum of the minima.
+When one minimum is zero the two bounds coincide. We give the tight
+example just after Theorem~\ref{thm:hard}.
+\end{proof}
+
+\subsection{Complexity of coupling two witness budgets}
+\begin{theorem}\label{thm:hard}
+For binary-encoded rational inputs, deciding whether a specified completion
+admits a reversal certificate with at most $K$ queries is NP-complete.
+This holds at zero tolerance with all uncertain intervals identical on
+side $A$, even when the fully revealed curve reverses.
+\end{theorem}
+\begin{proof}
+A proposed subset can be checked in polynomial bit complexity by rational
+evaluation on $F^+$. Reduce from positive integer subset sum~\cite{karp}
+with an exact cardinality constraint. To obtain that variant from $r$
+positive numbers, add one to each, append $r$ ones, require exactly $r$
+selections and increase the target by $r$. Padding or removing the appended
+ones proves equivalence. Trivial targets can be dealt with directly.
+
+Let the resulting $m$ weights be $w_i$, with sum $W$, target $0<T<W$ and
+required size $1\le k\le m$. Set
+\[
+ M=4(W+1),\qquad H=1+M,\qquad a=H-(kM+1)/(2m).
+\]
+Use $n=3m+1$ rows. In the first $m$ rows, $A$ has interval $[1,H]$ and
+true time $1+w_i$, while $B=1$ is known. Add one known row
+$(1,1+W-T-\tfrac12)$ and $2m$ known rows $(a,H)$. All times in the first
+$m+1$ rows after full disclosure lie below $a$, since
+$a\ge1+(M-1)/2$. Known times may be obtained with cap $H$.
+
+For the set $R$ of still hidden indices let $s=\sum_{i\in R}w_i$.
+On $[a,H]$ the slopes of $nU$ and $nL$ are $2m$ and $2m-|R|$, respectively.
+Substitution gives their relevant extremes
+\[
+ nU(a)=s-T-\tfrac12,\qquad
+ nL(H)=(k-|R|)M+s-T+\tfrac12 .
+\]
+At most $K=m-k$ queries leave $|R|\ge k$. For $|R|>k$ the second
+expression is negative even when $s=W$. At $|R|=k$ strict opposite
+signs require $s\le T$ and $s\ge T$ by integrality. Thus a certificate
+exists exactly for a yes instance. With $R=\varnothing$ both strict tests
+pass. The construction has polynomial encoding length. Unlike
+Theorem~\ref{thm:best}, the window here starts above the old cap and
+some known $A$ times exceed that cap. The target also fixes the hidden
+times instead of choosing favourable answers.
+\end{proof}
+
+For tightness in Proposition~\ref{prop:union}, take $(w_1,w_2,w_3)=(1,2,3)$,
+$k=2$ and $T=4$. At $a$ the upper sum is $1.5$ and at $H$ the lower sum is
+$-25.5$. The largest upper reduction at $a$ comes from weight 3, the largest
+lower increase at $H$ from weight 1. Each solves its own side alone.
+Weight 2 alone solves both. The two independently optimal sets can thus
+cost two queries against one.
+
+\paragraph*{An exact algorithm for integer times.}
+Use a common integer tick unit for the record endpoints, realised times
+and both window endpoints. The tolerance can be rational in these units.
+For each ordered pair $p,q\in F^+$ define integer demands
+\[
+ r_1=[\lfloor n\eps\rfloor+1-nL(p)]_+,\qquad
+ r_2=[\lfloor n\eps\rfloor+1+nU(q)]_+,
+\]
+where $[z]_+=\max(0,z)$. A dynamic programme stores minimum cost at
+each pair of attained gains, clipped at $(r_1,r_2)$. Start with cost zero
+at $(0,0)$ and infinity elsewhere. For each record, either keep the old
+state or add $(x_j(p),y_j(q))$, clip both coordinates, and add its cost.
+Use the previous layer for both choices. Induction on processed records
+proves that the terminal cost is the minimum for these witnesses.
+Minimise it over $p,q$. With $R_i$ the maximum corresponding demand, the
+time bound is $O(|F^+|^2(m+1)(R_1+1)(R_2+1))$ after tabulating gains.
+Two layers suffice. This pseudo-polynomial algorithm works for unit or
+nonnegative integer prices. Microsecond grids can make the table impractical.
+
+\subsection{Searching without the completion}
+\begin{proposition}\label{prop:hidden}
+There are $N$ uncertain records of equal price with $k^*=1$ for which a
+deterministic adaptive policy needs $N$ queries in the worst case. The
+optimal worst-case expected cost of a randomised policy on this family is
+$(N+1)/2$ queries. Policies must certify against the original product archive.
+\end{proposition}
+\begin{proof}
+Take $a=c=2$, $H=3$, $\eps=0$. One known row is $(2,1.5)$ and $N$ rows
+have $A=2$, $B\in[2,3]$. One exceptional $B$ time is 3. All others are
+$2+1/(4N)$. At 2 the difference sum is always $-1/2$. Until the exceptional
+record is revealed, the lower sum is at most $-1/2+1/4$ everywhere and
+the upper sum at 3 is at least $1/2$. Hence no decision is possible.
+Revealing the exceptional time certifies a reversal immediately.
+For any fixed random tape, ordinary answers determine an inspection order
+until success. A deterministic order can be made to succeed last.
+A uniform exceptional location takes at least $(N+1)/2$ queries on average
+for every tape, so some location costs at least that much in expectation.
+A uniform random permutation attains equality for each location.
+\end{proof}
+
+This search cost can dominate the offline approximation gap. A less extreme
+family with growing optimum gives a deterministic ratio tending to two
+(Figure~\ref{fig:blind} and Appendix~\ref{app:family}).

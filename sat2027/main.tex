@@ -1,9 +1,3 @@
-%% ============================================================================
-%%  SAT 2027 submission --- LIPIcs (lipics-v2021) format
-%%  Build on Overleaf with the official template "LIPIcs 2021 Version Sample"
-%%  (or replace lipics-v2021.cls by the Dagstuhl copy).
-%%  Local compile: see _local_check/build.ps1 (shim class, layout differs).
-%% ============================================================================
 \documentclass[a4paper,UKenglish]{lipics-v2021}
 % NOTE: this is lipics-v2021 v3.1.3 (May 2023). Options available:
 %   numberwithinsect, authorcolumns, oldauthorstyle, pdfa, anonymous,
@@ -31,48 +25,39 @@
 \ccsdesc[300]{General and reference~Empirical studies}
 
 \keywords{certified comparison, censored runtime logs, budget dependence,
-  minimum re-verification, PAR-2 aggregation, SAT competition data}
+  minimum re-verification, query complexity, SAT competition data}
 
-% ---------------------------------------------------------------------------
-% Event data: filled in by Dagstuhl at camera-ready time; leave empty now.
-% \EventEditors{...}
-% \EventNoEds{1}
-% \EventLongTitle{...}
-% \EventShortTitle{...}
-% \EventAcronym{SAT}
-% \EventYear{2027}
-% \EventDate{...}
-% \EventLocation{...}
-% \EventLogo{}
-% \SeriesVolume{}
-% \ArticleNo{}
-% ---------------------------------------------------------------------------
-
+\newcommand{\cert}{\mathsf{Cert}}
+\newcommand{\Arc}{\mathcal A}
+\newcommand{\Rev}{\mathsf{R}}
+\newcommand{\Und}{\mathsf{?}}
+\newcommand{\eps}{\varepsilon}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Solver comparisons are reported as a single ranking, yet measurements are made
-under a time cap: a run cut at $c$ is known only not to have finished within $c$,
-so each record is a one-sided interval $[c,H]$. When caps differ across runs, as
-between the cloud and main tracks of one competition, the published log cannot
-in general decide even the sign of a comparison, and the sign may depend on the
-budget: on the 2023 main track the solver that leads below about $1\,557\,$s
-trails at $5\,000\,$s, where ahead means a lower mean capped runtime. We treat
-the log as a constraint system rather than a sample and compute, for each budget,
-envelopes $L$ and $U$ that no consistent completion can violate. A four-state
-rule (A wins, B wins, reversal, or undecided) is exact on these bounds: it
-concludes whenever every completion supports the conclusion beyond a tolerance
-$\varepsilon$, and abstains exactly when none does. The states are decided on at
-most $4n+2$ breakpoints, in milliseconds on logs with hundreds of instances.
-When it abstains we define the minimum re-verification $k^\ast$, give it exactly
-for one-sided conclusions under a shared cap and a bracket otherwise, and show
-that a record's price is its old cap. Cheapest-first settles $148$ of $180$
-full-benchmark scenarios over all $45$ pairs of the elite ten without a false
-conclusion, at $0.9$--$25.5\%$ of the blind replay bill against $28$--$78\%$
-under restart billing; a 2023 shared-cap archive is already decided
-($k^\ast=0$), a real two-cap archive needs four records, and a wall-clock study
-prices the gap from about six at a $0.05\,$s cap to $1.5$ at $4\,$s.
+Which comparisons survive a change of time budget when the original runs stopped
+at different limits? We study the mean capped runtime of two SAT solvers on a
+fixed instance set. Each interrupted run contributes an interval of possible
+runtimes. Two completions attain the lower and upper difference curves
+simultaneously at every budget. An $O(n\log n)$ sweep therefore decides whether
+all completions imply a uniform winner, all imply a reversal, or the archive
+leaves the comparison open.
+
+We then ask how many records would have to be revealed to certify a conclusion.
+Even with identical intervals on just one side, finding a minimum reversal
+certificate is NP-complete in its decision form. We give a pseudo-polynomial
+algorithm for integer times and a tight factor-two bound for combining two
+single-witness certificates. An adaptive buyer without the hidden times can
+require arbitrarily more queries.
+
+Across 268 cloud--main pairs from the 2022--2024 SAT Competitions, a window
+from 30 to 5\,000 seconds yields 229 uniform cloud wins, one reversal and
+38 undecided comparisons under the timeout model. All 38 share the same 179
+unknown runtimes. We derive sharp best-case query counts for both possible
+decisions. In a separate simulation on ten 2023 main-track solvers, ordering queries
+by the original cap saves 3.79\% of the cap bill over alternating sides across
+32 fresh cap assignments. The advantage vanishes when comparisons share payments for identical records.
 \end{abstract}
 
 \input{sections/01_intro}
@@ -84,8 +69,10 @@ prices the gap from about six at a $0.05\,$s cap to $1.5$ at $4\,$s.
 \input{sections/07_discussion}
 \input{sections/08_conclusion}
 
+\clearpage
 \bibliography{refs}
 
+\clearpage
 \appendix
 \input{sections/09_appendix}
 

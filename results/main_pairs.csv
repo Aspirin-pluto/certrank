@@ -1,0 +1,2178 @@
+year,A,B,mean_sign,par_sign,solve_sign,state
+2022,CaDiCaL-watchsat-lto,CaDiCaL_DVDL_V1,1,1,0,R
+2022,CaDiCaL-watchsat-lto,CaDiCaL_DVDL_V2,1,1,1,R
+2022,CaDiCaL-watchsat-lto,CadicalReorder,1,1,1,R
+2022,CaDiCaL-watchsat-lto,Cadical_ESA,1,1,1,R
+2022,CaDiCaL-watchsat-lto,IsaSAT,1,1,1,A
+2022,CaDiCaL-watchsat-lto,Kissat-MAB-rephasing,1,1,1,R
+2022,CaDiCaL-watchsat-lto,Kissat_MAB-HyWalk,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,Kissat_MAB_ESA,-1,-1,-1,B
+2022,CaDiCaL-watchsat-lto,Kissat_MAB_MOSS,-1,-1,-1,B
+2022,CaDiCaL-watchsat-lto,Kissat_MAB_UCB,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,Kissat_adaptive_restart,1,1,1,A
+2022,CaDiCaL-watchsat-lto,Kissat_cfexp,1,1,1,R
+2022,CaDiCaL-watchsat-lto,LSTech_CaDiCaL,1,1,0,R
+2022,CaDiCaL-watchsat-lto,LSTech_Maple,1,1,1,A
+2022,CaDiCaL-watchsat-lto,LSTech_kissat,1,1,1,R
+2022,CaDiCaL-watchsat-lto,LStech-Maple-BandSAT,1,1,1,A
+2022,CaDiCaL-watchsat-lto,LStech-Maple-FPS,1,1,1,A
+2022,CaDiCaL-watchsat-lto,LStech-Maple-HyWalk,1,1,1,A
+2022,CaDiCaL-watchsat-lto,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,CaDiCaL-watchsat-lto,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,CaDiCaL-watchsat-lto,SLIME SC-2022,1,1,1,A
+2022,CaDiCaL-watchsat-lto,SLIME SC-2022-alpha,1,1,1,A
+2022,CaDiCaL-watchsat-lto,SLIME SC-2022-beta,1,1,1,A
+2022,CaDiCaL-watchsat-lto,SLIME SC-2022-gamma,1,1,1,A
+2022,CaDiCaL-watchsat-lto,SeqFROST-ERE-All,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,SeqFROST-NoExtend,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,cadical-hack-gb,1,1,1,R
+2022,CaDiCaL-watchsat-lto,cadical_rel_Scavel,1,1,0,A
+2022,CaDiCaL-watchsat-lto,ekissat-mab-db-v1,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,ekissat-mab-db-v2,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,ekissat-mab-gb-db,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,glucose-reboot,1,1,1,R
+2022,CaDiCaL-watchsat-lto,hCaD_V1-psids,1,1,1,A
+2022,CaDiCaL-watchsat-lto,hCaD_V2,1,1,1,R
+2022,CaDiCaL-watchsat-lto,hKis-psids,1,1,1,A
+2022,CaDiCaL-watchsat-lto,hKis-sat,1,1,1,R
+2022,CaDiCaL-watchsat-lto,hKis-unsat,1,1,1,R
+2022,CaDiCaL-watchsat-lto,kissat-els-v1,1,1,1,R
+2022,CaDiCaL-watchsat-lto,kissat-els-v2,1,1,1,R
+2022,CaDiCaL-watchsat-lto,kissat-els-v3,1,1,0,R
+2022,CaDiCaL-watchsat-lto,kissat-els-v4,1,1,1,R
+2022,CaDiCaL-watchsat-lto,kissat-mab-gb,-1,-1,-1,B
+2022,CaDiCaL-watchsat-lto,kissat-sc2022-bulky,1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,kissat-sc2022-hyper,1,1,1,R
+2022,CaDiCaL-watchsat-lto,kissat-sc2022-light,1,1,1,R
+2022,CaDiCaL-watchsat-lto,kissat-watchsat-lto,1,1,1,A
+2022,CaDiCaL-watchsat-lto,kissat_inc,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,kissat_pre,-1,-1,-1,R
+2022,CaDiCaL-watchsat-lto,kissat_relaxed,1,1,1,A
+2022,CaDiCaL_DVDL_V1,CaDiCaL_DVDL_V2,1,1,1,R
+2022,CaDiCaL_DVDL_V1,CadicalReorder,1,1,1,R
+2022,CaDiCaL_DVDL_V1,Cadical_ESA,1,1,1,R
+2022,CaDiCaL_DVDL_V1,IsaSAT,1,1,1,A
+2022,CaDiCaL_DVDL_V1,Kissat-MAB-rephasing,1,1,1,R
+2022,CaDiCaL_DVDL_V1,Kissat_MAB-HyWalk,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,Kissat_MAB_ESA,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,Kissat_MAB_MOSS,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,Kissat_MAB_UCB,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,Kissat_adaptive_restart,1,1,1,A
+2022,CaDiCaL_DVDL_V1,Kissat_cfexp,1,1,1,R
+2022,CaDiCaL_DVDL_V1,LSTech_CaDiCaL,1,1,0,A
+2022,CaDiCaL_DVDL_V1,LSTech_Maple,1,1,1,A
+2022,CaDiCaL_DVDL_V1,LSTech_kissat,1,1,1,A
+2022,CaDiCaL_DVDL_V1,LStech-Maple-BandSAT,1,1,1,A
+2022,CaDiCaL_DVDL_V1,LStech-Maple-FPS,1,1,1,A
+2022,CaDiCaL_DVDL_V1,LStech-Maple-HyWalk,1,1,1,A
+2022,CaDiCaL_DVDL_V1,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,CaDiCaL_DVDL_V1,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,CaDiCaL_DVDL_V1,SLIME SC-2022,1,1,1,A
+2022,CaDiCaL_DVDL_V1,SLIME SC-2022-alpha,1,1,1,A
+2022,CaDiCaL_DVDL_V1,SLIME SC-2022-beta,1,1,1,A
+2022,CaDiCaL_DVDL_V1,SLIME SC-2022-gamma,1,1,1,A
+2022,CaDiCaL_DVDL_V1,SeqFROST-ERE-All,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,SeqFROST-NoExtend,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,cadical-hack-gb,1,1,1,R
+2022,CaDiCaL_DVDL_V1,cadical_rel_Scavel,-1,-1,0,R
+2022,CaDiCaL_DVDL_V1,ekissat-mab-db-v1,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,ekissat-mab-db-v2,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,ekissat-mab-gb-db,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,glucose-reboot,1,1,1,R
+2022,CaDiCaL_DVDL_V1,hCaD_V1-psids,1,1,1,A
+2022,CaDiCaL_DVDL_V1,hCaD_V2,-1,1,1,R
+2022,CaDiCaL_DVDL_V1,hKis-psids,1,1,1,A
+2022,CaDiCaL_DVDL_V1,hKis-sat,1,1,1,R
+2022,CaDiCaL_DVDL_V1,hKis-unsat,-1,1,1,R
+2022,CaDiCaL_DVDL_V1,kissat-els-v1,1,1,1,A
+2022,CaDiCaL_DVDL_V1,kissat-els-v2,1,1,1,R
+2022,CaDiCaL_DVDL_V1,kissat-els-v3,1,1,0,R
+2022,CaDiCaL_DVDL_V1,kissat-els-v4,1,1,1,R
+2022,CaDiCaL_DVDL_V1,kissat-mab-gb,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,kissat-sc2022-bulky,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,kissat-sc2022-hyper,1,1,1,R
+2022,CaDiCaL_DVDL_V1,kissat-sc2022-light,1,1,1,R
+2022,CaDiCaL_DVDL_V1,kissat-watchsat-lto,1,1,1,A
+2022,CaDiCaL_DVDL_V1,kissat_inc,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,kissat_pre,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V1,kissat_relaxed,1,1,1,A
+2022,CaDiCaL_DVDL_V2,CadicalReorder,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,Cadical_ESA,-1,1,1,R
+2022,CaDiCaL_DVDL_V2,IsaSAT,1,1,1,A
+2022,CaDiCaL_DVDL_V2,Kissat-MAB-rephasing,1,1,1,R
+2022,CaDiCaL_DVDL_V2,Kissat_MAB-HyWalk,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,Kissat_MAB_ESA,-1,-1,-1,B
+2022,CaDiCaL_DVDL_V2,Kissat_MAB_MOSS,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,Kissat_MAB_UCB,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,Kissat_adaptive_restart,1,1,1,R
+2022,CaDiCaL_DVDL_V2,Kissat_cfexp,1,1,1,R
+2022,CaDiCaL_DVDL_V2,LSTech_CaDiCaL,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,LSTech_Maple,1,1,1,A
+2022,CaDiCaL_DVDL_V2,LSTech_kissat,1,1,1,A
+2022,CaDiCaL_DVDL_V2,LStech-Maple-BandSAT,1,1,1,A
+2022,CaDiCaL_DVDL_V2,LStech-Maple-FPS,1,1,1,A
+2022,CaDiCaL_DVDL_V2,LStech-Maple-HyWalk,1,1,1,A
+2022,CaDiCaL_DVDL_V2,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,CaDiCaL_DVDL_V2,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,CaDiCaL_DVDL_V2,SLIME SC-2022,1,1,1,A
+2022,CaDiCaL_DVDL_V2,SLIME SC-2022-alpha,1,1,1,A
+2022,CaDiCaL_DVDL_V2,SLIME SC-2022-beta,1,1,1,A
+2022,CaDiCaL_DVDL_V2,SLIME SC-2022-gamma,1,1,1,A
+2022,CaDiCaL_DVDL_V2,SeqFROST-ERE-All,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,SeqFROST-NoExtend,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,cadical-hack-gb,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,cadical_rel_Scavel,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,ekissat-mab-db-v1,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,ekissat-mab-db-v2,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,ekissat-mab-gb-db,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,glucose-reboot,1,1,1,R
+2022,CaDiCaL_DVDL_V2,hCaD_V1-psids,1,1,1,A
+2022,CaDiCaL_DVDL_V2,hCaD_V2,-1,-1,0,R
+2022,CaDiCaL_DVDL_V2,hKis-psids,1,1,1,A
+2022,CaDiCaL_DVDL_V2,hKis-sat,1,1,1,R
+2022,CaDiCaL_DVDL_V2,hKis-unsat,-1,-1,1,R
+2022,CaDiCaL_DVDL_V2,kissat-els-v1,1,1,1,R
+2022,CaDiCaL_DVDL_V2,kissat-els-v2,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,kissat-els-v3,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,kissat-els-v4,1,1,1,R
+2022,CaDiCaL_DVDL_V2,kissat-mab-gb,-1,-1,-1,B
+2022,CaDiCaL_DVDL_V2,kissat-sc2022-bulky,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,kissat-sc2022-hyper,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,kissat-sc2022-light,1,1,1,R
+2022,CaDiCaL_DVDL_V2,kissat-watchsat-lto,1,1,1,A
+2022,CaDiCaL_DVDL_V2,kissat_inc,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,kissat_pre,-1,-1,-1,R
+2022,CaDiCaL_DVDL_V2,kissat_relaxed,1,1,1,A
+2022,CadicalReorder,Cadical_ESA,1,1,1,R
+2022,CadicalReorder,IsaSAT,1,1,1,A
+2022,CadicalReorder,Kissat-MAB-rephasing,1,1,1,R
+2022,CadicalReorder,Kissat_MAB-HyWalk,-1,-1,-1,R
+2022,CadicalReorder,Kissat_MAB_ESA,-1,-1,-1,R
+2022,CadicalReorder,Kissat_MAB_MOSS,-1,-1,-1,R
+2022,CadicalReorder,Kissat_MAB_UCB,-1,-1,-1,R
+2022,CadicalReorder,Kissat_adaptive_restart,1,1,1,A
+2022,CadicalReorder,Kissat_cfexp,1,1,1,R
+2022,CadicalReorder,LSTech_CaDiCaL,-1,-1,-1,R
+2022,CadicalReorder,LSTech_Maple,1,1,1,A
+2022,CadicalReorder,LSTech_kissat,1,1,1,R
+2022,CadicalReorder,LStech-Maple-BandSAT,1,1,1,A
+2022,CadicalReorder,LStech-Maple-FPS,1,1,1,A
+2022,CadicalReorder,LStech-Maple-HyWalk,1,1,1,A
+2022,CadicalReorder,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,CadicalReorder,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,CadicalReorder,SLIME SC-2022,1,1,1,A
+2022,CadicalReorder,SLIME SC-2022-alpha,1,1,1,A
+2022,CadicalReorder,SLIME SC-2022-beta,1,1,1,A
+2022,CadicalReorder,SLIME SC-2022-gamma,1,1,1,A
+2022,CadicalReorder,SeqFROST-ERE-All,-1,-1,-1,R
+2022,CadicalReorder,SeqFROST-NoExtend,-1,-1,-1,R
+2022,CadicalReorder,cadical-hack-gb,-1,1,1,R
+2022,CadicalReorder,cadical_rel_Scavel,-1,-1,-1,R
+2022,CadicalReorder,ekissat-mab-db-v1,-1,-1,-1,R
+2022,CadicalReorder,ekissat-mab-db-v2,-1,-1,-1,R
+2022,CadicalReorder,ekissat-mab-gb-db,-1,-1,-1,R
+2022,CadicalReorder,glucose-reboot,1,1,1,R
+2022,CadicalReorder,hCaD_V1-psids,1,1,1,A
+2022,CadicalReorder,hCaD_V2,-1,-1,1,R
+2022,CadicalReorder,hKis-psids,1,1,1,A
+2022,CadicalReorder,hKis-sat,1,1,1,R
+2022,CadicalReorder,hKis-unsat,-1,1,1,R
+2022,CadicalReorder,kissat-els-v1,1,1,1,R
+2022,CadicalReorder,kissat-els-v2,1,1,1,R
+2022,CadicalReorder,kissat-els-v3,-1,-1,-1,R
+2022,CadicalReorder,kissat-els-v4,1,1,1,R
+2022,CadicalReorder,kissat-mab-gb,-1,-1,-1,R
+2022,CadicalReorder,kissat-sc2022-bulky,-1,-1,-1,R
+2022,CadicalReorder,kissat-sc2022-hyper,-1,-1,1,R
+2022,CadicalReorder,kissat-sc2022-light,1,1,1,R
+2022,CadicalReorder,kissat-watchsat-lto,1,1,1,A
+2022,CadicalReorder,kissat_inc,-1,-1,-1,R
+2022,CadicalReorder,kissat_pre,-1,-1,-1,R
+2022,CadicalReorder,kissat_relaxed,1,1,1,A
+2022,Cadical_ESA,IsaSAT,1,1,1,A
+2022,Cadical_ESA,Kissat-MAB-rephasing,1,1,1,R
+2022,Cadical_ESA,Kissat_MAB-HyWalk,-1,-1,-1,R
+2022,Cadical_ESA,Kissat_MAB_ESA,-1,-1,-1,R
+2022,Cadical_ESA,Kissat_MAB_MOSS,-1,-1,-1,R
+2022,Cadical_ESA,Kissat_MAB_UCB,-1,-1,-1,R
+2022,Cadical_ESA,Kissat_adaptive_restart,1,-1,-1,A
+2022,Cadical_ESA,Kissat_cfexp,1,1,1,R
+2022,Cadical_ESA,LSTech_CaDiCaL,-1,-1,-1,R
+2022,Cadical_ESA,LSTech_Maple,1,1,1,A
+2022,Cadical_ESA,LSTech_kissat,1,1,1,R
+2022,Cadical_ESA,LStech-Maple-BandSAT,1,1,1,A
+2022,Cadical_ESA,LStech-Maple-FPS,1,1,1,A
+2022,Cadical_ESA,LStech-Maple-HyWalk,1,1,1,A
+2022,Cadical_ESA,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,Cadical_ESA,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,Cadical_ESA,SLIME SC-2022,1,1,1,A
+2022,Cadical_ESA,SLIME SC-2022-alpha,1,1,1,A
+2022,Cadical_ESA,SLIME SC-2022-beta,1,1,1,A
+2022,Cadical_ESA,SLIME SC-2022-gamma,1,1,1,A
+2022,Cadical_ESA,SeqFROST-ERE-All,-1,-1,-1,R
+2022,Cadical_ESA,SeqFROST-NoExtend,-1,-1,-1,R
+2022,Cadical_ESA,cadical-hack-gb,-1,-1,-1,R
+2022,Cadical_ESA,cadical_rel_Scavel,-1,-1,-1,R
+2022,Cadical_ESA,ekissat-mab-db-v1,-1,-1,-1,R
+2022,Cadical_ESA,ekissat-mab-db-v2,-1,-1,-1,R
+2022,Cadical_ESA,ekissat-mab-gb-db,-1,-1,-1,R
+2022,Cadical_ESA,glucose-reboot,1,1,1,R
+2022,Cadical_ESA,hCaD_V1-psids,1,1,1,A
+2022,Cadical_ESA,hCaD_V2,-1,-1,-1,R
+2022,Cadical_ESA,hKis-psids,1,1,1,A
+2022,Cadical_ESA,hKis-sat,1,1,1,R
+2022,Cadical_ESA,hKis-unsat,-1,-1,-1,R
+2022,Cadical_ESA,kissat-els-v1,1,1,1,A
+2022,Cadical_ESA,kissat-els-v2,-1,-1,-1,R
+2022,Cadical_ESA,kissat-els-v3,-1,-1,-1,R
+2022,Cadical_ESA,kissat-els-v4,1,1,-1,R
+2022,Cadical_ESA,kissat-mab-gb,-1,-1,-1,R
+2022,Cadical_ESA,kissat-sc2022-bulky,-1,-1,-1,R
+2022,Cadical_ESA,kissat-sc2022-hyper,-1,-1,-1,R
+2022,Cadical_ESA,kissat-sc2022-light,1,1,0,R
+2022,Cadical_ESA,kissat-watchsat-lto,1,1,1,A
+2022,Cadical_ESA,kissat_inc,-1,-1,-1,R
+2022,Cadical_ESA,kissat_pre,-1,-1,-1,R
+2022,Cadical_ESA,kissat_relaxed,1,1,1,A
+2022,IsaSAT,Kissat-MAB-rephasing,-1,-1,-1,B
+2022,IsaSAT,Kissat_MAB-HyWalk,-1,-1,-1,B
+2022,IsaSAT,Kissat_MAB_ESA,-1,-1,-1,B
+2022,IsaSAT,Kissat_MAB_MOSS,-1,-1,-1,B
+2022,IsaSAT,Kissat_MAB_UCB,-1,-1,-1,B
+2022,IsaSAT,Kissat_adaptive_restart,-1,-1,-1,B
+2022,IsaSAT,Kissat_cfexp,-1,-1,-1,B
+2022,IsaSAT,LSTech_CaDiCaL,-1,-1,-1,B
+2022,IsaSAT,LSTech_Maple,-1,-1,-1,B
+2022,IsaSAT,LSTech_kissat,-1,-1,-1,B
+2022,IsaSAT,LStech-Maple-BandSAT,-1,-1,-1,R
+2022,IsaSAT,LStech-Maple-FPS,-1,-1,-1,B
+2022,IsaSAT,LStech-Maple-HyWalk,-1,-1,-1,B
+2022,IsaSAT,MapleLCMDistChrBt-DL-v3,-1,-1,-1,R
+2022,IsaSAT,MergeSat 4.0-rc-rc3,-1,-1,-1,R
+2022,IsaSAT,SLIME SC-2022,-1,-1,-1,R
+2022,IsaSAT,SLIME SC-2022-alpha,-1,-1,-1,R
+2022,IsaSAT,SLIME SC-2022-beta,-1,-1,-1,R
+2022,IsaSAT,SLIME SC-2022-gamma,-1,-1,-1,B
+2022,IsaSAT,SeqFROST-ERE-All,-1,-1,-1,B
+2022,IsaSAT,SeqFROST-NoExtend,-1,-1,-1,B
+2022,IsaSAT,cadical-hack-gb,-1,-1,-1,B
+2022,IsaSAT,cadical_rel_Scavel,-1,-1,-1,B
+2022,IsaSAT,ekissat-mab-db-v1,-1,-1,-1,B
+2022,IsaSAT,ekissat-mab-db-v2,-1,-1,-1,B
+2022,IsaSAT,ekissat-mab-gb-db,-1,-1,-1,B
+2022,IsaSAT,glucose-reboot,-1,-1,-1,B
+2022,IsaSAT,hCaD_V1-psids,-1,-1,-1,B
+2022,IsaSAT,hCaD_V2,-1,-1,-1,B
+2022,IsaSAT,hKis-psids,-1,-1,-1,B
+2022,IsaSAT,hKis-sat,-1,-1,-1,B
+2022,IsaSAT,hKis-unsat,-1,-1,-1,B
+2022,IsaSAT,kissat-els-v1,-1,-1,-1,B
+2022,IsaSAT,kissat-els-v2,-1,-1,-1,B
+2022,IsaSAT,kissat-els-v3,-1,-1,-1,B
+2022,IsaSAT,kissat-els-v4,-1,-1,-1,B
+2022,IsaSAT,kissat-mab-gb,-1,-1,-1,B
+2022,IsaSAT,kissat-sc2022-bulky,-1,-1,-1,B
+2022,IsaSAT,kissat-sc2022-hyper,-1,-1,-1,B
+2022,IsaSAT,kissat-sc2022-light,-1,-1,-1,B
+2022,IsaSAT,kissat-watchsat-lto,-1,-1,-1,B
+2022,IsaSAT,kissat_inc,-1,-1,-1,B
+2022,IsaSAT,kissat_pre,-1,-1,-1,B
+2022,IsaSAT,kissat_relaxed,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,Kissat_MAB-HyWalk,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,Kissat_MAB_ESA,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,Kissat_MAB_MOSS,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,Kissat_MAB_UCB,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,Kissat_adaptive_restart,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,Kissat_cfexp,1,1,1,R
+2022,Kissat-MAB-rephasing,LSTech_CaDiCaL,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,LSTech_Maple,1,1,1,A
+2022,Kissat-MAB-rephasing,LSTech_kissat,1,1,1,R
+2022,Kissat-MAB-rephasing,LStech-Maple-BandSAT,1,1,1,A
+2022,Kissat-MAB-rephasing,LStech-Maple-FPS,1,1,1,A
+2022,Kissat-MAB-rephasing,LStech-Maple-HyWalk,1,1,1,A
+2022,Kissat-MAB-rephasing,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,Kissat-MAB-rephasing,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,Kissat-MAB-rephasing,SLIME SC-2022,1,1,1,A
+2022,Kissat-MAB-rephasing,SLIME SC-2022-alpha,1,1,1,A
+2022,Kissat-MAB-rephasing,SLIME SC-2022-beta,1,1,1,A
+2022,Kissat-MAB-rephasing,SLIME SC-2022-gamma,1,1,1,A
+2022,Kissat-MAB-rephasing,SeqFROST-ERE-All,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,SeqFROST-NoExtend,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,cadical-hack-gb,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,cadical_rel_Scavel,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,ekissat-mab-db-v1,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,ekissat-mab-db-v2,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,ekissat-mab-gb-db,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,glucose-reboot,1,1,1,R
+2022,Kissat-MAB-rephasing,hCaD_V1-psids,1,1,1,A
+2022,Kissat-MAB-rephasing,hCaD_V2,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,hKis-psids,1,1,1,A
+2022,Kissat-MAB-rephasing,hKis-sat,-1,1,1,R
+2022,Kissat-MAB-rephasing,hKis-unsat,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,kissat-els-v1,1,1,1,R
+2022,Kissat-MAB-rephasing,kissat-els-v2,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,kissat-els-v3,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,kissat-els-v4,1,-1,-1,R
+2022,Kissat-MAB-rephasing,kissat-mab-gb,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,kissat-sc2022-bulky,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,kissat-sc2022-hyper,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,kissat-sc2022-light,-1,-1,-1,R
+2022,Kissat-MAB-rephasing,kissat-watchsat-lto,1,1,0,A
+2022,Kissat-MAB-rephasing,kissat_inc,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,kissat_pre,-1,-1,-1,B
+2022,Kissat-MAB-rephasing,kissat_relaxed,1,1,1,R
+2022,Kissat_MAB-HyWalk,Kissat_MAB_ESA,1,1,1,R
+2022,Kissat_MAB-HyWalk,Kissat_MAB_MOSS,1,1,1,R
+2022,Kissat_MAB-HyWalk,Kissat_MAB_UCB,1,1,1,R
+2022,Kissat_MAB-HyWalk,Kissat_adaptive_restart,1,1,1,A
+2022,Kissat_MAB-HyWalk,Kissat_cfexp,1,1,1,R
+2022,Kissat_MAB-HyWalk,LSTech_CaDiCaL,1,1,1,R
+2022,Kissat_MAB-HyWalk,LSTech_Maple,1,1,1,A
+2022,Kissat_MAB-HyWalk,LSTech_kissat,1,1,1,R
+2022,Kissat_MAB-HyWalk,LStech-Maple-BandSAT,1,1,1,A
+2022,Kissat_MAB-HyWalk,LStech-Maple-FPS,1,1,1,A
+2022,Kissat_MAB-HyWalk,LStech-Maple-HyWalk,1,1,1,A
+2022,Kissat_MAB-HyWalk,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,Kissat_MAB-HyWalk,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,Kissat_MAB-HyWalk,SLIME SC-2022,1,1,1,A
+2022,Kissat_MAB-HyWalk,SLIME SC-2022-alpha,1,1,1,A
+2022,Kissat_MAB-HyWalk,SLIME SC-2022-beta,1,1,1,A
+2022,Kissat_MAB-HyWalk,SLIME SC-2022-gamma,1,1,1,A
+2022,Kissat_MAB-HyWalk,SeqFROST-ERE-All,1,1,1,A
+2022,Kissat_MAB-HyWalk,SeqFROST-NoExtend,1,1,1,A
+2022,Kissat_MAB-HyWalk,cadical-hack-gb,1,1,1,R
+2022,Kissat_MAB-HyWalk,cadical_rel_Scavel,1,1,1,A
+2022,Kissat_MAB-HyWalk,ekissat-mab-db-v1,1,1,1,R
+2022,Kissat_MAB-HyWalk,ekissat-mab-db-v2,1,1,1,R
+2022,Kissat_MAB-HyWalk,ekissat-mab-gb-db,1,1,1,R
+2022,Kissat_MAB-HyWalk,glucose-reboot,1,1,1,R
+2022,Kissat_MAB-HyWalk,hCaD_V1-psids,1,1,1,A
+2022,Kissat_MAB-HyWalk,hCaD_V2,1,1,1,A
+2022,Kissat_MAB-HyWalk,hKis-psids,1,1,1,A
+2022,Kissat_MAB-HyWalk,hKis-sat,1,1,1,R
+2022,Kissat_MAB-HyWalk,hKis-unsat,1,1,1,A
+2022,Kissat_MAB-HyWalk,kissat-els-v1,1,1,1,A
+2022,Kissat_MAB-HyWalk,kissat-els-v2,1,1,1,R
+2022,Kissat_MAB-HyWalk,kissat-els-v3,1,1,1,R
+2022,Kissat_MAB-HyWalk,kissat-els-v4,1,1,1,R
+2022,Kissat_MAB-HyWalk,kissat-mab-gb,1,1,1,R
+2022,Kissat_MAB-HyWalk,kissat-sc2022-bulky,1,1,1,R
+2022,Kissat_MAB-HyWalk,kissat-sc2022-hyper,1,1,1,R
+2022,Kissat_MAB-HyWalk,kissat-sc2022-light,1,1,1,R
+2022,Kissat_MAB-HyWalk,kissat-watchsat-lto,1,1,1,A
+2022,Kissat_MAB-HyWalk,kissat_inc,1,1,0,R
+2022,Kissat_MAB-HyWalk,kissat_pre,1,1,1,R
+2022,Kissat_MAB-HyWalk,kissat_relaxed,1,1,1,A
+2022,Kissat_MAB_ESA,Kissat_MAB_MOSS,1,-1,-1,R
+2022,Kissat_MAB_ESA,Kissat_MAB_UCB,1,-1,-1,A
+2022,Kissat_MAB_ESA,Kissat_adaptive_restart,1,1,1,A
+2022,Kissat_MAB_ESA,Kissat_cfexp,1,1,1,R
+2022,Kissat_MAB_ESA,LSTech_CaDiCaL,1,1,1,A
+2022,Kissat_MAB_ESA,LSTech_Maple,1,1,1,A
+2022,Kissat_MAB_ESA,LSTech_kissat,1,1,1,A
+2022,Kissat_MAB_ESA,LStech-Maple-BandSAT,1,1,1,A
+2022,Kissat_MAB_ESA,LStech-Maple-FPS,1,1,1,A
+2022,Kissat_MAB_ESA,LStech-Maple-HyWalk,1,1,1,A
+2022,Kissat_MAB_ESA,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,Kissat_MAB_ESA,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,Kissat_MAB_ESA,SLIME SC-2022,1,1,1,A
+2022,Kissat_MAB_ESA,SLIME SC-2022-alpha,1,1,1,A
+2022,Kissat_MAB_ESA,SLIME SC-2022-beta,1,1,1,A
+2022,Kissat_MAB_ESA,SLIME SC-2022-gamma,1,1,1,A
+2022,Kissat_MAB_ESA,SeqFROST-ERE-All,1,1,1,A
+2022,Kissat_MAB_ESA,SeqFROST-NoExtend,1,1,1,A
+2022,Kissat_MAB_ESA,cadical-hack-gb,1,1,1,A
+2022,Kissat_MAB_ESA,cadical_rel_Scavel,1,1,1,A
+2022,Kissat_MAB_ESA,ekissat-mab-db-v1,-1,-1,-1,R
+2022,Kissat_MAB_ESA,ekissat-mab-db-v2,1,1,1,A
+2022,Kissat_MAB_ESA,ekissat-mab-gb-db,1,1,1,A
+2022,Kissat_MAB_ESA,glucose-reboot,1,1,1,R
+2022,Kissat_MAB_ESA,hCaD_V1-psids,1,1,1,A
+2022,Kissat_MAB_ESA,hCaD_V2,1,1,1,A
+2022,Kissat_MAB_ESA,hKis-psids,1,1,1,A
+2022,Kissat_MAB_ESA,hKis-sat,1,1,1,R
+2022,Kissat_MAB_ESA,hKis-unsat,1,1,1,A
+2022,Kissat_MAB_ESA,kissat-els-v1,1,1,1,A
+2022,Kissat_MAB_ESA,kissat-els-v2,1,1,1,R
+2022,Kissat_MAB_ESA,kissat-els-v3,1,1,1,R
+2022,Kissat_MAB_ESA,kissat-els-v4,1,1,1,R
+2022,Kissat_MAB_ESA,kissat-mab-gb,-1,-1,-1,R
+2022,Kissat_MAB_ESA,kissat-sc2022-bulky,1,1,1,R
+2022,Kissat_MAB_ESA,kissat-sc2022-hyper,1,1,1,R
+2022,Kissat_MAB_ESA,kissat-sc2022-light,1,1,1,A
+2022,Kissat_MAB_ESA,kissat-watchsat-lto,1,1,1,A
+2022,Kissat_MAB_ESA,kissat_inc,-1,-1,-1,R
+2022,Kissat_MAB_ESA,kissat_pre,-1,-1,-1,R
+2022,Kissat_MAB_ESA,kissat_relaxed,1,1,1,A
+2022,Kissat_MAB_MOSS,Kissat_MAB_UCB,-1,1,1,R
+2022,Kissat_MAB_MOSS,Kissat_adaptive_restart,1,1,1,A
+2022,Kissat_MAB_MOSS,Kissat_cfexp,1,1,1,R
+2022,Kissat_MAB_MOSS,LSTech_CaDiCaL,1,1,1,A
+2022,Kissat_MAB_MOSS,LSTech_Maple,1,1,1,A
+2022,Kissat_MAB_MOSS,LSTech_kissat,1,1,1,A
+2022,Kissat_MAB_MOSS,LStech-Maple-BandSAT,1,1,1,A
+2022,Kissat_MAB_MOSS,LStech-Maple-FPS,1,1,1,A
+2022,Kissat_MAB_MOSS,LStech-Maple-HyWalk,1,1,1,A
+2022,Kissat_MAB_MOSS,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,Kissat_MAB_MOSS,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,Kissat_MAB_MOSS,SLIME SC-2022,1,1,1,A
+2022,Kissat_MAB_MOSS,SLIME SC-2022-alpha,1,1,1,A
+2022,Kissat_MAB_MOSS,SLIME SC-2022-beta,1,1,1,A
+2022,Kissat_MAB_MOSS,SLIME SC-2022-gamma,1,1,1,A
+2022,Kissat_MAB_MOSS,SeqFROST-ERE-All,1,1,1,A
+2022,Kissat_MAB_MOSS,SeqFROST-NoExtend,1,1,1,R
+2022,Kissat_MAB_MOSS,cadical-hack-gb,1,1,1,A
+2022,Kissat_MAB_MOSS,cadical_rel_Scavel,1,1,1,A
+2022,Kissat_MAB_MOSS,ekissat-mab-db-v1,-1,-1,1,R
+2022,Kissat_MAB_MOSS,ekissat-mab-db-v2,1,1,1,A
+2022,Kissat_MAB_MOSS,ekissat-mab-gb-db,1,1,1,R
+2022,Kissat_MAB_MOSS,glucose-reboot,1,1,1,R
+2022,Kissat_MAB_MOSS,hCaD_V1-psids,1,1,1,A
+2022,Kissat_MAB_MOSS,hCaD_V2,1,1,1,A
+2022,Kissat_MAB_MOSS,hKis-psids,1,1,1,A
+2022,Kissat_MAB_MOSS,hKis-sat,1,1,1,R
+2022,Kissat_MAB_MOSS,hKis-unsat,1,1,1,A
+2022,Kissat_MAB_MOSS,kissat-els-v1,1,1,1,A
+2022,Kissat_MAB_MOSS,kissat-els-v2,1,1,1,A
+2022,Kissat_MAB_MOSS,kissat-els-v3,1,1,1,R
+2022,Kissat_MAB_MOSS,kissat-els-v4,1,1,1,R
+2022,Kissat_MAB_MOSS,kissat-mab-gb,-1,1,1,B
+2022,Kissat_MAB_MOSS,kissat-sc2022-bulky,1,1,1,R
+2022,Kissat_MAB_MOSS,kissat-sc2022-hyper,1,1,1,R
+2022,Kissat_MAB_MOSS,kissat-sc2022-light,1,1,1,A
+2022,Kissat_MAB_MOSS,kissat-watchsat-lto,1,1,1,A
+2022,Kissat_MAB_MOSS,kissat_inc,-1,-1,-1,R
+2022,Kissat_MAB_MOSS,kissat_pre,-1,-1,0,R
+2022,Kissat_MAB_MOSS,kissat_relaxed,1,1,1,A
+2022,Kissat_MAB_UCB,Kissat_adaptive_restart,1,1,1,A
+2022,Kissat_MAB_UCB,Kissat_cfexp,1,1,1,R
+2022,Kissat_MAB_UCB,LSTech_CaDiCaL,1,1,1,R
+2022,Kissat_MAB_UCB,LSTech_Maple,1,1,1,A
+2022,Kissat_MAB_UCB,LSTech_kissat,1,1,1,A
+2022,Kissat_MAB_UCB,LStech-Maple-BandSAT,1,1,1,A
+2022,Kissat_MAB_UCB,LStech-Maple-FPS,1,1,1,A
+2022,Kissat_MAB_UCB,LStech-Maple-HyWalk,1,1,1,A
+2022,Kissat_MAB_UCB,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,Kissat_MAB_UCB,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,Kissat_MAB_UCB,SLIME SC-2022,1,1,1,A
+2022,Kissat_MAB_UCB,SLIME SC-2022-alpha,1,1,1,A
+2022,Kissat_MAB_UCB,SLIME SC-2022-beta,1,1,1,A
+2022,Kissat_MAB_UCB,SLIME SC-2022-gamma,1,1,1,A
+2022,Kissat_MAB_UCB,SeqFROST-ERE-All,1,1,1,R
+2022,Kissat_MAB_UCB,SeqFROST-NoExtend,1,1,1,R
+2022,Kissat_MAB_UCB,cadical-hack-gb,1,1,1,R
+2022,Kissat_MAB_UCB,cadical_rel_Scavel,1,1,1,A
+2022,Kissat_MAB_UCB,ekissat-mab-db-v1,-1,-1,0,R
+2022,Kissat_MAB_UCB,ekissat-mab-db-v2,1,1,1,A
+2022,Kissat_MAB_UCB,ekissat-mab-gb-db,1,1,1,R
+2022,Kissat_MAB_UCB,glucose-reboot,1,1,1,R
+2022,Kissat_MAB_UCB,hCaD_V1-psids,1,1,1,A
+2022,Kissat_MAB_UCB,hCaD_V2,1,1,1,A
+2022,Kissat_MAB_UCB,hKis-psids,1,1,1,A
+2022,Kissat_MAB_UCB,hKis-sat,1,1,1,R
+2022,Kissat_MAB_UCB,hKis-unsat,1,1,1,R
+2022,Kissat_MAB_UCB,kissat-els-v1,1,1,1,A
+2022,Kissat_MAB_UCB,kissat-els-v2,1,1,1,R
+2022,Kissat_MAB_UCB,kissat-els-v3,1,1,1,R
+2022,Kissat_MAB_UCB,kissat-els-v4,1,1,1,R
+2022,Kissat_MAB_UCB,kissat-mab-gb,-1,1,1,B
+2022,Kissat_MAB_UCB,kissat-sc2022-bulky,1,1,1,R
+2022,Kissat_MAB_UCB,kissat-sc2022-hyper,1,1,1,R
+2022,Kissat_MAB_UCB,kissat-sc2022-light,1,1,1,R
+2022,Kissat_MAB_UCB,kissat-watchsat-lto,1,1,1,A
+2022,Kissat_MAB_UCB,kissat_inc,-1,-1,-1,R
+2022,Kissat_MAB_UCB,kissat_pre,-1,-1,-1,R
+2022,Kissat_MAB_UCB,kissat_relaxed,1,1,1,A
+2022,Kissat_adaptive_restart,Kissat_cfexp,1,1,1,R
+2022,Kissat_adaptive_restart,LSTech_CaDiCaL,-1,-1,-1,R
+2022,Kissat_adaptive_restart,LSTech_Maple,1,1,1,A
+2022,Kissat_adaptive_restart,LSTech_kissat,1,1,1,R
+2022,Kissat_adaptive_restart,LStech-Maple-BandSAT,1,1,1,A
+2022,Kissat_adaptive_restart,LStech-Maple-FPS,1,1,1,A
+2022,Kissat_adaptive_restart,LStech-Maple-HyWalk,1,1,1,A
+2022,Kissat_adaptive_restart,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,Kissat_adaptive_restart,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,Kissat_adaptive_restart,SLIME SC-2022,1,1,1,A
+2022,Kissat_adaptive_restart,SLIME SC-2022-alpha,1,1,1,A
+2022,Kissat_adaptive_restart,SLIME SC-2022-beta,1,1,1,A
+2022,Kissat_adaptive_restart,SLIME SC-2022-gamma,1,1,1,A
+2022,Kissat_adaptive_restart,SeqFROST-ERE-All,-1,-1,-1,R
+2022,Kissat_adaptive_restart,SeqFROST-NoExtend,-1,-1,-1,R
+2022,Kissat_adaptive_restart,cadical-hack-gb,-1,-1,-1,R
+2022,Kissat_adaptive_restart,cadical_rel_Scavel,-1,-1,-1,R
+2022,Kissat_adaptive_restart,ekissat-mab-db-v1,-1,-1,-1,B
+2022,Kissat_adaptive_restart,ekissat-mab-db-v2,-1,-1,-1,R
+2022,Kissat_adaptive_restart,ekissat-mab-gb-db,-1,-1,-1,B
+2022,Kissat_adaptive_restart,glucose-reboot,1,1,1,R
+2022,Kissat_adaptive_restart,hCaD_V1-psids,1,1,1,A
+2022,Kissat_adaptive_restart,hCaD_V2,-1,-1,-1,B
+2022,Kissat_adaptive_restart,hKis-psids,1,1,1,A
+2022,Kissat_adaptive_restart,hKis-sat,1,1,1,R
+2022,Kissat_adaptive_restart,hKis-unsat,-1,-1,1,B
+2022,Kissat_adaptive_restart,kissat-els-v1,1,1,1,R
+2022,Kissat_adaptive_restart,kissat-els-v2,-1,-1,-1,B
+2022,Kissat_adaptive_restart,kissat-els-v3,-1,-1,-1,B
+2022,Kissat_adaptive_restart,kissat-els-v4,1,1,0,R
+2022,Kissat_adaptive_restart,kissat-mab-gb,-1,-1,-1,B
+2022,Kissat_adaptive_restart,kissat-sc2022-bulky,-1,-1,-1,B
+2022,Kissat_adaptive_restart,kissat-sc2022-hyper,-1,-1,-1,B
+2022,Kissat_adaptive_restart,kissat-sc2022-light,1,1,1,R
+2022,Kissat_adaptive_restart,kissat-watchsat-lto,1,1,1,R
+2022,Kissat_adaptive_restart,kissat_inc,-1,-1,-1,B
+2022,Kissat_adaptive_restart,kissat_pre,-1,-1,-1,B
+2022,Kissat_adaptive_restart,kissat_relaxed,1,1,1,R
+2022,Kissat_cfexp,LSTech_CaDiCaL,-1,-1,-1,R
+2022,Kissat_cfexp,LSTech_Maple,1,1,1,A
+2022,Kissat_cfexp,LSTech_kissat,1,1,1,A
+2022,Kissat_cfexp,LStech-Maple-BandSAT,1,1,1,A
+2022,Kissat_cfexp,LStech-Maple-FPS,1,1,1,A
+2022,Kissat_cfexp,LStech-Maple-HyWalk,1,1,1,A
+2022,Kissat_cfexp,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,Kissat_cfexp,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,Kissat_cfexp,SLIME SC-2022,1,1,1,A
+2022,Kissat_cfexp,SLIME SC-2022-alpha,1,1,1,A
+2022,Kissat_cfexp,SLIME SC-2022-beta,1,1,1,A
+2022,Kissat_cfexp,SLIME SC-2022-gamma,1,1,1,A
+2022,Kissat_cfexp,SeqFROST-ERE-All,-1,-1,-1,R
+2022,Kissat_cfexp,SeqFROST-NoExtend,-1,-1,-1,R
+2022,Kissat_cfexp,cadical-hack-gb,-1,-1,-1,R
+2022,Kissat_cfexp,cadical_rel_Scavel,-1,-1,-1,R
+2022,Kissat_cfexp,ekissat-mab-db-v1,-1,-1,-1,R
+2022,Kissat_cfexp,ekissat-mab-db-v2,-1,-1,-1,R
+2022,Kissat_cfexp,ekissat-mab-gb-db,-1,-1,-1,R
+2022,Kissat_cfexp,glucose-reboot,1,1,1,R
+2022,Kissat_cfexp,hCaD_V1-psids,1,1,1,A
+2022,Kissat_cfexp,hCaD_V2,-1,-1,-1,R
+2022,Kissat_cfexp,hKis-psids,1,1,1,A
+2022,Kissat_cfexp,hKis-sat,-1,-1,1,R
+2022,Kissat_cfexp,hKis-unsat,-1,-1,-1,R
+2022,Kissat_cfexp,kissat-els-v1,1,1,1,A
+2022,Kissat_cfexp,kissat-els-v2,-1,-1,-1,R
+2022,Kissat_cfexp,kissat-els-v3,-1,-1,-1,R
+2022,Kissat_cfexp,kissat-els-v4,-1,-1,-1,R
+2022,Kissat_cfexp,kissat-mab-gb,-1,-1,-1,B
+2022,Kissat_cfexp,kissat-sc2022-bulky,-1,-1,-1,R
+2022,Kissat_cfexp,kissat-sc2022-hyper,-1,-1,-1,R
+2022,Kissat_cfexp,kissat-sc2022-light,-1,-1,-1,R
+2022,Kissat_cfexp,kissat-watchsat-lto,1,1,-1,A
+2022,Kissat_cfexp,kissat_inc,-1,-1,-1,R
+2022,Kissat_cfexp,kissat_pre,-1,-1,-1,R
+2022,Kissat_cfexp,kissat_relaxed,1,1,1,A
+2022,LSTech_CaDiCaL,LSTech_Maple,1,1,1,A
+2022,LSTech_CaDiCaL,LSTech_kissat,1,1,1,R
+2022,LSTech_CaDiCaL,LStech-Maple-BandSAT,1,1,1,A
+2022,LSTech_CaDiCaL,LStech-Maple-FPS,1,1,1,A
+2022,LSTech_CaDiCaL,LStech-Maple-HyWalk,1,1,1,A
+2022,LSTech_CaDiCaL,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,LSTech_CaDiCaL,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,LSTech_CaDiCaL,SLIME SC-2022,1,1,1,A
+2022,LSTech_CaDiCaL,SLIME SC-2022-alpha,1,1,1,A
+2022,LSTech_CaDiCaL,SLIME SC-2022-beta,1,1,1,A
+2022,LSTech_CaDiCaL,SLIME SC-2022-gamma,1,1,1,A
+2022,LSTech_CaDiCaL,SeqFROST-ERE-All,-1,-1,-1,R
+2022,LSTech_CaDiCaL,SeqFROST-NoExtend,-1,-1,-1,R
+2022,LSTech_CaDiCaL,cadical-hack-gb,1,1,1,R
+2022,LSTech_CaDiCaL,cadical_rel_Scavel,-1,-1,0,R
+2022,LSTech_CaDiCaL,ekissat-mab-db-v1,-1,-1,-1,R
+2022,LSTech_CaDiCaL,ekissat-mab-db-v2,-1,-1,-1,R
+2022,LSTech_CaDiCaL,ekissat-mab-gb-db,-1,-1,-1,R
+2022,LSTech_CaDiCaL,glucose-reboot,1,1,1,R
+2022,LSTech_CaDiCaL,hCaD_V1-psids,1,1,1,A
+2022,LSTech_CaDiCaL,hCaD_V2,-1,1,1,R
+2022,LSTech_CaDiCaL,hKis-psids,1,1,1,A
+2022,LSTech_CaDiCaL,hKis-sat,1,1,1,R
+2022,LSTech_CaDiCaL,hKis-unsat,-1,1,1,R
+2022,LSTech_CaDiCaL,kissat-els-v1,1,1,1,R
+2022,LSTech_CaDiCaL,kissat-els-v2,1,1,1,R
+2022,LSTech_CaDiCaL,kissat-els-v3,1,1,0,R
+2022,LSTech_CaDiCaL,kissat-els-v4,1,1,1,R
+2022,LSTech_CaDiCaL,kissat-mab-gb,-1,-1,-1,B
+2022,LSTech_CaDiCaL,kissat-sc2022-bulky,-1,-1,-1,B
+2022,LSTech_CaDiCaL,kissat-sc2022-hyper,-1,1,1,R
+2022,LSTech_CaDiCaL,kissat-sc2022-light,1,1,1,R
+2022,LSTech_CaDiCaL,kissat-watchsat-lto,1,1,1,A
+2022,LSTech_CaDiCaL,kissat_inc,-1,-1,-1,R
+2022,LSTech_CaDiCaL,kissat_pre,-1,-1,-1,R
+2022,LSTech_CaDiCaL,kissat_relaxed,1,1,1,A
+2022,LSTech_Maple,LSTech_kissat,1,-1,-1,R
+2022,LSTech_Maple,LStech-Maple-BandSAT,-1,-1,-1,R
+2022,LSTech_Maple,LStech-Maple-FPS,-1,-1,-1,B
+2022,LSTech_Maple,LStech-Maple-HyWalk,-1,-1,-1,B
+2022,LSTech_Maple,MapleLCMDistChrBt-DL-v3,-1,-1,-1,R
+2022,LSTech_Maple,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,LSTech_Maple,SLIME SC-2022,-1,-1,-1,R
+2022,LSTech_Maple,SLIME SC-2022-alpha,-1,-1,-1,R
+2022,LSTech_Maple,SLIME SC-2022-beta,-1,-1,-1,R
+2022,LSTech_Maple,SLIME SC-2022-gamma,-1,-1,-1,R
+2022,LSTech_Maple,SeqFROST-ERE-All,-1,-1,-1,B
+2022,LSTech_Maple,SeqFROST-NoExtend,-1,-1,-1,B
+2022,LSTech_Maple,cadical-hack-gb,-1,-1,-1,B
+2022,LSTech_Maple,cadical_rel_Scavel,-1,-1,-1,B
+2022,LSTech_Maple,ekissat-mab-db-v1,-1,-1,-1,B
+2022,LSTech_Maple,ekissat-mab-db-v2,-1,-1,-1,B
+2022,LSTech_Maple,ekissat-mab-gb-db,-1,-1,-1,B
+2022,LSTech_Maple,glucose-reboot,-1,-1,-1,B
+2022,LSTech_Maple,hCaD_V1-psids,-1,-1,-1,B
+2022,LSTech_Maple,hCaD_V2,-1,-1,-1,B
+2022,LSTech_Maple,hKis-psids,-1,-1,-1,B
+2022,LSTech_Maple,hKis-sat,-1,-1,-1,B
+2022,LSTech_Maple,hKis-unsat,-1,-1,-1,B
+2022,LSTech_Maple,kissat-els-v1,-1,-1,-1,B
+2022,LSTech_Maple,kissat-els-v2,-1,-1,-1,B
+2022,LSTech_Maple,kissat-els-v3,-1,-1,-1,B
+2022,LSTech_Maple,kissat-els-v4,-1,-1,-1,B
+2022,LSTech_Maple,kissat-mab-gb,-1,-1,-1,B
+2022,LSTech_Maple,kissat-sc2022-bulky,-1,-1,-1,B
+2022,LSTech_Maple,kissat-sc2022-hyper,-1,-1,-1,B
+2022,LSTech_Maple,kissat-sc2022-light,-1,-1,-1,B
+2022,LSTech_Maple,kissat-watchsat-lto,-1,-1,-1,B
+2022,LSTech_Maple,kissat_inc,-1,-1,-1,B
+2022,LSTech_Maple,kissat_pre,-1,-1,-1,B
+2022,LSTech_Maple,kissat_relaxed,-1,-1,-1,B
+2022,LSTech_kissat,LStech-Maple-BandSAT,-1,-1,1,R
+2022,LSTech_kissat,LStech-Maple-FPS,-1,-1,-1,R
+2022,LSTech_kissat,LStech-Maple-HyWalk,-1,-1,-1,R
+2022,LSTech_kissat,MapleLCMDistChrBt-DL-v3,-1,-1,1,R
+2022,LSTech_kissat,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,LSTech_kissat,SLIME SC-2022,-1,-1,-1,R
+2022,LSTech_kissat,SLIME SC-2022-alpha,-1,-1,-1,R
+2022,LSTech_kissat,SLIME SC-2022-beta,-1,-1,-1,R
+2022,LSTech_kissat,SLIME SC-2022-gamma,-1,-1,-1,R
+2022,LSTech_kissat,SeqFROST-ERE-All,-1,-1,-1,R
+2022,LSTech_kissat,SeqFROST-NoExtend,-1,-1,-1,R
+2022,LSTech_kissat,cadical-hack-gb,-1,-1,-1,R
+2022,LSTech_kissat,cadical_rel_Scavel,-1,-1,-1,R
+2022,LSTech_kissat,ekissat-mab-db-v1,-1,-1,-1,B
+2022,LSTech_kissat,ekissat-mab-db-v2,-1,-1,-1,B
+2022,LSTech_kissat,ekissat-mab-gb-db,-1,-1,-1,B
+2022,LSTech_kissat,glucose-reboot,-1,-1,-1,B
+2022,LSTech_kissat,hCaD_V1-psids,-1,-1,-1,R
+2022,LSTech_kissat,hCaD_V2,-1,-1,-1,R
+2022,LSTech_kissat,hKis-psids,-1,-1,-1,R
+2022,LSTech_kissat,hKis-sat,-1,-1,-1,R
+2022,LSTech_kissat,hKis-unsat,-1,-1,-1,R
+2022,LSTech_kissat,kissat-els-v1,-1,-1,-1,R
+2022,LSTech_kissat,kissat-els-v2,-1,-1,-1,R
+2022,LSTech_kissat,kissat-els-v3,-1,-1,-1,B
+2022,LSTech_kissat,kissat-els-v4,-1,-1,-1,B
+2022,LSTech_kissat,kissat-mab-gb,-1,-1,-1,B
+2022,LSTech_kissat,kissat-sc2022-bulky,-1,-1,-1,B
+2022,LSTech_kissat,kissat-sc2022-hyper,-1,-1,-1,R
+2022,LSTech_kissat,kissat-sc2022-light,-1,-1,-1,B
+2022,LSTech_kissat,kissat-watchsat-lto,-1,-1,-1,R
+2022,LSTech_kissat,kissat_inc,-1,-1,-1,R
+2022,LSTech_kissat,kissat_pre,-1,-1,-1,R
+2022,LSTech_kissat,kissat_relaxed,-1,-1,-1,R
+2022,LStech-Maple-BandSAT,LStech-Maple-FPS,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,LStech-Maple-HyWalk,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,LStech-Maple-BandSAT,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,LStech-Maple-BandSAT,SLIME SC-2022,1,-1,-1,R
+2022,LStech-Maple-BandSAT,SLIME SC-2022-alpha,1,1,-1,R
+2022,LStech-Maple-BandSAT,SLIME SC-2022-beta,-1,-1,-1,R
+2022,LStech-Maple-BandSAT,SLIME SC-2022-gamma,1,-1,-1,R
+2022,LStech-Maple-BandSAT,SeqFROST-ERE-All,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,SeqFROST-NoExtend,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,cadical-hack-gb,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,cadical_rel_Scavel,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,ekissat-mab-db-v1,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,ekissat-mab-db-v2,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,ekissat-mab-gb-db,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,glucose-reboot,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,hCaD_V1-psids,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,hCaD_V2,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,hKis-psids,-1,-1,-1,R
+2022,LStech-Maple-BandSAT,hKis-sat,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,hKis-unsat,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-els-v1,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-els-v2,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-els-v3,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-els-v4,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-mab-gb,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-sc2022-bulky,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-sc2022-hyper,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-sc2022-light,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat-watchsat-lto,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat_inc,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat_pre,-1,-1,-1,B
+2022,LStech-Maple-BandSAT,kissat_relaxed,-1,-1,-1,B
+2022,LStech-Maple-FPS,LStech-Maple-HyWalk,1,1,1,A
+2022,LStech-Maple-FPS,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,LStech-Maple-FPS,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,LStech-Maple-FPS,SLIME SC-2022,1,1,-1,A
+2022,LStech-Maple-FPS,SLIME SC-2022-alpha,1,1,1,A
+2022,LStech-Maple-FPS,SLIME SC-2022-beta,1,1,-1,A
+2022,LStech-Maple-FPS,SLIME SC-2022-gamma,1,1,-1,A
+2022,LStech-Maple-FPS,SeqFROST-ERE-All,-1,-1,-1,B
+2022,LStech-Maple-FPS,SeqFROST-NoExtend,-1,-1,-1,R
+2022,LStech-Maple-FPS,cadical-hack-gb,-1,-1,-1,B
+2022,LStech-Maple-FPS,cadical_rel_Scavel,-1,-1,-1,B
+2022,LStech-Maple-FPS,ekissat-mab-db-v1,-1,-1,-1,B
+2022,LStech-Maple-FPS,ekissat-mab-db-v2,-1,-1,-1,B
+2022,LStech-Maple-FPS,ekissat-mab-gb-db,-1,-1,-1,B
+2022,LStech-Maple-FPS,glucose-reboot,1,1,1,R
+2022,LStech-Maple-FPS,hCaD_V1-psids,-1,-1,-1,R
+2022,LStech-Maple-FPS,hCaD_V2,-1,-1,-1,B
+2022,LStech-Maple-FPS,hKis-psids,1,1,0,R
+2022,LStech-Maple-FPS,hKis-sat,-1,-1,-1,B
+2022,LStech-Maple-FPS,hKis-unsat,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-els-v1,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-els-v2,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-els-v3,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-els-v4,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-mab-gb,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-sc2022-bulky,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-sc2022-hyper,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-sc2022-light,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat-watchsat-lto,-1,-1,-1,R
+2022,LStech-Maple-FPS,kissat_inc,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat_pre,-1,-1,-1,B
+2022,LStech-Maple-FPS,kissat_relaxed,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,MapleLCMDistChrBt-DL-v3,1,1,1,A
+2022,LStech-Maple-HyWalk,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,LStech-Maple-HyWalk,SLIME SC-2022,1,1,-1,A
+2022,LStech-Maple-HyWalk,SLIME SC-2022-alpha,1,1,0,A
+2022,LStech-Maple-HyWalk,SLIME SC-2022-beta,1,-1,-1,A
+2022,LStech-Maple-HyWalk,SLIME SC-2022-gamma,1,1,-1,A
+2022,LStech-Maple-HyWalk,SeqFROST-ERE-All,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,SeqFROST-NoExtend,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,cadical-hack-gb,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,cadical_rel_Scavel,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,ekissat-mab-db-v1,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,ekissat-mab-db-v2,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,ekissat-mab-gb-db,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,glucose-reboot,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,hCaD_V1-psids,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,hCaD_V2,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,hKis-psids,1,1,-1,R
+2022,LStech-Maple-HyWalk,hKis-sat,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,hKis-unsat,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-els-v1,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-els-v2,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-els-v3,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-els-v4,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-mab-gb,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-sc2022-bulky,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-sc2022-hyper,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-sc2022-light,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat-watchsat-lto,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat_inc,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat_pre,-1,-1,-1,B
+2022,LStech-Maple-HyWalk,kissat_relaxed,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,MergeSat 4.0-rc-rc3,1,1,1,A
+2022,MapleLCMDistChrBt-DL-v3,SLIME SC-2022,-1,-1,-1,R
+2022,MapleLCMDistChrBt-DL-v3,SLIME SC-2022-alpha,1,-1,-1,R
+2022,MapleLCMDistChrBt-DL-v3,SLIME SC-2022-beta,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,SLIME SC-2022-gamma,-1,-1,-1,R
+2022,MapleLCMDistChrBt-DL-v3,SeqFROST-ERE-All,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,SeqFROST-NoExtend,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,cadical-hack-gb,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,cadical_rel_Scavel,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,ekissat-mab-db-v1,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,ekissat-mab-db-v2,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,ekissat-mab-gb-db,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,glucose-reboot,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,hCaD_V1-psids,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,hCaD_V2,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,hKis-psids,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,hKis-sat,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,hKis-unsat,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-els-v1,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-els-v2,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-els-v3,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-els-v4,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-mab-gb,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-sc2022-bulky,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-sc2022-hyper,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-sc2022-light,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat-watchsat-lto,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat_inc,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat_pre,-1,-1,-1,B
+2022,MapleLCMDistChrBt-DL-v3,kissat_relaxed,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,SLIME SC-2022,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,SLIME SC-2022-alpha,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,SLIME SC-2022-beta,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,SLIME SC-2022-gamma,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,SeqFROST-ERE-All,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,SeqFROST-NoExtend,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,cadical-hack-gb,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,cadical_rel_Scavel,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,ekissat-mab-db-v1,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,ekissat-mab-db-v2,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,ekissat-mab-gb-db,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,glucose-reboot,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,hCaD_V1-psids,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,hCaD_V2,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,hKis-psids,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,hKis-sat,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,hKis-unsat,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-els-v1,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-els-v2,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-els-v3,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-els-v4,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-mab-gb,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-sc2022-bulky,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-sc2022-hyper,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-sc2022-light,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat-watchsat-lto,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat_inc,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat_pre,-1,-1,-1,B
+2022,MergeSat 4.0-rc-rc3,kissat_relaxed,-1,-1,-1,B
+2022,SLIME SC-2022,SLIME SC-2022-alpha,1,1,1,R
+2022,SLIME SC-2022,SLIME SC-2022-beta,-1,-1,-1,R
+2022,SLIME SC-2022,SLIME SC-2022-gamma,-1,-1,0,R
+2022,SLIME SC-2022,SeqFROST-ERE-All,-1,-1,-1,B
+2022,SLIME SC-2022,SeqFROST-NoExtend,-1,-1,-1,B
+2022,SLIME SC-2022,cadical-hack-gb,-1,-1,-1,B
+2022,SLIME SC-2022,cadical_rel_Scavel,-1,-1,-1,B
+2022,SLIME SC-2022,ekissat-mab-db-v1,-1,-1,-1,B
+2022,SLIME SC-2022,ekissat-mab-db-v2,-1,-1,-1,B
+2022,SLIME SC-2022,ekissat-mab-gb-db,-1,-1,-1,B
+2022,SLIME SC-2022,glucose-reboot,-1,-1,1,B
+2022,SLIME SC-2022,hCaD_V1-psids,-1,-1,-1,B
+2022,SLIME SC-2022,hCaD_V2,-1,-1,-1,B
+2022,SLIME SC-2022,hKis-psids,-1,-1,1,B
+2022,SLIME SC-2022,hKis-sat,-1,-1,-1,B
+2022,SLIME SC-2022,hKis-unsat,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-els-v1,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-els-v2,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-els-v3,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-els-v4,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-mab-gb,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-sc2022-bulky,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-sc2022-hyper,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-sc2022-light,-1,-1,-1,B
+2022,SLIME SC-2022,kissat-watchsat-lto,-1,-1,-1,B
+2022,SLIME SC-2022,kissat_inc,-1,-1,-1,B
+2022,SLIME SC-2022,kissat_pre,-1,-1,-1,B
+2022,SLIME SC-2022,kissat_relaxed,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,SLIME SC-2022-beta,-1,-1,-1,R
+2022,SLIME SC-2022-alpha,SLIME SC-2022-gamma,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,SeqFROST-ERE-All,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,SeqFROST-NoExtend,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,cadical-hack-gb,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,cadical_rel_Scavel,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,ekissat-mab-db-v1,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,ekissat-mab-db-v2,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,ekissat-mab-gb-db,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,glucose-reboot,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,hCaD_V1-psids,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,hCaD_V2,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,hKis-psids,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,hKis-sat,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,hKis-unsat,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-els-v1,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-els-v2,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-els-v3,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-els-v4,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-mab-gb,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-sc2022-bulky,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-sc2022-hyper,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-sc2022-light,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat-watchsat-lto,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat_inc,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat_pre,-1,-1,-1,B
+2022,SLIME SC-2022-alpha,kissat_relaxed,-1,-1,-1,B
+2022,SLIME SC-2022-beta,SLIME SC-2022-gamma,1,1,1,R
+2022,SLIME SC-2022-beta,SeqFROST-ERE-All,-1,-1,-1,B
+2022,SLIME SC-2022-beta,SeqFROST-NoExtend,-1,-1,-1,B
+2022,SLIME SC-2022-beta,cadical-hack-gb,-1,-1,-1,B
+2022,SLIME SC-2022-beta,cadical_rel_Scavel,-1,-1,-1,B
+2022,SLIME SC-2022-beta,ekissat-mab-db-v1,-1,-1,-1,B
+2022,SLIME SC-2022-beta,ekissat-mab-db-v2,-1,-1,-1,B
+2022,SLIME SC-2022-beta,ekissat-mab-gb-db,-1,-1,-1,B
+2022,SLIME SC-2022-beta,glucose-reboot,-1,1,1,B
+2022,SLIME SC-2022-beta,hCaD_V1-psids,-1,-1,-1,B
+2022,SLIME SC-2022-beta,hCaD_V2,-1,-1,-1,B
+2022,SLIME SC-2022-beta,hKis-psids,1,1,1,R
+2022,SLIME SC-2022-beta,hKis-sat,-1,-1,-1,B
+2022,SLIME SC-2022-beta,hKis-unsat,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-els-v1,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-els-v2,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-els-v3,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-els-v4,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-mab-gb,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-sc2022-bulky,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-sc2022-hyper,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-sc2022-light,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat-watchsat-lto,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat_inc,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat_pre,-1,-1,-1,B
+2022,SLIME SC-2022-beta,kissat_relaxed,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,SeqFROST-ERE-All,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,SeqFROST-NoExtend,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,cadical-hack-gb,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,cadical_rel_Scavel,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,ekissat-mab-db-v1,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,ekissat-mab-db-v2,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,ekissat-mab-gb-db,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,glucose-reboot,-1,-1,1,B
+2022,SLIME SC-2022-gamma,hCaD_V1-psids,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,hCaD_V2,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,hKis-psids,-1,-1,1,B
+2022,SLIME SC-2022-gamma,hKis-sat,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,hKis-unsat,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-els-v1,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-els-v2,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-els-v3,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-els-v4,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-mab-gb,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-sc2022-bulky,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-sc2022-hyper,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-sc2022-light,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat-watchsat-lto,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat_inc,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat_pre,-1,-1,-1,B
+2022,SLIME SC-2022-gamma,kissat_relaxed,-1,-1,-1,B
+2022,SeqFROST-ERE-All,SeqFROST-NoExtend,1,1,1,R
+2022,SeqFROST-ERE-All,cadical-hack-gb,1,1,1,R
+2022,SeqFROST-ERE-All,cadical_rel_Scavel,1,1,1,R
+2022,SeqFROST-ERE-All,ekissat-mab-db-v1,-1,-1,-1,B
+2022,SeqFROST-ERE-All,ekissat-mab-db-v2,-1,-1,0,R
+2022,SeqFROST-ERE-All,ekissat-mab-gb-db,-1,-1,-1,R
+2022,SeqFROST-ERE-All,glucose-reboot,1,1,1,R
+2022,SeqFROST-ERE-All,hCaD_V1-psids,1,1,1,A
+2022,SeqFROST-ERE-All,hCaD_V2,1,1,1,R
+2022,SeqFROST-ERE-All,hKis-psids,1,1,1,A
+2022,SeqFROST-ERE-All,hKis-sat,1,1,1,R
+2022,SeqFROST-ERE-All,hKis-unsat,1,1,1,R
+2022,SeqFROST-ERE-All,kissat-els-v1,1,1,1,R
+2022,SeqFROST-ERE-All,kissat-els-v2,1,1,1,R
+2022,SeqFROST-ERE-All,kissat-els-v3,1,1,1,R
+2022,SeqFROST-ERE-All,kissat-els-v4,1,1,1,R
+2022,SeqFROST-ERE-All,kissat-mab-gb,-1,-1,-1,B
+2022,SeqFROST-ERE-All,kissat-sc2022-bulky,1,1,0,R
+2022,SeqFROST-ERE-All,kissat-sc2022-hyper,1,1,1,R
+2022,SeqFROST-ERE-All,kissat-sc2022-light,1,1,1,R
+2022,SeqFROST-ERE-All,kissat-watchsat-lto,1,1,1,R
+2022,SeqFROST-ERE-All,kissat_inc,-1,-1,-1,B
+2022,SeqFROST-ERE-All,kissat_pre,-1,-1,-1,B
+2022,SeqFROST-ERE-All,kissat_relaxed,1,1,1,R
+2022,SeqFROST-NoExtend,cadical-hack-gb,1,1,1,R
+2022,SeqFROST-NoExtend,cadical_rel_Scavel,1,1,1,R
+2022,SeqFROST-NoExtend,ekissat-mab-db-v1,-1,-1,-1,B
+2022,SeqFROST-NoExtend,ekissat-mab-db-v2,-1,-1,-1,R
+2022,SeqFROST-NoExtend,ekissat-mab-gb-db,-1,-1,-1,R
+2022,SeqFROST-NoExtend,glucose-reboot,1,1,1,R
+2022,SeqFROST-NoExtend,hCaD_V1-psids,1,1,1,A
+2022,SeqFROST-NoExtend,hCaD_V2,1,1,1,R
+2022,SeqFROST-NoExtend,hKis-psids,1,1,1,A
+2022,SeqFROST-NoExtend,hKis-sat,1,1,1,R
+2022,SeqFROST-NoExtend,hKis-unsat,1,1,1,R
+2022,SeqFROST-NoExtend,kissat-els-v1,1,1,1,R
+2022,SeqFROST-NoExtend,kissat-els-v2,1,1,1,R
+2022,SeqFROST-NoExtend,kissat-els-v3,1,1,1,R
+2022,SeqFROST-NoExtend,kissat-els-v4,1,1,1,R
+2022,SeqFROST-NoExtend,kissat-mab-gb,-1,-1,-1,B
+2022,SeqFROST-NoExtend,kissat-sc2022-bulky,1,-1,-1,R
+2022,SeqFROST-NoExtend,kissat-sc2022-hyper,1,1,1,R
+2022,SeqFROST-NoExtend,kissat-sc2022-light,1,1,1,R
+2022,SeqFROST-NoExtend,kissat-watchsat-lto,1,1,1,R
+2022,SeqFROST-NoExtend,kissat_inc,-1,-1,-1,R
+2022,SeqFROST-NoExtend,kissat_pre,-1,-1,-1,B
+2022,SeqFROST-NoExtend,kissat_relaxed,1,1,1,R
+2022,cadical-hack-gb,cadical_rel_Scavel,-1,-1,-1,R
+2022,cadical-hack-gb,ekissat-mab-db-v1,-1,-1,-1,R
+2022,cadical-hack-gb,ekissat-mab-db-v2,-1,-1,-1,R
+2022,cadical-hack-gb,ekissat-mab-gb-db,-1,-1,-1,R
+2022,cadical-hack-gb,glucose-reboot,1,1,1,R
+2022,cadical-hack-gb,hCaD_V1-psids,1,1,1,A
+2022,cadical-hack-gb,hCaD_V2,-1,-1,1,R
+2022,cadical-hack-gb,hKis-psids,1,1,1,A
+2022,cadical-hack-gb,hKis-sat,1,1,1,R
+2022,cadical-hack-gb,hKis-unsat,-1,1,1,R
+2022,cadical-hack-gb,kissat-els-v1,1,1,1,R
+2022,cadical-hack-gb,kissat-els-v2,1,1,0,R
+2022,cadical-hack-gb,kissat-els-v3,1,-1,-1,R
+2022,cadical-hack-gb,kissat-els-v4,1,1,1,R
+2022,cadical-hack-gb,kissat-mab-gb,-1,-1,-1,B
+2022,cadical-hack-gb,kissat-sc2022-bulky,-1,-1,-1,B
+2022,cadical-hack-gb,kissat-sc2022-hyper,-1,-1,-1,B
+2022,cadical-hack-gb,kissat-sc2022-light,1,1,1,R
+2022,cadical-hack-gb,kissat-watchsat-lto,1,1,1,A
+2022,cadical-hack-gb,kissat_inc,-1,-1,-1,R
+2022,cadical-hack-gb,kissat_pre,-1,-1,-1,R
+2022,cadical-hack-gb,kissat_relaxed,1,1,1,A
+2022,cadical_rel_Scavel,ekissat-mab-db-v1,-1,-1,-1,R
+2022,cadical_rel_Scavel,ekissat-mab-db-v2,-1,-1,-1,R
+2022,cadical_rel_Scavel,ekissat-mab-gb-db,-1,-1,-1,R
+2022,cadical_rel_Scavel,glucose-reboot,1,1,1,R
+2022,cadical_rel_Scavel,hCaD_V1-psids,1,1,1,A
+2022,cadical_rel_Scavel,hCaD_V2,-1,1,1,B
+2022,cadical_rel_Scavel,hKis-psids,1,1,1,A
+2022,cadical_rel_Scavel,hKis-sat,1,1,1,R
+2022,cadical_rel_Scavel,hKis-unsat,-1,1,1,R
+2022,cadical_rel_Scavel,kissat-els-v1,1,1,1,R
+2022,cadical_rel_Scavel,kissat-els-v2,1,1,1,R
+2022,cadical_rel_Scavel,kissat-els-v3,1,1,0,R
+2022,cadical_rel_Scavel,kissat-els-v4,1,1,1,R
+2022,cadical_rel_Scavel,kissat-mab-gb,-1,-1,-1,B
+2022,cadical_rel_Scavel,kissat-sc2022-bulky,-1,-1,-1,R
+2022,cadical_rel_Scavel,kissat-sc2022-hyper,1,1,1,R
+2022,cadical_rel_Scavel,kissat-sc2022-light,1,1,1,R
+2022,cadical_rel_Scavel,kissat-watchsat-lto,1,1,1,R
+2022,cadical_rel_Scavel,kissat_inc,-1,-1,-1,R
+2022,cadical_rel_Scavel,kissat_pre,-1,-1,-1,B
+2022,cadical_rel_Scavel,kissat_relaxed,1,1,1,R
+2022,ekissat-mab-db-v1,ekissat-mab-db-v2,1,1,1,R
+2022,ekissat-mab-db-v1,ekissat-mab-gb-db,1,1,1,R
+2022,ekissat-mab-db-v1,glucose-reboot,1,1,1,R
+2022,ekissat-mab-db-v1,hCaD_V1-psids,1,1,1,A
+2022,ekissat-mab-db-v1,hCaD_V2,1,1,1,R
+2022,ekissat-mab-db-v1,hKis-psids,1,1,1,A
+2022,ekissat-mab-db-v1,hKis-sat,1,1,1,R
+2022,ekissat-mab-db-v1,hKis-unsat,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-els-v1,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-els-v2,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-els-v3,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-els-v4,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-mab-gb,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-sc2022-bulky,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-sc2022-hyper,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-sc2022-light,1,1,1,R
+2022,ekissat-mab-db-v1,kissat-watchsat-lto,1,1,1,A
+2022,ekissat-mab-db-v1,kissat_inc,-1,-1,-1,R
+2022,ekissat-mab-db-v1,kissat_pre,-1,-1,-1,R
+2022,ekissat-mab-db-v1,kissat_relaxed,1,1,1,A
+2022,ekissat-mab-db-v2,ekissat-mab-gb-db,-1,-1,-1,R
+2022,ekissat-mab-db-v2,glucose-reboot,1,1,1,R
+2022,ekissat-mab-db-v2,hCaD_V1-psids,1,1,1,A
+2022,ekissat-mab-db-v2,hCaD_V2,1,1,1,R
+2022,ekissat-mab-db-v2,hKis-psids,1,1,1,A
+2022,ekissat-mab-db-v2,hKis-sat,1,1,1,R
+2022,ekissat-mab-db-v2,hKis-unsat,1,1,1,R
+2022,ekissat-mab-db-v2,kissat-els-v1,1,1,1,R
+2022,ekissat-mab-db-v2,kissat-els-v2,1,1,1,R
+2022,ekissat-mab-db-v2,kissat-els-v3,1,1,1,R
+2022,ekissat-mab-db-v2,kissat-els-v4,1,1,1,R
+2022,ekissat-mab-db-v2,kissat-mab-gb,-1,-1,-1,B
+2022,ekissat-mab-db-v2,kissat-sc2022-bulky,1,1,0,R
+2022,ekissat-mab-db-v2,kissat-sc2022-hyper,1,1,1,R
+2022,ekissat-mab-db-v2,kissat-sc2022-light,1,1,1,R
+2022,ekissat-mab-db-v2,kissat-watchsat-lto,1,1,1,R
+2022,ekissat-mab-db-v2,kissat_inc,-1,-1,-1,R
+2022,ekissat-mab-db-v2,kissat_pre,-1,-1,-1,R
+2022,ekissat-mab-db-v2,kissat_relaxed,1,1,1,A
+2022,ekissat-mab-gb-db,glucose-reboot,1,1,1,R
+2022,ekissat-mab-gb-db,hCaD_V1-psids,1,1,1,A
+2022,ekissat-mab-gb-db,hCaD_V2,1,1,1,R
+2022,ekissat-mab-gb-db,hKis-psids,1,1,1,A
+2022,ekissat-mab-gb-db,hKis-sat,1,1,1,R
+2022,ekissat-mab-gb-db,hKis-unsat,1,1,1,R
+2022,ekissat-mab-gb-db,kissat-els-v1,1,1,1,R
+2022,ekissat-mab-gb-db,kissat-els-v2,1,1,1,R
+2022,ekissat-mab-gb-db,kissat-els-v3,1,1,1,R
+2022,ekissat-mab-gb-db,kissat-els-v4,1,1,1,R
+2022,ekissat-mab-gb-db,kissat-mab-gb,-1,-1,-1,B
+2022,ekissat-mab-gb-db,kissat-sc2022-bulky,1,1,1,R
+2022,ekissat-mab-gb-db,kissat-sc2022-hyper,1,1,1,R
+2022,ekissat-mab-gb-db,kissat-sc2022-light,1,1,1,R
+2022,ekissat-mab-gb-db,kissat-watchsat-lto,1,1,1,A
+2022,ekissat-mab-gb-db,kissat_inc,-1,-1,-1,R
+2022,ekissat-mab-gb-db,kissat_pre,-1,-1,-1,R
+2022,ekissat-mab-gb-db,kissat_relaxed,1,1,1,A
+2022,glucose-reboot,hCaD_V1-psids,-1,-1,-1,R
+2022,glucose-reboot,hCaD_V2,-1,-1,-1,R
+2022,glucose-reboot,hKis-psids,1,1,-1,A
+2022,glucose-reboot,hKis-sat,-1,-1,-1,R
+2022,glucose-reboot,hKis-unsat,-1,-1,-1,R
+2022,glucose-reboot,kissat-els-v1,-1,-1,-1,R
+2022,glucose-reboot,kissat-els-v2,-1,-1,-1,R
+2022,glucose-reboot,kissat-els-v3,-1,-1,-1,R
+2022,glucose-reboot,kissat-els-v4,-1,-1,-1,R
+2022,glucose-reboot,kissat-mab-gb,-1,-1,-1,R
+2022,glucose-reboot,kissat-sc2022-bulky,-1,-1,-1,R
+2022,glucose-reboot,kissat-sc2022-hyper,-1,-1,-1,R
+2022,glucose-reboot,kissat-sc2022-light,-1,-1,-1,R
+2022,glucose-reboot,kissat-watchsat-lto,-1,-1,-1,R
+2022,glucose-reboot,kissat_inc,-1,-1,-1,R
+2022,glucose-reboot,kissat_pre,-1,-1,-1,R
+2022,glucose-reboot,kissat_relaxed,-1,-1,-1,R
+2022,hCaD_V1-psids,hCaD_V2,-1,-1,-1,B
+2022,hCaD_V1-psids,hKis-psids,1,1,1,A
+2022,hCaD_V1-psids,hKis-sat,-1,-1,-1,B
+2022,hCaD_V1-psids,hKis-unsat,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat-els-v1,-1,-1,-1,R
+2022,hCaD_V1-psids,kissat-els-v2,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat-els-v3,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat-els-v4,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat-mab-gb,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat-sc2022-bulky,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat-sc2022-hyper,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat-sc2022-light,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat-watchsat-lto,1,-1,-1,R
+2022,hCaD_V1-psids,kissat_inc,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat_pre,-1,-1,-1,B
+2022,hCaD_V1-psids,kissat_relaxed,1,-1,-1,R
+2022,hCaD_V2,hKis-psids,1,1,1,A
+2022,hCaD_V2,hKis-sat,1,1,1,R
+2022,hCaD_V2,hKis-unsat,1,1,1,R
+2022,hCaD_V2,kissat-els-v1,1,1,1,R
+2022,hCaD_V2,kissat-els-v2,1,1,-1,R
+2022,hCaD_V2,kissat-els-v3,1,-1,-1,R
+2022,hCaD_V2,kissat-els-v4,1,1,1,R
+2022,hCaD_V2,kissat-mab-gb,-1,-1,-1,B
+2022,hCaD_V2,kissat-sc2022-bulky,1,-1,-1,R
+2022,hCaD_V2,kissat-sc2022-hyper,1,1,-1,R
+2022,hCaD_V2,kissat-sc2022-light,1,1,1,R
+2022,hCaD_V2,kissat-watchsat-lto,1,1,1,A
+2022,hCaD_V2,kissat_inc,-1,-1,-1,R
+2022,hCaD_V2,kissat_pre,-1,-1,-1,R
+2022,hCaD_V2,kissat_relaxed,1,1,1,A
+2022,hKis-psids,hKis-sat,-1,-1,-1,B
+2022,hKis-psids,hKis-unsat,-1,-1,-1,B
+2022,hKis-psids,kissat-els-v1,-1,-1,-1,B
+2022,hKis-psids,kissat-els-v2,-1,-1,-1,B
+2022,hKis-psids,kissat-els-v3,-1,-1,-1,B
+2022,hKis-psids,kissat-els-v4,-1,-1,-1,B
+2022,hKis-psids,kissat-mab-gb,-1,-1,-1,B
+2022,hKis-psids,kissat-sc2022-bulky,-1,-1,-1,B
+2022,hKis-psids,kissat-sc2022-hyper,-1,-1,-1,B
+2022,hKis-psids,kissat-sc2022-light,-1,-1,-1,B
+2022,hKis-psids,kissat-watchsat-lto,-1,-1,-1,R
+2022,hKis-psids,kissat_inc,-1,-1,-1,B
+2022,hKis-psids,kissat_pre,-1,-1,-1,B
+2022,hKis-psids,kissat_relaxed,-1,-1,-1,B
+2022,hKis-sat,hKis-unsat,-1,-1,-1,R
+2022,hKis-sat,kissat-els-v1,1,1,1,R
+2022,hKis-sat,kissat-els-v2,-1,-1,-1,R
+2022,hKis-sat,kissat-els-v3,-1,-1,-1,R
+2022,hKis-sat,kissat-els-v4,1,-1,-1,R
+2022,hKis-sat,kissat-mab-gb,-1,-1,-1,R
+2022,hKis-sat,kissat-sc2022-bulky,-1,-1,-1,R
+2022,hKis-sat,kissat-sc2022-hyper,-1,-1,-1,R
+2022,hKis-sat,kissat-sc2022-light,-1,-1,-1,R
+2022,hKis-sat,kissat-watchsat-lto,1,1,-1,R
+2022,hKis-sat,kissat_inc,-1,-1,-1,R
+2022,hKis-sat,kissat_pre,-1,-1,-1,R
+2022,hKis-sat,kissat_relaxed,1,1,1,R
+2022,hKis-unsat,kissat-els-v1,1,1,1,R
+2022,hKis-unsat,kissat-els-v2,1,-1,-1,R
+2022,hKis-unsat,kissat-els-v3,1,-1,-1,R
+2022,hKis-unsat,kissat-els-v4,1,1,-1,R
+2022,hKis-unsat,kissat-mab-gb,-1,-1,-1,B
+2022,hKis-unsat,kissat-sc2022-bulky,1,-1,-1,R
+2022,hKis-unsat,kissat-sc2022-hyper,1,-1,-1,R
+2022,hKis-unsat,kissat-sc2022-light,1,1,1,R
+2022,hKis-unsat,kissat-watchsat-lto,1,1,1,A
+2022,hKis-unsat,kissat_inc,-1,-1,-1,R
+2022,hKis-unsat,kissat_pre,-1,-1,-1,B
+2022,hKis-unsat,kissat_relaxed,1,1,1,A
+2022,kissat-els-v1,kissat-els-v2,-1,-1,-1,R
+2022,kissat-els-v1,kissat-els-v3,-1,-1,-1,B
+2022,kissat-els-v1,kissat-els-v4,-1,-1,-1,B
+2022,kissat-els-v1,kissat-mab-gb,-1,-1,-1,B
+2022,kissat-els-v1,kissat-sc2022-bulky,-1,-1,-1,B
+2022,kissat-els-v1,kissat-sc2022-hyper,-1,-1,-1,B
+2022,kissat-els-v1,kissat-sc2022-light,-1,-1,-1,B
+2022,kissat-els-v1,kissat-watchsat-lto,1,-1,-1,A
+2022,kissat-els-v1,kissat_inc,-1,-1,-1,R
+2022,kissat-els-v1,kissat_pre,-1,-1,-1,B
+2022,kissat-els-v1,kissat_relaxed,1,1,1,A
+2022,kissat-els-v2,kissat-els-v3,-1,-1,-1,R
+2022,kissat-els-v2,kissat-els-v4,1,1,1,R
+2022,kissat-els-v2,kissat-mab-gb,-1,-1,-1,B
+2022,kissat-els-v2,kissat-sc2022-bulky,-1,-1,-1,R
+2022,kissat-els-v2,kissat-sc2022-hyper,-1,-1,-1,B
+2022,kissat-els-v2,kissat-sc2022-light,1,1,1,R
+2022,kissat-els-v2,kissat-watchsat-lto,1,1,1,A
+2022,kissat-els-v2,kissat_inc,-1,-1,-1,R
+2022,kissat-els-v2,kissat_pre,-1,-1,-1,B
+2022,kissat-els-v2,kissat_relaxed,1,1,1,R
+2022,kissat-els-v3,kissat-els-v4,1,1,1,R
+2022,kissat-els-v3,kissat-mab-gb,-1,-1,-1,R
+2022,kissat-els-v3,kissat-sc2022-bulky,-1,-1,-1,R
+2022,kissat-els-v3,kissat-sc2022-hyper,-1,1,1,R
+2022,kissat-els-v3,kissat-sc2022-light,1,1,1,R
+2022,kissat-els-v3,kissat-watchsat-lto,1,1,1,A
+2022,kissat-els-v3,kissat_inc,-1,-1,-1,R
+2022,kissat-els-v3,kissat_pre,-1,-1,-1,R
+2022,kissat-els-v3,kissat_relaxed,1,1,1,A
+2022,kissat-els-v4,kissat-mab-gb,-1,-1,-1,R
+2022,kissat-els-v4,kissat-sc2022-bulky,-1,-1,-1,R
+2022,kissat-els-v4,kissat-sc2022-hyper,-1,-1,-1,R
+2022,kissat-els-v4,kissat-sc2022-light,-1,1,1,R
+2022,kissat-els-v4,kissat-watchsat-lto,1,1,1,A
+2022,kissat-els-v4,kissat_inc,-1,-1,-1,R
+2022,kissat-els-v4,kissat_pre,-1,-1,-1,R
+2022,kissat-els-v4,kissat_relaxed,1,1,1,A
+2022,kissat-mab-gb,kissat-sc2022-bulky,1,1,1,A
+2022,kissat-mab-gb,kissat-sc2022-hyper,1,1,1,R
+2022,kissat-mab-gb,kissat-sc2022-light,1,1,1,A
+2022,kissat-mab-gb,kissat-watchsat-lto,1,1,1,A
+2022,kissat-mab-gb,kissat_inc,-1,-1,-1,R
+2022,kissat-mab-gb,kissat_pre,-1,-1,-1,R
+2022,kissat-mab-gb,kissat_relaxed,1,1,1,A
+2022,kissat-sc2022-bulky,kissat-sc2022-hyper,1,1,1,R
+2022,kissat-sc2022-bulky,kissat-sc2022-light,1,1,1,R
+2022,kissat-sc2022-bulky,kissat-watchsat-lto,1,1,1,A
+2022,kissat-sc2022-bulky,kissat_inc,-1,-1,-1,R
+2022,kissat-sc2022-bulky,kissat_pre,-1,-1,-1,R
+2022,kissat-sc2022-bulky,kissat_relaxed,1,1,1,A
+2022,kissat-sc2022-hyper,kissat-sc2022-light,1,1,1,R
+2022,kissat-sc2022-hyper,kissat-watchsat-lto,1,1,1,A
+2022,kissat-sc2022-hyper,kissat_inc,-1,-1,-1,R
+2022,kissat-sc2022-hyper,kissat_pre,-1,-1,-1,R
+2022,kissat-sc2022-hyper,kissat_relaxed,1,1,1,A
+2022,kissat-sc2022-light,kissat-watchsat-lto,1,1,1,A
+2022,kissat-sc2022-light,kissat_inc,-1,-1,-1,R
+2022,kissat-sc2022-light,kissat_pre,-1,-1,-1,R
+2022,kissat-sc2022-light,kissat_relaxed,1,1,1,A
+2022,kissat-watchsat-lto,kissat_inc,-1,-1,-1,B
+2022,kissat-watchsat-lto,kissat_pre,-1,-1,-1,B
+2022,kissat-watchsat-lto,kissat_relaxed,-1,1,1,R
+2022,kissat_inc,kissat_pre,1,1,1,R
+2022,kissat_inc,kissat_relaxed,1,1,1,A
+2022,kissat_pre,kissat_relaxed,1,1,1,A
+2023,AMSAT_,BreakID-kissat-low.sh,1,1,1,R
+2023,AMSAT_,CaDiCaL_vivinst,-1,-1,-1,R
+2023,AMSAT_,Cadical_ESA,1,-1,-1,A
+2023,AMSAT_,Cadical_rel_1.5.3.Scavel,1,-1,-1,R
+2023,AMSAT_,IsaSAT,1,1,1,A
+2023,AMSAT_,Kissat_Inc_ESA,1,1,1,A
+2023,AMSAT_,Kissat_MAB_Binary,1,1,1,A
+2023,AMSAT_,Kissat_MAB_Conflict,1,1,1,A
+2023,AMSAT_,Kissat_MAB_Conflict+,1,1,1,A
+2023,AMSAT_,Kissat_MAB_DeepWalk+,1,1,1,A
+2023,AMSAT_,Kissat_MAB_ESA,1,1,1,A
+2023,AMSAT_,Kissat_MAB_Rephases,1,1,1,A
+2023,AMSAT_,Kissat_MAB_prop,-1,-1,-1,B
+2023,AMSAT_,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,AMSAT_,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,AMSAT_,MapleCaDiCaL_LBD-990_275,-1,-1,-1,R
+2023,AMSAT_,MapleCaDiCaL_LBD-990_500,-1,-1,-1,R
+2023,AMSAT_,MapleCaDiCaL_PPD-500_500,-1,-1,-1,R
+2023,AMSAT_,MapleCaDiCaL_PPD-950_950,-1,-1,-1,R
+2023,AMSAT_,MergeSat-bve_gates,1,1,1,A
+2023,AMSAT_,MergeSat-bve_semgates,1,1,1,A
+2023,AMSAT_,MergeSat-thread1,1,1,1,A
+2023,AMSAT_,MiniSat+XorEngine,1,1,1,A
+2023,AMSAT_,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,AMSAT_,PReLearn-kissat-PReLearn-tern-kissat.sh,1,-1,-1,A
+2023,AMSAT_,ReEncode-kissat-ReEncode-pair-kissat.sh,1,-1,-1,R
+2023,AMSAT_,SBVA-sbva_cadical,-1,-1,-1,R
+2023,AMSAT_,SBVA-sbva_kissat,-1,-1,-1,R
+2023,AMSAT_,SeqFROST,1,1,1,A
+2023,AMSAT_,SeqFROST-ERE-All,1,1,1,A
+2023,AMSAT_,SeqFROST-NoExtend,1,1,-1,A
+2023,AMSAT_,hKis-psids,1,1,1,A
+2023,AMSAT_,hKis-sat_psids,1,1,1,A
+2023,AMSAT_,hKis-unsat,1,1,1,A
+2023,AMSAT_,hKissatInc-unsat,1,1,1,A
+2023,AMSAT_,kissat-3.1.0,-1,-1,-1,R
+2023,AMSAT_,kissat-hywalk-exp,1,1,1,A
+2023,AMSAT_,kissat-hywalk-exp-gb,1,1,1,A
+2023,AMSAT_,kissat-hywalk-gb,1,1,1,A
+2023,AMSAT_,kissat_incsp,1,1,1,A
+2023,AMSAT_,tabularasat-1.0.0,1,1,1,R
+2023,BreakID-kissat-low.sh,CaDiCaL_vivinst,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,Cadical_ESA,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,Cadical_rel_1.5.3.Scavel,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,IsaSAT,1,1,1,A
+2023,BreakID-kissat-low.sh,Kissat_Inc_ESA,1,-1,-1,A
+2023,BreakID-kissat-low.sh,Kissat_MAB_Binary,1,-1,-1,A
+2023,BreakID-kissat-low.sh,Kissat_MAB_Conflict,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,Kissat_MAB_Conflict+,1,-1,-1,A
+2023,BreakID-kissat-low.sh,Kissat_MAB_DeepWalk+,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,Kissat_MAB_ESA,1,-1,-1,A
+2023,BreakID-kissat-low.sh,Kissat_MAB_Rephases,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,Kissat_MAB_prop,-1,-1,-1,B
+2023,BreakID-kissat-low.sh,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,BreakID-kissat-low.sh,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,BreakID-kissat-low.sh,MapleCaDiCaL_LBD-990_275,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,MapleCaDiCaL_LBD-990_500,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,MapleCaDiCaL_PPD-500_500,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,MapleCaDiCaL_PPD-950_950,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,MergeSat-bve_gates,1,-1,-1,A
+2023,BreakID-kissat-low.sh,MergeSat-bve_semgates,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,MergeSat-thread1,1,-1,-1,A
+2023,BreakID-kissat-low.sh,MiniSat+XorEngine,1,1,1,A
+2023,BreakID-kissat-low.sh,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,SBVA-sbva_cadical,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,SBVA-sbva_kissat,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,SeqFROST,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,SeqFROST-ERE-All,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,SeqFROST-NoExtend,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,hKis-psids,1,1,1,A
+2023,BreakID-kissat-low.sh,hKis-sat_psids,1,1,1,A
+2023,BreakID-kissat-low.sh,hKis-unsat,1,-1,-1,A
+2023,BreakID-kissat-low.sh,hKissatInc-unsat,1,1,1,A
+2023,BreakID-kissat-low.sh,kissat-3.1.0,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,kissat-hywalk-exp,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,kissat-hywalk-exp-gb,1,-1,-1,A
+2023,BreakID-kissat-low.sh,kissat-hywalk-gb,-1,-1,-1,R
+2023,BreakID-kissat-low.sh,kissat_incsp,1,-1,-1,A
+2023,BreakID-kissat-low.sh,tabularasat-1.0.0,-1,-1,-1,R
+2023,CaDiCaL_vivinst,Cadical_ESA,1,1,1,R
+2023,CaDiCaL_vivinst,Cadical_rel_1.5.3.Scavel,1,1,-1,R
+2023,CaDiCaL_vivinst,IsaSAT,1,1,1,A
+2023,CaDiCaL_vivinst,Kissat_Inc_ESA,1,1,1,A
+2023,CaDiCaL_vivinst,Kissat_MAB_Binary,1,1,1,R
+2023,CaDiCaL_vivinst,Kissat_MAB_Conflict,1,1,1,R
+2023,CaDiCaL_vivinst,Kissat_MAB_Conflict+,1,1,1,A
+2023,CaDiCaL_vivinst,Kissat_MAB_DeepWalk+,1,1,1,A
+2023,CaDiCaL_vivinst,Kissat_MAB_ESA,1,1,1,R
+2023,CaDiCaL_vivinst,Kissat_MAB_Rephases,1,1,1,A
+2023,CaDiCaL_vivinst,Kissat_MAB_prop,-1,-1,-1,B
+2023,CaDiCaL_vivinst,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,CaDiCaL_vivinst,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,CaDiCaL_vivinst,MapleCaDiCaL_LBD-990_275,-1,-1,-1,R
+2023,CaDiCaL_vivinst,MapleCaDiCaL_LBD-990_500,1,-1,-1,R
+2023,CaDiCaL_vivinst,MapleCaDiCaL_PPD-500_500,-1,-1,-1,R
+2023,CaDiCaL_vivinst,MapleCaDiCaL_PPD-950_950,-1,-1,-1,R
+2023,CaDiCaL_vivinst,MergeSat-bve_gates,1,1,1,A
+2023,CaDiCaL_vivinst,MergeSat-bve_semgates,1,1,1,A
+2023,CaDiCaL_vivinst,MergeSat-thread1,1,1,1,A
+2023,CaDiCaL_vivinst,MiniSat+XorEngine,1,1,1,A
+2023,CaDiCaL_vivinst,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,CaDiCaL_vivinst,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,-1,A
+2023,CaDiCaL_vivinst,ReEncode-kissat-ReEncode-pair-kissat.sh,1,-1,-1,R
+2023,CaDiCaL_vivinst,SBVA-sbva_cadical,-1,-1,-1,R
+2023,CaDiCaL_vivinst,SBVA-sbva_kissat,-1,-1,-1,B
+2023,CaDiCaL_vivinst,SeqFROST,1,1,1,A
+2023,CaDiCaL_vivinst,SeqFROST-ERE-All,1,1,1,A
+2023,CaDiCaL_vivinst,SeqFROST-NoExtend,1,1,1,R
+2023,CaDiCaL_vivinst,hKis-psids,1,1,1,A
+2023,CaDiCaL_vivinst,hKis-sat_psids,1,1,1,R
+2023,CaDiCaL_vivinst,hKis-unsat,1,1,1,R
+2023,CaDiCaL_vivinst,hKissatInc-unsat,1,1,1,A
+2023,CaDiCaL_vivinst,kissat-3.1.0,1,1,0,R
+2023,CaDiCaL_vivinst,kissat-hywalk-exp,1,1,1,A
+2023,CaDiCaL_vivinst,kissat-hywalk-exp-gb,1,1,1,R
+2023,CaDiCaL_vivinst,kissat-hywalk-gb,1,1,1,R
+2023,CaDiCaL_vivinst,kissat_incsp,1,1,1,A
+2023,CaDiCaL_vivinst,tabularasat-1.0.0,1,1,1,R
+2023,Cadical_ESA,Cadical_rel_1.5.3.Scavel,1,-1,-1,R
+2023,Cadical_ESA,IsaSAT,1,1,1,A
+2023,Cadical_ESA,Kissat_Inc_ESA,1,1,1,A
+2023,Cadical_ESA,Kissat_MAB_Binary,1,1,1,A
+2023,Cadical_ESA,Kissat_MAB_Conflict,1,1,1,R
+2023,Cadical_ESA,Kissat_MAB_Conflict+,1,1,1,A
+2023,Cadical_ESA,Kissat_MAB_DeepWalk+,1,1,1,A
+2023,Cadical_ESA,Kissat_MAB_ESA,1,1,1,R
+2023,Cadical_ESA,Kissat_MAB_Rephases,1,1,1,A
+2023,Cadical_ESA,Kissat_MAB_prop,-1,-1,-1,B
+2023,Cadical_ESA,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Cadical_ESA,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Cadical_ESA,MapleCaDiCaL_LBD-990_275,-1,-1,-1,R
+2023,Cadical_ESA,MapleCaDiCaL_LBD-990_500,-1,-1,-1,R
+2023,Cadical_ESA,MapleCaDiCaL_PPD-500_500,-1,-1,-1,R
+2023,Cadical_ESA,MapleCaDiCaL_PPD-950_950,-1,-1,-1,R
+2023,Cadical_ESA,MergeSat-bve_gates,1,1,1,A
+2023,Cadical_ESA,MergeSat-bve_semgates,1,1,1,A
+2023,Cadical_ESA,MergeSat-thread1,1,1,1,A
+2023,Cadical_ESA,MiniSat+XorEngine,1,1,1,A
+2023,Cadical_ESA,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Cadical_ESA,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,-1,A
+2023,Cadical_ESA,ReEncode-kissat-ReEncode-pair-kissat.sh,1,-1,-1,R
+2023,Cadical_ESA,SBVA-sbva_cadical,-1,-1,-1,R
+2023,Cadical_ESA,SBVA-sbva_kissat,-1,-1,-1,B
+2023,Cadical_ESA,SeqFROST,1,1,1,A
+2023,Cadical_ESA,SeqFROST-ERE-All,1,1,1,A
+2023,Cadical_ESA,SeqFROST-NoExtend,1,1,1,R
+2023,Cadical_ESA,hKis-psids,1,1,1,A
+2023,Cadical_ESA,hKis-sat_psids,1,1,1,R
+2023,Cadical_ESA,hKis-unsat,1,1,1,R
+2023,Cadical_ESA,hKissatInc-unsat,1,1,1,A
+2023,Cadical_ESA,kissat-3.1.0,-1,-1,-1,B
+2023,Cadical_ESA,kissat-hywalk-exp,1,1,1,A
+2023,Cadical_ESA,kissat-hywalk-exp-gb,1,1,1,R
+2023,Cadical_ESA,kissat-hywalk-gb,1,1,1,R
+2023,Cadical_ESA,kissat_incsp,1,1,1,A
+2023,Cadical_ESA,tabularasat-1.0.0,1,1,1,R
+2023,Cadical_rel_1.5.3.Scavel,IsaSAT,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,Kissat_Inc_ESA,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_Binary,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_Conflict,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_Conflict+,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_DeepWalk+,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_ESA,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_Rephases,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_prop,-1,-1,-1,B
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Cadical_rel_1.5.3.Scavel,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Cadical_rel_1.5.3.Scavel,MapleCaDiCaL_LBD-990_275,-1,-1,-1,R
+2023,Cadical_rel_1.5.3.Scavel,MapleCaDiCaL_LBD-990_500,-1,-1,-1,R
+2023,Cadical_rel_1.5.3.Scavel,MapleCaDiCaL_PPD-500_500,-1,-1,-1,R
+2023,Cadical_rel_1.5.3.Scavel,MapleCaDiCaL_PPD-950_950,-1,-1,-1,R
+2023,Cadical_rel_1.5.3.Scavel,MergeSat-bve_gates,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,MergeSat-bve_semgates,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,MergeSat-thread1,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,MiniSat+XorEngine,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Cadical_rel_1.5.3.Scavel,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,-1,A
+2023,Cadical_rel_1.5.3.Scavel,ReEncode-kissat-ReEncode-pair-kissat.sh,1,-1,-1,R
+2023,Cadical_rel_1.5.3.Scavel,SBVA-sbva_cadical,-1,-1,-1,R
+2023,Cadical_rel_1.5.3.Scavel,SBVA-sbva_kissat,-1,-1,-1,R
+2023,Cadical_rel_1.5.3.Scavel,SeqFROST,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,SeqFROST-ERE-All,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,SeqFROST-NoExtend,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,hKis-psids,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,hKis-sat_psids,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,hKis-unsat,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,hKissatInc-unsat,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,kissat-3.1.0,-1,-1,1,B
+2023,Cadical_rel_1.5.3.Scavel,kissat-hywalk-exp,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,kissat-hywalk-exp-gb,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,kissat-hywalk-gb,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,kissat_incsp,1,1,1,A
+2023,Cadical_rel_1.5.3.Scavel,tabularasat-1.0.0,1,1,1,R
+2023,IsaSAT,Kissat_Inc_ESA,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_Binary,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_Conflict,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_Conflict+,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_DeepWalk+,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_ESA,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_Rephases,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_prop,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,IsaSAT,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,IsaSAT,MapleCaDiCaL_LBD-990_275,-1,-1,-1,B
+2023,IsaSAT,MapleCaDiCaL_LBD-990_500,-1,-1,-1,B
+2023,IsaSAT,MapleCaDiCaL_PPD-500_500,-1,-1,-1,B
+2023,IsaSAT,MapleCaDiCaL_PPD-950_950,-1,-1,-1,B
+2023,IsaSAT,MergeSat-bve_gates,-1,-1,-1,R
+2023,IsaSAT,MergeSat-bve_semgates,-1,-1,-1,R
+2023,IsaSAT,MergeSat-thread1,-1,-1,-1,R
+2023,IsaSAT,MiniSat+XorEngine,1,1,1,A
+2023,IsaSAT,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,IsaSAT,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,IsaSAT,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,IsaSAT,SBVA-sbva_cadical,-1,-1,-1,B
+2023,IsaSAT,SBVA-sbva_kissat,-1,-1,-1,B
+2023,IsaSAT,SeqFROST,-1,-1,-1,B
+2023,IsaSAT,SeqFROST-ERE-All,-1,-1,-1,B
+2023,IsaSAT,SeqFROST-NoExtend,-1,-1,-1,B
+2023,IsaSAT,hKis-psids,-1,-1,-1,R
+2023,IsaSAT,hKis-sat_psids,-1,-1,-1,B
+2023,IsaSAT,hKis-unsat,-1,-1,-1,B
+2023,IsaSAT,hKissatInc-unsat,-1,-1,-1,B
+2023,IsaSAT,kissat-3.1.0,-1,-1,-1,B
+2023,IsaSAT,kissat-hywalk-exp,-1,-1,-1,B
+2023,IsaSAT,kissat-hywalk-exp-gb,-1,-1,-1,B
+2023,IsaSAT,kissat-hywalk-gb,-1,-1,-1,B
+2023,IsaSAT,kissat_incsp,-1,-1,-1,B
+2023,IsaSAT,tabularasat-1.0.0,-1,-1,-1,B
+2023,Kissat_Inc_ESA,Kissat_MAB_Binary,-1,-1,0,B
+2023,Kissat_Inc_ESA,Kissat_MAB_Conflict,-1,-1,-1,B
+2023,Kissat_Inc_ESA,Kissat_MAB_Conflict+,-1,-1,-1,B
+2023,Kissat_Inc_ESA,Kissat_MAB_DeepWalk+,-1,-1,-1,R
+2023,Kissat_Inc_ESA,Kissat_MAB_ESA,-1,-1,-1,B
+2023,Kissat_Inc_ESA,Kissat_MAB_Rephases,-1,-1,-1,R
+2023,Kissat_Inc_ESA,Kissat_MAB_prop,-1,-1,-1,B
+2023,Kissat_Inc_ESA,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Kissat_Inc_ESA,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Kissat_Inc_ESA,MapleCaDiCaL_LBD-990_275,-1,-1,-1,B
+2023,Kissat_Inc_ESA,MapleCaDiCaL_LBD-990_500,-1,-1,-1,B
+2023,Kissat_Inc_ESA,MapleCaDiCaL_PPD-500_500,-1,-1,-1,B
+2023,Kissat_Inc_ESA,MapleCaDiCaL_PPD-950_950,-1,-1,-1,B
+2023,Kissat_Inc_ESA,MergeSat-bve_gates,-1,-1,-1,R
+2023,Kissat_Inc_ESA,MergeSat-bve_semgates,-1,-1,-1,R
+2023,Kissat_Inc_ESA,MergeSat-thread1,-1,-1,-1,R
+2023,Kissat_Inc_ESA,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_Inc_ESA,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Kissat_Inc_ESA,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,Kissat_Inc_ESA,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,Kissat_Inc_ESA,SBVA-sbva_cadical,-1,-1,-1,B
+2023,Kissat_Inc_ESA,SBVA-sbva_kissat,-1,-1,-1,B
+2023,Kissat_Inc_ESA,SeqFROST,-1,-1,-1,B
+2023,Kissat_Inc_ESA,SeqFROST-ERE-All,-1,-1,-1,B
+2023,Kissat_Inc_ESA,SeqFROST-NoExtend,-1,-1,-1,B
+2023,Kissat_Inc_ESA,hKis-psids,1,1,1,A
+2023,Kissat_Inc_ESA,hKis-sat_psids,1,1,1,R
+2023,Kissat_Inc_ESA,hKis-unsat,-1,1,1,B
+2023,Kissat_Inc_ESA,hKissatInc-unsat,1,1,1,A
+2023,Kissat_Inc_ESA,kissat-3.1.0,-1,-1,-1,B
+2023,Kissat_Inc_ESA,kissat-hywalk-exp,-1,-1,-1,B
+2023,Kissat_Inc_ESA,kissat-hywalk-exp-gb,-1,-1,-1,B
+2023,Kissat_Inc_ESA,kissat-hywalk-gb,-1,-1,-1,B
+2023,Kissat_Inc_ESA,kissat_incsp,-1,-1,-1,R
+2023,Kissat_Inc_ESA,tabularasat-1.0.0,-1,-1,-1,B
+2023,Kissat_MAB_Binary,Kissat_MAB_Conflict,-1,-1,-1,B
+2023,Kissat_MAB_Binary,Kissat_MAB_Conflict+,-1,-1,-1,R
+2023,Kissat_MAB_Binary,Kissat_MAB_DeepWalk+,-1,-1,-1,R
+2023,Kissat_MAB_Binary,Kissat_MAB_ESA,-1,-1,-1,B
+2023,Kissat_MAB_Binary,Kissat_MAB_Rephases,-1,-1,-1,R
+2023,Kissat_MAB_Binary,Kissat_MAB_prop,-1,-1,-1,B
+2023,Kissat_MAB_Binary,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_Binary,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_Binary,MapleCaDiCaL_LBD-990_275,-1,-1,-1,R
+2023,Kissat_MAB_Binary,MapleCaDiCaL_LBD-990_500,-1,-1,-1,R
+2023,Kissat_MAB_Binary,MapleCaDiCaL_PPD-500_500,-1,-1,-1,B
+2023,Kissat_MAB_Binary,MapleCaDiCaL_PPD-950_950,-1,-1,-1,B
+2023,Kissat_MAB_Binary,MergeSat-bve_gates,-1,-1,-1,R
+2023,Kissat_MAB_Binary,MergeSat-bve_semgates,-1,-1,-1,R
+2023,Kissat_MAB_Binary,MergeSat-thread1,1,-1,-1,A
+2023,Kissat_MAB_Binary,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_Binary,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_Binary,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_Binary,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,Kissat_MAB_Binary,SBVA-sbva_cadical,-1,-1,-1,R
+2023,Kissat_MAB_Binary,SBVA-sbva_kissat,-1,-1,-1,B
+2023,Kissat_MAB_Binary,SeqFROST,-1,-1,-1,R
+2023,Kissat_MAB_Binary,SeqFROST-ERE-All,-1,-1,-1,R
+2023,Kissat_MAB_Binary,SeqFROST-NoExtend,-1,-1,-1,B
+2023,Kissat_MAB_Binary,hKis-psids,1,1,1,A
+2023,Kissat_MAB_Binary,hKis-sat_psids,1,1,1,R
+2023,Kissat_MAB_Binary,hKis-unsat,1,1,1,R
+2023,Kissat_MAB_Binary,hKissatInc-unsat,1,1,1,A
+2023,Kissat_MAB_Binary,kissat-3.1.0,-1,-1,-1,B
+2023,Kissat_MAB_Binary,kissat-hywalk-exp,-1,-1,-1,R
+2023,Kissat_MAB_Binary,kissat-hywalk-exp-gb,-1,-1,-1,R
+2023,Kissat_MAB_Binary,kissat-hywalk-gb,-1,-1,-1,B
+2023,Kissat_MAB_Binary,kissat_incsp,1,-1,-1,A
+2023,Kissat_MAB_Binary,tabularasat-1.0.0,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,Kissat_MAB_Conflict+,1,1,1,A
+2023,Kissat_MAB_Conflict,Kissat_MAB_DeepWalk+,1,1,1,A
+2023,Kissat_MAB_Conflict,Kissat_MAB_ESA,1,1,1,R
+2023,Kissat_MAB_Conflict,Kissat_MAB_Rephases,-1,-1,1,R
+2023,Kissat_MAB_Conflict,Kissat_MAB_prop,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,MapleCaDiCaL_LBD-990_275,-1,-1,-1,R
+2023,Kissat_MAB_Conflict,MapleCaDiCaL_LBD-990_500,-1,-1,-1,R
+2023,Kissat_MAB_Conflict,MapleCaDiCaL_PPD-500_500,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,MapleCaDiCaL_PPD-950_950,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,MergeSat-bve_gates,1,1,1,R
+2023,Kissat_MAB_Conflict,MergeSat-bve_semgates,1,1,1,A
+2023,Kissat_MAB_Conflict,MergeSat-thread1,1,1,1,A
+2023,Kissat_MAB_Conflict,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_Conflict,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_Conflict,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_Conflict,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,SBVA-sbva_cadical,-1,-1,-1,R
+2023,Kissat_MAB_Conflict,SBVA-sbva_kissat,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,SeqFROST,-1,-1,-1,R
+2023,Kissat_MAB_Conflict,SeqFROST-ERE-All,-1,-1,0,R
+2023,Kissat_MAB_Conflict,SeqFROST-NoExtend,-1,-1,-1,R
+2023,Kissat_MAB_Conflict,hKis-psids,1,1,1,A
+2023,Kissat_MAB_Conflict,hKis-sat_psids,1,1,1,R
+2023,Kissat_MAB_Conflict,hKis-unsat,1,1,1,R
+2023,Kissat_MAB_Conflict,hKissatInc-unsat,1,1,1,A
+2023,Kissat_MAB_Conflict,kissat-3.1.0,-1,-1,-1,B
+2023,Kissat_MAB_Conflict,kissat-hywalk-exp,1,1,1,A
+2023,Kissat_MAB_Conflict,kissat-hywalk-exp-gb,1,1,1,R
+2023,Kissat_MAB_Conflict,kissat-hywalk-gb,1,1,1,R
+2023,Kissat_MAB_Conflict,kissat_incsp,1,1,1,A
+2023,Kissat_MAB_Conflict,tabularasat-1.0.0,1,1,1,R
+2023,Kissat_MAB_Conflict+,Kissat_MAB_DeepWalk+,-1,-1,0,R
+2023,Kissat_MAB_Conflict+,Kissat_MAB_ESA,-1,1,1,B
+2023,Kissat_MAB_Conflict+,Kissat_MAB_Rephases,-1,-1,-1,R
+2023,Kissat_MAB_Conflict+,Kissat_MAB_prop,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,MapleCaDiCaL_LBD-990_275,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,MapleCaDiCaL_LBD-990_500,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,MapleCaDiCaL_PPD-500_500,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,MapleCaDiCaL_PPD-950_950,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,MergeSat-bve_gates,-1,1,1,R
+2023,Kissat_MAB_Conflict+,MergeSat-bve_semgates,-1,-1,0,R
+2023,Kissat_MAB_Conflict+,MergeSat-thread1,1,1,1,A
+2023,Kissat_MAB_Conflict+,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_Conflict+,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_Conflict+,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_Conflict+,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,SBVA-sbva_cadical,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,SBVA-sbva_kissat,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,SeqFROST,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,SeqFROST-ERE-All,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,SeqFROST-NoExtend,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,hKis-psids,1,1,1,A
+2023,Kissat_MAB_Conflict+,hKis-sat_psids,1,1,1,R
+2023,Kissat_MAB_Conflict+,hKis-unsat,1,1,1,R
+2023,Kissat_MAB_Conflict+,hKissatInc-unsat,1,1,1,A
+2023,Kissat_MAB_Conflict+,kissat-3.1.0,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,kissat-hywalk-exp,-1,-1,-1,R
+2023,Kissat_MAB_Conflict+,kissat-hywalk-exp-gb,-1,1,1,B
+2023,Kissat_MAB_Conflict+,kissat-hywalk-gb,-1,-1,-1,B
+2023,Kissat_MAB_Conflict+,kissat_incsp,1,1,1,A
+2023,Kissat_MAB_Conflict+,tabularasat-1.0.0,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,Kissat_MAB_ESA,1,1,1,R
+2023,Kissat_MAB_DeepWalk+,Kissat_MAB_Rephases,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,Kissat_MAB_prop,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,MapleCaDiCaL_LBD-990_275,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,MapleCaDiCaL_LBD-990_500,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,MapleCaDiCaL_PPD-500_500,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,MapleCaDiCaL_PPD-950_950,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,MergeSat-bve_gates,1,1,1,R
+2023,Kissat_MAB_DeepWalk+,MergeSat-bve_semgates,1,1,0,R
+2023,Kissat_MAB_DeepWalk+,MergeSat-thread1,1,1,1,A
+2023,Kissat_MAB_DeepWalk+,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_DeepWalk+,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_DeepWalk+,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_DeepWalk+,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,SBVA-sbva_cadical,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,SBVA-sbva_kissat,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,SeqFROST,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,SeqFROST-ERE-All,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,SeqFROST-NoExtend,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,hKis-psids,1,1,1,A
+2023,Kissat_MAB_DeepWalk+,hKis-sat_psids,1,1,1,R
+2023,Kissat_MAB_DeepWalk+,hKis-unsat,1,1,1,R
+2023,Kissat_MAB_DeepWalk+,hKissatInc-unsat,1,1,1,R
+2023,Kissat_MAB_DeepWalk+,kissat-3.1.0,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,kissat-hywalk-exp,-1,-1,-1,B
+2023,Kissat_MAB_DeepWalk+,kissat-hywalk-exp-gb,1,1,1,R
+2023,Kissat_MAB_DeepWalk+,kissat-hywalk-gb,1,-1,-1,R
+2023,Kissat_MAB_DeepWalk+,kissat_incsp,1,1,1,R
+2023,Kissat_MAB_DeepWalk+,tabularasat-1.0.0,-1,-1,-1,B
+2023,Kissat_MAB_ESA,Kissat_MAB_Rephases,-1,-1,-1,R
+2023,Kissat_MAB_ESA,Kissat_MAB_prop,-1,-1,-1,B
+2023,Kissat_MAB_ESA,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_ESA,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_ESA,MapleCaDiCaL_LBD-990_275,-1,-1,-1,R
+2023,Kissat_MAB_ESA,MapleCaDiCaL_LBD-990_500,-1,-1,-1,R
+2023,Kissat_MAB_ESA,MapleCaDiCaL_PPD-500_500,-1,-1,-1,R
+2023,Kissat_MAB_ESA,MapleCaDiCaL_PPD-950_950,-1,-1,-1,R
+2023,Kissat_MAB_ESA,MergeSat-bve_gates,1,-1,-1,R
+2023,Kissat_MAB_ESA,MergeSat-bve_semgates,-1,-1,-1,R
+2023,Kissat_MAB_ESA,MergeSat-thread1,1,1,0,A
+2023,Kissat_MAB_ESA,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_ESA,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_ESA,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_ESA,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,Kissat_MAB_ESA,SBVA-sbva_cadical,-1,-1,-1,R
+2023,Kissat_MAB_ESA,SBVA-sbva_kissat,-1,-1,-1,R
+2023,Kissat_MAB_ESA,SeqFROST,-1,-1,-1,R
+2023,Kissat_MAB_ESA,SeqFROST-ERE-All,-1,-1,-1,R
+2023,Kissat_MAB_ESA,SeqFROST-NoExtend,-1,-1,-1,R
+2023,Kissat_MAB_ESA,hKis-psids,1,1,1,A
+2023,Kissat_MAB_ESA,hKis-sat_psids,1,1,1,A
+2023,Kissat_MAB_ESA,hKis-unsat,1,1,1,R
+2023,Kissat_MAB_ESA,hKissatInc-unsat,1,1,1,A
+2023,Kissat_MAB_ESA,kissat-3.1.0,-1,-1,-1,B
+2023,Kissat_MAB_ESA,kissat-hywalk-exp,-1,-1,-1,R
+2023,Kissat_MAB_ESA,kissat-hywalk-exp-gb,1,1,0,R
+2023,Kissat_MAB_ESA,kissat-hywalk-gb,-1,-1,-1,R
+2023,Kissat_MAB_ESA,kissat_incsp,1,1,0,A
+2023,Kissat_MAB_ESA,tabularasat-1.0.0,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,Kissat_MAB_prop,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,Kissat_MAB_prop-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,Kissat_MAB_prop_pr-no_sym,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,MapleCaDiCaL_LBD-990_275,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,MapleCaDiCaL_LBD-990_500,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,MapleCaDiCaL_PPD-500_500,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,MapleCaDiCaL_PPD-950_950,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,MergeSat-bve_gates,1,1,1,R
+2023,Kissat_MAB_Rephases,MergeSat-bve_semgates,1,1,1,A
+2023,Kissat_MAB_Rephases,MergeSat-thread1,1,1,1,A
+2023,Kissat_MAB_Rephases,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_Rephases,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_Rephases,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,Kissat_MAB_Rephases,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,SBVA-sbva_cadical,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,SBVA-sbva_kissat,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,SeqFROST,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,SeqFROST-ERE-All,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,SeqFROST-NoExtend,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,hKis-psids,1,1,1,A
+2023,Kissat_MAB_Rephases,hKis-sat_psids,1,1,1,R
+2023,Kissat_MAB_Rephases,hKis-unsat,1,1,1,R
+2023,Kissat_MAB_Rephases,hKissatInc-unsat,1,1,1,A
+2023,Kissat_MAB_Rephases,kissat-3.1.0,-1,-1,-1,B
+2023,Kissat_MAB_Rephases,kissat-hywalk-exp,1,1,1,R
+2023,Kissat_MAB_Rephases,kissat-hywalk-exp-gb,1,1,1,R
+2023,Kissat_MAB_Rephases,kissat-hywalk-gb,1,1,1,R
+2023,Kissat_MAB_Rephases,kissat_incsp,1,1,1,R
+2023,Kissat_MAB_Rephases,tabularasat-1.0.0,1,1,1,R
+2023,Kissat_MAB_prop,Kissat_MAB_prop-no_sym,1,1,1,R
+2023,Kissat_MAB_prop,Kissat_MAB_prop_pr-no_sym,1,-1,-1,A
+2023,Kissat_MAB_prop,MapleCaDiCaL_LBD-990_275,1,1,1,A
+2023,Kissat_MAB_prop,MapleCaDiCaL_LBD-990_500,1,1,1,A
+2023,Kissat_MAB_prop,MapleCaDiCaL_PPD-500_500,1,1,1,A
+2023,Kissat_MAB_prop,MapleCaDiCaL_PPD-950_950,1,1,1,A
+2023,Kissat_MAB_prop,MergeSat-bve_gates,1,1,1,A
+2023,Kissat_MAB_prop,MergeSat-bve_semgates,1,1,1,A
+2023,Kissat_MAB_prop,MergeSat-thread1,1,1,1,A
+2023,Kissat_MAB_prop,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_prop,PReLearn-kissat-PReLearn-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop,ReEncode-kissat-ReEncode-pair-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop,SBVA-sbva_cadical,-1,-1,-1,R
+2023,Kissat_MAB_prop,SBVA-sbva_kissat,1,1,1,A
+2023,Kissat_MAB_prop,SeqFROST,1,1,1,A
+2023,Kissat_MAB_prop,SeqFROST-ERE-All,1,1,1,A
+2023,Kissat_MAB_prop,SeqFROST-NoExtend,1,1,1,A
+2023,Kissat_MAB_prop,hKis-psids,1,1,1,A
+2023,Kissat_MAB_prop,hKis-sat_psids,1,1,1,A
+2023,Kissat_MAB_prop,hKis-unsat,1,1,1,A
+2023,Kissat_MAB_prop,hKissatInc-unsat,1,1,1,A
+2023,Kissat_MAB_prop,kissat-3.1.0,1,1,1,A
+2023,Kissat_MAB_prop,kissat-hywalk-exp,1,1,1,A
+2023,Kissat_MAB_prop,kissat-hywalk-exp-gb,1,1,1,A
+2023,Kissat_MAB_prop,kissat-hywalk-gb,1,1,1,A
+2023,Kissat_MAB_prop,kissat_incsp,1,1,1,A
+2023,Kissat_MAB_prop,tabularasat-1.0.0,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,Kissat_MAB_prop_pr-no_sym,1,-1,-1,A
+2023,Kissat_MAB_prop-no_sym,MapleCaDiCaL_LBD-990_275,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,MapleCaDiCaL_LBD-990_500,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,MapleCaDiCaL_PPD-500_500,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,MapleCaDiCaL_PPD-950_950,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,MergeSat-bve_gates,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,MergeSat-bve_semgates,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,MergeSat-thread1,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,PReLearn-kissat-PReLearn-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,ReEncode-kissat-ReEncode-pair-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,SBVA-sbva_cadical,-1,-1,-1,R
+2023,Kissat_MAB_prop-no_sym,SBVA-sbva_kissat,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,SeqFROST,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,SeqFROST-ERE-All,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,SeqFROST-NoExtend,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,hKis-psids,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,hKis-sat_psids,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,hKis-unsat,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,hKissatInc-unsat,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,kissat-3.1.0,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,kissat-hywalk-exp,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,kissat-hywalk-exp-gb,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,kissat-hywalk-gb,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,kissat_incsp,1,1,1,A
+2023,Kissat_MAB_prop-no_sym,tabularasat-1.0.0,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,MapleCaDiCaL_LBD-990_275,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,MapleCaDiCaL_LBD-990_500,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,MapleCaDiCaL_PPD-500_500,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,MapleCaDiCaL_PPD-950_950,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,MergeSat-bve_gates,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,MergeSat-bve_semgates,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,MergeSat-thread1,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,MiniSat+XorEngine,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,PReLearn-kissat-PReLearn-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,ReEncode-kissat-ReEncode-pair-kissat.sh,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,SBVA-sbva_cadical,-1,-1,-1,R
+2023,Kissat_MAB_prop_pr-no_sym,SBVA-sbva_kissat,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,SeqFROST,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,SeqFROST-ERE-All,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,SeqFROST-NoExtend,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,hKis-psids,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,hKis-sat_psids,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,hKis-unsat,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,hKissatInc-unsat,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,kissat-3.1.0,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,kissat-hywalk-exp,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,kissat-hywalk-exp-gb,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,kissat-hywalk-gb,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,kissat_incsp,1,1,1,A
+2023,Kissat_MAB_prop_pr-no_sym,tabularasat-1.0.0,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_275,MapleCaDiCaL_LBD-990_500,1,1,0,R
+2023,MapleCaDiCaL_LBD-990_275,MapleCaDiCaL_PPD-500_500,1,-1,-1,R
+2023,MapleCaDiCaL_LBD-990_275,MapleCaDiCaL_PPD-950_950,1,1,0,R
+2023,MapleCaDiCaL_LBD-990_275,MergeSat-bve_gates,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_275,MergeSat-bve_semgates,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_275,MergeSat-thread1,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_275,MiniSat+XorEngine,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_275,PReLearn-kissat-PReLearn-kissat.sh,1,1,-1,A
+2023,MapleCaDiCaL_LBD-990_275,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,-1,A
+2023,MapleCaDiCaL_LBD-990_275,ReEncode-kissat-ReEncode-pair-kissat.sh,1,1,0,R
+2023,MapleCaDiCaL_LBD-990_275,SBVA-sbva_cadical,-1,-1,-1,R
+2023,MapleCaDiCaL_LBD-990_275,SBVA-sbva_kissat,-1,-1,-1,B
+2023,MapleCaDiCaL_LBD-990_275,SeqFROST,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,SeqFROST-ERE-All,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,SeqFROST-NoExtend,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,hKis-psids,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_275,hKis-sat_psids,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,hKis-unsat,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,hKissatInc-unsat,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_275,kissat-3.1.0,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,kissat-hywalk-exp,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,kissat-hywalk-exp-gb,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,kissat-hywalk-gb,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_275,kissat_incsp,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_275,tabularasat-1.0.0,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_500,MapleCaDiCaL_PPD-500_500,-1,-1,-1,R
+2023,MapleCaDiCaL_LBD-990_500,MapleCaDiCaL_PPD-950_950,-1,-1,0,R
+2023,MapleCaDiCaL_LBD-990_500,MergeSat-bve_gates,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_500,MergeSat-bve_semgates,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_500,MergeSat-thread1,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_500,MiniSat+XorEngine,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_500,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,MapleCaDiCaL_LBD-990_500,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,-1,A
+2023,MapleCaDiCaL_LBD-990_500,ReEncode-kissat-ReEncode-pair-kissat.sh,1,1,0,R
+2023,MapleCaDiCaL_LBD-990_500,SBVA-sbva_cadical,-1,-1,-1,R
+2023,MapleCaDiCaL_LBD-990_500,SBVA-sbva_kissat,-1,-1,-1,B
+2023,MapleCaDiCaL_LBD-990_500,SeqFROST,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_500,SeqFROST-ERE-All,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_500,SeqFROST-NoExtend,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_500,hKis-psids,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_500,hKis-sat_psids,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_500,hKis-unsat,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_500,hKissatInc-unsat,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_500,kissat-3.1.0,-1,1,1,B
+2023,MapleCaDiCaL_LBD-990_500,kissat-hywalk-exp,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_500,kissat-hywalk-exp-gb,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_500,kissat-hywalk-gb,1,1,1,R
+2023,MapleCaDiCaL_LBD-990_500,kissat_incsp,1,1,1,A
+2023,MapleCaDiCaL_LBD-990_500,tabularasat-1.0.0,1,1,1,R
+2023,MapleCaDiCaL_PPD-500_500,MapleCaDiCaL_PPD-950_950,1,1,1,R
+2023,MapleCaDiCaL_PPD-500_500,MergeSat-bve_gates,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,MergeSat-bve_semgates,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,MergeSat-thread1,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,MiniSat+XorEngine,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,PReLearn-kissat-PReLearn-kissat.sh,1,1,1,R
+2023,MapleCaDiCaL_PPD-500_500,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,ReEncode-kissat-ReEncode-pair-kissat.sh,1,1,1,R
+2023,MapleCaDiCaL_PPD-500_500,SBVA-sbva_cadical,-1,-1,-1,R
+2023,MapleCaDiCaL_PPD-500_500,SBVA-sbva_kissat,-1,-1,-1,B
+2023,MapleCaDiCaL_PPD-500_500,SeqFROST,1,1,1,R
+2023,MapleCaDiCaL_PPD-500_500,SeqFROST-ERE-All,1,1,1,R
+2023,MapleCaDiCaL_PPD-500_500,SeqFROST-NoExtend,1,1,1,R
+2023,MapleCaDiCaL_PPD-500_500,hKis-psids,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,hKis-sat_psids,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,hKis-unsat,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,hKissatInc-unsat,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,kissat-3.1.0,1,1,1,R
+2023,MapleCaDiCaL_PPD-500_500,kissat-hywalk-exp,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,kissat-hywalk-exp-gb,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,kissat-hywalk-gb,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,kissat_incsp,1,1,1,A
+2023,MapleCaDiCaL_PPD-500_500,tabularasat-1.0.0,1,1,1,R
+2023,MapleCaDiCaL_PPD-950_950,MergeSat-bve_gates,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,MergeSat-bve_semgates,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,MergeSat-thread1,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,MiniSat+XorEngine,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,MapleCaDiCaL_PPD-950_950,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,-1,A
+2023,MapleCaDiCaL_PPD-950_950,ReEncode-kissat-ReEncode-pair-kissat.sh,1,1,0,R
+2023,MapleCaDiCaL_PPD-950_950,SBVA-sbva_cadical,-1,-1,-1,R
+2023,MapleCaDiCaL_PPD-950_950,SBVA-sbva_kissat,-1,-1,-1,B
+2023,MapleCaDiCaL_PPD-950_950,SeqFROST,1,1,1,R
+2023,MapleCaDiCaL_PPD-950_950,SeqFROST-ERE-All,1,1,1,R
+2023,MapleCaDiCaL_PPD-950_950,SeqFROST-NoExtend,1,1,1,R
+2023,MapleCaDiCaL_PPD-950_950,hKis-psids,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,hKis-sat_psids,1,1,1,R
+2023,MapleCaDiCaL_PPD-950_950,hKis-unsat,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,hKissatInc-unsat,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,kissat-3.1.0,1,1,1,R
+2023,MapleCaDiCaL_PPD-950_950,kissat-hywalk-exp,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,kissat-hywalk-exp-gb,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,kissat-hywalk-gb,1,1,1,R
+2023,MapleCaDiCaL_PPD-950_950,kissat_incsp,1,1,1,A
+2023,MapleCaDiCaL_PPD-950_950,tabularasat-1.0.0,1,1,1,R
+2023,MergeSat-bve_gates,MergeSat-bve_semgates,-1,-1,-1,R
+2023,MergeSat-bve_gates,MergeSat-thread1,1,1,1,R
+2023,MergeSat-bve_gates,MiniSat+XorEngine,1,1,1,R
+2023,MergeSat-bve_gates,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,MergeSat-bve_gates,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,MergeSat-bve_gates,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,MergeSat-bve_gates,SBVA-sbva_cadical,-1,-1,-1,B
+2023,MergeSat-bve_gates,SBVA-sbva_kissat,-1,-1,-1,B
+2023,MergeSat-bve_gates,SeqFROST,-1,-1,-1,B
+2023,MergeSat-bve_gates,SeqFROST-ERE-All,-1,-1,-1,B
+2023,MergeSat-bve_gates,SeqFROST-NoExtend,-1,-1,-1,B
+2023,MergeSat-bve_gates,hKis-psids,1,1,1,R
+2023,MergeSat-bve_gates,hKis-sat_psids,1,1,1,R
+2023,MergeSat-bve_gates,hKis-unsat,1,1,1,R
+2023,MergeSat-bve_gates,hKissatInc-unsat,1,1,1,R
+2023,MergeSat-bve_gates,kissat-3.1.0,-1,-1,-1,B
+2023,MergeSat-bve_gates,kissat-hywalk-exp,-1,-1,-1,R
+2023,MergeSat-bve_gates,kissat-hywalk-exp-gb,-1,1,1,R
+2023,MergeSat-bve_gates,kissat-hywalk-gb,-1,-1,-1,R
+2023,MergeSat-bve_gates,kissat_incsp,1,1,1,R
+2023,MergeSat-bve_gates,tabularasat-1.0.0,-1,-1,-1,B
+2023,MergeSat-bve_semgates,MergeSat-thread1,1,1,1,A
+2023,MergeSat-bve_semgates,MiniSat+XorEngine,1,1,1,R
+2023,MergeSat-bve_semgates,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,MergeSat-bve_semgates,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,MergeSat-bve_semgates,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,MergeSat-bve_semgates,SBVA-sbva_cadical,-1,-1,-1,B
+2023,MergeSat-bve_semgates,SBVA-sbva_kissat,-1,-1,-1,B
+2023,MergeSat-bve_semgates,SeqFROST,-1,-1,-1,B
+2023,MergeSat-bve_semgates,SeqFROST-ERE-All,-1,-1,-1,B
+2023,MergeSat-bve_semgates,SeqFROST-NoExtend,-1,-1,-1,B
+2023,MergeSat-bve_semgates,hKis-psids,1,1,1,R
+2023,MergeSat-bve_semgates,hKis-sat_psids,1,1,1,R
+2023,MergeSat-bve_semgates,hKis-unsat,1,1,1,R
+2023,MergeSat-bve_semgates,hKissatInc-unsat,1,1,1,R
+2023,MergeSat-bve_semgates,kissat-3.1.0,-1,-1,-1,B
+2023,MergeSat-bve_semgates,kissat-hywalk-exp,-1,-1,-1,B
+2023,MergeSat-bve_semgates,kissat-hywalk-exp-gb,1,1,1,R
+2023,MergeSat-bve_semgates,kissat-hywalk-gb,-1,-1,-1,R
+2023,MergeSat-bve_semgates,kissat_incsp,1,1,1,R
+2023,MergeSat-bve_semgates,tabularasat-1.0.0,-1,-1,-1,B
+2023,MergeSat-thread1,MiniSat+XorEngine,1,1,1,R
+2023,MergeSat-thread1,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,MergeSat-thread1,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,MergeSat-thread1,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,MergeSat-thread1,SBVA-sbva_cadical,-1,-1,-1,B
+2023,MergeSat-thread1,SBVA-sbva_kissat,-1,-1,-1,B
+2023,MergeSat-thread1,SeqFROST,-1,-1,-1,B
+2023,MergeSat-thread1,SeqFROST-ERE-All,-1,-1,-1,B
+2023,MergeSat-thread1,SeqFROST-NoExtend,-1,-1,-1,B
+2023,MergeSat-thread1,hKis-psids,1,1,1,R
+2023,MergeSat-thread1,hKis-sat_psids,1,1,1,R
+2023,MergeSat-thread1,hKis-unsat,-1,1,1,B
+2023,MergeSat-thread1,hKissatInc-unsat,1,1,1,R
+2023,MergeSat-thread1,kissat-3.1.0,-1,-1,-1,B
+2023,MergeSat-thread1,kissat-hywalk-exp,-1,-1,-1,B
+2023,MergeSat-thread1,kissat-hywalk-exp-gb,-1,-1,0,B
+2023,MergeSat-thread1,kissat-hywalk-gb,-1,-1,-1,B
+2023,MergeSat-thread1,kissat_incsp,-1,-1,0,R
+2023,MergeSat-thread1,tabularasat-1.0.0,-1,-1,-1,B
+2023,MiniSat+XorEngine,PReLearn-kissat-PReLearn-kissat.sh,-1,-1,-1,R
+2023,MiniSat+XorEngine,PReLearn-kissat-PReLearn-tern-kissat.sh,-1,-1,-1,R
+2023,MiniSat+XorEngine,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,-1,B
+2023,MiniSat+XorEngine,SBVA-sbva_cadical,-1,-1,-1,B
+2023,MiniSat+XorEngine,SBVA-sbva_kissat,-1,-1,-1,B
+2023,MiniSat+XorEngine,SeqFROST,-1,-1,-1,B
+2023,MiniSat+XorEngine,SeqFROST-ERE-All,-1,-1,-1,B
+2023,MiniSat+XorEngine,SeqFROST-NoExtend,-1,-1,-1,B
+2023,MiniSat+XorEngine,hKis-psids,-1,-1,-1,B
+2023,MiniSat+XorEngine,hKis-sat_psids,-1,-1,-1,B
+2023,MiniSat+XorEngine,hKis-unsat,-1,-1,-1,B
+2023,MiniSat+XorEngine,hKissatInc-unsat,-1,-1,-1,B
+2023,MiniSat+XorEngine,kissat-3.1.0,-1,-1,-1,B
+2023,MiniSat+XorEngine,kissat-hywalk-exp,-1,-1,-1,B
+2023,MiniSat+XorEngine,kissat-hywalk-exp-gb,-1,-1,-1,B
+2023,MiniSat+XorEngine,kissat-hywalk-gb,-1,-1,-1,B
+2023,MiniSat+XorEngine,kissat_incsp,-1,-1,-1,B
+2023,MiniSat+XorEngine,tabularasat-1.0.0,-1,-1,-1,B
+2023,PReLearn-kissat-PReLearn-kissat.sh,PReLearn-kissat-PReLearn-tern-kissat.sh,1,1,-1,A
+2023,PReLearn-kissat-PReLearn-kissat.sh,ReEncode-kissat-ReEncode-pair-kissat.sh,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,SBVA-sbva_cadical,-1,-1,-1,B
+2023,PReLearn-kissat-PReLearn-kissat.sh,SBVA-sbva_kissat,-1,-1,-1,B
+2023,PReLearn-kissat-PReLearn-kissat.sh,SeqFROST,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,SeqFROST-ERE-All,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,SeqFROST-NoExtend,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,hKis-psids,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,hKis-sat_psids,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,hKis-unsat,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,hKissatInc-unsat,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,kissat-3.1.0,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,kissat-hywalk-exp,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,kissat-hywalk-exp-gb,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,kissat-hywalk-gb,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,kissat_incsp,1,1,1,R
+2023,PReLearn-kissat-PReLearn-kissat.sh,tabularasat-1.0.0,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,ReEncode-kissat-ReEncode-pair-kissat.sh,-1,-1,1,B
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,SBVA-sbva_cadical,-1,-1,-1,B
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,SBVA-sbva_kissat,-1,-1,-1,B
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,SeqFROST,-1,1,1,B
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,SeqFROST-ERE-All,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,SeqFROST-NoExtend,-1,1,1,B
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,hKis-psids,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,hKis-sat_psids,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,hKis-unsat,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,hKissatInc-unsat,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,kissat-3.1.0,-1,-1,1,B
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,kissat-hywalk-exp,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,kissat-hywalk-exp-gb,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,kissat-hywalk-gb,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,kissat_incsp,1,1,1,R
+2023,PReLearn-kissat-PReLearn-tern-kissat.sh,tabularasat-1.0.0,1,1,1,R
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,SBVA-sbva_cadical,-1,-1,-1,R
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,SBVA-sbva_kissat,-1,-1,-1,R
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,SeqFROST,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,SeqFROST-ERE-All,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,SeqFROST-NoExtend,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,hKis-psids,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,hKis-sat_psids,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,hKis-unsat,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,hKissatInc-unsat,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,kissat-3.1.0,-1,1,1,R
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,kissat-hywalk-exp,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,kissat-hywalk-exp-gb,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,kissat-hywalk-gb,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,kissat_incsp,1,1,1,A
+2023,ReEncode-kissat-ReEncode-pair-kissat.sh,tabularasat-1.0.0,1,1,1,R
+2023,SBVA-sbva_cadical,SBVA-sbva_kissat,1,1,1,R
+2023,SBVA-sbva_cadical,SeqFROST,1,1,1,R
+2023,SBVA-sbva_cadical,SeqFROST-ERE-All,1,1,1,R
+2023,SBVA-sbva_cadical,SeqFROST-NoExtend,1,1,1,R
+2023,SBVA-sbva_cadical,hKis-psids,1,1,1,A
+2023,SBVA-sbva_cadical,hKis-sat_psids,1,1,1,R
+2023,SBVA-sbva_cadical,hKis-unsat,1,1,1,R
+2023,SBVA-sbva_cadical,hKissatInc-unsat,1,1,1,A
+2023,SBVA-sbva_cadical,kissat-3.1.0,1,1,1,R
+2023,SBVA-sbva_cadical,kissat-hywalk-exp,1,1,1,R
+2023,SBVA-sbva_cadical,kissat-hywalk-exp-gb,1,1,1,R
+2023,SBVA-sbva_cadical,kissat-hywalk-gb,1,1,1,R
+2023,SBVA-sbva_cadical,kissat_incsp,1,1,1,A
+2023,SBVA-sbva_cadical,tabularasat-1.0.0,1,1,1,R
+2023,SBVA-sbva_kissat,SeqFROST,1,1,1,A
+2023,SBVA-sbva_kissat,SeqFROST-ERE-All,1,1,1,A
+2023,SBVA-sbva_kissat,SeqFROST-NoExtend,1,1,1,A
+2023,SBVA-sbva_kissat,hKis-psids,1,1,1,A
+2023,SBVA-sbva_kissat,hKis-sat_psids,1,1,1,A
+2023,SBVA-sbva_kissat,hKis-unsat,1,1,1,A
+2023,SBVA-sbva_kissat,hKissatInc-unsat,1,1,1,A
+2023,SBVA-sbva_kissat,kissat-3.1.0,1,1,1,R
+2023,SBVA-sbva_kissat,kissat-hywalk-exp,1,1,1,A
+2023,SBVA-sbva_kissat,kissat-hywalk-exp-gb,1,1,1,A
+2023,SBVA-sbva_kissat,kissat-hywalk-gb,1,1,1,A
+2023,SBVA-sbva_kissat,kissat_incsp,1,1,1,A
+2023,SBVA-sbva_kissat,tabularasat-1.0.0,1,1,1,R
+2023,SeqFROST,SeqFROST-ERE-All,1,1,1,R
+2023,SeqFROST,SeqFROST-NoExtend,-1,-1,-1,R
+2023,SeqFROST,hKis-psids,1,1,1,A
+2023,SeqFROST,hKis-sat_psids,1,1,1,R
+2023,SeqFROST,hKis-unsat,1,1,1,R
+2023,SeqFROST,hKissatInc-unsat,1,1,1,A
+2023,SeqFROST,kissat-3.1.0,-1,-1,-1,B
+2023,SeqFROST,kissat-hywalk-exp,1,1,1,A
+2023,SeqFROST,kissat-hywalk-exp-gb,1,1,1,R
+2023,SeqFROST,kissat-hywalk-gb,1,1,1,R
+2023,SeqFROST,kissat_incsp,1,1,1,A
+2023,SeqFROST,tabularasat-1.0.0,1,1,1,R
+2023,SeqFROST-ERE-All,SeqFROST-NoExtend,-1,-1,-1,R
+2023,SeqFROST-ERE-All,hKis-psids,1,1,1,A
+2023,SeqFROST-ERE-All,hKis-sat_psids,1,1,1,R
+2023,SeqFROST-ERE-All,hKis-unsat,1,1,1,R
+2023,SeqFROST-ERE-All,hKissatInc-unsat,1,1,1,A
+2023,SeqFROST-ERE-All,kissat-3.1.0,-1,-1,-1,B
+2023,SeqFROST-ERE-All,kissat-hywalk-exp,1,1,1,R
+2023,SeqFROST-ERE-All,kissat-hywalk-exp-gb,1,1,1,R
+2023,SeqFROST-ERE-All,kissat-hywalk-gb,1,1,1,R
+2023,SeqFROST-ERE-All,kissat_incsp,1,1,1,A
+2023,SeqFROST-ERE-All,tabularasat-1.0.0,1,1,1,R
+2023,SeqFROST-NoExtend,hKis-psids,1,1,1,A
+2023,SeqFROST-NoExtend,hKis-sat_psids,1,1,1,R
+2023,SeqFROST-NoExtend,hKis-unsat,1,1,1,R
+2023,SeqFROST-NoExtend,hKissatInc-unsat,1,1,1,A
+2023,SeqFROST-NoExtend,kissat-3.1.0,-1,-1,-1,B
+2023,SeqFROST-NoExtend,kissat-hywalk-exp,1,1,1,R
+2023,SeqFROST-NoExtend,kissat-hywalk-exp-gb,1,1,1,R
+2023,SeqFROST-NoExtend,kissat-hywalk-gb,1,1,1,R
+2023,SeqFROST-NoExtend,kissat_incsp,1,1,1,A
+2023,SeqFROST-NoExtend,tabularasat-1.0.0,1,1,1,R
+2023,hKis-psids,hKis-sat_psids,-1,-1,-1,B
+2023,hKis-psids,hKis-unsat,-1,-1,-1,B
+2023,hKis-psids,hKissatInc-unsat,-1,-1,-1,B
+2023,hKis-psids,kissat-3.1.0,-1,-1,-1,B
+2023,hKis-psids,kissat-hywalk-exp,-1,-1,-1,B
+2023,hKis-psids,kissat-hywalk-exp-gb,-1,-1,-1,B
+2023,hKis-psids,kissat-hywalk-gb,-1,-1,-1,B
+2023,hKis-psids,kissat_incsp,-1,-1,-1,B
+2023,hKis-psids,tabularasat-1.0.0,-1,-1,-1,B
+2023,hKis-sat_psids,hKis-unsat,-1,-1,-1,R
+2023,hKis-sat_psids,hKissatInc-unsat,1,1,1,A
+2023,hKis-sat_psids,kissat-3.1.0,-1,-1,-1,B
+2023,hKis-sat_psids,kissat-hywalk-exp,-1,-1,-1,R
+2023,hKis-sat_psids,kissat-hywalk-exp-gb,-1,-1,-1,R
+2023,hKis-sat_psids,kissat-hywalk-gb,-1,-1,-1,B
+2023,hKis-sat_psids,kissat_incsp,-1,-1,-1,R
+2023,hKis-sat_psids,tabularasat-1.0.0,-1,-1,-1,B
+2023,hKis-unsat,hKissatInc-unsat,1,1,1,A
+2023,hKis-unsat,kissat-3.1.0,-1,-1,-1,B
+2023,hKis-unsat,kissat-hywalk-exp,-1,-1,-1,R
+2023,hKis-unsat,kissat-hywalk-exp-gb,-1,-1,-1,R
+2023,hKis-unsat,kissat-hywalk-gb,-1,-1,-1,R
+2023,hKis-unsat,kissat_incsp,-1,-1,-1,R
+2023,hKis-unsat,tabularasat-1.0.0,-1,-1,-1,B
+2023,hKissatInc-unsat,kissat-3.1.0,-1,-1,-1,B
+2023,hKissatInc-unsat,kissat-hywalk-exp,-1,-1,-1,B
+2023,hKissatInc-unsat,kissat-hywalk-exp-gb,-1,-1,-1,B
+2023,hKissatInc-unsat,kissat-hywalk-gb,-1,-1,-1,B
+2023,hKissatInc-unsat,kissat_incsp,-1,-1,-1,B
+2023,hKissatInc-unsat,tabularasat-1.0.0,-1,-1,-1,B
+2023,kissat-3.1.0,kissat-hywalk-exp,1,1,1,A
+2023,kissat-3.1.0,kissat-hywalk-exp-gb,1,1,1,A
+2023,kissat-3.1.0,kissat-hywalk-gb,1,1,1,A
+2023,kissat-3.1.0,kissat_incsp,1,1,1,A
+2023,kissat-3.1.0,tabularasat-1.0.0,1,1,1,R
+2023,kissat-hywalk-exp,kissat-hywalk-exp-gb,1,1,1,R
+2023,kissat-hywalk-exp,kissat-hywalk-gb,1,1,-1,R
+2023,kissat-hywalk-exp,kissat_incsp,1,1,1,A
+2023,kissat-hywalk-exp,tabularasat-1.0.0,-1,-1,-1,B
+2023,kissat-hywalk-exp-gb,kissat-hywalk-gb,-1,-1,-1,R
+2023,kissat-hywalk-exp-gb,kissat_incsp,1,1,0,A
+2023,kissat-hywalk-exp-gb,tabularasat-1.0.0,-1,-1,-1,B
+2023,kissat-hywalk-gb,kissat_incsp,1,1,1,A
+2023,kissat-hywalk-gb,tabularasat-1.0.0,-1,-1,-1,B
+2023,kissat_incsp,tabularasat-1.0.0,-1,-1,-1,B
+2024,AMSAT,AMSAT_RGC,1,-1,-1,R
+2024,AMSAT,BreakID-Kissat,-1,-1,-1,R
+2024,AMSAT,CaDiCaL,-1,-1,-1,B
+2024,AMSAT,Cadical_ESA,-1,-1,-1,B
+2024,AMSAT,IsaSAT,1,1,1,A
+2024,AMSAT,Kissat_MAB-DC,-1,-1,-1,R
+2024,AMSAT,Kissat_MAB_Binary,-1,-1,-1,R
+2024,AMSAT,Kissat_MAB_ESA,-1,-1,-1,R
+2024,AMSAT,hCaD-bva,-1,1,1,B
+2024,AMSAT,hCaD-pbva,1,1,1,A
+2024,AMSAT,hKis-bva,-1,-1,-1,R
+2024,AMSAT,hKis-pbva,1,1,1,A
+2024,AMSAT,kissat-sc2024,-1,-1,-1,B
+2024,AMSAT_RGC,BreakID-Kissat,-1,-1,-1,R
+2024,AMSAT_RGC,CaDiCaL,-1,-1,-1,B
+2024,AMSAT_RGC,Cadical_ESA,-1,-1,-1,B
+2024,AMSAT_RGC,IsaSAT,1,1,1,A
+2024,AMSAT_RGC,Kissat_MAB-DC,-1,-1,-1,R
+2024,AMSAT_RGC,Kissat_MAB_Binary,-1,-1,-1,R
+2024,AMSAT_RGC,Kissat_MAB_ESA,-1,-1,-1,R
+2024,AMSAT_RGC,hCaD-bva,-1,1,1,B
+2024,AMSAT_RGC,hCaD-pbva,1,1,1,A
+2024,AMSAT_RGC,hKis-bva,-1,-1,-1,R
+2024,AMSAT_RGC,hKis-pbva,1,1,1,A
+2024,AMSAT_RGC,kissat-sc2024,-1,-1,-1,B
+2024,BreakID-Kissat,CaDiCaL,1,1,0,R
+2024,BreakID-Kissat,Cadical_ESA,1,1,1,R
+2024,BreakID-Kissat,IsaSAT,1,1,1,A
+2024,BreakID-Kissat,Kissat_MAB-DC,1,-1,-1,R
+2024,BreakID-Kissat,Kissat_MAB_Binary,1,1,-1,A
+2024,BreakID-Kissat,Kissat_MAB_ESA,1,1,-1,A
+2024,BreakID-Kissat,hCaD-bva,1,1,1,R
+2024,BreakID-Kissat,hCaD-pbva,1,1,1,R
+2024,BreakID-Kissat,hKis-bva,1,-1,-1,A
+2024,BreakID-Kissat,hKis-pbva,1,1,1,A
+2024,BreakID-Kissat,kissat-sc2024,-1,-1,-1,B
+2024,CaDiCaL,Cadical_ESA,1,1,1,R
+2024,CaDiCaL,IsaSAT,1,1,1,A
+2024,CaDiCaL,Kissat_MAB-DC,1,-1,-1,A
+2024,CaDiCaL,Kissat_MAB_Binary,1,1,-1,A
+2024,CaDiCaL,Kissat_MAB_ESA,1,-1,-1,A
+2024,CaDiCaL,hCaD-bva,1,1,1,R
+2024,CaDiCaL,hCaD-pbva,1,1,1,A
+2024,CaDiCaL,hKis-bva,-1,-1,-1,R
+2024,CaDiCaL,hKis-pbva,1,1,1,A
+2024,CaDiCaL,kissat-sc2024,-1,-1,-1,B
+2024,Cadical_ESA,IsaSAT,1,1,1,A
+2024,Cadical_ESA,Kissat_MAB-DC,-1,-1,-1,R
+2024,Cadical_ESA,Kissat_MAB_Binary,1,-1,-1,A
+2024,Cadical_ESA,Kissat_MAB_ESA,1,-1,-1,A
+2024,Cadical_ESA,hCaD-bva,1,1,1,R
+2024,Cadical_ESA,hCaD-pbva,1,1,1,A
+2024,Cadical_ESA,hKis-bva,-1,-1,-1,R
+2024,Cadical_ESA,hKis-pbva,1,1,1,A
+2024,Cadical_ESA,kissat-sc2024,-1,-1,-1,B
+2024,IsaSAT,Kissat_MAB-DC,-1,-1,-1,B
+2024,IsaSAT,Kissat_MAB_Binary,-1,-1,-1,B
+2024,IsaSAT,Kissat_MAB_ESA,-1,-1,-1,B
+2024,IsaSAT,hCaD-bva,-1,-1,-1,B
+2024,IsaSAT,hCaD-pbva,-1,-1,-1,B
+2024,IsaSAT,hKis-bva,-1,-1,-1,B
+2024,IsaSAT,hKis-pbva,-1,-1,-1,R
+2024,IsaSAT,kissat-sc2024,-1,-1,-1,B
+2024,Kissat_MAB-DC,Kissat_MAB_Binary,1,1,1,R
+2024,Kissat_MAB-DC,Kissat_MAB_ESA,1,1,1,A
+2024,Kissat_MAB-DC,hCaD-bva,1,1,1,R
+2024,Kissat_MAB-DC,hCaD-pbva,1,1,1,R
+2024,Kissat_MAB-DC,hKis-bva,-1,1,1,R
+2024,Kissat_MAB-DC,hKis-pbva,1,1,1,A
+2024,Kissat_MAB-DC,kissat-sc2024,-1,-1,-1,B
+2024,Kissat_MAB_Binary,Kissat_MAB_ESA,-1,-1,-1,R
+2024,Kissat_MAB_Binary,hCaD-bva,1,1,1,R
+2024,Kissat_MAB_Binary,hCaD-pbva,1,1,1,R
+2024,Kissat_MAB_Binary,hKis-bva,-1,-1,0,R
+2024,Kissat_MAB_Binary,hKis-pbva,1,1,1,A
+2024,Kissat_MAB_Binary,kissat-sc2024,-1,-1,-1,B
+2024,Kissat_MAB_ESA,hCaD-bva,1,1,1,R
+2024,Kissat_MAB_ESA,hCaD-pbva,1,1,1,R
+2024,Kissat_MAB_ESA,hKis-bva,-1,-1,1,R
+2024,Kissat_MAB_ESA,hKis-pbva,1,1,1,A
+2024,Kissat_MAB_ESA,kissat-sc2024,-1,-1,-1,B
+2024,hCaD-bva,hCaD-pbva,1,1,1,A
+2024,hCaD-bva,hKis-bva,-1,-1,-1,R
+2024,hCaD-bva,hKis-pbva,1,1,1,A
+2024,hCaD-bva,kissat-sc2024,-1,-1,-1,B
+2024,hCaD-pbva,hKis-bva,-1,-1,-1,R
+2024,hCaD-pbva,hKis-pbva,1,1,1,A
+2024,hCaD-pbva,kissat-sc2024,-1,-1,-1,B
+2024,hKis-bva,hKis-pbva,1,1,1,A
+2024,hKis-bva,kissat-sc2024,-1,-1,-1,B
+2024,hKis-pbva,kissat-sc2024,-1,-1,-1,B
