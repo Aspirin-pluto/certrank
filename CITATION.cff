@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/Aspirin-pluto/certrank"
 url: "https://github.com/Aspirin-pluto/certrank"
 license: MIT
-version: "2026-12-13"
-date-released: "2026-12-13"
+version: "2026-12-14"
+date-released: "2026-12-14"
 keywords:
   - certified comparison
   - censored runtime

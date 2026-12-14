@@ -82,11 +82,9 @@ def main():
     ap.add_argument("--scenarios", type=int, default=10)
     ap.add_argument("--inst_seed", type=int, default=0)
     ap.add_argument("--a", type=float, default=1.0)
-    ap.add_argument("--out", default=None)
+    ap.add_argument("--out", default=os.path.join(_CODE, "results", "corr_caps.csv"))
     ap.add_argument("--year", default="2023", choices=["2022", "2023", "2024"])
     args = ap.parse_args()
-    if args.out is None:
-        args.out = os.path.join(_CODE, "results", f"corr_caps_{args.year}.csv")
 
     _DATA = os.path.join(_CODE, "..", "data", "raw")
     if args.year == "2022":

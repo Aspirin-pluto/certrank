@@ -65,7 +65,7 @@ def main(n_archives=3000, seed=20261211):
         agg[m] = (c + 1, h + int(u == e), max(ov, u - e), max(sl, e - l))
 
     here = os.path.dirname(os.path.abspath(__file__))
-    out = os.path.join(here, "..", "results", "union_tightness.csv")
+    out = os.path.join(here, "..", "results", "union_tightness_v2.csv")
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["m", "archives", "ub_equals_exact", "max_overhang", "max_lb_slack"])

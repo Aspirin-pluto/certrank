@@ -18,3 +18,5 @@ jobs:
       - name: Run 48 unit tests
         working-directory: code
         run: python -m unittest discover -s tests -q
+      - name: Reproduce the reported numbers
+        run: python experiments/reproduce.py

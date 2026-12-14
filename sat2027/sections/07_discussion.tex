@@ -1,0 +1,94 @@
+\section{Discussion}
+\label{sec:disc}
+
+\subsection{What the paper claims}
+\label{sec:disc-claims}
+
+\emph{C1: the archive can be certified, and the certificate is exact.} The
+four-state rule decides the cross-budget order whenever every consistent
+completion supports the same conclusion beyond the tolerance, and abstains exactly
+when none is shared (Theorem~\ref{thm:exact}). The proof uses only coordinate-wise
+monotonicity, so it holds for every pair, benchmark and cap pattern.
+
+\emph{C2: the right object is the cheapest set of records that makes the archive
+informative.} That object is the oracle count $k^\ast(\mathcal{A},\mathbf{t})$: it
+is solved exactly for one-sided conclusions under a shared cap, bracketed for
+reversals, and every policy is a blind algorithm judged against it. On $3000$ small
+archives the union bound equals $k^\ast$ in $88.8\%$ of them, and on the structured
+family blindness alone forces a ratio approaching two for deterministic policies
+(Proposition~\ref{thm:blindness}). The claim is that the quantity is the right one
+to optimise, not that it is small.
+
+\emph{C3: the bill, not the count, is what a purchase prices.} Cheapest-first
+spends $0.9\%$ to $25.5\%$ of the full-replay cap-seconds on archives that contain
+waste, and $81.5\%$ and $77.9\%$ in the adverse regime
+(Section~\ref{sec:exp-adverse}, Appendix~\ref{app:adv}). It buys about the same
+count as a round-robin hedge and $7\%$ to $57\%$ fewer records than instance
+selection, with a $3.4$ to $106$ times bill gap at a fixed candidate set; the
+paired intervals exclude count differences larger than $3.0$ records on 2022 and
+$1.6$--$2.3$ on 2023 and 2024. The bootstrap keeps the bill gap on 2023 and 2024
+but not the count gap; on 2022 the bill interval touches zero. Over all $45$ pairs
+of the elite ten cheapest-first saves $51.4\%$ of the full-replay cap-time while
+never returning a conclusion contradicted by the truth (Appendix~\ref{app:elite}).
+
+\subsection{Threats to validity}
+\label{sec:disc-threats}
+
+\emph{Cap-billed, not realised.} A purchase is charged its old cap, a lower bound
+on the wall-clock cost; under restart or resume accounting the level moves without
+changing the sign (Section~\ref{sec:exp-accounting}). On $120$ measured instances
+the realised/billed ratio falls from about six at a $0.05\,$s cap to $1.5$ at
+$4\,$s (Appendix~\ref{app:price}); an arm-by-arm realised-cost comparison on a
+cluster is not run.
+
+\emph{Simulated censoring.} Truncating real runtimes at synthetic caps is the only
+way to have both a heterogeneous archive and ground truth, but the cap
+distribution is ours. The adverse regime shows the spend approaching full replay,
+so C3 is scoped to archives that contain waste. The narrowest objection is
+answered on published data: the cloud and main tracks carry $1000\,$s and $5000\,$s
+caps on the same instances, $14.2\%$ of the merged pairs cannot be decided, and
+every abstention involves paracooba (Appendix~\ref{app:twocap}).
+
+\emph{Domain and aggregate.} SAT archives are the only domain covered (one shared
+cap, and the cloud/main pair; five solver families, three years). The rule is
+stated for $D(h)$: over all within-year pairs the ranking flips against PAR-2 on
+$3.35\%$ (2022), $4.07\%$ (2023) and $10.99\%$ (2024) of pairs; against the solved
+count on nearly all, a type mismatch rather than a defect. A practitioner must
+re-run the rule for the aggregate the venue reports.
+
+\emph{Two solvers at a time.} A reversal is defined for a pair, so a multi-solver
+ranking needs a tournament of certificates; under a randomised side order the
+expected blind ratio drops to about $1.2$ at $N=256$, so the factor of two bounds
+deterministic policies only. Not covered: 0-1 programming, non-pairwise
+constraints, multi-solver auctions, and competition-scale wall clock
+(Appendix~\ref{app:wallclock}).
+
+\subsection{What would falsify the claims}
+\label{sec:disc-falsify}
+
+C1 fails if some archive makes the rule abstain although every completion agrees;
+the brute-force comparison over all archives with at most six records and three
+caps never disagreed. C2 fails if a real archive makes the greedy count exceed the
+optimum by more than a constant; the measured bracket---at most three records of
+overhang and four of slack on $3000$ small archives---is the evidence against it.
+C3 fails if cheapest-first spends more realised time than round robin on a real
+log; the falsifier is an arm-by-arm realised-cost comparison.
+
+\subsection{What this is not}
+\label{sec:disc-not}
+
+Not a new ranking method: the winner is determined by the data and the certificate
+only decides when the data determine it. Not a claim of first discovery of budget
+dependence~\cite{vangelder2011,hansen2021}, of certifying
+algorithms~\cite{blum1995,mcconnell2011}, or of cost-aware
+benchmarking~\cite{bischl2023,matricon2025}; nor a sample-size formula. And not a
+statement about solver quality: a reversal is a fact about budgets.
+
+\subsection{Open problems}
+\label{sec:disc-open}
+
+Multi-solver certification---allocating a verification
+budget across pairs so that pairwise certificates compose into a full ranking---is
+open; so is a characterisation of when cheapest-first stays near-optimal for
+correlated caps. The certificate witnesses the two halves but not the crossing
+budget itself, which would need an interval for the crossing rather than the sign.

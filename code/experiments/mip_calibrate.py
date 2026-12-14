@@ -7,29 +7,21 @@ censored when it hits the cap without proving optimality.  Time is wall-clock
 seconds measured inside the process, and the harness constant measured in
 Appendix A.7 is added when a re-verification is priced.
 """
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import os
 import sys
 import time
 
-SITE = str(ROOT / "_site")
-if os.path.isdir(SITE):
-    sys.path.insert(0, SITE)
-    os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
+sys.path.insert(0, _CR_ROOT + "/_site")
+os.environ["PATH"] = _CR_ROOT + "/_site" + os.pathsep + os.environ.get("PATH", "")
 
 import numpy as np                      # noqa: E402
+import highspy                          # noqa: E402
 
-try:                                    # noqa: E402
-    import highspy
-except ImportError as exc:              # pragma: no cover
-    raise SystemExit(
-        "the MIP calibration needs highspy: "
-        "pip install -r requirements-extra.txt (" + str(exc) + ")"
-    )
-
-OUT = str(ROOT / "data/raw/mip")
+OUT = _CR_ROOT + "/data/raw/mip"
 os.makedirs(OUT, exist_ok=True)
 
 

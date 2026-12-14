@@ -1,0 +1,29 @@
+\section{Conclusion}
+\label{sec:concl}
+
+A benchmark log is usually read as a set of measurements, each with an error
+bar. This paper reads it as a set of records with \emph{bounds}: a run cut at a
+cap tells us that the runtime exceeds the cap and nothing more. When caps differ
+across records the log is an interval-valued constraint system rather than a
+noisy sample, and the difference is not stylistic. A sample can be re-drawn at a price known in advance; a record can only be
+completed, at a price equal to its old cap, and that price is set by the log
+rather than by the difficulty of the instance, so buying in price order costs
+little in record count.
+
+Three results follow. The comparison is certifiable: the envelopes $L$ and $U$,
+evaluated on at most $4n+2$ breakpoints, decide the four states exactly. When it
+does not decide, the right question is a covering question: one-sided minima are
+computable under a shared cap, and reversals are bracketed, the bracket exact in
+$88.8\%$ of $3000$ small archives and in all $60$ main scenarios. And that question
+has a price structure: cheapest-first buys $36.10$, $74.40$ and $91.75$ records
+against an offline minimum of $18.05$, $44.85$ and $57.65$, and spends $0.9\%$,
+$16.9\%$ and $25.5\%$ of the naive bill, while ordering by instance difficulty buys
+more records at a bill $3.4$ to $106$ times larger.
+
+What the paper does not establish matters as much: the censoring is simulated on
+real logs, the price structure is evidenced on two domains, and re-verification is
+priced rather than measured on a cluster; Sections~\ref{sec:disc-threats}
+and~\ref{sec:disc-falsify} state what would show each. What it does establish is a
+shift of object: from how many runs are enough to which records make the claim
+assertable, and what they cost. That question is well posed whenever a log already
+exists, and a benchmark-log audit can answer it before another run is scheduled.

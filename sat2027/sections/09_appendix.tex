@@ -1,0 +1,510 @@
+\section{Additional experiments}
+\label{app:extra}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_records_vs_bill.png}
+\caption{The published log and its bill. (a) records re-verified by the naive
+replay policy, by solver family, for the three main-track archives; (b) the same
+records in billed cap-seconds, on a log scale. Every family except the two
+cheapest already runs under a cap larger than its median runtime, so replay bills
+time that the archive had already decided. On 2022 the cheapest family's median
+runtime ($29\,$s) sits far below the shared cap ($5\,000\,$s), and replay costs
+about $50$ times the cheapest purchase. On 2023 and 2024 the factor is between
+$3.4$ and $5.8$.}
+\label{fig:records-bill}
+\end{figure}
+
+
+\subsection{A published archive with two caps}
+\label{app:twocap}
+
+Every other archive is built by truncating one log at synthetic caps. One
+published archive carries two caps at once: from 2022 to 2024 the SAT Competition
+publishes a cloud track and a main track on the same $400$ instances with
+different limits. The cloud table marks an unfinished run with a $2000$ sentinel
+and no runtime in it lies between $1000\,$s and that sentinel, so its cap is
+$1000\,$s; the main tables mark an unfinished run with a $10\,000$ sentinel above
+a largest genuine runtime just below $5000\,$s, so their cap is $5000\,$s. The
+instance sets align by hash in all three years, so setting a cloud solver beside
+a main-track solver builds a two-cap archive.
+
+Merging the tables gives $268$ cross-track pairs: two cloud solvers against fifty
+main ones in 2022, three against forty-two in 2023, three against fourteen in
+2024. Cloud records cut at $1000\,$s enter as $[1000,5000]$, and main records cut
+at $5000\,$s enter as $[5000,5000]$, which carries the same information about
+every budget up to the horizon. Over the window $[30,5000]\,$s the rule returns
+a definite state for $230$ pairs ($85.8\%$), $229$ of them A-wins and one a
+strict reversal, and abstains on $38$ ($14.2\%$). The counts are a property of
+that window: at $a=1\,$s the same $268$ pairs give $4$ A-wins, $235$ reversals
+and $29$ abstentions, and at $a=45\,$s they give $229$ A-wins, no reversal and
+$39$ abstentions. Every one-sided decided pair goes to the cloud solver, which is
+what one expects when one side runs on a cluster and the other on a single
+machine; the merge measures whether the published numbers can settle the ordering
+at all, not whether the engines are comparable.
+
+The reversal is paracooba against glucose-reboot in 2022. The lower envelope
+reaches $+130.9\,$s at one budget and the upper envelope falls to $-0.0774\,$s at
+the window's lower edge, so every consistent completion of the two published
+tables reverses the sign somewhere between $30\,$s and $5000\,$s. Neither
+``paracooba is faster'' nor ``glucose-reboot is faster'' holds for this pair, and
+the tables prove it. The margin is thin: $-0.0774\,$s is $0.0015\%$ of the
+horizon and about seventy-seven times the $0.001\,$s resolution of the 2022 cloud
+table, so the inequality is genuine but within what run-to-run noise can move.
+The abstentions are not spread across solvers: all of them involve paracooba,
+which left $179$ of its $400$ runs unfinished at $1000\,$s.
+
+\begin{table}[t]
+\caption{The two-cap archive of the 2022--2024 competitions: $268$
+cloud-versus-main pairs under the published caps, and after the smaller cap is
+imposed in two ways.}
+\label{tab:twocap}
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+archive & pairs & A wins & reversal & undecided \\
+\midrule
+as published ($1000\,$s against $5000\,$s) & 268 & 229 & 1 & 38 \\
+main records censored at $5000\,$s, rebased at $1000\,$s & 268 & 75 & 1 & 192 \\
+every record above $1000\,$s censored at $1000\,$s & 268 & 14 & 1 & 253 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two practices a reader might adopt, and what each costs. Comparing the merged
+tables at $5000\,$s on PAR-2, with the sentinel read as a run that ended at the
+horizon, produces a strict ordering for all $268$ pairs, but for $39$ of them
+($14.6\%$) that ordering is not supported by the logs---$38$ abstentions and the
+reversal---and in the undecided pairs the admissible range of the difference is
+$7.1$ times the reported one at the median. Rebasing only the censored main-track
+records at $1000\,$s decides $76$ pairs ($28.4\%$) and abstains on $192$;
+censoring every record above $1000\,$s at $1000\,$s decides $15$ pairs ($5.6\%$)
+and abstains on $253$. Both workarounds respectively assert what the log does not
+support and discard what it does. Table~\ref{tab:twocap} reports the three
+configurations.
+
+\subsection{The pattern on the elite ten, and where it shrinks}
+\label{app:elite}
+
+The sixty synthetic scenarios of Section~\ref{sec:exp} fix one pair and an
+eighty-instance subsample. A reviewer may ask whether the picture is an artefact of
+those choices. We therefore take all $\binom{10}{2}=45$ pairs of the ten best
+main-track solvers of 2023, four independent cap draws per pair, and the \emph{full}
+$400$-instance archive ($800$ records), with $a=30$, $\varepsilon=0.5$ and caps
+from $\{500,1250,2500,4000\}\,$s. These settings differ from the main experiment on
+purpose---a longer pair list at a coarser tolerance---so the test is a robustness
+check, not a replication; Table~\ref{tab:elite} reports the outcome.
+
+\begin{table}[t]
+\centering
+\caption{The elite ten: $45$ pairs $\times$ $4$ cap draws $=$ $180$ scenarios on the
+full 2023 archive ($800$ records per archive). Records are the mean per scenario
+with the median in parentheses; the bill is the mean sum of old caps; the last
+column is mean realised cap-seconds as the artifact computes it. \emph{full
+replay} prices re-verifying every censored record of the archive.}
+\label{tab:elite}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+policy & decided & wrong & records & billed (cap-s) & realised (cap-s) \\
+\midrule
+cheapest     & $148$ & $0$ & $225.5$ ($239.0$) & $313\,094$ & $956\,613$ \\
+round\_robin & $148$ & $0$ & $233.4$ ($256.0$) & $334\,358$ & $993\,764$ \\
+random       & $148$ & $0$ & $279.0$ ($301.5$) & $521\,467$ & $1\,229\,427$ \\
+\midrule
+full replay  & --    & --  & --                & $643\,857$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The initial logs abstain on $160$ of the $180$ scenarios and return a reversal on
+the other $20$: near-tied elite solvers leave the published log almost
+uninformative, so the purchase loop does most of the work. The completed logs make
+the truth $A$-wins on $84$, $B$-wins on $8$, reversal on $56$ and undecided on
+$32$ scenarios. All three policies reach a decision on the same $148$ scenarios
+and none is ever contradicted by the truth; the remaining $32$ are undecided even
+with every record revealed, so abstention there is correct.
+
+Buying cheapest first now buys a median of $239$ records against $256$ for
+round-robin and $301.5$ for random, a median saving of $6.6\%$ of records against
+round-robin and $20.7\%$ against random (mean-based, $1-225.5/233.4=3.4\%$ and
+$1-225.5/279.0=19.2\%$; medians over the $160$ scenarios whose round-robin run
+buys at least one record). The saving against round-robin is smaller than in
+Section~\ref{sec:exp-main} because the full archive draws its caps from only four
+tiers, so alternating sides while taking the cheapest record within a side comes
+close to the global order. The bill still separates them: against replaying every
+censored record, cheapest saves $51.4\%$ of the cap-time, round-robin $48.1\%$
+and random $19.0\%$. Cheapest is never worse than round-robin on $38$ of the $45$
+pairs and worse in at least one of the four draws on the remaining $7$; we report
+that residue rather than average it away. These numbers do not replace the sixty
+synthetic scenarios---the archive is five times larger and the sample is
+different---but the qualitative conclusions survive the change of pair: no policy
+returns a false conclusion, and the bill follows the price of the records, not the
+number of records bought.
+
+\emph{All forty-five pairs at once.} Certifying the whole pairwise relation is the
+union of the $45$ decisions, and the purchases add up. Within a single draw,
+cheapest buys $10\,149$ records and bills $14.09\times 10^{6}$ cap-seconds for the
+relation (round-robin $10\,503$ and $15.05\times10^{6}$; random $12\,555$ and
+$23.47\times10^{6}$), against $28.97\times10^{6}$ for replaying every censored
+record; with four independent draws the four-draw totals are four times these
+figures ($40\,596$ records for cheapest). Two facts qualify the figure. Thirty-two
+of the $180$ scenarios stay undecided even with every record revealed, so the
+relation is not certifiable at any purchase budget for those draws. And the
+bill for the certifiable part is far outside a benchmarking budget, which is why
+we present the all-pairs cost as a scaling statement rather than as a recommended
+plan.
+
+\subsection{What a re-verification really costs: a wall-clock measurement}
+\label{app:price}
+
+The bill counts cap-seconds, a commitment made before a record is bought. A
+reader may ask how far that commitment is from the wall clock a buyer eventually
+pays. We measured the gap on hardware we control: $120$ random 3-SAT instances
+(with $180$ to $300$ variables, $4.267$ clauses per variable), each given \emph{one}
+run of PicoSAT through \texttt{pycosat} 0.6.6, one process per run, under a
+wall-clock ceiling of $45\,$s. All $120$ resolve within the ceiling (median runtime
+$0.21\,$s, $90$th percentile $3.9\,$s); the per-run process overhead, measured as
+wall clock minus in-process solve time, has median $0.10\,$s. A record whose run
+resolved at wall clock $w$ and was logged as censored at cap $c$ has ratio $w/c$;
+Table~\ref{tab:realprice} reports it by tier.
+
+\begin{table}[t]
+\centering
+\caption{Realised wall clock over billed cap-seconds for records censored at tier
+$c$, on $120$ random 3-SAT instances (PicoSAT, one process per run). \emph{records}
+counts (instance, tier) censor events; an instance can be censored at several tiers.
+Every instance resolves, so no ratio is right-censored.}
+\label{tab:realprice}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+tier $c$ (s) & records & median & interquartile range & max \\
+\midrule
+$0.05$ & $120$ & $6.1$ & $[3.2,\,27.5]$ & $293.0$ \\
+$0.1$  & $119$ & $3.2$ & $[1.6,\,13.8]$ & $146.5$ \\
+$0.2$  & $75$  & $4.8$ & $[1.8,\,12.2]$ & $73.2$ \\
+$0.5$  & $51$  & $3.1$ & $[1.6,\,8.0]$  & $29.3$ \\
+$1.0$  & $37$  & $2.4$ & $[1.5,\,5.1]$  & $14.6$ \\
+$2.0$  & $21$  & $2.5$ & $[1.4,\,3.4]$  & $7.3$ \\
+$4.0$  & $13$  & $1.5$ & $[1.3,\,2.0]$  & $3.7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two readings. First, the ratio is not a constant: it falls as the cap grows, from
+about six at $0.05\,$s to one and a half at $4\,$s, because the realised cost is the
+runtime while the cap is only a budget, so the two coincide only when the cap
+approaches the runtime scale. Second, the spread is heterogeneous: the
+interquartile range spans a factor of $8.7$ at the two smallest tiers and $1.6$ at
+$4\,$s, driven by the tail of the runtime distribution. We therefore treat
+cap-seconds as the unit of the decision problem---the quantity a scheduler commits
+per purchase and the quantity in which competing plans are compared---and not as a
+forecast of wall clock. A multiplicative machine-speed factor would cancel from
+every ratio we report; what does not cancel is the selection, because a record
+censored at $c$ has runtime at least $c$, so the ratio is at least one at every tier
+and grows as $c$ shrinks. The aggregate consequence is the change from $99.1\%$ to
+$71.95\%$ on 2022 when moving from cap-billed to restart accounting
+(Section~\ref{sec:exp-accounting}). A reader who needs a wall-clock budget
+multiplies each tier by the factors of Table~\ref{tab:realprice}. The $45\,$s
+ceiling is a bench-scale compromise: a competition-scale replication would need the
+competition binaries and a cluster, and is not claimed.
+
+\section{Robustness checks: tightness and adverse caps}
+\label{app:adv}
+
+\subsection{How tight is the bound}\label{sec:tightness}
+On $3\,000$ randomly generated reversal archives with at most ten censored records,
+so that brute force over subsets is available, the union upper bound equals the
+exact $k^*$ in $2\,664$ cases ($88.8\%$); the maximum overhang is $3$ records and
+the maximum slack of the lower bound is $4$. Exactness is the common case for
+small censoring sets ($100\%$ at one censored record, $94\%$ to $97\%$ at two to
+four) and thins to about $82\%$ at ten, where the subset lattice is largest. On
+the sixty main scenarios the reversal lower bound $\max(k_L^{\exists},k_U^{\exists})$
+and the union bound coincide, so the feasible count equals the optimum there; the
+lower bound, the union bound and the independent MILP cross-check over the reveal
+variables are all reported in the shipped \texttt{real\_board\_*.csv}, and where
+they differ we report the bracket rather than a point estimate.
+
+\subsection{Boundary: caps correlated with difficulty}\label{sec:exp-adverse}
+The limitation a reviewer would test first is a cap assigned \emph{because} an
+instance looked hard; the main archive assigns caps independently of difficulty,
+so its data do not speak to that regime. We built the adverse archive directly:
+one cap per instance, shared by both solvers, assigned by difficulty quartile. In
+\texttt{dec} the hardest quartile gets the largest tier and the easiest the
+smallest, so the records most likely to be informative are the most expensive;
+\texttt{inc} reverses the assignment; \texttt{rand} draws tiers independently.
+Tiers are the main experiment's $\{10,60,600,3600\}$, $n=80$, twenty scenarios per
+track.
+
+\begin{table}[t]
+\centering
+\caption{Saving of \emph{cheapest} against replaying every censored record, by cap
+regime; mean records bought in parentheses.}
+\label{tab:adverse}
+\small
+\begin{tabular}{lrrr}
+\toprule
+dataset & rand (shared cap) & inc & dec \\
+\midrule
+2022 & 98.9\% (37.0) & 99.7\% (36.0) & 94.6\% (39.0) \\
+2023 & 80.1\% (81.05) & 89.0\% (80.0) & \textbf{18.5\% (81.0)} \\
+2024 & 75.1\% (94.0) & 85.1\% (103.0) & \textbf{22.1\% (93.0)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The collapse is not expensive buying.} In \texttt{dec} the certifier still
+buys about the same number of records, $17\%$ to $26\%$ cheaper per record (about
+$98$ cap-seconds per record on 2023 against $118.5$ in the main table, and $114$
+against $154.0$ on 2024). What shrinks is the naive baseline, to $9\,720$
+cap-seconds on 2023 and $13\,600$ on 2024, because few records censor at the large
+tier; the saving is a ratio against waste, and this regime removes the waste before
+the certifier arrives. In \texttt{dec}, \emph{cheapest} and \emph{hard\_easy} buy
+identical sets on all three tracks ($39$, $81$ and $93$ records, identical bills),
+so the ablation cannot separate them there. The 2022 track is the exception: its
+purchase stays at $39$ records of mean price $10$ cap-seconds, because a
+ten-second censoring already separates the two solvers on the instances that
+decide the reversal, whereas on the newer tracks the informative records sit at
+$60\,$s and above.
+
+Consequence for C3: the price advantage is a property of archives that contain
+waste---caps not correlated with difficulty in the adverse direction. In the
+adverse regime the mechanism does not do worse than its alternatives; it has
+nothing to save, and the cap-billed spend is $81.5\%$ and $77.9\%$ of the naive
+bill on 2023 and 2024.
+
+\subsection{Truth-neutral accounting, three prices, and significance}
+\label{app:signif}
+\textbf{Truth-neutral accounting.} Charge a record only when its \emph{true}
+contribution to $D$ is nonzero somewhere in the window. On 2022, 2023 and 2024 the
+records failing this test account for $24\,451$ / $36\,648.5$ / $30\,914\,$s, that
+is $62.6\%$ / $70.5\%$ / $55.8\%$ of the naive bill, leaving signal sub-bills of
+$14\,584$ / $15\,366$ / $24\,491\,$s on which \emph{cheapest} saves
+$97.5\%$ / $42.6\%$ / $42.3\%$. This is a baseline subtraction, not a claim that
+such records never matter: Appendix~\ref{app:counter} exhibits an archive where
+exactly one both-censored reveal decides.
+
+\textbf{Three accountings.} Cap-billed charges each re-verification its old cap, so
+the purchase price is fixed by the log before any run is bought; restart charges
+the true runtime; resume charges $t-c$. As a fraction of replaying every censored
+record, the mechanism spends $0.9\%$ / $16.9\%$ / $25.5\%$ cap-billed, $28.1\%$ /
+$66.5\%$ / $77.5\%$ restart, and $34.7\%$ / $80.8\%$ / $90.1\%$ resume. The
+mechanism: a record censored at $c$ has runtime at least $c$, so charging the
+runtime multiplies each purchase by a factor that is largest at the smallest caps;
+Appendix~\ref{app:price} measures this factor directly.
+
+\textbf{Ablation.} Hold the candidate set and the greedy rule fixed, vary only the
+ordering key (old cap, easiest instance, hardest instance, random; columns of
+Table~\ref{tab:bill}). On 2022 the count ratio between the best and worst key is
+$2.4\times$ while the bill ratio is $106\times$; on 2024 counts differ by at most
+$13\%$ while the bill differs $3.4$--$3.8\times$. The gain is in the prices, not in
+looking at fewer instances.
+
+\textbf{Significance.} Scenarios are paired; we bootstrap per-scenario differences
+($20\,000$ resamples). Against \emph{round\_robin}, 2022 $+0.85$ $[-1.25,+3.00]$,
+2023 $-0.35$ $[-1.60,+0.90]$, 2024 $-0.70$ $[-2.25,+0.85]$: the per-dataset count
+advantage is not significant, while the pair-level advantage over forty pairs is
+(\S\ref{sec:exp-main}), consistent with a per-dataset count that is sometimes zero.
+The bill advantage is $-2\,718\,$s $[-6\,072,-27]$ (2023) and $-3\,870\,$s
+$[-7\,770,-540]$ (2024), touching zero on 2022 ($-54\,$s $[-121,+3]$); against the
+hardness orderings every difference is significant.
+
+\section{Regression tests and provenance}
+\label{app:tests}
+
+The artifact ships $48$ unit tests over six modules, all green on a machine with
+only \texttt{numpy} (Python 3.11, $8.6\,$s): $18$ pinning interval algebra,
+envelopes, the four-state rule, exactness on exhaustive small archives, $k^*$
+against brute force and the union bound; $10$ pinning the 2022, 2023 and 2024
+track loaders, sentinel handling, the headline reversal and PAR-2 ordering; $4$
+pinning the structured family and its ratio; $6$ pinning the PAR-2 aggregate
+helpers and their degeneracies; $5$ on ingestion; and $5$ regression tests for
+four hazards.
+
+\emph{Equality is undecided}: with $a=c$ a record censored at $c$ makes $L$ or
+$U$ exactly $0$ at a breakpoint, so the rule requires $L>\varepsilon$, not
+$L\ge 0$. \emph{Clipping before rounding}: a value such as $1.0000000004\,$s
+must be rounded first and clipped second, or the envelope is evaluated outside
+the window. \emph{Strict positivity shared with the rule}: a cover routine that
+short-circuits on the non-strict version reports $k^*=0$ on archives the rule
+calls undecided; the implementation asks the rule whether the archive is already
+decided. \emph{Chain argument needs a common horizon}: an archive whose caps
+differ breaks the prefix argument, so the implementation checks the condition,
+falls back to exhaustive search at at most twenty records, and reports a bracket
+rather than a silent point estimate.
+
+The two experiments of Appendices~\ref{app:elite} and~\ref{app:price} ship as
+scripts in the artifact (\texttt{stress\_real.py} reads the 2023 detailed table
+and the seeded cap draws; \texttt{real\_price.py} drives PicoSAT on the shipped
+CNFs), together with the result CSVs and summaries they emit. Seeds, cap tiers
+and the $45$ pair list are fixed in the scripts, so the numbers can be
+regenerated on a machine with \texttt{numpy} and \texttt{pycosat}.
+
+A standalone verification archive ($66$ files, canonical data, tests and a README
+with seven claims and their expected values) was handed to an independent
+evaluation; its report reproduced the tests, the sixty-scenario headline figures
+and an independently solved MILP cross-check, and identified three defects now
+fixed: the B-wins path had been a single-budget test, breakpoints had been
+rounded before clipping, and the baseline had counted records censored on both
+sides as carrying no weight at all. That last choice is defensible as a
+\emph{truth}-neutral baseline---such a record has true contribution zero---but it
+is not neutral for the certificate, as the example below shows; the accounting
+now reports the truth-neutral share ($62.6\%$, $70.5\%$ and $55.8\%$ of the naive
+budget) separately from the certificate-level spend.
+
+\subsection{Why ``censored on both sides'' is not ``uninformative''}
+\label{app:counter}
+
+Take one instance, cap and horizon $c=2$ and $H=10$, and both records censored:
+$A=B=[2,10]$. Every completion has $D(h)\in[-8,8]$ on the whole window, so
+$\mathrm{CERT}$ abstains at every budget---the record looks like it cannot matter,
+and a baseline that subtracts its interval from the waste would price it at zero.
+Yet re-verifying the two records to $(2,10)$ decides $B$ wins at every budget, and
+to $(10,2)$ decides $A$ wins: the record's re-verification is a purchase that
+changes the verdict, while its true contribution is zero. The two notions of
+signal therefore differ, and the certificate's price is the one this paper
+measures.
+
+The three main-track archives are the official detailed-results tables:
+\texttt{sc2022-detailed-results.zip} ($19$ CSVs; the largest genuine runtime is
+$4998.57\,$s and an unfinished run carries a $10\,000$ sentinel),
+\texttt{sc2023-detailed-results.zip} and \texttt{detailed\_results.zip}, all at
+$400$ instances with $50$, $42$ and $14$ solvers and the same cap-and-sentinel
+convention; the cloud tables carry $400\times2$, $400\times3$ and $400\times3$.
+The canonical CSVs used by the code are shipped in the verification archive.
+
+\section{Artifact and availability}
+\label{app:avail}
+
+The supplementary material is a single zip. It contains the manuscript sources
+(\texttt{sat2027/}), the verification harness of \texttt{code/certrank/} (archive,
+envelope, rule, cover, policies, track loaders), the experiment drivers of
+\texttt{experiments/}, the measured CNFs, and the result files with their
+summaries. The two-cap table comes from \texttt{code/experiments/real\_hetero.py}
+on the raw competition tables, the paired bootstrap from
+\texttt{experiments/stats\_ci.py}, and the wall-clock tiers from
+\texttt{experiments/real\_price\_big.py} (120 CNFs, one uncapped run each).
+\texttt{experiments/reproduce.py} re-derives twenty-two headline numbers---the
+2023 reversal, the $268$-pair two-cap counts, the statistics, the seven
+wall-clock ratios and two text examples---from the raw data in one command and
+compares each with the value printed here; it currently reports $22/22$ passed.
+All numbers in Section~\ref{sec:exp} and in this appendix are computed from the
+shipped files. A Zenodo DOI will be minted for the camera-ready version.
+
+\section{Why there is no competition-scale wall-clock study}
+\label{app:wallclock}
+
+The headline percentages are ratios of old-cap sums, and a hardware factor that
+multiplies every re-verification by the same constant cancels from the ratio. A
+wall-clock study can therefore test only one thing that matters: whether the cost
+multiplier is \emph{correlated with difficulty}, that is, whether expensive
+records are disproportionately expensive to re-verify. That question cannot be
+answered at the scale a laptop affords: a sub-second instance whose
+re-verification is dominated by process start-up and I/O yields an estimate of
+overhead, not of the price of a record.
+
+What can be measured is the constant. A Python-driven re-verification that
+imports a SAT solver library and solves a three-variable formula costs
+$0.114\,$s (five runs: $0.1385$, $0.1040$, $0.1066$, $0.1046$, $0.1181\,$s for
+cadical, $0.113\,$s on average for glucose); the PicoSAT pipeline of
+Appendix~\ref{app:price} measures $0.09\,$s. A compiled binary would be faster,
+so this is an upper bound for the pipeline. The caps in the main scenarios run
+from $10\,$s to $3600\,$s, so the constant is $1.1\%$ of the smallest cap and
+$0.003\%$ of the largest, while in the measured families the caps run from
+$0.02\,$s to $2\,$s against the same constant, so there it is between $5.7\%$ and
+$570\%$ of a cap. The data-dependent part of the price is therefore
+$\min(t,cap)$ to within one part in a hundred for the competition archives, and
+the ordering and the percentages stand unchanged; only when caps fall below a
+second does the constant dominate and the price ordering degenerate to ``buy as
+few records as possible''. A full replication on the competition track would need
+the competition's own binaries and a cluster, and is not claimed.
+
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{The search space.} For Section~\ref{sec:minverify}: revealing an$A$-record replaces $u_i^A$ by $t_i^A\le u_i^A$, so $L$ can only rise and $U$ only
+fall, and no reveal undoes a witness another reveal established. A reveal used in a
+certificate contributes its runtime as a new breakpoint, so it suffices to test
+\begin{equation}
+  \label{eq:Fplus}
+  F^+=\bigl(\{a,H\}\cup\{\text{endpoints of the logged intervals}\}
+  \cup\{\text{realised runtimes}\}\bigr)\cap[a,H],
+\end{equation}
+which adds at most $2n$ realised runtimes to the $4n+2$ endpoints; on $F^+$ each
+side's requirement is a finite system. With a common cap $c$ the records of one
+solver form a dominance chain: among sets of fixed size, the prefix of smallest
+realised runtimes dominates every other choice for $L$, which is why enumerating
+prefixes over the cap tiers is exhaustive over prefix-shaped sets. Without a common
+cap dominance fails and the problem contains a minimum test
+cover~\cite{debontridder2003}.
+
+\emph{One reveal moves both envelopes.} Take an archive with a censored record
+$[10,100]$ and a completed $[20,20]$. At $h=50$ the bounds are $(-30,+10)$;
+revealing the censored record as $30$ raises $L$ to $-10$ and \emph{lowers} $U$ to
+$-10$, so the record that supplied the positive witness also supplied the negative
+one and the two sides cannot be optimised separately.
+
+\begin{proof}[Proof of Proposition~\ref{thm:exact}]
+By Lemma~\ref{lem:envelope}, for each $h$ the infimum of $D(h;\cdot)$ over
+$C(\mathcal{A})$ is $L(h)$ and it is attained, and the supremum is $U(h)$ and it
+is attained.
+
+(1) If $L_m>\varepsilon$ then for every $h$ and every $\mathbf{t}$,
+$D(h;\mathbf{t})\ge L(h)\ge L_m>\varepsilon$. Conversely, suppose
+$L_m\le\varepsilon$ and let $h$ minimise $L$. The extremal completion
+$\mathbf{t}_-$ then satisfies $D(h;\mathbf{t}_-)=L(h)\le\varepsilon$, so the
+universal statement fails. (2) is symmetric, with $U$ and $\mathbf{t}_+$.
+
+(3) Suppose $L_M>\varepsilon$ and $U_m<-\varepsilon$. Let $h^\ast$ maximise $L$
+and $h'$ minimise $U$. For every $\mathbf{t}$, $D(h^\ast;\mathbf{t})\ge
+L(h^\ast)>\varepsilon$ and $D(h';\mathbf{t})\le U(h')<-\varepsilon$. Every
+completion therefore carries both signs. Conversely, if $L_M\le\varepsilon$
+then $\mathbf{t}_-$ has $D\le\varepsilon$ everywhere and exhibits no budget with
+$D>\varepsilon$; if $U_m\ge-\varepsilon$ then $\mathbf{t}_+$ has $D\ge-\varepsilon$
+everywhere and exhibits no budget with $D<-\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:kstar-family}]
+The easy instances give $L(2)=m/(2m+N)>0$ once and for all. A negative witness
+needs $U(h)<0$ somewhere. Below thirty every hidden record contributes
+$\min(u^B,h)-\min(l^A,h)\ge 0$ and the easy instances contribute
+$m(\min(2,h)-\min(1,h))\ge 0$, so $U\ge 0$; above thirty $U$ is nondecreasing
+in $h$, so a negative witness requires $U(30)<0$. There, denoting by $x$ the
+number of $A$-records revealed among the hidden instances and by $b$ the number
+of hard $B$-records revealed,
+\begin{equation}
+  \label{eq:U30}
+  (2m+N)\,U(30)=21m+20N-20x-10b .
+\end{equation}
+Each $A$ reveal is worth $20$ units and each $B$ reveal $10$. With $x=m+N$ and
+$b=q$ the right side is $21m+20N-20(m+N)-10q=m-10q<0$, so the set exists.
+Conversely, for any set of $E=m+N+q-1$ records the gain is at most
+$10E+10(m+N)=20(m+N)+10(q-1)$, which is at most $21m+20N$ because
+$q-1=\lfloor m/10\rfloor$; the quantity stays non-negative and no negative
+witness exists.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{thm:blindness}]
+Answer every $A$ query with $30$. Answer the first $N$ distinct hidden $B$
+queries with $100$ and the rest with $20$. Because every $A$ answer is $30$ and
+every $B$ answer is consistent with either label, these answers extend to a
+permutation of the prescribed $m$ hard and $N$ noise instances, so the policy
+cannot tell the families apart. The first $N$ $B$ answers are $100$, which no
+threshold can use, so at least $N$ purchases are wasted. What remains is the
+omniscient problem of size $m+N+q$, so the total is at least
+$(m+N+q)+N$. Scanning all $A$ records and then $B$ until $q$ hard ones appear
+attains this bound in the worst order.
+
+\emph{What the argument does not control.} Answering $100$ also identifies a noise
+instance and shrinks the policy's search space, so the counting argument charges a
+purchase with an informational side effect it does not model. The family is built
+so that after the labels are known the residual omniscient problem still has
+optimum $m+N+q$, which is why the bound is stated for the deterministic oblivious
+policy class; an adversary that also removed the label channel would need answers
+that stay ambiguous for hard $B$ records as well, and we do not construct one.
+The proposition is therefore the formal claim, and the measured gap of Section~5
+is reported as evidence for it rather than as a corollary.
+\end{proof}
+
+

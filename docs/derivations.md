@@ -1,7 +1,7 @@
 # Why the rules are what they are
 
 A short, self-contained account of the reasoning the code implements. Section and theorem numbers
-refer to `paper/manuscript.pdf`, which carries the full proofs.
+refer to `sat2027/manuscript.pdf`, which carries the full proofs.
 
 ## 1. What one log entry says
 

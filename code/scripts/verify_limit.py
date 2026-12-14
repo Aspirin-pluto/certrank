@@ -1,11 +1,12 @@
 """确认 main 轨真实时限：统计 10000.0 哨兵以外、>5000 的真实用时。"""
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import csv
 import os
 
-BASE = str(ROOT / "data/raw/sc2023")
+BASE = _CR_ROOT + "/data/raw/sc2023"
 path = os.path.join(BASE, "results_main_detailed.csv")
 with open(path, newline="", encoding="utf-8-sig") as fh:
     rd = csv.reader(fh)

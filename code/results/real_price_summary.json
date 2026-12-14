@@ -1,0 +1,66 @@
+{
+  "instances": 40,
+  "overhead_s": 0.0902,
+  "T_median": 12.257,
+  "T_p90": 45.019,
+  "T_max": 45.02,
+  "tiers": {
+    "0.05": {
+      "censored": 24,
+      "unresolved": 16,
+      "median": 20.6,
+      "p25": 9.36,
+      "p75": 134.47,
+      "max": 877.4
+    },
+    "0.1": {
+      "censored": 24,
+      "unresolved": 16,
+      "median": 10.3,
+      "p25": 4.68,
+      "p75": 67.24,
+      "max": 438.7
+    },
+    "0.2": {
+      "censored": 23,
+      "unresolved": 16,
+      "median": 5.38,
+      "p25": 2.34,
+      "p75": 33.62,
+      "max": 219.3
+    },
+    "0.5": {
+      "censored": 16,
+      "unresolved": 16,
+      "median": 9.68,
+      "p25": 2.15,
+      "p75": 30.25,
+      "max": 87.7
+    },
+    "1.0": {
+      "censored": 12,
+      "unresolved": 16,
+      "median": 6.72,
+      "p25": 4.29,
+      "p75": 17.79,
+      "max": 43.9
+    },
+    "2.0": {
+      "censored": 9,
+      "unresolved": 16,
+      "median": 4.78,
+      "p25": 3.36,
+      "p75": 8.89,
+      "max": 21.9
+    },
+    "4.0": {
+      "censored": 9,
+      "unresolved": 16,
+      "median": 2.39,
+      "p25": 1.68,
+      "p75": 4.45,
+      "max": 11.0
+    }
+  },
+  "elapsed_s": 870.8
+}

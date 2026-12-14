@@ -1,11 +1,12 @@
 """分析 SAT 2023 详细结果：实例数、求解器数、超时哨兵、nolimit 完整性。"""
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import csv
 import os
 
-BASE = str(ROOT / "data/raw/sc2023")
+BASE = _CR_ROOT + "/data/raw/sc2023"
 
 
 def stats(path):

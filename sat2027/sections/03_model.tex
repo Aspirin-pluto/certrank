@@ -1,0 +1,181 @@
+\section{Notation and the archive model}
+\label{sec:model}
+
+\subsection{Runs, records, and archives}
+\label{sec:model-archive}
+
+Fix two solvers $A$ and $B$ and $n$ instances. For instance $i$, let
+$t_i^A,t_i^B\in(0,H]$ be the runtimes the two solvers need to solve it, with
+$t_i^s=H$ encoding a run that does not finish within the deployment horizon $H$;
+$[a,H]$ is the window of budgets over which the comparison is reported, and $a$
+bounds the budgets, not the runtimes, so a run faster than $a$ enters at its
+measured runtime. We use $a=1\,$s and $H=5000\,$s, except in the small measured
+benchmarks and in the cross-dataset case.
+
+A \emph{run} is executed with a cap $c\le H$. If it finishes, the log records
+its exact runtime; if it is cut, the log records only that it did not finish
+within $c$. Both cases are intervals: a completed run is the point $[t,t]$, a
+censored run is $[c,H]$. An \emph{archive} is a collection of intervals
+\begin{equation}
+  \label{eq:archive}
+  \mathcal{A}=\bigl\{[l_i^A,u_i^A],[l_i^B,u_i^B]\;:\;i=1,\dots,n\bigr\},
+\end{equation}
+with $l\le u$ and $l,u\in(0,H]$; a \emph{completion} is a vector $\mathbf{t}$ with
+$t_i^s\in[l_i^s,u_i^s]$, so the set $C(\mathcal{A})$ of completions is a product
+of intervals.
+
+Two structural facts separate this from a missing-data problem: censoring is
+\emph{one-sided}, the interval being $[c,H]$, and caps are \emph{heterogeneous}.
+When the common cap equals the horizon, as in a released single-track log, a
+censored run contributes $\min(t,h)=h$ at every budget in $[a,H]$, the archive
+decides every comparison at once, and a competition's own table looks complete.
+When the common cap lies below the horizon, budgets above it are ambiguous again;
+when caps differ across records, ambiguity appears at every budget.
+
+\subsection{The comparison functional and its envelopes}
+\label{sec:model-envelope}
+
+For a budget $h$ and a runtime $t$ the \emph{capped runtime} is
+$r(t,h)=\min(t,h)$, and the \emph{budget-average difference} is
+\begin{equation}
+  \label{eq:D}
+  D(h;\mathbf{t})=\frac{1}{n}\sum_{i}\bigl[r(t_i^B,h)-r(t_i^A,h)\bigr],
+\end{equation}
+so $D(h)>0$ means $A$ is faster on average at budget $h$. It mixes runtime gaps with
+solve-count differences, and we report solve counts and PAR-2 alongside it, never
+reading one off the other. The relation to PAR-2 is not an identity: PAR-2 at cap
+$c$ averages twice the capped runtime and charges a timeout $2c$, whereas $D(2c)$
+averages the same capped runtimes under the mean, so the two differ by a
+budget-dependent offset. We use the mean because competition practice aggregates
+it and because coordinate-wise monotonicity---increasing any $t_i^B$ cannot
+decrease $D$---is the only property the certificate uses, so the results extend to
+every coordinate-wise monotone aggregate.
+
+The archive bounds $D$ from both sides:
+\begin{equation}
+  \label{eq:envelopes}
+  L(h)=\frac{1}{n}\sum_{i}\bigl[r(l_i^B,h)-r(u_i^A,h)\bigr],\qquad
+  U(h)=\frac{1}{n}\sum_{i}\bigl[r(u_i^B,h)-r(l_i^A,h)\bigr].
+\end{equation}
+
+\begin{lemma}[Envelope]
+\label{lem:envelope}
+For every completion $\mathbf{t}\in C(\mathcal{A})$ and every $h\in[a,H]$,
+$L(h)\le D(h;\mathbf{t})\le U(h)$. Both bounds are attained, at the extremal
+completions $\mathbf{t}_-=(u_i^A,l_i^B)$ and $\mathbf{t}_+=(l_i^A,u_i^B)$.
+\end{lemma}
+
+\begin{proof}
+Coordinate-wise monotonicity gives $r(l_i^B,h)\le r(t_i^B,h)\le r(u_i^B,h)$ and
+$-r(u_i^A,h)\le-r(t_i^A,h)\le-r(l_i^A,h)$; summing and dividing by $n$ gives the
+inequalities, with equality at the two extremal completions.
+\end{proof}
+
+Figure~\ref{fig:envelopes} draws the two regimes on the released 2023 archive: with
+caps drawn per record the band $[L(h),U(h)]$ never empties and the log decides
+nothing, while with the single shared cap the file actually has, $L\equiv U$
+exactly and the band is a curve. This contrast between ``a band that decides
+nothing'' and ``a curve that decides everything'' is the paper's basic observation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.95\linewidth]{figs/fig_envelopes.pdf}
+\caption{Envelopes against budget $h$ for the released 2023 main-track archive, top
+solver against runner-up, on an $80$-instance subsample; the shape is what the figure
+shows, and \S\ref{sec:cert-twosided} quotes the values for all $400$ instances.
+\textbf{(a)} caps drawn per record: $L(5000)=-3\,402\,$s and $U(5000)=+2\,910\,$s,
+the band contains zero at every budget, so no conclusion is forced (the vertical
+axis is clipped). \textbf{(b)} one shared cap at $5\,000\,$s: $L\equiv U$, the shaded
+band is a curve, $D(5000)=+197\,$s but $D(769)=-30\,$s, and the comparison reverses
+at $1\,396\,$s on this subsample (the full-benchmark reversal is at $1\,557\,$s,
+\S\ref{sec:cert-twosided}).}
+\label{fig:envelopes}
+\end{figure}
+
+\subsection{Breakpoints and the decision problem}
+\label{sec:model-decision}
+
+\begin{lemma}[Finite breakpoints]
+\label{lem:breakpoints}
+Let $F$ be the record endpoints and the two deployment endpoints, clipped to
+$[a,H]$:
+\begin{equation}
+  \label{eq:breakpoints}
+  F=\bigl(\{a,H\}\cup\bigl\{l_i^A,u_i^A,l_i^B,u_i^B\bigr\}_{i=1}^{n}\bigr)\cap[a,H],
+  \qquad |F|\le 4n+2 .
+\end{equation}
+On each interval between consecutive points of $F$, $L$, $U$ and $D$ are affine
+in $h$. Consequently $L$ and $U$ attain their extrema on $F$ and are determined
+by their values there; $D$ may change sign inside an interval, but the rule
+below reads only $L$ and $U$.
+\end{lemma}
+
+\begin{proof}
+Each term $r(t,h)=\min(t,h)$ equals $t$ for $h\ge t$ and $h$ for $h\le t$, with
+its kink at $h=t$. Between consecutive endpoints every term is affine, hence so
+are the sums, and an affine function on a closed interval attains its extrema at
+an endpoint.
+\end{proof}
+
+The infinity of budgets thus collapses to at most $4n+2$ checks: $71$ after
+de-duplication in the seed-$0$ archive of $80$ instances, and a decision costs
+milliseconds.
+
+\begin{definition}[Certified comparison]
+\label{def:certified}
+Given $\mathcal{A}$, a \emph{certified comparison} returns
+$\mathrm{CERT}(\mathcal{A})\in\{\text{$A$-wins},\text{$B$-wins},\text{reversal},
+\text{undecided}\}$ such that (i) \emph{soundness} holds: if
+$\mathrm{CERT}(\mathcal{A})=\text{$A$-wins}$ then $D(h;\mathbf{t})>0$ for every
+$h\in[a,H]$ and every $\mathbf{t}\in C(\mathcal{A})$, analogously for $B$-wins,
+while if $\mathrm{CERT}(\mathcal{A})=\text{reversal}$ then for every
+$\mathbf{t}$ there exist $h_1,h_2$ with $D(h_1;\mathbf{t})>0>D(h_2;\mathbf{t})$;
+and (ii) \emph{completeness} holds: if the conclusion of the appropriate type
+holds for every completion, $\mathrm{CERT}$ must return it, and \emph{undecided}
+is allowed only when different completions force different conclusions, or when
+a completion forces none.
+\end{definition}
+
+We use strict inequalities with a tolerance $\varepsilon=10^{-9}$: $D>0$ means
+$D>\varepsilon$, since completions can make $D$ arbitrarily close to zero.
+
+\subsection{Re-verification}
+\label{sec:model-reverif}
+
+A \emph{re-verification} of record $(i,s)$ replaces its interval by a point
+$[t,t]$, where $t$ is the runtime observed on re-running solver $s$ on instance
+$i$ to completion; it is the only operation that changes $\mathcal{A}$. It costs
+\begin{equation}
+  \label{eq:cost}
+  \mathrm{cost}(i,s)=l_i^s ,
+\end{equation}
+the old cap, as a funding floor: to learn whether a run cut at $c$ finishes one
+must fund at least $c$ seconds. The bill is a lower bound on the realised cost,
+not an estimate of it; Section~\ref{sec:exp} reports the realised-cost variants.
+
+\emph{Records censored on both sides are not indifferent.} Such a record
+contributes nothing to the \emph{true} difference when both runtimes lie beyond the
+horizon, so a truth-only accounting charges it no cost, yet its interval still
+contributes to $L$ and $U$: in the two-instance archive of
+Appendix~\ref{app:counter} exactly one such reveal turns undecided into a decision.
+Truth-neutral accounting therefore measures a baseline, not the price of a
+certificate; Section~\ref{sec:exp-accounting} reports both.
+
+Given a set $S$ of records and the true completion $\mathbf{t}$, let
+$\mathcal{A}[S;\mathbf{t}]$ be the archive obtained by re-verifying every record in
+$S$, each replaced by its realised runtime under $\mathbf{t}$. The
+\emph{minimum re-verification} problem is
+\begin{equation}
+  \label{eq:kstar}
+  k^*(\mathcal{A},\mathbf{t})=\min\{|S| :
+  \mathrm{CERT}\bigl(\mathcal{A}[S;\mathbf{t}]\bigr)\neq \text{undecided}\}.
+\end{equation}
+This is a function of the log \emph{and} of the truth: the oracle benchmark against
+which a blind purchasing policy is judged, not a quantity the buyer can compute.
+Section~\ref{sec:minverify} solves the no-reversal case exactly under a shared cap,
+brackets reversals, and shows that without a common cap the general problem contains
+a minimum test cover.
+
+\paragraph{Conventions.} Equality is undecided (we require $L>\varepsilon$), and
+endpoints are rounded before clipping to $[a,H]$; both are pinned by regression
+tests (Appendix~\ref{app:tests}).

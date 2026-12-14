@@ -1,0 +1,29 @@
+{
+  "n_pairs": 45,
+  "kinds": {
+    "A_wins_all_budgets": 0,
+    "B_wins_all_budgets": 0,
+    "sign_reversal": 20,
+    "undecided": 160
+  },
+  "truth": {
+    "A_wins_all_budgets": 84,
+    "B_wins_all_budgets": 8,
+    "sign_reversal": 56,
+    "undecided": 32
+  },
+  "cross_kinds": {
+    "A_wins_all_budgets": 30,
+    "B_wins_all_budgets": 0,
+    "sign_reversal": 0,
+    "undecided": 0
+  },
+  "cross_unsound": 0,
+  "worse_pairs": 7,
+  "median_records": {
+    "cheapest": 239.0,
+    "round_robin": 256.0,
+    "random": 301.5
+  },
+  "elapsed_s": 532.5
+}

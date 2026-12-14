@@ -1,13 +1,14 @@
 """列出并解压 SAT 2023 详细结果 zip，打印内部文件清单与首屏。"""
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import os
 import sys
 import zipfile
 
-ZIP = str(ROOT / "data/raw/sc2023-detailed-results.zip")
-OUT = str(ROOT / "data/raw/sc2023")
+ZIP = _CR_ROOT + "/data/raw/sc2023-detailed-results.zip"
+OUT = _CR_ROOT + "/data/raw/sc2023"
 
 
 def main():

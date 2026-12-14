@@ -10,9 +10,10 @@ Usage
     python experiments/r3sat_domain.py            # measure + board
     python experiments/r3sat_domain.py --child I S  # internal: one run
 """
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import argparse
 import csv
 import json
@@ -23,11 +24,10 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SITE = str(ROOT / "_site")
-if os.path.isdir(SITE):
-    sys.path.insert(0, SITE)
-    os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
-sys.path.insert(0, str(ROOT))
+SITE = _CR_ROOT + "/_site"
+sys.path.insert(0, SITE)
+os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
+sys.path.insert(0, ROOT)
 
 import numpy as np                      # noqa: E402
 

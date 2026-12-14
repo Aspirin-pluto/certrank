@@ -1,9 +1,17 @@
 ﻿PY ?= python
-.PHONY: test tables tables-extra boards pdf clean
+.PHONY: test reproduce reproduce-full tables tables-extra boards pdf clean
 
 # 48 unit tests, no network.
 test:
 	cd code && $(PY) -m unittest discover -s tests -q
+
+# 22 headline checks against the shipped results (fast); --full also re-derives
+# the 268-pair two-cap table from raw competition tables.
+reproduce:
+	$(PY) experiments/reproduce.py
+
+reproduce-full:
+	$(PY) experiments/reproduce.py --full
 
 # Every analysis behind Tables 1-6 of the manuscript (seconds each).
 tables:
@@ -11,6 +19,7 @@ tables:
 	cd code && $(PY) experiments/real_hetero.py
 	cd code && $(PY) experiments/strict_cap_control.py
 	cd code && $(PY) experiments/stats_paired.py
+	cd code && $(PY) experiments/stats_ci.py
 	cd code && $(PY) experiments/union_tightness.py
 	cd code && $(PY) experiments/control_nosignal.py --year 2022 --A Kissat_MAB-HyWalk --B kissat_pre
 	cd code && $(PY) experiments/control_nosignal.py --year 2023 --A SBVA-sbva_cadical --B Kissat_MAB_prop
@@ -40,9 +49,11 @@ boards:
 
 # Requires a TeX Live installation (Overleaf works without one).
 pdf:
-	cd paper && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
-	cd paper && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+	cd sat2027 && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+	cd sat2027 && bibtex main >/dev/null
+	cd sat2027 && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+	cd sat2027 && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
 
 clean:
 	$(PY) -c "import pathlib, shutil; [shutil.rmtree(p) for p in pathlib.Path('.').rglob('__pycache__') if p.is_dir()]"
-	$(PY) -c "import pathlib; [p.unlink() for p in pathlib.Path('paper').glob('main.*') if p.suffix in {'.aux', '.log', '.out', '.toc'}]"
+	$(PY) -c "import pathlib; [p.unlink() for p in pathlib.Path('sat2027').glob('main.*') if p.suffix in {'.aux', '.log', '.out', '.toc'}]"

@@ -1,0 +1,157 @@
+\section{The price of a record, and what it buys}\label{sec:exp}
+
+\subsection{Data: two archives, one design}\label{sec:exp-data}
+We use the main tracks of three SAT competitions: 2022 ($400$ instances $\times$
+$50$ sequential solvers), 2023 ($400\times42$) and 2024 ($400\times14$). A cell is
+a solver's verdict and, when it solved, its runtime; the releases are nearly
+complete and mark censoring with a sentinel. The 2023 and 2024 releases cap each
+run at $5\,000\,$s; the 2022 detailed-results table states no explicit limit, its
+largest genuine runtime is $4\,998.57\,$s, and we treat it as a $5\,000\,$s cap as
+well.
+
+\paragraph{The released log is a shared-cap archive.}
+Every record of a released single-track log is cut at the horizon, so
+$L\equiv U$, the values are exact, and the comparison is certified outright: on
+the full 2023 benchmark the headline pair (SBVA-\texttt{sbva\_cadical} against
+\texttt{Kissat\_MAB\_prop}) has $D(5000)=+165.4\,$s and $D(766.3)=-32.3\,$s with
+the sign changing at $1\,557\,$s, so the reversal is certified and $k^\ast=0$
+(Section~\ref{sec:cert-twosided})---no purchase is needed, and no purchase
+experiment can be run on this archive.
+
+\paragraph{The heterogeneous archive is constructed, deliberately.}
+The object of the rest of this section is a log cut at \emph{different} caps,
+built from the same released runtimes so the truth stays known: for every
+(instance, solver) record independently we draw a cap uniformly from
+$\{10,60,600,3600\}\,$s and truncate above it. Every decision is checked against
+ground truth. A \emph{scenario} is one cap draw; we use twenty per dataset over a
+fixed eighty-instance subsample ($\texttt{inst\_seed}=0$), $160$ records per
+archive, with draws and subsample fixed in advance.
+
+\paragraph{Two further archives.}
+Section~\ref{sec:exp-main} also uses an \emph{elite} archive over forty-five pairs
+(four draws each, caps from $\{500,1250,2500,4000\}\,$s, $a=30\,$s,
+$\varepsilon=0.5$) and a real two-track archive (2023 main and cloud tracks of one
+solver that disagree; Appendix~\ref{app:extra}).
+
+\subsection{Strategies}\label{sec:exp-strategies}
+Each strategy sees the same archive, re-verifies one record at a time and stops
+when the rule decides; an exhausted budget is an abstention. \emph{Cheapest} (ours)
+reveals the pending record of \emph{smallest old cap}, ties by instance
+index---price-ordered selection with no lookahead. \emph{Round\_robin} alternates
+sides, taking the cheapest pending record on each. \emph{Random} draws uniformly;
+\emph{expensive} reverses the price order. \emph{Widest} takes the longest interval,
+which for censored records $[c,H]$ is the same order as the cap, so it coincides
+with \emph{cheapest} and is not tabulated. \emph{Hard\_easy} and \emph{hard\_hard}
+order by an external difficulty feature---the fraction of \emph{other} solvers that
+solve the instance within its cap---and buy easier or harder instances first, ties
+broken by cost; they are instance selection done as well as a blind policy can do
+it, and exist to answer ``isn't this just instance selection?''.
+
+Subset selection (BISS) selects \emph{instances} and preserves a ranking, whereas
+here the decision variable is a \emph{record}; the arms are blind policies over
+records whose price is known before the purchase.
+
+\subsection{Main results}\label{sec:exp-main}
+\emph{Sixty scenarios.} On the sixty synthetic scenarios (twenty per dataset) the
+headline pair's truth reverses, so the only sound states are \emph{reversal} or
+\emph{undecided}; every strategy decides all sixty, with no wrong decision.
+Table~\ref{tab:records} reports the records bought and Table~\ref{tab:bill} the
+billed cap-seconds; Figure~\ref{fig:records-bill}, in Appendix~\ref{app:extra},
+plots both.
+
+\begin{table}[t]
+\centering
+\caption{Mean number of re-verified records per scenario ($n=80$ instances,
+$160$ records per archive, twenty scenarios per dataset). The $k^*_{\mathrm{ub}}$
+column is the feasible union-bound count; Appendix~\ref{sec:tightness} reports the
+matching lower bound where one exists and the bracket otherwise.}
+\label{tab:records}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+dataset & $k^*_{\mathrm{ub}}$ & cheapest & round\_robin & hard\_easy & hard\_hard & random & expensive \\
+\midrule
+2022 & 18.05 & 36.10 & 35.25 & 78.25 & 83.80 & 87.30 & 91.85 \\
+2023 & 44.85 & 74.40 & 74.75 & 79.80 & 84.25 & 84.85 & 85.45 \\
+2024 & 57.65 & 91.75 & 92.45 & 100.85 & 103.10 & 103.20 & 103.85 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Mean billed cap-seconds per scenario (mean over scenarios of the
+per-scenario sum), with the saving against full replay of all censored records in
+parentheses (full replay: 39\,035 / 52\,014.5 / 55\,405 cap-seconds).}
+\label{tab:bill}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+dataset & cheapest & round\_robin & hard\_easy & hard\_hard & random & expensive \\
+\midrule
+2022 & 361 (99.1\%) & 415 (98.9\%) & 17\,222 (55.9\%) & 38\,201 (2.1\%) & 36\,476 (6.6\%) & 39\,007 (0.1\%) \\
+2023 & 8\,814.5 (83.1\%) & 11\,532.5 (77.8\%) & 32\,218.5 (38.1\%) & 51\,505.5 (1.0\%) & 47\,743 (8.2\%) & 51\,957.5 (0.1\%) \\
+2024 & 14\,125 (74.5\%) & 17\,995 (67.5\%) & 47\,911.5 (13.5\%) & 54\,265 (2.1\%) & 52\,594.5 (5.1\%) & 55\,375.5 (0.1\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two observations. First, \textbf{records and money move differently}:
+\emph{cheapest} and \emph{round\_robin} buy almost the same number of records
+(2022: 36.10 against 35.25, so the hedge even buys fewer) while the bill differs
+by up to $31\%$ on 2023, because the two strategies buy records of different
+price. Second, \textbf{instance selection does not help}: the hardness orderings
+decide after \emph{more} records in every dataset, and their bill is $3.4$ to
+$106$ times larger.
+
+\emph{Forty-five pairs at once.} The headline pair is the widest of the
+twenty-three reversals among the 2023 top ten, which invites the objection that the
+pattern is chosen. We therefore run the purchase on \emph{every} pair of the 2023
+top ten ($45$ pairs) under four independent cap draws. Of the $180$ scenarios,
+$148$ are decided by the cheapest policy and $32$ have a truth that is itself
+undecided, so the policy cannot be wrong---and is not, in any of the $148$. Over
+the draws, cheapest spends $14.09\times10^6$ cap-seconds against $15.05\times10^6$
+for round-robin and $23.47\times10^6$ for random, while the naive full replay costs
+$28.97\times10^6$; the record counts are $225.5$ against $233.4$ and $279.0$
+(medians $239$ against $256$ and $301.5$). Paired over the $40$ pairs that need
+any record at all ($5$ are already decided and are excluded), cheapest buys
+$3.8\%$ fewer records than round-robin (pair-clustered $95\%$ bootstrap interval
+$[2.6,4.8]\%$, Wilcoxon $p=3\times10^{-6}$, ahead in $28$ of the $40$) and pays
+$8.7\%$ less ($[6.3,10.9]\%$ fewer cap-seconds, $p=2\times10^{-6}$, the same
+$28$ pairs); against random it buys $19.7\%$ fewer records
+($[14.2,25.7]\%$) and pays $41.4\%$ less ($[32.1,50.6]\%$).
+
+\emph{A real two-track archive.} Finally, a published archive with genuinely
+different caps: the 2023 main and cloud tracks, paired record by record, $268$
+records over $134$ instances, of which $21$ cloud-side records carry no runtime of
+their own and are replaced by the main-track run of the same instance. The rule
+decides $230$ ($214$ $A$-wins, $15$ $B$-wins, $1$ reversal) and abstains on $38$,
+all involving the solver \emph{paracooba}; the single reversal needs $k^\ast=4$
+records. A blind purchase settles it in $19.5$ records on average, against $24$
+(round-robin), $44$ (random) and $60$ (expensive); $74$ of the $268$ records cost
+at most $60$ cap-seconds. The archive is real, small, and mostly decided---exactly
+the regime in which the price model says the purchase is cheap.
+
+\subsection{Accountings, ablation, significance}\label{sec:exp-accounting}
+The headline compares our bill with replaying every censored record, a generous
+baseline: charging a record only when its true contribution to $D$ is nonzero
+anywhere in the window leaves signal sub-bills of $14\,584$ / $15\,366$ /
+$24\,491\,$s on which \emph{cheapest} saves $97.5\%$ / $42.6\%$ / $42.3\%$, and a
+both-censored record can still decide a certificate
+(Appendix~\ref{app:counter}). The spend is $0.9\%$ / $16.9\%$ / $25.5\%$
+cap-billed but $28.1\%$ / $66.5\%$ / $77.5\%$ restart, so the direction survives
+the accounting and the level does not; every ordering claim is scoped to
+cap-billed. Holding the candidate set and the greedy rule fixed and varying only
+the ordering key gives the ablation: on 2024 counts differ by at most $13\%$ while
+the bill differs $3.4$--$3.8\times$, so the gain is in the prices, not in looking
+at fewer instances. Against \emph{round\_robin} the sixty-scenario count advantage
+is not significant in any dataset while the pair-level advantage over forty pairs
+is; the bill advantage is significant on 2023 and 2024 and touches zero on 2022.
+The claim is therefore \emph{the same records, bought more cheaply}
+(Appendix~\ref{app:signif}).
+
+\subsection{Where the remaining checks live}\label{sec:checks}
+Tightness and the adverse regime (Table~\ref{tab:adverse}), the elite pairs, the
+wall-clock measurement and the regression tests are in
+Appendices~\ref{app:extra}--\ref{app:tests}; code and data are in
+Appendix~\ref{app:avail}.

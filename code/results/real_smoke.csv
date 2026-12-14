@@ -1,0 +1,4 @@
+seed,n,censored,full_cost,truth,ref,random_cost,random_bill,random_err,widest_cost,widest_bill,widest_err,lowcap_cost,lowcap_bill,lowcap_err,cheapest_cost,cheapest_bill,cheapest_err,scan_asc_cost,scan_asc_bill,scan_asc_err,scan_desc_cost,scan_desc_bill,scan_desc_err,oracle_cnt_cost,oracle_cnt_bill,oracle_cnt_err,oracle_bill_cost,oracle_bill_bill,oracle_bill_err
+0,60,65,49740.0,sign_reversal,52,53,36440.0,0,49,7140.0,0,49,7140.0,0,49,7140.0,0,49,7140.0,0,53,49620.0,0,27,6570.0,0,34,5560.0,0
+1,60,80,62440.0,B_wins_all_budgets,,80,62440.0,0,80,62440.0,0,80,62440.0,0,80,62440.0,0,80,62440.0,0,80,62440.0,0,80,62440.0,0,80,62440.0,0
+2,60,72,38110.0,sign_reversal,53,54,31140.0,0,43,1030.0,0,43,1030.0,0,43,1030.0,0,43,1030.0,0,61,38000.0,0,29,3590.0,0,30,700.0,0

@@ -82,10 +82,8 @@ def main():
     ap.add_argument("--seed0", type=int, default=0)
     ap.add_argument("--tiers", type=float, nargs="+", default=[10, 60, 600, 3600])
     ap.add_argument("--a", type=float, default=1.0)
-    ap.add_argument("--out", default=None)
+    ap.add_argument("--out", default="results/control_nosignal.csv")
     args = ap.parse_args()
-    if args.out is None:
-        args.out = f"results/control_nosignal_{args.year}.csv"
 
     d = _load(args.year)
     assert args.A in d.solvers, f"未知求解器 {args.A}（{args.year}）"

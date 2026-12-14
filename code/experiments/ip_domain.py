@@ -11,32 +11,26 @@ Outputs
     results/ip_times.csv   one row per (instance, engine)
     results/ip_board.csv   one row per (scenario, strategy)
 """
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import csv
 import os
 import sys
 import time
 
-SITE = str(ROOT / "_site")
-if os.path.isdir(SITE):
-    sys.path.insert(0, SITE)
-    os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
+SITE = _CR_ROOT + "/_site"
+sys.path.insert(0, SITE)
+os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
 
 import numpy as np                      # noqa: E402
-
-try:                                    # noqa: E402
-    import highspy
-    import swiglpk as glp
-except ImportError as exc:              # pragma: no cover
-    raise SystemExit(
-        "the 0-1 programming domain needs highspy and swiglpk: "
-        "pip install -r requirements-extra.txt (" + str(exc) + ")"
-    )
+import highspy                          # noqa: E402
+import swiglpk as glp                   # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
 
 from certrank import (  # noqa: E402
     REVERSAL, UNDECIDED, WIN_A, Archive, full_replay_cost,

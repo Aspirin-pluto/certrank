@@ -1,130 +1,100 @@
-# certrank — certifying cross-budget solver comparisons
+# certrank
 
-[![tests](https://github.com/Aspirin-pluto/certrank/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/certrank/actions/workflows/test.yml)
+Code, data, and the SAT 2027 (LIPIcs) manuscript for
 
-Code, data and manuscript for *Certifying Cross-Budget Solver Comparisons from Heterogeneous
-Capped Logs: Minimum Re-Verification and the Price of a Record*.
+**Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped Logs:
+Minimum Re-Verification and the Price of a Record** — Ruilin Li,
+Xinjiang University.
 
-Ruilin Li, Xinjiang University · 2840580454@qq.com
+A solver comparison read off a time-capped log is not a sample of runtimes: a
+record cut at a cap $c$ is known only on $[c,H]$, and when caps differ across
+runs the log can fail to decide a comparison — or decide it differently at
+different budgets. This repository treats the log as a constraint system: it
+computes envelopes $L,U$ over all consistent completions, a four-state rule
+that is exact on those bounds, the minimum re-verification $k^\ast$, a price
+model in cap-seconds, and blind purchasing policies evaluated on real SAT
+Competition archives.
 
-**Status.** Manuscript under review. This repository is the reference implementation and the
-archive of the experiments reported in it; `paper/manuscript.pdf` is the compiled manuscript for
-the current commit.
+## Results at a glance
 
-## 1. The problem
+- **Certified comparisons.** On the 2023 main track (400 instances, shared
+  5,000 s cap) the headline pair has $D(5000)=+165.4$ s and $D(766.3)=-32.3$ s,
+  reversing at 1,557 s; the rule certifies the reversal and $k^\ast=0$.
+- **Cheapest-first.** 60/60 synthetic heterogeneous scenarios decided with no
+  wrong decision; the $k^\ast$ bracket coincides with the exact value in all 60
+  scenarios. Mean records bought 36.10 / 74.40 / 91.75 against offline minima
+  18.05 / 44.85 / 57.65 (2022/2023/2024); cap-seconds saved against full replay
+  99.1% / 83.1% / 74.5%.
+- **Elite ten (all 45 pairs × 4 cap draws = 180 scenarios).** Cheapest-first
+  settles 148 (32 are information-theoretically undecided), with no false
+  conclusion. Paired over the 40 pairs needing at least one record: 3.8% fewer
+  records than round-robin (95% CI [2.6, 4.8]%, Wilcoxon $p=3\times10^{-6}$) and
+  8.7% fewer cap-seconds ([6.3, 10.9]%, $p=2\times10^{-6}$); against random,
+  19.7% fewer records and 41.4% fewer cap-seconds.
+- **Real two-cap archive (2023 main vs cloud, 268 paired records).** The rule
+  decides 230 (214 A-wins, 15 B-wins, 1 reversal), abstains on 38 (all
+  involving *paracooba*), and the single reversal needs $k^\ast=4$.
+- **Wall-clock price (120 CNFs).** Realised/billed ratio about 6 at a 0.05 s
+  cap and 1.5 at 4 s: a cap-second is an ex-ante commitment unit, not a
+  wall-clock forecast.
+- `python experiments/reproduce.py` re-derives **22 headline numbers** and
+  checks them against the paper (22/22 passed).
 
-A competition table reports a mean runtime under a time cap. A run cut at *c* is recorded only as
-"not finished within *c*", so each record is a one-sided interval [*c*, *H*]. When caps differ
-between tracks, the published log cannot in general decide even the **sign** of a comparison: the
-same pair can be ahead at one budget and behind at another. Treating the log as a sample, or as
-uncensored runtimes, produces verdicts that no completion of the log supports.
+## Layout
 
-## 2. What this repository contains
-
-- A four-state decision rule (A wins / B wins / reversal / undecided) computed from lower and upper
-  envelopes over **all** completions consistent with the log, decided on at most 4n+2 breakpoints.
-- The minimum re-verification problem: which censored records must be re-run to settle a verdict,
-  with an exact count for one-sided verdicts under a shared cap and a bracket for reversals.
-- The price model: a record's cost, in cap-seconds, is its old cap; cheapest-first re-verification
-  is near-optimal on the shipped archives.
-- Every table of the manuscript, regenerable from `code/experiments/`.
-
-## 3. Results at a glance
-
-Section numbers refer to the manuscript.
-
-| Result | Value |
+| Path | Contents |
 |---|---|
-| Scenarios settled without a false verdict (2022–2024 main tracks) | 60 / 60 |
-| Records bought by cheapest-first, against offline minima | 36.10 / 74.40 / 91.75 vs 18.05 / 44.85 / 57.65 |
-| Billed time spent, relative to full replay | 0.9% / 16.9% / 25.5% |
-| Saving on sign-changing records only | 97.9% / 62.9% / 61.5% |
-| Real two-cap archive: cross-track pairs settled | 85.8% of 268 (14.2% abstained) |
-| Union bound exact on random reversal archives | 88.8% of 3 000 |
-| Blind-to-clairvoyant ratio, constructed family | 1.981 at N = 256 |
+| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib`, `sections/01–09`, `figs/`, `lipics-v2021.cls` (v3.1.3), `tools/static_check.py`, `manuscript.pdf` |
+| `code/certrank/` | library: archive, envelopes, four-state rule, minimum cover/re-verification, price model, policies |
+| `code/experiments/` | experiment drivers for the paper's tables and the extra binding domains |
+| `code/results/` | shipped outputs and the mapping to the paper (see `code/results/README.md`) |
+| `code/scripts/`, `code/tests/` | data conversion scripts (2023) and 48 unit tests |
+| `experiments/` | reproduction harness, paired bootstrap, elite stress test, wall-clock study, figure scripts |
+| `data/` | SAT Competition 2022–2024 tables, two CNF sets, checksums |
+| `docs/` | reasoning and derivations behind the rules |
 
-## 4. Layout
+## Quick start
 
-```
-paper/                    main.tex, refs.tex, sections/, figs/, manuscript.pdf
-code/
-  certrank/               library: archive, certification, pricing, cover, ingest
-  experiments/            one script per experiment; see experiments/README.md
-  results/                outputs cited by the manuscript; see results/README.md
-  scripts/                conversion of the raw competition archives
-  tests/                  48 unit tests
-data/
-  raw/sc2022, sc2023, sc2024   competition result tables, long format
-  README.md, SHA256SUMS        provenance, caps, checksums
-docs/                     derivation notes, experiment log, provenance of the numbers
-Makefile                  test / tables / tables-extra / boards / pdf / clean
-```
-
-## 5. Reproduce
-
-Python ≥ 3.10 and NumPy ≥ 2.0 (tested with Python 3.14.7 and NumPy 2.5.3). No GPU, no network
-access, no solver binaries: everything is computed from the logs in `data/`.
+Python 3.10+; NumPy 2.x (developed on Python 3.14.7 / NumPy 2.5.3).
 
 ```bash
 pip install -r requirements.txt
-make test       # 48 unit tests, about 10 s
-make tables     # regenerates every CSV/JSON in code/results that the manuscript cites
+python -m unittest discover -s code/tests -q   # 48 tests, a few seconds
+python experiments/reproduce.py                 # 22/22 checks, a few seconds
+python experiments/reproduce.py --full          # also re-derives the 268-pair table (~1 min)
 ```
 
-`make tables` runs the analyses behind Tables 1–6 in about sixteen minutes on one core; the
-three `control_nosignal.py` runs take about eleven of those minutes, `stats_paired.py` about one,
-and `union_tightness.py` about one and a half. The three instance boards are
-produced by the runner and stay fixed across those analyses; `make boards` regenerates them under
-the names the analyses read:
+Or with `make`: `make test`, `make reproduce`, `make reproduce-full`,
+`make tables` (about 16 min), `make boards`. The extra binding domains need
+`pip install -r requirements-extra.txt`.
 
-```bash
-cd code
-python experiments/real_runner.py --year 2023 \
-    --A SBVA-sbva_cadical --B Kissat_MAB_prop \
-    --n 80 --scenarios 20 --inst_seed 0 --out results/real_board_2023_v4.csv
-```
+## Manuscript
 
-`make tables-extra` covers the domain experiments behind Tables 4 and 5. It needs solver bindings
-that the core package does not: install them with `pip install -r requirements-extra.txt`
-(HiGHS and GLPK for the 0-1 programming runs, PySAT for the CNF runs). Nothing in it is needed
-for Tables 1-3.
+The sources are in `sat2027/` and use the official `lipics-v2021.cls` v3.1.3.
+Upload the directory to Overleaf with `main.tex` as the main document and
+compile pdfLaTeX → BibTeX → pdfLaTeX twice; `make pdf` runs the same locally
+with a TeX Live installation. `sat2027/manuscript.pdf` was compiled on
+Overleaf on 2026-12-14. The paper is single-blind.
 
-`code/experiments/README.md` maps each script to the output it writes. Raw logs are converted to
-the canonical CSVs by `code/scripts/`; `data/raw/` already holds the converted files.
+## Data
 
-## 6. Data
+`data/raw/` holds the 2022–2024 SAT Competition result tables in long format
+with metadata; `data/r3sat/` holds 40 random 3-SAT CNFs and `data/r3sat120/`
+the 120 CNFs of the wall-clock study. `data/README.md` gives the file map and
+conventions; `data/SHA256SUMS` checks every data file.
 
-`data/raw/` holds the main-track and cloud-track tables published by the SAT Competition
-organisers for 2022, 2023 and 2024, converted to long format. `data/README.md` gives the columns,
-the cap in force in each year and on each track, the sentinel convention for timeouts, and the
-terms of use. `data/SHA256SUMS` pins the files.
+## Licence
 
-## 7. Building the manuscript
+MIT (see `LICENSE`). The competition data are distributed for research use;
+cite the corresponding SAT Competition reports.
 
-`paper/main.tex` compiles with pdfLaTeX, no shell escape and no external packages beyond TeX Live:
-
-```bash
-make pdf          # runs pdflatex twice in paper/
-```
-
-or upload `paper/` to Overleaf. `paper/manuscript.pdf` was compiled from these sources on
-2026-12-13, and the board files it reads ship under the names it prints.
-
-## 8. Licence
-
-Code: MIT (`LICENSE`). Manuscript text and figures: all rights reserved by the author.
-Competition data: terms of the SAT Competition organisers (`data/README.md`).
-
-## 9. Citation
+## Citation
 
 ```bibtex
-@article{li2026certifying,
-  title  = {Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped Logs:
-            Minimum Re-Verification and the Price of a Record},
+@article{Li2026certifying,
+  title  = {Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped Logs: Minimum Re-Verification and the Price of a Record},
   author = {Li, Ruilin},
   year   = {2026},
-  note   = {Manuscript}
+  note   = {Preprint; code at https://github.com/Aspirin-pluto/certrank}
 }
 ```
-
-`CITATION.cff` carries the same metadata.

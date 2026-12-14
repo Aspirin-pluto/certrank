@@ -1,0 +1,67 @@
+{
+  "instances": 120,
+  "resolved": 120,
+  "unresolved": 0,
+  "overhead_s": 0.0973,
+  "T_median": 0.208,
+  "T_p90": 3.924,
+  "tiers": {
+    "0.05": {
+      "censored": 120,
+      "unresolved": 0,
+      "median": 6.1,
+      "p25": 3.15,
+      "p75": 27.54,
+      "max": 293.0
+    },
+    "0.1": {
+      "censored": 119,
+      "unresolved": 0,
+      "median": 3.19,
+      "p25": 1.58,
+      "p75": 13.77,
+      "max": 146.5
+    },
+    "0.2": {
+      "censored": 75,
+      "unresolved": 0,
+      "median": 4.76,
+      "p25": 1.85,
+      "p75": 12.19,
+      "max": 73.2
+    },
+    "0.5": {
+      "censored": 51,
+      "unresolved": 0,
+      "median": 3.12,
+      "p25": 1.61,
+      "p75": 8.04,
+      "max": 29.3
+    },
+    "1.0": {
+      "censored": 37,
+      "unresolved": 0,
+      "median": 2.44,
+      "p25": 1.48,
+      "p75": 5.13,
+      "max": 14.6
+    },
+    "2.0": {
+      "censored": 21,
+      "unresolved": 0,
+      "median": 2.5,
+      "p25": 1.36,
+      "p75": 3.37,
+      "max": 7.3
+    },
+    "4.0": {
+      "censored": 13,
+      "unresolved": 0,
+      "median": 1.49,
+      "p25": 1.28,
+      "p75": 2.0,
+      "max": 3.7
+    }
+  },
+  "elapsed_s": 161.5
+}

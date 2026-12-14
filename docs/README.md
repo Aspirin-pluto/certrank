@@ -1,6 +1,6 @@
 # Documentation
 
-Short notes on the reasoning behind the code. The manuscript (`paper/manuscript.pdf`) is the
+Short notes on the reasoning behind the code. The manuscript (`sat2027/manuscript.pdf`) is the
 authority; everything here restates or expands it.
 
 | File | Contents |

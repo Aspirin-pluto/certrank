@@ -6,16 +6,17 @@ measured cost is (process start + library import) + min(t, cap).  This script
 measures the constant on this machine with a real installed solver, so the
 paper can quote a measured number instead of an assumption.
 """
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import os
 import subprocess
 import sys
 import time
 
 PY = sys.executable
-SITE = str(ROOT / "_site")
+SITE = _CR_ROOT + "/_site"
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SITE)
 

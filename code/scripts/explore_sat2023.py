@@ -1,10 +1,11 @@
 """探索 SAT 2023 主轨：求解器排名 + 反转配对检索。"""
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import sys
 
-sys.path.insert(0, str(ROOT / "code"))
+sys.path.insert(0, _CR_ROOT + "/code")
 
 from certrank.sat2023 import Sat2023
 

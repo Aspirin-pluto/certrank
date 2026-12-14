@@ -10,28 +10,20 @@ Outputs
     results/mip_times.csv   one row per (instance, solver)
     results/mip_board.csv   one row per (scenario, strategy)
 """
-
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import csv
 import os
 import sys
 import time
 
-SITE = str(ROOT / "_site")
-if os.path.isdir(SITE):
-    sys.path.insert(0, SITE)
-    os.environ["PATH"] = SITE + os.pathsep + os.environ.get("PATH", "")
+sys.path.insert(0, _CR_ROOT + "/_site")
+os.environ["PATH"] = _CR_ROOT + "/_site" + os.pathsep + os.environ.get("PATH", "")
 
 import numpy as np                      # noqa: E402
-
-try:                                    # noqa: E402
-    import highspy
-except ImportError as exc:              # pragma: no cover
-    raise SystemExit(
-        "the MIP domain experiments need highspy: "
-        "pip install -r requirements-extra.txt (" + str(exc) + ")"
-    )
+import highspy                          # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))

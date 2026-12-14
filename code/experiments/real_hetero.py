@@ -12,9 +12,10 @@
 """
 from __future__ import annotations
 
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
-
+import os as _cr_os  # noqa: E402
+_CR_ROOT = _cr_os.path.dirname(_cr_os.path.abspath(__file__))
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
+_CR_ROOT = _cr_os.path.dirname(_CR_ROOT)
 import csv
 import json
 import os
@@ -22,12 +23,12 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, str(ROOT / "code"))
+sys.path.insert(0, _CR_ROOT + "/code")
 from certrank.archive import Archive
 from certrank.certify import certify, WIN_A, WIN_B, REVERSAL, UNDECIDED
 
-RAW = str(ROOT / "data/raw")
-OUT = str(ROOT / "code/results")
+RAW = _CR_ROOT + "/data/raw"
+OUT = _CR_ROOT + "/code/results"
 
 # 哨兵 = 2 x cap（主赛道 10000/5000 已由数据确认；云赛道 2000 且 (1000,1200) 无值 -> cap 1000）
 CAP = {"cloud": 1000.0, "main": 5000.0}
