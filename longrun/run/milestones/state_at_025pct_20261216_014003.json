@@ -1,0 +1,164 @@
+{
+ "updated_utc": "2026-12-15T17:40:03Z",
+ "started_utc": "2026-12-15T17:39:56Z",
+ "elapsed_s": 7.0,
+ "total_tasks": 400,
+ "completed_tasks": 128,
+ "percent": 32.0,
+ "remaining_easy": 176,
+ "remaining_hard": 96,
+ "active": [
+  {
+   "core": 6,
+   "instance_id": "satlib_uf225-01",
+   "solver": "maplesat",
+   "elapsed_s": 0.4,
+   "running": true
+  },
+  {
+   "core": 8,
+   "instance_id": "satlib_uf225-010",
+   "solver": "cadical195",
+   "elapsed_s": 0.4,
+   "running": true
+  },
+  {
+   "core": 10,
+   "instance_id": "satlib_uf225-01",
+   "solver": "cadical195",
+   "elapsed_s": 0.8,
+   "running": true
+  },
+  {
+   "core": 12,
+   "instance_id": "satlib_uf225-01",
+   "solver": "mergesat3",
+   "elapsed_s": 0.8,
+   "running": true
+  },
+  {
+   "core": 14,
+   "instance_id": "satlib_uf225-010",
+   "solver": "mergesat3",
+   "elapsed_s": 0.4,
+   "running": true
+  },
+  {
+   "core": 16,
+   "instance_id": "satlib_uf225-01",
+   "solver": "glucose4",
+   "elapsed_s": 0.8,
+   "running": true
+  },
+  {
+   "core": 17,
+   "instance_id": "satlib_uf225-010",
+   "solver": "glucose4",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 18,
+   "instance_id": "satlib_uf225-010",
+   "solver": "maplesat",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 19,
+   "instance_id": "satlib_uf225-0100",
+   "solver": "cadical195",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 20,
+   "instance_id": "satlib_uf225-0100",
+   "solver": "mergesat3",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 21,
+   "instance_id": "satlib_uf225-0100",
+   "solver": "glucose4",
+   "elapsed_s": 0.2,
+   "running": true
+  },
+  {
+   "core": 22,
+   "instance_id": "satlib_uf225-0100",
+   "solver": "maplesat",
+   "elapsed_s": 0.2,
+   "running": true
+  },
+  {
+   "core": 23,
+   "instance_id": "satlib_uf225-011",
+   "solver": "cadical195",
+   "elapsed_s": 0.2,
+   "running": true
+  },
+  {
+   "core": 24,
+   "instance_id": "satlib_uf225-011",
+   "solver": "mergesat3",
+   "elapsed_s": 0.2,
+   "running": true
+  },
+  {
+   "core": 25,
+   "instance_id": "satlib_uf225-011",
+   "solver": "glucose4",
+   "elapsed_s": 0.2,
+   "running": true
+  },
+  {
+   "core": 27,
+   "instance_id": "satlib_uf225-011",
+   "solver": "maplesat",
+   "elapsed_s": 0.1,
+   "running": true
+  }
+ ],
+ "active_workers": 16,
+ "completed_easy": 128,
+ "completed_hard": 0,
+ "mean_easy_wall_s": 0.78,
+ "mean_hard_wall_s": 5000.0,
+ "eta_est_s": 20005.7,
+ "eta_max_s": 56666.7,
+ "limit_s": 5000.0,
+ "solvers": [
+  "cadical195",
+  "mergesat3",
+  "glucose4",
+  "maplesat"
+ ],
+ "cores": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ]
+}

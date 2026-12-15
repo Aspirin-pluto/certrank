@@ -78,7 +78,7 @@ they are not distributional claims.
 
 | Path | Contents |
 |---|---|
-| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (28 references), `sections/01–09`, nine vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 29-page `manuscript.pdf` |
+| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (28 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 31-page `manuscript.pdf` |
 | `code/certrank/` | Library: interval archives, the integer decision rule (`ticks.py`, canonical), the exact search and witnesses, policies and ledgers |
 | `code/tests/` | 62 unit tests |
 | `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
@@ -88,6 +88,7 @@ they are not distributional claims.
 | `competition_inputs/` | The 24 competition CNFs used in the live competition arm and the 1,200-row candidate list |
 | `external_cssc/` | CSSC 2014 snapshots used for the external status audit |
 | `windows_replication/` | Second-host and single-worker Windows timing replications: raw archives, comparison tables, evaluation script and cleanup patch |
+| `longrun/` | 5,000-second, four-solver, 100-formula sweep: CNFs, manifests, runner and retry scripts, logs, per-run results, milestones and the plotted figure (see `longrun/README.md`) |
 | `docs/` | `derivations.md`: the reasoning the rules implement |
 | `LIVE.md` | Protocol and provenance of the live and repeated measurements |
 
@@ -135,17 +136,28 @@ protocol and the files written to `scratch/live_win/`.
 
 The same entry points are available through `make verify`, `make full`,
 `make live-verify`, `make live-verify-native`, `make live-smoke`, `make
-figures` and `make pdf`. `make figures` redraws the nine figures into
-`scratch/figs`:
+figures` and `make pdf`.
+
+The long-run sweep is self-contained under `longrun/`; its runner, analysis and
+plotting scripts are documented in `longrun/README.md`.
+
+```bash
+python longrun/runner_slots.py --instances longrun/instances.json --out scratch/longrun --limit 5000 --grace 30
+```
+
+`make figures` redraws the nine original figures into `scratch/figs`:
 
 ```bash
 python experiments/plots.py --out scratch/figs --formats pdf svg png --dpi 300
 ```
 
+The long-run figure is regenerated from the shipped logs by
+`python longrun/plot_longrun.py`.
+
 ## Manuscript
 
 The sources are in `sat2027/`: `main.tex` inputs the nine sections, `refs.bib`
-holds the 28 references, and `figs/` holds the nine figures as vector PDFs.
+holds the 28 references, and `figs/` holds the ten figures as vector PDFs.
 Build with pdfLaTeX, BibTeX, then pdfLaTeX twice, or upload the directory to
 Overleaf with `main.tex` as the main document. `sat2027/manuscript.pdf` is the
 compiled manuscript. `python sat2027/tools/static_check.py` checks

@@ -1,0 +1,175 @@
+{
+ "total": {
+  "n": 400,
+  "solved": 349,
+  "sat": 226,
+  "unsat": 123,
+  "timeout": 50,
+  "error": 1,
+  "med_wall": 1.4,
+  "mean_wall": 821.0,
+  "max_wall": 5033.8
+ },
+ "by_solver": {
+  "cadical195": {
+   "n": 100,
+   "solved": 94,
+   "sat": 60,
+   "unsat": 34,
+   "timeout": 6,
+   "error": 0,
+   "med_wall": 1.2,
+   "mean_wall": 516.6,
+   "max_wall": 5030.2
+  },
+  "mergesat3": {
+   "n": 100,
+   "solved": 88,
+   "sat": 58,
+   "unsat": 30,
+   "timeout": 11,
+   "error": 1,
+   "med_wall": 1.6,
+   "mean_wall": 764.1,
+   "max_wall": 5033.8
+  },
+  "glucose4": {
+   "n": 100,
+   "solved": 82,
+   "sat": 54,
+   "unsat": 28,
+   "timeout": 18,
+   "error": 0,
+   "med_wall": 1.2,
+   "mean_wall": 1126.9,
+   "max_wall": 5033.8
+  },
+  "maplesat": {
+   "n": 100,
+   "solved": 85,
+   "sat": 54,
+   "unsat": 31,
+   "timeout": 15,
+   "error": 0,
+   "med_wall": 1.9,
+   "mean_wall": 876.5,
+   "max_wall": 5033.8
+  }
+ },
+ "by_kind": {
+  "easy": {
+   "n": 304,
+   "solved": 295,
+   "sat": 211,
+   "unsat": 84,
+   "timeout": 9,
+   "error": 0,
+   "med_wall": 1.0,
+   "mean_wall": 179.3,
+   "max_wall": 5033.8
+  },
+  "hard": {
+   "n": 96,
+   "solved": 54,
+   "sat": 15,
+   "unsat": 39,
+   "timeout": 41,
+   "error": 1,
+   "med_wall": 3193.4,
+   "mean_wall": 2853.2,
+   "max_wall": 5033.7
+  }
+ },
+ "by_bucket": {
+  "easy": {
+   "n": 304,
+   "solved": 295,
+   "sat": 211,
+   "unsat": 84,
+   "timeout": 9,
+   "error": 0,
+   "med_wall": 1.0,
+   "mean_wall": 179.3,
+   "max_wall": 5033.8
+  },
+  "hard": {
+   "n": 36,
+   "solved": 20,
+   "sat": 6,
+   "unsat": 14,
+   "timeout": 15,
+   "error": 1,
+   "med_wall": 4291.2,
+   "mean_wall": 3328.3,
+   "max_wall": 5032.3
+  },
+  "medium": {
+   "n": 36,
+   "solved": 32,
+   "sat": 9,
+   "unsat": 23,
+   "timeout": 4,
+   "error": 0,
+   "med_wall": 407.2,
+   "mean_wall": 1053.0,
+   "max_wall": 5033.7
+  },
+  "vhard": {
+   "n": 24,
+   "solved": 2,
+   "sat": 0,
+   "unsat": 2,
+   "timeout": 22,
+   "error": 0,
+   "med_wall": 5030.1,
+   "mean_wall": 4840.7,
+   "max_wall": 5030.2
+  }
+ },
+ "by_year": {
+  "2022": {
+   "n": 64,
+   "solved": 44,
+   "sat": 29,
+   "unsat": 15,
+   "timeout": 20,
+   "error": 0,
+   "med_wall": 1171.8,
+   "mean_wall": 2131.1,
+   "max_wall": 5033.8
+  },
+  "2023": {
+   "n": 64,
+   "solved": 47,
+   "sat": 24,
+   "unsat": 23,
+   "timeout": 17,
+   "error": 0,
+   "med_wall": 39.4,
+   "mean_wall": 1586.1,
+   "max_wall": 5033.7
+  },
+  "2024": {
+   "n": 64,
+   "solved": 50,
+   "sat": 21,
+   "unsat": 29,
+   "timeout": 13,
+   "error": 1,
+   "med_wall": 115.6,
+   "mean_wall": 1409.5,
+   "max_wall": 5033.8
+  },
+  "None": {
+   "n": 208,
+   "solved": 208,
+   "sat": 152,
+   "unsat": 56,
+   "timeout": 0,
+   "error": 0,
+   "med_wall": 0.9,
+   "mean_wall": 1.4,
+   "max_wall": 8.2
+  }
+ }
+}

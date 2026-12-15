@@ -1,0 +1,8 @@
+{
+ "task_id": "hard_2024_5865fb9a65|mergesat3",
+ "cnf": "F:\\数模转论文\\_wechat_20261216\\longrun\\cnf2\\2024_5865fb9a6575.cnf",
+ "solver": "mergesat3",
+ "core": 25,
+ "limit_s": 5000.0,
+ "instance_id": "hard_2024_5865fb9a65"
+}

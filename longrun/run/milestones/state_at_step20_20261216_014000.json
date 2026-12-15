@@ -1,0 +1,129 @@
+{
+ "updated_utc": "2026-12-15T17:40:00Z",
+ "started_utc": "2026-12-15T17:39:56Z",
+ "elapsed_s": 4.8,
+ "total_tasks": 400,
+ "completed_tasks": 90,
+ "percent": 22.5,
+ "remaining_easy": 214,
+ "remaining_hard": 96,
+ "active": [
+  {
+   "core": 6,
+   "instance_id": "satlib_uf175-021",
+   "solver": "maplesat",
+   "elapsed_s": 0.4,
+   "running": true
+  },
+  {
+   "core": 8,
+   "instance_id": "satlib_uf175-022",
+   "solver": "cadical195",
+   "elapsed_s": 0.4,
+   "running": true
+  },
+  {
+   "core": 14,
+   "instance_id": "satlib_uf175-022",
+   "solver": "mergesat3",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 20,
+   "instance_id": "satlib_uf175-020",
+   "solver": "maplesat",
+   "elapsed_s": 0.8,
+   "running": true
+  },
+  {
+   "core": 24,
+   "instance_id": "satlib_uf175-022",
+   "solver": "glucose4",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 25,
+   "instance_id": "satlib_uf175-022",
+   "solver": "maplesat",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 26,
+   "instance_id": "satlib_uf175-023",
+   "solver": "cadical195",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 27,
+   "instance_id": "satlib_uf175-023",
+   "solver": "mergesat3",
+   "elapsed_s": 0.3,
+   "running": true
+  },
+  {
+   "core": 28,
+   "instance_id": "satlib_uf175-023",
+   "solver": "glucose4",
+   "elapsed_s": 0.2,
+   "running": true
+  },
+  {
+   "core": 29,
+   "instance_id": "satlib_uf175-023",
+   "solver": "maplesat",
+   "elapsed_s": 0.2,
+   "running": true
+  },
+  {
+   "core": 31,
+   "instance_id": "satlib_uf175-024",
+   "solver": "cadical195",
+   "elapsed_s": 0.2,
+   "running": true
+  }
+ ],
+ "active_workers": 11,
+ "completed_easy": 90,
+ "completed_hard": 0,
+ "mean_easy_wall_s": 0.765,
+ "mean_hard_wall_s": 5000.0,
+ "eta_est_s": 20006.8,
+ "eta_max_s": 64583.3,
+ "limit_s": 5000.0,
+ "solvers": [
+  "cadical195",
+  "mergesat3",
+  "glucose4",
+  "maplesat"
+ ],
+ "cores": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ]
+}

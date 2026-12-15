@@ -1,0 +1,220 @@
+{
+ "updated_utc": "2026-12-15T19:54:28Z",
+ "started_utc": "2026-12-15T17:54:24Z",
+ "elapsed_s": 7203.7,
+ "total_tasks": 400,
+ "completed_tasks": 360,
+ "percent": 90.0,
+ "remaining_easy": 0,
+ "remaining_hard": 40,
+ "active": [
+  {
+   "core": 0,
+   "instance_id": "hard_2022_f9dd957b2f",
+   "solver": "maplesat",
+   "elapsed_s": 42.4,
+   "running": true
+  },
+  {
+   "core": 2,
+   "instance_id": "hard_2022_f9dd957b2f",
+   "solver": "mergesat3",
+   "elapsed_s": 359.3,
+   "running": true
+  },
+  {
+   "core": 4,
+   "instance_id": "hard_2022_a4451734e7",
+   "solver": "mergesat3",
+   "elapsed_s": 588.9,
+   "running": true
+  },
+  {
+   "core": 6,
+   "instance_id": "hard_2022_a4451734e7",
+   "solver": "glucose4",
+   "elapsed_s": 498.5,
+   "running": true
+  },
+  {
+   "core": 8,
+   "instance_id": "hard_2022_a4451734e7",
+   "solver": "cadical195",
+   "elapsed_s": 769.8,
+   "running": true
+  },
+  {
+   "core": 10,
+   "instance_id": "hard_2024_8ffd718f76",
+   "solver": "glucose4",
+   "elapsed_s": 853.3,
+   "running": true
+  },
+  {
+   "core": 12,
+   "instance_id": "hard_2022_f9dd957b2f",
+   "solver": "cadical195",
+   "elapsed_s": 383.9,
+   "running": true
+  },
+  {
+   "core": 14,
+   "instance_id": "hard_2024_8ffd718f76",
+   "solver": "maplesat",
+   "elapsed_s": 808.3,
+   "running": true
+  },
+  {
+   "core": 16,
+   "instance_id": "hard_2023_9c7043290c",
+   "solver": "mergesat3",
+   "elapsed_s": 2169.6,
+   "running": true
+  },
+  {
+   "core": 17,
+   "instance_id": "hard_2023_9c7043290c",
+   "solver": "glucose4",
+   "elapsed_s": 2167.5,
+   "running": true
+  },
+  {
+   "core": 18,
+   "instance_id": "hard_2023_751afd7ddf",
+   "solver": "mergesat3",
+   "elapsed_s": 1617.7,
+   "running": true
+  },
+  {
+   "core": 19,
+   "instance_id": "hard_2022_a2609893b7",
+   "solver": "cadical195",
+   "elapsed_s": 2166.5,
+   "running": true
+  },
+  {
+   "core": 20,
+   "instance_id": "hard_2022_a2609893b7",
+   "solver": "mergesat3",
+   "elapsed_s": 2166.2,
+   "running": true
+  },
+  {
+   "core": 21,
+   "instance_id": "hard_2022_a2609893b7",
+   "solver": "glucose4",
+   "elapsed_s": 2166.0,
+   "running": true
+  },
+  {
+   "core": 22,
+   "instance_id": "hard_2022_a4451734e7",
+   "solver": "maplesat",
+   "elapsed_s": 466.7,
+   "running": true
+  },
+  {
+   "core": 23,
+   "instance_id": "hard_2022_a2609893b7",
+   "solver": "maplesat",
+   "elapsed_s": 2165.4,
+   "running": true
+  },
+  {
+   "core": 24,
+   "instance_id": "hard_2022_bb06135950",
+   "solver": "maplesat",
+   "elapsed_s": 4851.3,
+   "running": true
+  },
+  {
+   "core": 25,
+   "instance_id": "hard_2024_8ffd718f76",
+   "solver": "cadical195",
+   "elapsed_s": 900.1,
+   "running": true
+  },
+  {
+   "core": 26,
+   "instance_id": "hard_2024_5865fb9a65",
+   "solver": "cadical195",
+   "elapsed_s": 4838.9,
+   "running": true
+  },
+  {
+   "core": 27,
+   "instance_id": "hard_2024_8ffd718f76",
+   "solver": "mergesat3",
+   "elapsed_s": 859.5,
+   "running": true
+  },
+  {
+   "core": 28,
+   "instance_id": "hard_2022_f9dd957b2f",
+   "solver": "glucose4",
+   "elapsed_s": 278.8,
+   "running": true
+  },
+  {
+   "core": 29,
+   "instance_id": "hard_2023_751afd7ddf",
+   "solver": "glucose4",
+   "elapsed_s": 994.7,
+   "running": true
+  },
+  {
+   "core": 30,
+   "instance_id": "hard_2023_751afd7ddf",
+   "solver": "maplesat",
+   "elapsed_s": 935.7,
+   "running": true
+  },
+  {
+   "core": 31,
+   "instance_id": "hard_2024_5865fb9a65",
+   "solver": "glucose4",
+   "elapsed_s": 3914.7,
+   "running": true
+  }
+ ],
+ "active_workers": 24,
+ "completed_easy": 304,
+ "completed_hard": 56,
+ "mean_easy_wall_s": 179.302,
+ "mean_hard_wall_s": 1531.234,
+ "eta_est_s": 2552.1,
+ "eta_max_s": 8333.3,
+ "limit_s": 5000.0,
+ "solvers": [
+  "cadical195",
+  "mergesat3",
+  "glucose4",
+  "maplesat"
+ ],
+ "cores": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ]
+}

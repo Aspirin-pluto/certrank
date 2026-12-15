@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.3.3 — 2026-12-16
+
+- `longrun/`: new 5,000-second, four-solver, 100-formula sweep (52 SATLIB, 24
+  live-competition and 24 harder main-track formulas), with portable CNFs,
+  manifests, runner, retry and analysis scripts, logs, per-run results,
+  milestones and the plotted figure. All 400 scheduled runs are recorded (226
+  SAT, 123 UNSAT, 50 timeout, one worker error; the error pair was rerun and
+  failed again), and common-panel statistics use the 99 fully valid formulas.
+  See `longrun/README.md`.
+- `sat2027/`: Appendix F "Long runs at a 5,000-second horizon" adds Table 10
+  (solved runs by solver and class), Table 11 (mean capped solve time across
+  budgets) and Figure 10, and reports an uncensored budget reversal between
+  Glucose 4 and MapleSAT near 89 seconds. Section 6.5 points to it; Discussion
+  is tightened. Body remains 15 pages, 31 pages in total (Appendix F on
+  pp. 29–30, artifact appendix G on pp. 30–31).
+- `README.md`, `results/README.md`, `longrun/README.md` and
+  `sat2027/manuscript.pdf` updated.
+
 ## v1.3.2 — 2026-12-16
 
 - `sat2027/`: Proposition 7 now states matching lower and upper bounds on the
