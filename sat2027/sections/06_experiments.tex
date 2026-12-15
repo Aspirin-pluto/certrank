@@ -7,7 +7,7 @@ microseconds and unnormalised sum thresholds.
 
 \subsection{How often are both witnesses missing?}
 Each annual main table has 400 distinct instances, with 50, 42 and 14
-solver columns in 2022--2024~\cite{data2022,data2023,data2024}.
+solver columns in 2022--2024~\cite{proc2022,proc2023,proc2024,data2022,data2023,data2024}.
 We use all unordered pairs within a release. Penalties of 10\,000 seconds
 are treated as runs unfinished at $H=5000$. This assumes no early failure.
 The horizon follows the main-track limit. We use 30 seconds as an
@@ -34,10 +34,16 @@ free. The mixed design deliberately allows both signs to be hidden.
 
 \begin{table}[tb]
 \centering\small
-\caption{All main-track reversals on each panel. Missing counts pairs
+\caption{All main-track reversals on each panel. Rows are instances per
+pair and year; counts aggregate 2\,177 pairs over 2022--2024. The
+400-row panel uses all rows; the 80-row panel is the seed-0 subset.
+Mixed caps are $\{10,60,600,3600\}$ seconds, high caps
+$\{60,600,1250,3600\}$, with window $[30,5000]$. Missing counts pairs
 lacking both signs after masking. Union and Opt.\ sum record counts over
 all reversing pairs, including free witnesses. Extra is
-$100(\mathrm{Union}/\mathrm{Opt.}-1)$. Worse counts strict excesses.}
+$100(\mathrm{Union}/\mathrm{Opt.}-1)$. Worse counts strict excesses.
+High caps at $\eps=0$ already leave 279 pairs with both witnesses and 630
+with one.}
 \label{tab:joint}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
@@ -83,7 +89,7 @@ Median milliseconds, peak RSS in MiB and largest $m$ refer to solved cases.
 Process start and compilation are excluded from elapsed times.}\label{tab:scale}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
-Method & Tick & Solved & Time & Mem. & Median & Peak & Max $m$\\
+Method & Tick & Solved & Timeout & Mem.\ stop & Median & Peak & Max $m$\\
 \midrule
 Sparse DP & s &10&11&0&16.74&49.0&20\\
  & ms &10&7&4&19.33&48.5&20\\
@@ -138,8 +144,9 @@ All reversals together require at least 177 answers and are attainable with
 that many slow answers. No success probability or actual extension time
 is identified. Even complete disclosure cannot guarantee 38 strict decisions.
 Without the threshold separation, Proposition~\ref{prop:sharedbounds} gives
-the exact shared frontier; its formula and the simpler integer bounds are
-checked by exhaustive enumeration on small shared panels in the supplement.
+matching lower and upper bounds on the shared frontier; exhaustive
+enumeration on small shared panels checks both bounds and the separated
+case in the supplement.
 
 \subsection{How does sharing change the comparison?}
 Use the top ten entries by released PAR-2 in each year, all 400 rows,
@@ -154,9 +161,10 @@ reductions within assignments, holding the panel fixed.
 \begin{figure}[tb]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_billing.pdf}
-\caption{Query order and payment rules. (a) Of 1\,440 comparisons on the
-2023 panel, 160 are decided immediately and 1\,184 by full disclosure.
-Markers show the counts at half of each pair's full cap bill.
+\caption{Query order and payment rules. (a) Of the 1\,440 comparisons on
+the 2023 panel, 1\,184 are decided by full disclosure, 160 of them
+initially; 256 remain undecided. Markers show the counts at half of each
+pair's full cap bill.
 (b) Mean bill reduction for cheapest-first relative to round-robin.
 Bars show 95\% percentile intervals from resampling 32 entire cap
 assignments per year. The bottom three rows charge each record only once across

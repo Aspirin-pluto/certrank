@@ -106,25 +106,19 @@ settle 10 and thirty settle 27; 41 fast answers certify the wins, while at
 least 177 slow answers are needed to obtain all reversals. The envelope at
 the end-point budgets is checked for all 180 query counts in the appendix.
 
-Without that separation, Proposition 7 still gives the exact frontier for
-the same shared-record panel. Put `beta_j = -n_j L_j(H)/(H-c)`, so
-`n_j U_j(H)/(H-c) = m - beta_j`. If the `k` answers to `k <= m` shared
-queries have `x_i = (t_i - c)/(H-c)` and `S = sum_i x_i`, pair `j` passes
-the win test exactly when `S < k - beta_j` and the reversal test exactly
-when `S > m - beta_j`. Hence, with `T = k - S`,
-
-```
-OPT(k) = max_{0 <= T <= k} [ #{j : beta_j < T} + #{j : beta_j > m - k + T} ],
-```
-
-where `T` ranges over the tick grid when answers are integer ticks.
-Restricting `T` to integers gives the lower bound
-`max_v [N_A(v) + N_R(k - v)]`, and counting the pairs that could pass either
-test gives the upper bound `U(k) = #{j : b_{A,j} <= k or b_{R,j} <= k}`.
-The two bounds coincide with the corollary when the threshold sets are
-separated. `experiments/shared_bounds.py` checks the exact formula, both
-bounds, and the separated case on the 38 open pairs and by exhaustive
-enumeration of small shared panels (`python run.py bounds`).
+Without that separation, Proposition 7 gives matching lower and upper
+bounds on the number of decidable comparisons. Let
+`N_A(k) = #{j : b_{A,j} <= k}` and `N_R(k) = #{j : b_{R,j} <= k}`.
+Answering `v` shared queries at `c` and `k - v` at `H` certifies all pairs
+with `b_{A,j} <= v` as `A` wins and all pairs with `b_{R,j} <= k - v` as
+reversals, giving `N_A(v) + N_R(k - v)`; maximising over `v` gives the lower
+bound. A decided pair must pass either test, so it needs `k >= b_{A,j}` or
+`k >= b_{R,j}`, giving the upper bound
+`U(k) = #{j : b_{A,j} <= k or b_{R,j} <= k}`. Under threshold separation
+both bounds equal `N_A(k)`. `experiments/shared_bounds.py` checks both
+bounds, the mixed-answer construction and the separated case on small shared
+panels, and checks the 38-pair separated frontier from the released tables
+(`python run.py bounds`).
 
 ## 4. Offline certificates: union bounds, hardness and a DP
 

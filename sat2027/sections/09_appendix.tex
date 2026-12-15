@@ -349,32 +349,78 @@ reference. The generated formulas and short horizon restrict transfer to
 competition-scale executions.
 
 \section{Shared queries}\label{app:shared}
-\begin{proposition}[Exact shared frontier]\label{prop:sharedbounds}
+\begin{proposition}[Bounds for shared queries]\label{prop:sharedbounds}
 Suppose $J$ comparisons satisfy Theorem~\ref{thm:best} and share exactly the
-same $m$ uncertain records of $A$, and let
-$\beta_j=-n_jL_j(H)/(H-c)$, so $n_jU_j(H)/(H-c)=m-\beta_j$. For $k\le m$
-shared queries, write $N_A(k)=|\{j:b_{A,j}\le k\}|$ and
-$N_{\Rev}(k)=|\{j:b_{\Rev,j}\le k\}|$. The largest number of comparisons
-decidable over all compatible answers is
+same $m$ uncertain records of $A$, and let $b_{A,j}$ and $b_{\Rev,j}$ be
+their thresholds from Theorem~\ref{thm:best}. For $k\le m$ shared queries,
+write $N_A(k)=|\{j:b_{A,j}\le k\}|$ and
+$N_{\Rev}(k)=|\{j:b_{\Rev,j}\le k\}|$. Then
 \[
- \max_{T}\bigl(\#\{j:\beta_j<T\}+\#\{j:\beta_j>m-k+T\}\bigr),
+ \max_{0\le v\le k}\bigl(N_A(v)+N_{\Rev}(k-v)\bigr)
+ \le \operatorname{OPT}(k)
+ \le |\{j:b_{A,j}\le k\ \text{or}\ b_{\Rev,j}\le k\}|,
 \]
-where $T$ ranges over $[0,k]$ for continuous answers and over the tick grid
-$\{0,1/(H-c),\dots,k\}$ for integer ticks. In particular,
-$\max_v(N_A(v)+N_{\Rev}(k-v))\le\operatorname{OPT}(k)\le
-|\{j:b_{A,j}\le k\ \text{or}\ b_{\Rev,j}\le k\}|$, and both sides equal
-$\#\{j:b_{A,j}\le k\}$ if $\max_j b_{A,j}<\min_j b_{\Rev,j}$.
+where $\operatorname{OPT}(k)$ is the largest number of comparisons
+decidable over all compatible answers. Both bounds equal $N_A(k)$ if
+$\max_j b_{A,j}<\min_j b_{\Rev,j}$.
 \end{proposition}
 \begin{proof}
-Let $x_i=(t_i-c)/(H-c)$ for the $k$ answers and $S=\sum_i x_i$. By the proof
-of Theorem~\ref{thm:best}, pair $j$ has $n_jL_j(H)=(H-c)(k-S-\beta_j)$ and
-$n_jU_j(H)=(H-c)(m-\beta_j-S)$; its win test is $S<k-\beta_j$, its reversal
-test is $S>m-\beta_j$, and $k\le m$ makes them disjoint. Setting
-$T=k-S\in[0,k]$ gives the displayed maximum, and every such $S$ is
-attainable. The lower bound counts the integer choices $v\in\{0,\dots,k\}$;
-the upper bound holds because a pass requires $k\ge b_{A,j}$ or
-$k\ge b_{\Rev,j}$. Under separation the maximum is at $T=k$.
+Let $\beta_j=-n_jL_j(H)/(H-c)$, so $b_{A,j}=\lfloor\beta_j\rfloor+1$ and
+$b_{\Rev,j}=\lfloor m-\beta_j\rfloor+1$. For the lower bound, answer $v$ of
+the $k$ queried records at $c$ and the remaining $k-v$ at $H$. Then
+$\sum_i x_i=k-v$ in the notation of the proof of Theorem~\ref{thm:best}.
+Pair $j$ passes the win test iff $\beta_j<v$ and the reversal test iff
+$\beta_j>m-k+v$; the two conditions are disjoint because $k\le m$.
+Counting them gives $N_A(v)+N_{\Rev}(k-v)$. Maximising over $v$ proves the
+lower bound.
+
+For the upper bound, any pair decided after $k$ queries is certified as an
+$A$ win or as a reversal. A win requires at least $b_{A,j}$ queries and a
+reversal at least $b_{\Rev,j}$ queries, so the pair belongs to the set on
+the right.
+
+If $\max_j b_{A,j}<\min_j b_{\Rev,j}$, every pair with $b_{\Rev,j}\le k$
+already has $b_{A,j}\le k$, so the upper bound is $N_A(k)$. The lower bound
+is $N_A(k)$ at $v=k$, and no pair can be counted twice in
+$N_A(v)+N_{\Rev}(k-v)$: otherwise $b_{A,j}+b_{\Rev,j}\le k\le m$, while
+Theorem~\ref{thm:best} gives $b_{A,j}+b_{\Rev,j}\in\{m+1,m+2\}$.
 \end{proof}
+
+\paragraph*{Exact search rules.}\label{app:search}
+Fix residuals $(r,s)$ and a budget $k$. A node contains a list $U$ of items
+with nonnegative integer gains $(x_j,y_j)$. Feasibility asks for a subset
+of at most $k$ items whose gains dominate $(r,s)$; because gains are
+nonnegative, a smaller feasible subset can be padded to exactly $k$ items.
+The branch-and-bound procedure in \texttt{joint.cpp} uses the following
+rules.
+
+\emph{Weighted tests.} For any nonnegative integers $\alpha,\beta$, the sum
+of $\alpha x_j+\beta y_j$ over the $k$ largest items bounds every $k$-subset
+from above. If that sum is below $\alpha r+\beta s$, no feasible subset
+exists; if the $k$ largest items already meet both demands, they form a
+feasible subset.
+
+\emph{Reduced-cost fixing.} Let $\sigma=\alpha(\sum_{top}x_j-r)
++\beta(\sum_{top}y_j-s)\ge0$ be the slack of the current top-$k$ set,
+$\tau$ the $k$th-largest score and $\lambda$ the smallest score in the
+top-$k$ set. Replacing a selected item by an unselected one loses at least
+$\tau+\sigma$ when the selected score exceeds $\tau+\sigma$; hence every
+feasible $k$-subset contains such an item. Symmetrically, an unselected
+item of score below $\lambda-\sigma$ cannot replace any selected item and
+belongs to no feasible subset. Fixing these items and deleting the others
+is sound, and recursion reduces $(r,s)$ by the forced gains and $k$ by the
+number of forced items.
+
+\emph{Branching.} Pick an item $z$. Every feasible subset either contains
+$z$ or not. Search the include branch with residuals reduced by
+$(x_z,y_z)$ and budget $k-1$. If it fails, no feasible subset contains
+$z$; delete $z$ and every item whose gains are coordinatewise at most
+$z$'s, because such an item could be replaced by $z$ and would have been
+found in the include branch, then recurse on the remaining list. Each
+branch either decreases $k$ or removes an item from $U$, and the weighted
+tests only discard infeasible branches. Therefore the procedure finds a
+feasible subset if and only if one exists. The implementation evaluates 22
+weight pairs in integer arithmetic and treats the deadline as a timeout.
 
 \section{Live execution and repeated measurements}\label{app:timing}
 \paragraph*{Execution protocol.}
@@ -561,9 +607,10 @@ between purchase policies.
 \clearpage
 \section{Artifact and availability}\label{app:avail}
 The supplementary archive contains the manuscript sources, original tables
-and CNFs, per-scenario results, Python implementation and a reviewer guide.
-From the extracted root run the commands below with Python 3.12.
-Native verification uses a C++17 compiler with 128-bit integer support.
+and CNFs, per-scenario results, Python implementation and a README with the
+verification commands. From the extracted root run the commands below with
+Python 3.12. Native verification uses a C++17 compiler with 128-bit integer
+support.
 \begin{verbatim}
 python run.py verify
 python run.py bounds
@@ -571,11 +618,13 @@ python experiments/reproduce.py --full
 python experiments/verify_long.py --full
 python replicate.py verify-native
 \end{verbatim}
-Install the dependencies in the reviewer guide first. The last command
-replays the new observations and checks the live optima. The first rebuilds the original audit. The second checks stored
-observations, regenerates panels and shared purchases, and recomputes
-all offline minima. The reviewer guide gives fresh timing commands and
-SHA-256 digests for the three source archives. The results pages are
+Install the dependencies in the README first. The first command checks the
+input hashes, quick checks, unit tests and LaTeX static checks. The second
+checks the shared-query bounds and the separated frontier. The third rebuilds
+the deterministic tables. The fourth checks stored observations, regenerates
+panels and shared purchases, and recomputes offline minima. The last replays
+the live observations and checks the stored optima. The README gives fresh
+timing commands and SHA-256 digests for the source archives. The results pages are
 \url{https://satcompetition.github.io/2022/results.html},
 \url{https://satcompetition.github.io/2023/results.html} and
 \url{https://satcompetition.github.io/2024/results.html}.

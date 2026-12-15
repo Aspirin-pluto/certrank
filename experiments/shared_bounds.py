@@ -1,10 +1,11 @@
-"""Checks the exact shared-query frontier of Proposition 7.
+"""Checks the shared-query bounds of Proposition 7.
 
 The first part reads the 38 open 2022 comparisons and verifies the separated
-frontier used in Section 6.3.  The second part enumerates small two-cap
-panels with shared missing records and compares the formula (and its simpler
-bounds) with the exact maximum over all query subsets and integer answer
-values.
+frontier (Corollary 3) used in Section 6.2.  The second part enumerates small
+two-cap panels with shared missing records and checks the lower and upper
+bounds against the exact maximum over all query subsets and integer answer
+values.  It also checks that the mixed answer construction attains the lower
+bound.
 """
 import argparse
 import csv
@@ -12,7 +13,6 @@ import itertools
 import json
 import random
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -108,23 +108,9 @@ def brute_opt(panel):
     return out
 
 
-def exact_frontier(panel, k):
-    """Maximum of Proposition 7 over the tick grid for k shared queries."""
-    m, c, H = panel["m"], panel["c"], panel["H"]
-    d = H - c
-    betas = [Fraction(m * H - sum(bvec), d) for bvec in panel["Bs"]]
-    best = 0
-    for g in range(k * d + 1):
-        T = Fraction(k * d - g, d)
-        cnt = sum(1 for b in betas if b < T)
-        cnt += sum(1 for b in betas if b > m - k + T)
-        best = max(best, cnt)
-    return best
-
-
 def check_synthetic(seed, wanted):
     rng = random.Random(seed)
-    tested = separated = exact_checks = 0
+    tested = separated = bound_checks = lower_checks = 0
     for trial in range(400):
         if tested >= wanted:
             break
@@ -141,14 +127,20 @@ def check_synthetic(seed, wanted):
             low = max(na(v) + nr(k - v) for v in range(k + 1))
             high = sum(1 for a, r in th if a <= k or r <= k)
             assert low <= opt[k] <= high, (trial, k, low, opt[k], high, th)
-            assert exact_frontier(panel, k) == opt[k], (trial, k, opt[k])
-            exact_checks += 1
+            best_v = max(range(k + 1), key=lambda v: na(v) + nr(k - v))
+            answers = {i: panel["c"] for i in range(best_v)}
+            answers.update({i: panel["H"] for i in range(best_v, k)})
+            decided = sum(states_for(panel, j, answers) != "?"
+                          for j in range(len(panel["Bs"])))
+            assert decided >= low, (trial, k, best_v, decided, low)
+            lower_checks += 1
+            bound_checks += 1
             if max(a for a, r in th) < min(r for a, r in th):
                 separated += 1
                 expect = sum(1 for a, r in th if a <= k)
                 assert opt[k] == expect, (trial, k, expect, opt[k])
-    return dict(panels=tested, exact_checks=exact_checks,
-                separated_checks=separated)
+    return dict(panels=tested, bound_checks=bound_checks,
+                lower_checks=lower_checks, separated_checks=separated)
 
 
 def main():

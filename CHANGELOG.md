@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.3.2 — 2026-12-16
+
+- `sat2027/`: Proposition 7 now states matching lower and upper bounds on the
+  shared-query frontier (they coincide under the Corollary 3 separation); the
+  previous exact-frontier wording was withdrawn after exhaustive checks found
+  a continuous-answer counterexample. Appendix C includes the exact
+  branch-and-bound rules, and Appendix F lists the verification commands
+  accurately. The abstract and conclusion delimit the high-cap statement and
+  the empirical scope; Table 2 and Figure 3 captions clarify aggregation and
+  initial decisions. References now include the three SAT Competition
+  proceedings reports (`proc2022`–`proc2024`, 28 references total).
+- `experiments/shared_bounds.py`: checks both bounds, the mixed-answer
+  construction attaining the lower bound, and the separated case.
+- `experiments/live.py`: Windows cleanup path guarded; the shipped driver and
+  archived runs are unchanged.
+- `windows_replication/`, `README.md`, `docs/derivations.md` updated;
+  `manuscript.pdf` rebuilt (15 pages of body, 29 pages including references
+  and appendices).
+
 ## v1.3.1 — 2026-12-15
 
 - `windows_replication/serial/`: single-worker repeat of the extended

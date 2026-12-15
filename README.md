@@ -38,8 +38,8 @@ measurements, and an independent second-host timing replication.
   a reversal. Since 41 < 139, the shared frontier is exact for every query
   count: ten fast answers settle 3 comparisons, twenty settle 10 and thirty
   settle 27; 41 fast answers certify the wins, and 177 slow answers are
-  needed for every reversal. Proposition 7 gives the exact frontier for any
-  thresholds; with separation it reduces to this count.
+  needed for every reversal. Proposition 7 gives matching lower and upper
+  bounds for any thresholds; with separation they coincide with this count.
 - **Offline certificates and online search.** For a reversal, the union of
   two independently computed one-sided witness sets is at most twice the
   optimum, and the factor is tight (Proposition 4). Finding a reversal
@@ -78,7 +78,7 @@ they are not distributional claims.
 
 | Path | Contents |
 |---|---|
-| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (25 references), `sections/01–09`, nine vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 27-page `manuscript.pdf` |
+| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (28 references), `sections/01–09`, nine vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 29-page `manuscript.pdf` |
 | `code/certrank/` | Library: interval archives, the integer decision rule (`ticks.py`, canonical), the exact search and witnesses, policies and ledgers |
 | `code/tests/` | 62 unit tests |
 | `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
@@ -145,7 +145,7 @@ python experiments/plots.py --out scratch/figs --formats pdf svg png --dpi 300
 ## Manuscript
 
 The sources are in `sat2027/`: `main.tex` inputs the nine sections, `refs.bib`
-holds the 25 references, and `figs/` holds the nine figures as vector PDFs.
+holds the 28 references, and `figs/` holds the nine figures as vector PDFs.
 Build with pdfLaTeX, BibTeX, then pdfLaTeX twice, or upload the directory to
 Overleaf with `main.tex` as the main document. `sat2027/manuscript.pdf` is the
 compiled manuscript. `python sat2027/tools/static_check.py` checks

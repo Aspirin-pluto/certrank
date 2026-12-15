@@ -59,7 +59,7 @@ Before the first possible reversal, only wins can be certified, since
 every pair has a positive witness. Setting the same $k$ answers to $c$
 attains all eligible wins simultaneously. From $\max_j b_{A,j}$ onwards
 this construction already covers the entire panel. Without the separation
-inequality, Appendix~\ref{app:shared} gives the exact frontier.
+inequality, Appendix~\ref{app:shared} gives matching lower and upper bounds.
 \end{proof}
 
 \subsection{Offline certificates and a two-sided cover}
@@ -223,11 +223,17 @@ the best replacement fails, or out if even replacing the weakest selected
 item fails. Test the two coordinates and weighted sums, accepting any
 prefix satisfying both demands. When inconclusive, branch on including
 or excluding an item. After the include branch fails, the exclude branch
-can also discard items it dominates, by exchange. These rules are exact
-because gains are nonnegative and unused slots can be filled. Search
-remains exponential in the worst case.
+can also discard items it dominates, by exchange. These rules are exact:
+the weighted tests are necessary conditions, the two branches partition the
+subsets, and discarded dominated items reappear in the include branch
+(Appendix~\ref{app:search}). Search remains exponential in the worst case.
 
 \subsection{Searching without the completion}
+Fix a panel and window. A deterministic adaptive policy maps each transcript
+of queried records and values to a stop-or-query action and then outputs a
+verdict; a randomized policy uses a private random tape. Validity requires
+correctness for every completion of the original archive consistent with
+the transcript; cost is the number of queries.
 \begin{proposition}\label{prop:hidden}
 There are $N$ uncertain records of equal price with $k^*=1$ for which a
 deterministic adaptive policy needs $N$ queries in the worst case. The
@@ -253,5 +259,6 @@ family with growing optimum gives a deterministic ratio tending to two
 (Figure~\ref{fig:blind} and Appendix~\ref{app:family}).
 
 When all comparisons share the same $m$ records, Appendix~\ref{app:shared}
-gives the exact number decidable for every $k\le m$, together with
-computable bounds that hold without a separation condition.
+gives matching lower and upper bounds on the number decidable for every
+$k\le m$; they coincide under the separation used in
+Corollary~\ref{cor:shared}.

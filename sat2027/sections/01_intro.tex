@@ -43,14 +43,16 @@ An elementary envelope sweep provides the certification test used throughout.
 Our main results concern the information needed to pass it.
 \begin{enumerate}
 \item For a fixed completion we prove hardness for the minimum reversal
-certificate, give an integer dynamic programme and prune an exact search
-using the geometry of capped times. The union bound is tight. A prefix
-algorithm for uniform wins requires a fixed number of cap levels on the
-opposing side and common upper endpoint $H$.
+certificate (Theorem~\ref{thm:hard}), give an integer dynamic programme and
+a complete branch-and-bound search using the geometry of capped times
+(Appendix~\ref{app:search}). The union bound is tight
+(Proposition~\ref{prop:union}).
 \item We separate offline minima, favourable-answer thresholds and adaptive
-search. We derive the exact shared frontier and computable bounds on the
-decidable set. Even a one-record offline certificate can require linear
-search.
+search (Theorem~\ref{thm:best}, Proposition~\ref{prop:hidden}). For shared
+queries we give matching lower and upper bounds on the decidable set; they
+coincide when thresholds separate (Corollary~\ref{cor:shared},
+Proposition~\ref{prop:sharedbounds}). Even a one-record offline certificate
+can require linear search.
 \item We measure the coupling on complete main-track panels under controlled
 censoring. We then examine how shared purchases, price conventions and
 variation across repeated executions affect the interpretation of an audit.
