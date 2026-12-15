@@ -48,6 +48,19 @@ cannot choose the answers. Small perturbations above $c$ preserve a strict
 winning certificate, so the favourable win count is also attainable if
 an interruption means the runtime strictly exceeds $c$.
 
+\begin{corollary}[Shared favourable answers]\label{cor:shared}
+Suppose several comparisons satisfying Theorem~\ref{thm:best} share
+exactly the same missing records of $A$ and $\max_j b_{A,j}<\min_j b_{\Rev,j}$.
+The largest number decidable with $k\le m$ shared queries over all
+compatible answers is $\#\{j:b_{A,j}\le k\}$.
+\end{corollary}
+\begin{proof}
+Before the first possible reversal, only wins can be certified, since
+every pair has a positive witness. Setting the same $k$ answers to $c$
+attains all eligible wins simultaneously. From $\max_j b_{A,j}$ onwards
+this construction already covers the entire panel.
+\end{proof}
+
 \subsection{Offline certificates and a two-sided cover}
 Let $F^+$ add all realised times in the window to $F$. This single set of at
 most $6n+2$ points works for every revealed subset. For record $j$ write
@@ -165,6 +178,53 @@ Minimise it over $p,q$. With $R_i$ the maximum corresponding demand, the
 time bound is $O(|F^+|^2(m+1)(R_1+1)(R_2+1))$ after tabulating gains.
 Two layers suffice. This pseudo-polynomial algorithm works for unit or
 nonnegative integer prices. Microsecond grids can make the table impractical.
+
+\begin{algorithm}[tb]
+\caption{Minimum cost of an offline reversal on integer ticks}\label{alg:dp}
+\KwIn{gains on $F^+$, realised times, nonnegative costs $w_j$}
+$best\gets\infty$\;
+\ForEach{$(p,q)\in F^+\times F^+$ admitting both signs at full disclosure}{
+ Compute $(r_1,r_2)$ as above. Initialise $D[(0,0)]\gets0$ with missing costs infinite\;
+ \ForEach{uncertain record $j$}{
+  $E\gets$ copy of $D$\;
+  \ForEach{$(b,d)$ with finite cost in $D$}{
+   $z\gets(\min(r_1,b+x_j(p)),\min(r_2,d+y_j(q)))$\;
+   $E[z]\gets\min(E[z],D[(b,d)]+w_j)$\;
+  }
+  $D\gets E$\;
+ }
+ $best\gets\min(best,D[(r_1,r_2)])$\;
+}
+\Return{$best$}\;
+\end{algorithm}
+Multiplying the reduction by $2m$ clears all denominators in the times.
+Together with Algorithm~\ref{alg:dp}, this gives weak NP-completeness for
+integer times. The decision problem fixes the completion and asks about
+reversal. The result does not classify online search or arbitrary win queries.
+
+\paragraph*{Exact search without a table indexed by time.}
+For a positive witness let $G(h)=nD(h;\mathbf t)$, the true signed sum.
+After querying $S$ the guaranteed sum is
+$G(h)-\sum_{j\notin S}x_j(h)$. Every gain is nondecreasing in $h$.
+Thus if $h'<h$ and $G(h')\ge G(h)$, every subset that succeeds at $h$
+also succeeds at $h'$. Keep only strict running maxima of $G$ above
+$n\eps$. Apply the same argument to $-G$ and $y$ for the other sign.
+
+For the surviving budget pairs, initialise an incumbent with the union
+and skip pairs whose larger one-sided minimum cannot improve it.
+Binary search on the count uses the following exact test. For residual
+demands $r,s$ and $k$ available selections, rank items by
+$v_j=\alpha x_j(p)+\beta y_j(q)$ with nonnegative integer multipliers.
+If the largest $k$ scores sum to less than $\alpha r+\beta s$, no feasible
+subset exists. Otherwise, replacing a selected score by an outside score
+at a loss exceeding the slack is impossible. This fixes an item in if even
+the best replacement fails, or out if even replacing the weakest selected
+item fails. Test the two coordinates and weighted sums, accepting any
+prefix satisfying both demands. When inconclusive, branch on including
+or excluding an item. After the include branch fails, the exclude branch
+can also discard items it dominates, by exchange. These rules are exact
+because gains are nonnegative and unused slots can be filled. Search
+remains exponential in the worst case.
 
 \subsection{Searching without the completion}
 \begin{proposition}\label{prop:hidden}

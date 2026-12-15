@@ -7,18 +7,25 @@ This repository accompanies a manuscript, so the priorities for changes are:
    and the result file in the same commit, and say in the commit message
    which table or check moved.
 2. **Reproducibility.** A change that needs a new dependency, a solver
-   binary, or network access will not be accepted: the deterministic pipeline
-   must run from `data/` alone.
+   binary, or network access will not be accepted for the deterministic
+   pipeline: it must run from `data/` alone. Fresh measurements write only
+   under `scratch/`.
 3. **Clarity.** One script per experiment, one file per result, and a row in
    `results/README.md` when a file is added.
 
 ## Running things
 
 ```bash
-pip install -r requirements.txt
-make test            # 62 unit tests
-make reproduce       # 63 reported checks
-make reproduce-full  # 76 checks, rebuilds every deterministic table
+python -m pip install numpy==2.3.5
+python run.py verify        # hashes, quick checks, 62 tests, static checks
+python run.py full          # rebuilds every deterministic table (C++17)
+```
+
+For the live evidence:
+
+```bash
+python -m pip install -r requirements-long.txt
+python replicate.py verify
 ```
 
 ## Reporting a problem

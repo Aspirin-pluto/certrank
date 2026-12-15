@@ -1,0 +1,10 @@
+method,cohort,n,covered,conflict,accepted_covered
+naive,all,630,83,0,83
+naive,finite,546,0,0,0
+naive,horizon,84,83,0,83
+point,all,630,83,0,83
+point,finite,546,0,0,0
+point,horizon,84,83,0,83
+band,all,630,471,0,471
+band,finite,546,387,0,387
+band,horizon,84,84,0,84

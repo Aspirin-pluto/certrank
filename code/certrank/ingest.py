@@ -1,8 +1,13 @@
-"""Reading capped-archive tables.
+"""数据层：把公开档案的表格行转成统一档案。
 
-Accepts column-name aliases (case and spacing) for instance, solver, time,
-cap and completion flag; missing columns raise instead of defaulting. The
-same rows can be written as a template and round-tripped."""
+约定（三份档案都能落到这张表）：
+    实例标识 | 求解器 | 用时 | 旧限时 | 是否完成
+  - 用时：完成的真实秒数；未完成时填旧限时（或留空，由数据源补）
+  - 旧限时：该次运行的时限；异质截断就体现在同一实例上不同求解器的这一列不同
+  - 是否完成：True/False；缺省时按 用时 < 旧限时 推断
+
+读取器容忍列名差异（大小写、空格、别名），缺列直接报错而不是静默填默认值。
+"""
 
 from dataclasses import dataclass
 import csv

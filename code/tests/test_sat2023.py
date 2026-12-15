@@ -1,4 +1,4 @@
-"""Contract tests for the SAT Competition 2023 adapter (real public data)."""
+"""SAT Competition 2023 适配器（真实公开数据）契约测试。"""
 
 import os
 import unittest

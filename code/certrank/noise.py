@@ -1,8 +1,14 @@
-"""Conservative timing-error padding.
+"""板块 4：计时误差与保守边界。
 
-If every record has absolute timing error at most e, the mean difference
-changes by at most 2e; certify_under_noise evaluates the decision rule at
-eps + 2e so that accepted verdicts remain valid inside the error band."""
+审计口径（第 5 节）：若每条记录的绝对误差不超过 e，由 g_h 的 1-Lipschitz 性，
+均值差误差至多 2e。因此"证书"必须在 L−2e 上成立：
+
+    certify(arc, eps=2e)  即   min L(h) > 2e
+
+反过来，只要 cert 在 eps=2e 下仍给出三态之一，就说明该结论在误差带内是保守的；
+给不出就弃权。这和"把 e 直接塞进阈值"是同一个动作，写成独立模块是为了强制
+所有实验都显式声明 e，避免只在正文里口头讨论。
+"""
 
 from .certify import UNDECIDED, certify
 

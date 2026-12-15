@@ -13,12 +13,16 @@ Let $F$ contain $a,H$ and all record endpoints in $[a,H]$. There are at most
 $4n+2$ distinct points. Both envelopes are affine between consecutive points
 because the only kink in $\min(t,h)$ occurs at $h=t$. An interior completion
 can have additional kinks, so $F$ need not suffice to reconstruct its curve.
-Algorithm~\ref{alg:cert} uses only the envelopes.
+Algorithm~\ref{alg:cert} uses only the envelopes in~\eqref{eq:LU}.
 
 \begin{algorithm}[tb]
 \caption{Certificate and witness budgets for a fixed archive}\label{alg:cert}
 \KwIn{intervals $\Arc$, window $[a,H]$, tolerance $\eps$}
-Sort and deduplicate $F$. Evaluate $L,U$ on $F$ using~\eqref{eq:LU}\;
+Sort and deduplicate $F$. Sort each endpoint list $x$ and form prefix sums $P_x$, with $P_x[0]=0$\;
+\For{$h$ in increasing order on $F$}{
+ For each list take $j=\#\{i:x_i\le h\}$ and $C_x=P_x[j]+(n-j)h$\;
+ $L(h)\gets(C_{l^B}-C_{u^A})/n$, \quad $U(h)\gets(C_{u^B}-C_{l^A})/n$\;
+}
 $p\gets\arg\max_F L$, $q\gets\arg\min_F U$\;
 \lIf{$\min_F L>\eps$}{\Return{$A$ with its minimum margin}}
 \lIf{$\max_F U<-\eps$}{\Return{$B$ with its minimum margin}}

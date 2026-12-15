@@ -1,0 +1,3318 @@
+{
+  "host": "m1",
+  "cpu": "Apple M1",
+  "os": "macOS-27.0.1-arm64-arm-64bit",
+  "pysat": "1.9.dev27",
+  "python": "3.12.16",
+  "rounds": 3,
+  "smoke": false,
+  "limit_ns": 500000000,
+  "start_ns": 20000000,
+  "tolerance_ns": 0,
+  "tiers_ms": [
+    2,
+    10,
+    50,
+    150
+  ],
+  "hashes": {
+    "2022_1_6d815089fb4095208754622b4c44a8f7.cnf": "22701e08a515ec0090dc23ba38bf9fd94b2361b0f2013e12ecd89b65de8047d1",
+    "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf": "807e04a10a6ea2776efec3eda69848de06be7c84a1daa7067f5592486b212459",
+    "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf": "5e7c2b214b6a3e7b97b947c5b0f8ffa2b5588892636690dfdf9b20989b17fd1f",
+    "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf": "07bd5783f72508875b81075784d0e7e8b21ac5b375c7883ae4c9805f2458ff5a",
+    "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf": "3271e6cde66bd7ef800312df67eaa4a139b8ccbdea87fec52c4f9d3a16e54f97",
+    "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf": "526c22fae9990ce68f5cf2a3f4fb3f7e49283f701cb030a22edc3dac09d9d14a",
+    "2024_2_c801a020a6c8bc3c287fea495203b114.cnf": "fc529dff1a6f763c97b0ed1dd33199e0d9dd26c50d210f9032e4fdaab5534c16",
+    "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf": "d483ed9ecfa1920e31effeb469068d5fc7ba5dfd2053a00f4db36088672c29a0",
+    "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf": "8c94b7be135467462330cd4819c1d2acdbabd2c7f9290a6c53409186021a4bbf",
+    "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf": "404763ef74f0191d82f16eddd540e6d885e61d34c2a88920c1c5b11c6691b126",
+    "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf": "26e8890e70738526d5251c9f8a7e83117cce393cc19e7f1e6260977ce1a3b7f1",
+    "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf": "80ea8c3b6194d10de3636081bcf24fdd357ccc8e0d719ee5a89ff5e46819e508",
+    "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf": "f40cb439dfd7373b23faad0060d573b7ba7abdc626968aa03f554264db086e81",
+    "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf": "2c862fea91e0c2cc02fa74beae9a8800a5e6a3661f129bb35803d46c25672776",
+    "2023_8_44b249f51321a2bf38f730534b781bec.cnf": "c0e35c47cbf1854be1546b6bfd93393e28321cc5da5c4ff1b2b75e4358a83889",
+    "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf": "15872c7e09964533ca139d769b14563c8a8d2d863fc9995b829ff89bd44742cb",
+    "2024_6_ef330d1b144055436a2d576601191ea5.cnf": "301a5351b7cec4bbc27bf066df769db2870c1e3f3948d6c2ff0b7a9f6bab52eb",
+    "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf": "aed7edcd62b4d925b1f84c3cbe025a079ff7713eea1cc8c4fdce78ed519cd3f1",
+    "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf": "506d2496b260896d510a9fbbb4cd2f332478a49cd7efb9548db6b7830b10c2f8",
+    "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf": "0f1b325dba765e3bc5693ea46ab95fc37f5d2bf2b5000a713e84be7bf85de6f0",
+    "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf": "3189b9d5ad511b389c88a4b57f9522a09a5c98082a2f5c9f71caa68e05c54271",
+    "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf": "79f06cc7ea5b02048b574ae0c834b5abec765bd8042618261554a30822e90a3d",
+    "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf": "2cf803a141da39d3b8f83548735995cacad2e77c4331117693f59117ad69e823",
+    "2023_4_211938776d92f11870a687abd11d55a4.cnf": "abb3326e4b2410bf76bcf43a8389570878497ae2018947bca8692fc10bfbcea1"
+  },
+  "sources": {
+    "hold.py": "f1a610a3ed7e7d08e3ab78fa6d3b5602872c1951b5c805cbad4f14cee34e883c",
+    "hold_worker.py": "694fc7235ec5a36e09aa4d0a1730bfcaa8c5164649606a99ae22309bf6992a0f",
+    "hold.c": "f03556636838ba115fe16526ef7a8fef1e576f962b7789aefbbc96fa4068a611"
+  },
+  "schedule": [
+    {
+      "id": "r00b00",
+      "panel": "sc2022a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        13,
+        2,
+        7,
+        5,
+        15,
+        1,
+        0,
+        4,
+        8,
+        11,
+        10,
+        9,
+        12,
+        3,
+        14,
+        6
+      ]
+    },
+    {
+      "id": "r00b01",
+      "panel": "sc2023a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        }
+      ],
+      "order": [
+        9,
+        14,
+        3,
+        6,
+        12,
+        4,
+        5,
+        2,
+        8,
+        7,
+        13,
+        0,
+        10,
+        15,
+        11,
+        1
+      ]
+    },
+    {
+      "id": "r00b02",
+      "panel": "sc2022a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        }
+      ],
+      "order": [
+        9,
+        8,
+        7,
+        14,
+        11,
+        15,
+        6,
+        0,
+        2,
+        12,
+        13,
+        1,
+        10,
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "id": "r00b03",
+      "panel": "sc2024a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        10,
+        3,
+        5,
+        6,
+        12,
+        4,
+        8,
+        7,
+        1,
+        9,
+        15,
+        11,
+        14,
+        13,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "r00b04",
+      "panel": "sc2022a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        5,
+        13,
+        10,
+        9,
+        6,
+        7,
+        15,
+        12,
+        8,
+        4,
+        2,
+        1,
+        11,
+        14,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "r00b05",
+      "panel": "sc2023a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        }
+      ],
+      "order": [
+        12,
+        6,
+        10,
+        9,
+        11,
+        2,
+        3,
+        5,
+        1,
+        4,
+        15,
+        13,
+        0,
+        8,
+        7,
+        14
+      ]
+    },
+    {
+      "id": "r00b06",
+      "panel": "sc2024a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        9,
+        13,
+        7,
+        2,
+        8,
+        14,
+        15,
+        0,
+        12,
+        1,
+        6,
+        10,
+        4,
+        5,
+        3,
+        11
+      ]
+    },
+    {
+      "id": "r00b07",
+      "panel": "sc2024a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        10,
+        15,
+        0,
+        7,
+        4,
+        5,
+        13,
+        11,
+        1,
+        8,
+        2,
+        9,
+        12,
+        6,
+        14,
+        3
+      ]
+    },
+    {
+      "id": "r00b08",
+      "panel": "sc2023a",
+      "rep": 0,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        }
+      ],
+      "order": [
+        11,
+        12,
+        0,
+        15,
+        3,
+        8,
+        10,
+        5,
+        2,
+        9,
+        13,
+        14,
+        1,
+        6,
+        7,
+        4
+      ]
+    },
+    {
+      "id": "r01b00",
+      "panel": "sc2022a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        }
+      ],
+      "order": [
+        5,
+        0,
+        13,
+        12,
+        11,
+        2,
+        8,
+        15,
+        9,
+        1,
+        14,
+        4,
+        10,
+        7,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "r01b01",
+      "panel": "sc2024a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        }
+      ],
+      "order": [
+        9,
+        2,
+        11,
+        15,
+        6,
+        4,
+        7,
+        14,
+        3,
+        10,
+        1,
+        5,
+        8,
+        13,
+        0,
+        12
+      ]
+    },
+    {
+      "id": "r01b02",
+      "panel": "sc2022a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        10,
+        6,
+        15,
+        3,
+        8,
+        12,
+        14,
+        11,
+        1,
+        9,
+        4,
+        5,
+        2,
+        0,
+        7,
+        13
+      ]
+    },
+    {
+      "id": "r01b03",
+      "panel": "sc2023a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        }
+      ],
+      "order": [
+        14,
+        4,
+        2,
+        13,
+        15,
+        6,
+        12,
+        7,
+        8,
+        11,
+        1,
+        0,
+        5,
+        9,
+        10,
+        3
+      ]
+    },
+    {
+      "id": "r01b04",
+      "panel": "sc2023a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        }
+      ],
+      "order": [
+        4,
+        12,
+        9,
+        13,
+        3,
+        2,
+        6,
+        0,
+        11,
+        15,
+        7,
+        14,
+        10,
+        8,
+        1,
+        5
+      ]
+    },
+    {
+      "id": "r01b05",
+      "panel": "sc2024a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        }
+      ],
+      "order": [
+        14,
+        0,
+        8,
+        4,
+        3,
+        2,
+        6,
+        11,
+        9,
+        12,
+        15,
+        13,
+        5,
+        1,
+        10,
+        7
+      ]
+    },
+    {
+      "id": "r01b06",
+      "panel": "sc2024a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        }
+      ],
+      "order": [
+        14,
+        1,
+        8,
+        15,
+        0,
+        9,
+        6,
+        7,
+        2,
+        3,
+        12,
+        5,
+        11,
+        13,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "r01b07",
+      "panel": "sc2023a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        13,
+        0,
+        3,
+        9,
+        11,
+        5,
+        6,
+        4,
+        7,
+        1,
+        12,
+        10,
+        8,
+        15,
+        2,
+        14
+      ]
+    },
+    {
+      "id": "r01b08",
+      "panel": "sc2022a",
+      "rep": 1,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        }
+      ],
+      "order": [
+        10,
+        8,
+        15,
+        4,
+        6,
+        5,
+        0,
+        9,
+        1,
+        11,
+        13,
+        12,
+        14,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "id": "r02b00",
+      "panel": "sc2024a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        }
+      ],
+      "order": [
+        0,
+        9,
+        7,
+        14,
+        15,
+        3,
+        4,
+        1,
+        2,
+        5,
+        8,
+        11,
+        13,
+        10,
+        6,
+        12
+      ]
+    },
+    {
+      "id": "r02b01",
+      "panel": "sc2022a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        }
+      ],
+      "order": [
+        1,
+        15,
+        6,
+        10,
+        14,
+        4,
+        5,
+        3,
+        13,
+        9,
+        12,
+        8,
+        7,
+        2,
+        0,
+        11
+      ]
+    },
+    {
+      "id": "r02b02",
+      "panel": "sc2024a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        }
+      ],
+      "order": [
+        11,
+        13,
+        0,
+        5,
+        10,
+        3,
+        1,
+        4,
+        15,
+        6,
+        8,
+        12,
+        7,
+        14,
+        2,
+        9
+      ]
+    },
+    {
+      "id": "r02b03",
+      "panel": "sc2023a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        }
+      ],
+      "order": [
+        7,
+        9,
+        6,
+        12,
+        1,
+        10,
+        13,
+        11,
+        14,
+        8,
+        5,
+        2,
+        0,
+        15,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "r02b04",
+      "panel": "sc2023a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        }
+      ],
+      "order": [
+        2,
+        11,
+        14,
+        5,
+        1,
+        7,
+        15,
+        0,
+        12,
+        10,
+        3,
+        13,
+        9,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "r02b05",
+      "panel": "sc2022a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        }
+      ],
+      "order": [
+        4,
+        0,
+        6,
+        15,
+        11,
+        8,
+        1,
+        13,
+        7,
+        5,
+        10,
+        2,
+        12,
+        14,
+        3,
+        9
+      ]
+    },
+    {
+      "id": "r02b06",
+      "panel": "sc2022a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2022_1_6d815089fb4095208754622b4c44a8f7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 2,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 3,
+          "file": "2022_2_d87714e099c66f0034fb95727fa47ccc.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 4,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 5,
+          "file": "2022_3_072785fd927ff0fd180ce8b9cc00078f.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 6,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 7,
+          "file": "2022_4_5ac44f542fd2cd4492067deb7791629a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 8,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 9,
+          "file": "2022_5_3fb297f59ad2dc32fd3f79d61951d8cb.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 10,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 11,
+          "file": "2022_6_e99ce61fe251b404ec85f6246fd4bb19.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 12,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 13,
+          "file": "2022_7_c1cb62f85f0c6a29c5d3c47d25fbc24a.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 14,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 15,
+          "file": "2022_8_00a62eb89afbf27e1addf8f5c437da9b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        13,
+        0,
+        1,
+        11,
+        5,
+        2,
+        14,
+        7,
+        10,
+        3,
+        9,
+        8,
+        4,
+        15,
+        12,
+        6
+      ]
+    },
+    {
+      "id": "r02b07",
+      "panel": "sc2023a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 1,
+          "file": "2023_1_36c342091848d5d6a1a8eeb3a8b49b86.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 2,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 3,
+          "file": "2023_2_fe19a31b76cbba5901e16ce36c7578ed.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 5,
+          "file": "2023_3_03de316ba1e90305471a3b8620cb9cd7.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 6,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 7,
+          "file": "2023_4_211938776d92f11870a687abd11d55a4.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 8,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "glucose4",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 9,
+          "file": "2023_5_71bca76153c6ee65b72a517fd658a42d.cnf",
+          "solver": "minisat22",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 10,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 11,
+          "file": "2023_6_27b4fe4cb0b4e2fd8327209ca5ff352c.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 12,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "glucose4",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 13,
+          "file": "2023_7_587150fb7b12a6b5dd7e4a9446b9713b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 14,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "glucose4",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 15,
+          "file": "2023_8_44b249f51321a2bf38f730534b781bec.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        1,
+        10,
+        4,
+        3,
+        0,
+        5,
+        8,
+        7,
+        14,
+        2,
+        12,
+        15,
+        6,
+        13,
+        9,
+        11
+      ]
+    },
+    {
+      "id": "r02b08",
+      "panel": "sc2024a",
+      "rep": 2,
+      "items": [
+        {
+          "index": 0,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 1,
+          "file": "2024_1_09d7add3bf3b75c5d1023a92e752989a.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 2,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 3,
+          "file": "2024_2_c801a020a6c8bc3c287fea495203b114.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 4,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "cadical195",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 5,
+          "file": "2024_3_3988a60c6e93167763c6fd2a347d5859.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        },
+        {
+          "index": 6,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 7,
+          "file": "2024_4_ca14adcb9296a7b31d7815c2ed16d0f1.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 8,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "cadical195",
+          "cap_ns": 2000000
+        },
+        {
+          "index": 9,
+          "file": "2024_5_7f7109dce621ef361a72b3e8cee9a962.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 10,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 11,
+          "file": "2024_6_ef330d1b144055436a2d576601191ea5.cnf",
+          "solver": "minisat22",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 12,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "cadical195",
+          "cap_ns": 150000000
+        },
+        {
+          "index": 13,
+          "file": "2024_7_02066c116dbacc40ec5cca2067db26c0.cnf",
+          "solver": "minisat22",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 14,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "cadical195",
+          "cap_ns": 10000000
+        },
+        {
+          "index": 15,
+          "file": "2024_8_ae9522ea003ea9f75891b2d37a5e264b.cnf",
+          "solver": "minisat22",
+          "cap_ns": 50000000
+        }
+      ],
+      "order": [
+        3,
+        13,
+        12,
+        9,
+        5,
+        11,
+        7,
+        6,
+        15,
+        0,
+        1,
+        4,
+        10,
+        14,
+        8,
+        2
+      ]
+    }
+  ]
+}

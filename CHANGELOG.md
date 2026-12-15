@@ -1,5 +1,37 @@
 # Changelog
 
+## v1.3.0 — 2026-12-15
+
+Long-paper revision and live evidence: the main-track reversal census, the
+shared-record and query-order experiments, the scaled calibration study, the
+five live acquisition arms, and an independent second-host timing
+replication.
+
+- `sat2027/`: manuscript rewritten for the long paper (27 pages; nine
+  vector figures, 25 references); new sections cover the main-track census,
+  the shared-record corollary and the live measurements; `manuscript.pdf`
+  replaced.
+- `experiments/`: `joint.py` with `joint.cpp` (exact search), `scale.py`,
+  `shared_policy.py`, `census.py`, `verify_long.py`, `report.py`, `repeat.py`,
+  `live.py`, `hold.py`, `hold_worker.py`, `external.py`, `competition.py`,
+  `analyse_live.py`, `analyse_hold.py`, `compare_hosts.py`, `online_opt.py`,
+  `timing_analysis.py`, and updated `plots.py`, `reproduce.py`,
+  `bench_clock.py`; `run.py` and `replicate.py` as entry points.
+- `code/certrank/`: interval branch-and-bound, exact search and witness
+  handling added to the integer rule; 62 unit tests cover the new paths.
+- `results/`: new `long/` tables (census, cap masks, scaling, shared cuts,
+  fixed-prefix payment, repeated solves) and `live/` evidence (117 paused
+  comparisons, 5,160 repeated observations, external status audit), with a
+  new file-to-claim map in `results/README.md`.
+- `data_sha256.json` and `live_sha256.json` pin the 196 released inputs and
+  the live evidence.
+- `live_inputs/`, `competition_inputs/` and `external_cssc/` added.
+- `windows_replication/`: independent Windows 11 timing replication of the
+  `public` and `extended` panels (raw archive, evaluation tables, host
+  comparison and cleanup patch).
+- `LIVE.md`, `README.md`, `docs/derivations.md`, `Makefile`, `CITATION.cff`
+  and the CI workflow updated; `sat2027/` sources and figures replaced.
+
 ## v1.2.0 — 2026-12-14
 
 Revision of the SAT 2027 manuscript: the decision rule carries a complete

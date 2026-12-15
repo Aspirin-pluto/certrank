@@ -3,27 +3,17 @@ Suppose a SAT solver will be given thirteen minutes per instance. Is the
 winner at the competition timeout a good choice? Consider
 \texttt{SBVA-sbva\_cadical} ($A$) and \texttt{Kissat\_MAB\_prop} ($B$) on
 the 400 main-track instances of the 2023 SAT Competition~\cite{sc2023}.
-At 766.3 seconds, $B$ uses 32.25 fewer seconds per instance on average
+At 780 seconds, $B$ uses 32.16 fewer seconds per instance on average
 when unfinished runs are charged the budget. At 5\,000 seconds, $A$ uses
 165.42 fewer. On $[1,5000]$ the ordering changes once, at 1\,557.40 seconds.
 The source table determines this entire curve. No run needs to be repeated.
 
-Now replace one side of the comparison with a cloud entry. The cloud track
-allows 1\,000 seconds and uses parallel resources. A run still unfinished at
-that limit might finish a second later or consume the entire deployment
-horizon. Charging every such run 5\,000 seconds chooses one continuation.
-A ranking obtained that way can depend entirely on the choice. For example,
-in 2022 the mean advantage of cloud entry \texttt{paracooba} over
-\texttt{LStech-Maple-HyWalk} at 5\,000 seconds could be anywhere between
-$-25.69$ and $+1\,764.31$ seconds. Yet the same records force a positive
-advantage at an earlier budget. How much more evidence would settle this case?
-
-Which conclusion we can prove depends on what the queries reveal. Of the 179 unfinished
-cloud runs, three sufficiently fast completions could already establish a
-uniform cloud win. Even the most informative outcomes would require 177
-queries to establish a reversal. Both counts concern the same archive.
-Each is a sharp lower bound for its own conclusion. Neither requires guessing
-how long any unfinished run actually took.
+Suppose instead that both runs on each instance had been logged only
+up to an earlier cutoff. A single long run may then be consistent with
+either ordering at a given budget. An auditor with access to a more detailed
+log can recover some of the missing times. A useful choice may support
+both signs at different budgets. How far from optimal is it to recover
+a smallest proof of each sign independently and take their union?
 
 We study these questions for a fixed set of instances and a specified interval
 of budgets. The unit of information is one solver run on one instance.
@@ -49,28 +39,23 @@ time for $B$ on row 3 preserves both signs.}\label{fig:framework}
 \end{figure}
 
 \paragraph*{Contributions.}
+An elementary envelope sweep provides the certification test used throughout.
+Our main results concern the information needed to pass it.
 \begin{enumerate}
-\item We give a complete decision procedure for three strict assertions about
-the whole budget window. A pair of common extremal completions makes two
-witness budgets sufficient even when the definition permits the witnesses
-to depend on the completion.
-\item We prove NP-completeness of finding a reversal certificate within a
-query limit, even when all unknown records have the same interval and belong
-to one solver. We give an exact integer dynamic programme and a tight
-factor-two guarantee for a simpler offline construction.
-\item We separate a minimum certificate for a known completion from the best
-case visible in a log and from the cost of discovering a certificate. A
-single exceptional run can force an unbounded gap for randomised as well as
-deterministic search.
-\item We audit all 268 within-year cloud--main pairs in three releases,
-derive attainable query thresholds for the 38 undecided cases, and test
-purchase orders separately on deliberately censored main-track tables.
-The advantage of sorting by cap depends on the accounting and the cap assignment.
+\item For a fixed completion we prove hardness for the minimum reversal
+certificate, give an integer dynamic programme and prune an exact search
+using the geometry of capped times. The union bound is tight. A prefix
+algorithm for uniform wins requires a fixed number of cap levels on the
+opposing side and common upper endpoint $H$.
+\item We separate offline minima, favourable-answer thresholds and adaptive
+search. We derive a joint coverage bound for shared records. Even a
+one-record offline certificate can require linear search.
+\item We measure the coupling on complete main-track panels under controlled
+censoring. We then examine how shared purchases, price conventions and
+variation across repeated executions affect the interpretation of an audit.
+We also acquire certificates by resuming live solver invocations.
 \end{enumerate}
-
-Section~\ref{sec:related} places the problem in solver evaluation and query
-complexity. Sections~\ref{sec:model}--\ref{sec:cert} define the comparison and
-prove the decision rule. Section~\ref{sec:minverify} studies the information
-needed to settle an open comparison. Section~\ref{sec:exp} tests the predictions
-and policies. Section~\ref{sec:disc} discusses their scope.
-Appendix~\ref{app:avail} describes the accompanying code and data.
+Sections~\ref{sec:related}--\ref{sec:cert} situate the test and establish its validity for the model in Section~\ref{sec:model}.
+Section~\ref{sec:minverify} develops the certificate algorithms.
+Sections~\ref{sec:exp} and~\ref{sec:disc} evaluate their scope.
+Appendix~\ref{app:avail} describes the supplement.

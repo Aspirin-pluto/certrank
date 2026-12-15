@@ -40,7 +40,7 @@ def main():
         d=summarize(out)
         check('regenerated summary from rows and recorded clocks',d,json.loads((shipped/'summary.json').read_text()))
         t,_=truth_pair(2023)
-        for h,w in [(5000,165.420383835),(766.3,-32.248661165)]:
+        for h,w in [(5000,165.420383835),(766.3,-32.248661165),(780,-32.162743665)]:
             check(f'D({h})',np.diff(np.minimum(t,round(h*S)),axis=1).mean()/S,w)
         check('full crossing',roots(t),[1557.40086663])
         check('subset crossing',roots(t[np.random.default_rng(0).choice(400,80,False)]),[1396.3068452])

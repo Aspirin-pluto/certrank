@@ -1,11 +1,16 @@
-"""Minimum re-verification in the known-completion setting.
+"""补查层：最少补查条数 k* 的精确求解（先见最优）与下界。
 
-A purchase reveals one record. With duplicate unit prices the minimum number
-of purchases is a 0-1 covering problem; for a common horizon and unit prices,
-gains form chains ordered by record time and an optimum is a prefix of each
-chain. Reversal certificates are built from one-sided prefix minima and the
-union bound; brute-force and side-specific helpers are kept for tests and
-upper/lower brackets."""
+购买对象是一条记录（不是一次运行）。单价相同，故 k* = 0-1 覆盖的最优基数：
+
+    min  sum_j x_j
+    s.t. L(h) + sum_j x_j * gain_j(h) > eps    对每个 h in F
+         x_j in {0,1}
+
+有结构时：
+  A 类记录（补全上界）gain_A(h) = (h - t_j)_+          只依赖 t_j，全体构成一条链
+  B 类记录（补全下界）gain_B(h) = min(t_j,h) - min(c_j,h)  同一旧限时 c 内成链
+单位价格下链内增益随 t 单调，最优解取各链前缀。
+"""
 
 from dataclasses import dataclass
 from itertools import product

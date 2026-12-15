@@ -2,154 +2,171 @@
 
 Code, data, and the manuscript for
 
-**Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped
-Logs: Minimum Re-Verification and the Price of a Record** — Ruilin Li,
-Xinjiang University.
+**Certifying Ranking Reversals in SAT Solver Benchmarking Across Time
+Budgets** — Ruilin Li, Xinjiang University.
 
-A solver comparison read off a time-capped log is a statement about a set of
-possible completions, not a sample of runtimes. A run stopped at its cap `c`
-is known only on `[c, H]`; when caps differ across runs, the same table can
-support different conclusions at different budgets. This repository treats
-the log as a box of completions. It computes exact envelopes for the mean
-capped difference, a decision rule for uniform wins and reversals over a
-continuous budget window, the minimum number of records that must be
-re-verified, sharp best-case thresholds for the two-cap case, and query
-policies with separate bills in queries, cap-seconds, restart time and
-resume time. The code, the competition tables and the fixed-panel
-experiments behind the manuscript are all here; nothing in the deterministic
-pipeline needs network access or solver binaries.
+A solver ranking read from a time-capped log is a statement about the
+completions of censored runs, not about one realised sample. A run stopped at
+its cap `c` is known only on `[c, H]`; changing the budget can change which
+solver wins, and when the missing values can fall on either side of the
+comparison the sign of the mean difference is not identified by the released
+table. This repository treats the log as a box of completions. It contains
+the exact decision rule for a continuous budget window, the minimum
+re-verification results, the offline/online search bounds, the long-paper
+experiments on the 2022–2024 SAT Competition tables, the live pause/resume
+measurements, and an independent second-host timing replication.
 
 ## What the paper establishes
 
-- **Exact decisions on a budget window.** For `n` matched instances and two
-  solver configurations, two extremal completions bound the mean difference
-  `D(h)` for every budget `h`. Evaluating the bounds on at most `4n + 2`
-  record and window endpoints decides whether every completion supports an A
-  win, a B win or a reversal, or abstains. The rule is exact for every
-  product archive and runs in `O(n log n)` time.
-- **Audit of the published two-track archive.** Over all 268 within-year
-  cloud–main pairs in SAT Competition 2022–2024 with `[a, H] = [30, 5000]`
-  and tolerance 0, the released tables settle 229 cloud wins, no
-  main-track wins and one reversal, and leave 38 pairs open. The reversal
-  (2022, `paracooba` vs `glucose-reboot`) needs no query: `L(1796.92) =
-  130.88` s and `U(30) = -0.07741` s. The 38 open pairs all share the same
-  179 unfinished `paracooba` records; the sharp best-case thresholds are
-  3–41 queries (median 25.5) for a cloud win and 139–177 (median 154.5)
-  for a reversal, with a per-pair sum of 180.
+- **Exact certification on a budget window.** Two extremal completions bound
+  the mean capped difference `D(h)` for every budget `h`. Checking the bounds
+  on the record and window endpoints decides whether every completion supports
+  an A win, a B win or a reversal, or abstains. The rule is exact for every
+  product archive, runs in `O(n log n)` time and `O(n)` space (Theorem 1,
+  Algorithm 1).
+- **Reversal certificates on the main track.** Across the 2022–2024
+  releases, 2,177 within-year main-track pairs are compared and 909 reversals
+  appear on the 400-row panels between 30 and 5,000 seconds. After masking
+  both-cap times with caps drawn from `{10, 60, 600, 3600}`, all 909 reversals
+  lose both witnesses. The union of two one-sided minima uses 235,546 records
+  against 229,485 for the joint optimum (+2.64%). The exact search solves all
+  909 cases in median 49.7 ms (p95 315.2 ms, peak RSS 136.1 MiB), and the
+  scaling table compares it with the integer dynamic programme.
+- **Sharper shared records, fewer queries.** The 38 open comparisons in the
+  2022 two-track audit all share the same 179 unfinished `paracooba` records;
+  their best-case thresholds are 3–41 queries for a cloud win and 139–177 for
+  a reversal. Across the 38, ten fast answers settle at most 3 comparisons,
+  twenty at most 10 and thirty at most 27; 41 fast answers certify the wins,
+  and 177 slow answers are needed for every reversal.
 - **Offline certificates and online search.** For a reversal, the union of
   two independently computed one-sided witness sets is at most twice the
-  optimum, and the factor is tight. Finding a reversal certificate within a
-  query limit is NP-complete even when all uncertain intervals are identical
-  on one side. On integer ticks an exact pseudo-polynomial dynamic programme
-  solves the offline problem. On 3,000 small reversal archives the DP and
-  exhaustive enumeration agree, and the union rule is optimal in 2,656 cases
-  (88.53%). Without knowledge of the completion, discovery can cost far
-  more than the certificate: one exceptional record among `N` can make the
-  optimum 1 while any deterministic strategy needs `N` queries in the worst
-  case.
-- **Query order.** In 180 deliberately censored scenarios from the 2023 top
-  ten (45 pairs × 4 cap assignments), all policies return the same 148
-  decisions as full disclosure (84 A wins, 8 B wins, 56 reversals) and
-  exhaust the remaining 32. On the 40 pairs that need purchases,
-  cheapest-first uses 3.56% fewer queries and 8.17% fewer cap-seconds than
-  round-robin, and 19.67% / 41.44% fewer than random. On a fixed panel of
-  1,440 comparisons the 2023 cap bill falls by 3.79% [3.33, 4.28] against
-  round-robin; deduplicating records across comparisons removes the
-  advantage (−0.085%).
-- **Price versus wall clock.** A cap-second is an ex-ante commitment unit,
-  not a wall-clock forecast. On 120 short random 3-SAT runs the median
-  realised wall time divided by a retrospective cap falls from 6.18 at
-  0.05 s to 1.49 at 4 s. Twelve fresh runs with a 120 s ceiling finished
-  (3 SAT, 2 UNSAT) or timed out (7). These observations are reported as
-  such and are not a policy comparison.
+  optimum, and the factor is tight (Proposition 4). Finding a reversal
+  certificate within a query limit is NP-complete (Theorem 5), while on
+  integer ticks an exact pseudo-polynomial dynamic programme solves the
+  offline problem. Without knowledge of the completion, one exceptional
+  record among `N` can make the optimum 1 while every deterministic strategy
+  needs `N` queries in the worst case, and randomisation costs `(N + 1) / 2`
+  (Proposition 6).
+- **Query order and the price of a record.** On 180 censored 2023 scenarios
+  all policies return the same 148 decisions as full disclosure and exhaust
+  the remaining 32. On the 40 comparisons that need purchases, cheapest-first
+  uses 3.56% fewer queries and 8.17% fewer cap-seconds than round-robin. On
+  the annual top-ten panel the 2023 cap bill falls by 3.79% [3.33, 4.28] on
+  separate payments, but the advantage disappears under shared records
+  (−0.085%). The charging rule matters too: in 2022 the cap order costs
+  55,408 s of simulated restart time against 53,809 s for round-robin, while
+  its cap bill is lower.
+- **Live measurements.** In 117 paused comparisons, 1,208 records were
+  suspended; 127 of them were resumed for validation only (10.5% of records,
+  4.8% of active resume time). Queried resumes took 310.10 s against
+  403.04 s for fresh restarts, and 10 of the 1,208 fresh measurements fell
+  below the original lower bound. Across 5,160 repeated observations on the
+  archived host, interval substitution removes spurious strict claims at the
+  cost of more abstentions. The archived measurements were taken on one
+  Apple M1; `windows_replication/` adds a second-host timing replication and
+  compares the stability of the same decisions across hosts.
 
-`python experiments/reproduce.py` re-derives the headline numbers directly
-from `data/` and the shipped tables (**63 checks**); `--full` also rebuilds
-every deterministic table in a temporary directory and compares all fields
-(**76 checks**).
+All statements concern a fixed panel and a stated budget window and tolerance;
+they are not distributional claims.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib`, `sections/01–09`, six vector figures in `figs/`, official `lipics-v2021.cls` (v3.1.3), `tools/static_check.py`, `manuscript.pdf` |
-| `code/certrank/` | Library: archives, floating-point reference rule, minimum re-verification and covers, policies and ledgers; `ticks.py` is the canonical integer implementation |
+| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (25 references), `sections/01–09`, nine vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 27-page `manuscript.pdf` |
+| `code/certrank/` | Library: interval archives, the integer decision rule (`ticks.py`, canonical), the exact search and witnesses, policies and ledgers |
 | `code/tests/` | 62 unit tests |
-| `experiments/` | `reproduce.py` (published checks), `audit.py` (fixed-panel audit), `summarize.py` (table summaries), `plots.py` (six figures), `bench_clock.py` (fresh timing runs) |
-| `results/` | Fixed-panel outputs and their map to the manuscript: see `results/README.md` |
-| `data/` | SAT Competition 2022–2024 result tables, 160 DIMACS CNFs, conventions in `data/README.md`; `data_sha256.json` at the root pins all 196 inputs |
+| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
+| `results/` | Top-level long-paper tables, `long/` experiments, `live/` evidence; file-to-claim map in `results/README.md` |
+| `data/` | SAT Competition 2022–2024 result tables and 160 DIMACS CNFs; `data_sha256.json` at the root pins all 196 inputs |
+| `live_inputs/` | 52 SATLIB formulas, manifests and the 120 generated formulas |
+| `competition_inputs/` | The 24 competition CNFs used in the live competition arm and the 1,200-row candidate list |
+| `external_cssc/` | CSSC 2014 snapshots used for the external status audit |
+| `windows_replication/` | Second-host Windows timing replication: raw archive, comparison tables, evaluation script and cleanup patch |
 | `docs/` | `derivations.md`: the reasoning the rules implement |
+| `LIVE.md` | Protocol and provenance of the live and repeated measurements |
 
 ## Quick start
 
 The pinned environment is Python 3.12 with NumPy 2.3.5, Matplotlib 3.11.2
-and pycosat 0.6.6 (`requirements.txt`). Only NumPy is needed for the checks
-and the audit; Matplotlib and pycosat are used by the plotting and timing
+and pycosat 0.6.6 (`requirements.txt`). Only NumPy is needed for the quick
+verification path; Matplotlib and pycosat are used by plotting and timing
 scripts.
 
 ```bash
-pip install -r requirements.txt
-
-python experiments/reproduce.py          # 63 checks, a few seconds
-python experiments/reproduce.py --full   # 76 checks, rebuilds every table (< 1 min)
-
-cd code && python -m unittest discover -s tests -q && cd ..   # 62 tests
-python sat2027/tools/static_check.py     # manuscript labels / refs / citations
+python -m pip install numpy==2.3.5
+python run.py verify        # hashes, quick checks, 62 tests, static checks
+python run.py full          # rebuilds every deterministic table; C++17 needed
 ```
 
-The same commands are available through `make test`, `make reproduce` and
-`make reproduce-full`. `make audit` writes the full audit tables to
-`scratch/full`, `make summarize` writes `scratch/full/summary.json`, and
-`make figures` redraws the six figures into `scratch/figs` from the shipped
-`results/`; the three can be combined:
+`run.py verify` checks all 196 input hashes, the released-panel checks, the
+7,950 stored offline certificates, the repeated-run analysis, the unit tests
+and the LaTeX static checks. `run.py full` also requires a C++17 compiler
+supporting `__int128` and shared libraries (`c++` or `CXX`), regenerates the
+tables, recomputes the nine exact panels and reruns the DP on completed
+scaling cases; it can take several minutes. Every fresh profile writes only
+under `scratch/` and never replaces the shipped results.
+
+The live verification commands need the additional packages:
 
 ```bash
-make audit summarize figures
+python -m pip install -r requirements-long.txt
+python replicate.py verify          # stored live evidence and derived tables
+python replicate.py verify-native   # also recomputes optima with C++17
 ```
 
-Fresh timing observations are produced separately and never overwrite the
-shipped ones:
+Fresh measurements on a new host (Linux, WSL2 or macOS) write under
+`scratch/live_<alias>/`:
 
 ```bash
-make clock-smoke   # one short process (~seconds)
-make clock         # 12 processes, up to about 24 minutes; resumable
+python replicate.py smoke --host pc2
+python replicate.py all --host pc2
 ```
 
-`make pdf` builds the manuscript with a full TeX Live installation.
+Native Windows can run the two uninterrupted timing panels with
+`python replicate.py timing --host pc2`; see `LIVE.md` for the scheduling
+protocol and the files written to `scratch/live_win/`.
+
+The same entry points are available through `make verify`, `make full`,
+`make live-verify`, `make live-verify-native`, `make live-smoke`, `make
+figures` and `make pdf`. `make figures` redraws the nine figures into
+`scratch/figs`:
+
+```bash
+python experiments/plots.py --out scratch/figs --formats pdf svg png --dpi 300
+```
 
 ## Manuscript
 
-The sources are in `sat2027/`: `main.tex` inputs the nine sections,
-`refs.bib` holds the 18 references, and `figs/` holds the six figures as
-vector PDFs. Build with pdfLaTeX → BibTeX → pdfLaTeX twice, or upload the
-directory to Overleaf with `main.tex` as the main document.
-`sat2027/manuscript.pdf` is the compiled manuscript; the paper is
-single-blind. `python sat2027/tools/static_check.py` checks section labels,
-references, citations and bibliography entries across the source (0 errors,
-0 warnings on the committed sources).
+The sources are in `sat2027/`: `main.tex` inputs the nine sections, `refs.bib`
+holds the 25 references, and `figs/` holds the nine figures as vector PDFs.
+Build with pdfLaTeX, BibTeX, then pdfLaTeX twice, or upload the directory to
+Overleaf with `main.tex` as the main document. `sat2027/manuscript.pdf` is the
+compiled 27-page manuscript. `python sat2027/tools/static_check.py` checks
+section labels, references, citations and bibliography entries across the
+source (0 errors, 0 warnings on the committed sources).
 
-## Data
+## Data and live inputs
 
 `data/raw/` holds the published 2022–2024 SAT Competition result tables in
-long format; `data/r3sat/` holds 40 random 3-SAT CNFs and `data/r3sat120/`
-the 120 CNFs of the short-run timing study (180–300 variables). The caps,
-timeout sentinels and conversion conventions are documented in
-`data/README.md`. `data_sha256.json` records the SHA-256 of all 196 inputs,
-and `data/SHA256SUMS` covers the files under `data/` (verify with
-`sha256sum -c data/SHA256SUMS` from the repository root).
+long format; `data/r3sat/` holds 40 random 3-SAT CNFs and `data/r3sat120/` the
+120 CNFs of the short-run timing study. Conventions and source links are in
+`data/README.md` and `LIVE.md`; `data_sha256.json` and `live_sha256.json`
+record the hashes, and `data/SHA256SUMS` covers the files under `data/`.
 
 ## Reproducibility notes
 
-The deterministic pipeline (checks, audit tables, summaries and figures) runs
-from the committed data and shipped tables alone. Recorded process times
-(`short_wall.csv`, `short_proxy.csv`, `clock.csv`) are observations, and
-their summaries are reproducible from those files; fresh timing runs in
-`bench_clock.py` depend on the machine and are not part of the checks. The
-canonical certification routine is the integer implementation in
+The deterministic pipeline (checks, tables, summaries and figures) runs from
+the committed data and shipped tables alone. Recorded process times
+(`short_wall.csv`, `short_proxy.csv`, `clock.csv`, `results/long/host/`,
+`results/live/**`) are observations and their summaries are reproducible from
+those files; fresh timing runs depend on the machine and are not part of the
+checks. The canonical certification routine is the integer implementation in
 `code/certrank/ticks.py`; the floating-point modules are reference code used
-for tests and small examples. All reported comparisons concern a fixed panel
-and a specified budget window and tolerance; they are not distributional
-claims.
+for tests and small examples. The second-host replication in
+`windows_replication/` uses the same driver digest as the archived M1 run and
+treats host differences as a comparison of machine plus load and scheduling,
+not as a measurement of a first host's missing time.
 
 ## Licence
 
@@ -162,7 +179,7 @@ SAT Competition reports.
 
 ```bibtex
 @article{Li2026certifying,
-  title  = {Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped Logs: Minimum Re-Verification and the Price of a Record},
+  title  = {Certifying Ranking Reversals in SAT Solver Benchmarking Across Time Budgets},
   author = {Li, Ruilin},
   year   = {2026},
   note   = {Preprint; code at https://github.com/Aspirin-pluto/certrank}

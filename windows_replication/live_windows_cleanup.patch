@@ -1,0 +1,18 @@
+--- a/experiments/live.py
++++ b/experiments/live.py
+@@ -83,7 +83,13 @@ def measure(d,cfg,row):
+         ns=min(elapsed,h)
+     finally:
+-        if proc.is_alive() and not a.poll(.002):proc.terminate()
++        try:
++            alive=proc.is_alive()
++            if alive and not a.poll(.002):
++                proc.terminate()
++        except (EOFError,OSError):
++            # Windows: the child can exit between is_alive() and poll();
++            # poll() then raises BrokenPipeError/OSError instead of returning False.
++            if proc.is_alive():
++                proc.terminate()
+         proc.join(2)
+         if proc.is_alive():proc.kill();proc.join()
+         a.close()

@@ -1,4 +1,4 @@
-"""Certification, minimum re-verification, and policy evaluation for heterogeneous capped logs."""
+"""certrank: 异质截断日志上的判定、最少补查与策略评估（最小闭环）。"""
 
 from .archive import Archive, complete_to_archive, from_complete
 from .certify import (

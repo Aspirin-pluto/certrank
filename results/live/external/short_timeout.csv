@@ -1,0 +1,32 @@
+engine,run,instance,cap,runtime,wall,remark
+YalSAT,11,911,300.0,60.0217,64.787,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,13,529,300.0,126.071,129.273,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,25,911,300.0,15.8755,16.899,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,27,529,300.0,53.7611,54.581,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,127,911,300.0,176.21,177.797,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,355,911,300.0,32.1807,38.038,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,356,604,300.0,216.64,221.253,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,384,576,300.0,12.8585,14.466,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,404,712,300.0,235.181,238.009,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,523,317,300.0,123.01,127.578,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,528,443,300.0,101.107,102.32,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,533,643,300.0,206.727,211.781,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,534,911,300.0,119.397,120.553,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,536,460,300.0,212.101,215.515,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,538,161,300.0,144.8,149.709,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,541,317,300.0,160.217,162.898,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,545,443,300.0,266.26,273.764,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+YalSAT,757,674,300.0,92.3956,94.863,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,872,562,283.5077375065267,41.74,44.723,memory limit was exceeded - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,1481,645,300.0,30.6889,33.194,memory limit was exceeded - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,1510,645,300.0,30.7155,33.914,memory limit was exceeded - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,1912,346,300.0,9.57523,12.055,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,1926,752,300.0,22.2195,23.888,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,1931,52,300.0,15.37,39.376,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,2527,597,300.0,20.3491,52.841,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,2961,15,146.69801481847765,16.6688,46.01,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,3043,484,300.0,29.9657,133.991,memory limit was exceeded - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,3445,645,300.0,30.4483,90.269,memory limit was exceeded - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,3548,555,300.0,12.2187,13.757,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,3836,220,300.0,178.858,184.619,memory limit was exceeded - Found s UNKNOWN line - interpreting as TIMEOUT
+lingeling,4147,220,300.0,179.344,182.953,Found s UNKNOWN line - interpreting as TIMEOUT - Found s UNKNOWN line - interpreting as TIMEOUT

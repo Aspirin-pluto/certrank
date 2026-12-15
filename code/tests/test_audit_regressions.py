@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Regression tests for three boundary defects.
+"""回归测试：审计（2026-12-12）指出的三处边界缺陷。
 
-1. epsilon consistency: k* = 0 exactly when certify() decides.
-2. Chain prefixes require a common horizon: heterogeneous hi values must be
-   rejected instead of returning a silent wrong answer.
-3. For m > 16 the greedy reversal minimum is only an upper bound; the API
-   warns and provides the (lb, ub, exact) bracket."""
+1. ε 边界一致：k*=0 当且仅当 certify() 已决（此前 k* 用 >=、certify 用 >）。
+2. 链前缀需要共同上界 H：异质上界时链式解法必须拒绝，而不是静默给错数。
+3. m>16 时 k_star_reversal 的贪心是上界：必须显式警告，并提供 (lb, ub, exact) 接口。
+"""
 import unittest
 
 import numpy as np

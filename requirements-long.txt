@@ -1,0 +1,4 @@
+numpy==2.3.5
+matplotlib==3.11.2
+python-sat==1.9.dev27
+psutil==7.2.2

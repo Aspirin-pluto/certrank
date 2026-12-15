@@ -1,9 +1,10 @@
-"""Uniform representation of heterogeneous capped logs.
+"""档案层：异质截断日志的统一表示。
 
-A record is (instance, solver, [lo, hi]), the interval known to contain the
-true run time: a completed run has lo = hi = t and a capped run has
-lo = c, hi = H. An archive is the Cartesian product of its intervals, and
-every decision in the package depends only on these intervals."""
+一条记录 = (实例, 求解器, [lo, hi])，表示真实用时 t 的已知区间。
+  - 成功运行： lo = hi = t
+  - 截断运行： lo = 旧限时 c，hi = H（并集上界）
+所有预算点上的判定只依赖这些区间，不依赖真值。
+"""
 
 from dataclasses import dataclass
 import numpy as np

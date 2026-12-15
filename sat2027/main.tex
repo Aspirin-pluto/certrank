@@ -9,9 +9,8 @@
 
 \bibliographystyle{plainurl}
 
-\title{Certifying Cross-Budget Solver Comparisons from Heterogeneous Capped
-  Logs: Minimum Re-Verification and the Price of a Record}
-\titlerunning{Certifying Cross-Budget Solver Comparisons}
+\title{Certifying Ranking Reversals in SAT Solver Benchmarking Across Time Budgets}
+\titlerunning{Certifying Ranking Reversals in SAT Solver Benchmarking}
 
 \author{Ruilin Li}%
        {Xinjiang University, Urumqi, Xinjiang, China}%
@@ -36,28 +35,25 @@
 \maketitle
 
 \begin{abstract}
-Which comparisons survive a change of time budget when the original runs stopped
-at different limits? We study the mean capped runtime of two SAT solvers on a
-fixed instance set. Each interrupted run contributes an interval of possible
-runtimes. Two completions attain the lower and upper difference curves
-simultaneously at every budget. An $O(n\log n)$ sweep therefore decides whether
-all completions imply a uniform winner, all imply a reversal, or the archive
-leaves the comparison open.
+How many hidden runtimes would establish that two SAT solvers exchange
+places as the time budget changes? We compare mean capped runtimes over
+a continuous budget window. Interval bounds give an exact test for two
+opposite signs. For a specified completion, deciding whether at most $K$
+reveals suffice to certify a reversal is weakly NP-complete for integer
+times. Combining two minimum single-sign certificates gives a tight
+factor-two approximation. We give a dynamic programme and an exact
+branch-and-bound algorithm.
 
-We then ask how many records would have to be revealed to certify a conclusion.
-Even with identical intervals on just one side, finding a minimum reversal
-certificate is NP-complete in its decision form. We give a pseudo-polynomial
-algorithm for integer times and a tight factor-two bound for combining two
-single-witness certificates. An adaptive buyer without the hidden times can
-require arbitrarily more queries.
-
-Across 268 cloud--main pairs from the 2022--2024 SAT Competitions, a window
-from 30 to 5\,000 seconds yields 229 uniform cloud wins, one reversal and
-38 undecided comparisons under the timeout model. All 38 share the same 179
-unknown runtimes. We derive sharp best-case query counts for both possible
-decisions. In a separate simulation on ten 2023 main-track solvers, ordering queries
-by the original cap saves 3.79\% of the cap bill over alternating sides across
-32 fresh cap assignments. The advantage vanishes when comparisons share payments for identical records.
+On all 2\,177 within-year main-track pairs from three SAT Competitions,
+909 reverse between 30 and 5\,000 seconds. Under one mixed-cap censoring
+design, all 909 lose both witnesses. The union uses 2.64\% more records
+in aggregate than joint optimisation. Raising all caps above the window
+start leaves at least one witness in every case at zero tolerance.
+A separate audit finds 38 open comparisons sharing 179 missing times.
+We bound how many decisions favourable answers could support. In 117 online
+comparisons on public and competition formulas we pause actual solver
+calls. Of 1\,208 suspended records, 127 are needed only for validation.
+Fresh reruns sometimes contradict the original evidence.
 \end{abstract}
 
 \input{sections/01_intro}

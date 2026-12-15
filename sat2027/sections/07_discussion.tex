@@ -1,28 +1,16 @@
 \section{Discussion and limitations}\label{sec:disc}
-An audit should specify its assertion before inspecting the results. In the
-released two-track comparison, the window determines whether early differences
-of a few hundredths of a second count. The user should choose $a$ from the
-intended deployment and $\eps$ from a meaningful effect size. A tolerance
-on a mean is distinct from uncertainty in individual timings. If timing error
-bounds are available, widening the input intervals retains soundness for
-the larger product. A result on a fixed panel alone gives no guarantee for
-other instances.
+An auditor must specify the deployment window and meaningful tolerance
+before interpreting the results. Widening uncertain inputs preserves
+soundness if they cover the original trajectories. A new run, particularly
+a distributed run, need not meet that requirement. Our measurements use one host. Repeated
+passes reuse formulas. The short competition panel was selected for low
+recorded times. Our pause mechanism needs resident processes and measures
+the interrupted trajectory, which can differ from an uninterrupted run. Competition extension times remain
+unobserved. The only jointly uncertain cloud panel comes from one solver
+in one year. More independent archives with actual extension traces would
+be needed to estimate the practical frequency of shared certificates.
 
-The upper bound on offline query count depends on access to the true
-completion. For the 38 open comparisons we can compute sharp favourable
-thresholds without that information. They can rule out a proposed query
-budget for a specified outcome. They give no estimate of the probability of
-success. All 38 involve one cloud solver in a single year. A second
-independent collection with both original and extended traces would test
-how often these thresholds are informative in practice.
-
-Cap bills, restart times and measured process times answer different
-questions. The first is known before a query, the second can be simulated
-from a longer log, and the third depends on hardware and process overhead.
-On 120 short random 3-SAT runs, the median observed wall time divided by
-a retrospective cap changes from 6.18 at 0.05 seconds to 1.49 at 4 seconds,
-with different subsets contributing at each cap. Of 12 additional runs
-with a 120-second ceiling, seven timed out. These observations
-(Appendix~\ref{app:clock}) give no competition-scale wall-clock
-speedup. In particular, a new execution with different scheduling or a
-different random seed cannot generally disclose the original latent time.
+A minimum certificate measures information in hindsight. The price of a
+record is an extra modelling choice, and replay assumes a stable trajectory.
+Appendix~\ref{app:clock} reports separate process measurements. We infer
+no competition-scale wall-clock speedup from the simulated purchases.

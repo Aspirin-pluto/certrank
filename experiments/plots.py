@@ -98,9 +98,9 @@ def framework():
     p.box(-5.5,133,W+11,117,"#eff8f5",radius=4,zorder=-3,clip_on=False)
     data = example()
     xs = (3, 125, 272)
-    for x, label, heading in zip(xs, "abc", ["Capped log", "Gap bounds (s)", "Four outcomes"]):
+    for x, label, heading in zip(xs, "abc", ["Capped log", "Before reveal (s)", "Four outcomes"]):
         p.title(x, 7, label, heading)
-    for x, label, heading in zip(xs, "def", ["One query", "New bounds (s)", "Certificate"]):
+    for x, label, heading in zip(xs, "def", ["One query", "After reveal (s)", "Certificate"]):
         p.title(x, 144, label, heading)
 
     # Logged cells, in seconds. Interval fills follow the corresponding record.
@@ -141,7 +141,7 @@ def framework():
               INK if j!=3 else OCHRE, "normal" if j!=3 else "bold")
     p.arrow([(335,109),(335,122),(54,122),(54,135)],OCHRE,1.02)
     p.box(115,116,159,12,"white",zorder=3)
-    p.txt(194.5,122,"If another query is available",8.5,OCHRE,"bold","center")
+    p.txt(194.5,122,"Inspect one missing time",8.5,OCHRE,"bold","center")
 
     for y in (64,197):
         for x1,x2 in ((111,122),(256,269)):
@@ -156,18 +156,18 @@ def framework():
         ax.set_xlabel("Budget (s)", fontsize=8.3,labelpad=2)
         ax.axhline(0,color="#6b7d8d",lw=.73,ls=(0,(2.4,2.0)))
         ax.fill_between(f,l,u,color=PALE if k==0 else MINT,lw=0)
-        ax.plot(f,u,color=BLUE,lw=1.3)
+        ax.plot(f,u,color=BLUE,lw=1.6)
         ax.plot(f,l,color=VIOLET,lw=1.23,ls=(0,(3.2,1.8)))
         if not k:
-            ax.text(64,15.3,"U",color=BLUE,style="italic",weight="bold",fontsize=9.1,ha="center")
-            ax.text(60,-8.1,"L",color=VIOLET,style="italic",weight="bold",fontsize=9.1,ha="center")
+            ax.text(67,16.4,"Upper",color=BLUE,style="italic",weight="bold",fontsize=9.1,ha="center")
+            ax.text(58,-8.1,"Lower",color=VIOLET,style="italic",weight="bold",fontsize=9.1,ha="center")
         else:
             ax.plot(f[f<=85],l[f<=85],color=INK,lw=1.42)
             ax.plot(20,5,"o",color=TEAL,ms=4.8,mec="white",mew=.6,clip_on=False)
             ax.plot(70,-5,"D",color=OCHRE,ms=4.5,mec="white",mew=.6)
             ax.text(22,12.3,"+5",color=TEAL,weight="bold")
             ax.text(63,-8.05,"−5",color=OCHRE,ha="right",weight="bold")
-            ax.annotate("Uncertainty",xy=(98,-2.5),xytext=(99,14.8),ha="right",
+            ax.annotate("Remaining gap",xy=(98,-2.5),xytext=(99,14.8),ha="right",
                         color=SECOND,fontsize=8.15,
                         arrowprops={"color":SECOND,"lw":.65,"arrowstyle":"->","shrinkB":1})
 
@@ -183,7 +183,7 @@ def framework():
     p.line([(12,206),(96,206)],"#c1cdd5",.7)
     p.canvas.plot(x,206,"D",ms=5.35,color=OCHRE,zorder=5)
     p.txt(x,216,"85 s",8.7,OCHRE,"bold","center")
-    p.txt(54,234,"Cap bill = 25 s",8.4,SECOND,ha="center")
+    p.txt(54,234,"Revealed time",8.4,SECOND,ha="center")
     p.box(274,156,121,86,"#f1f8f6","#78a99c",3,.75)
     for y,marker,col,formula in [(171,"o",TEAL,"L(20) = +5 s"),(191,"D",OCHRE,"U(70) = −5 s")]:
         p.canvas.plot(286,y,marker,ms=4.75,color=col,zorder=4)
@@ -325,22 +325,24 @@ def billing():
                saved["other_years"][str(year)]["_bill"])
         np.testing.assert_allclose(effect,ref)
         vals.append(effect)
-    vals.append(ci([100*(1-float(r["cheap"])/float(r["rr"])) for r in shared]))
-    np.testing.assert_allclose(vals[-1],saved["elite"]["shared_ci"])
-    b.set(xlim=(-.85,5.16),ylim=(-.37,4.04),xticks=[0,1,2,3,4,5],
-          yticks=[3.08,2.27,1.46,.05],yticklabels=["2022","2023","2024","2023"],
+    effects=read(RESULTS/"long/effects.csv")
+    for year in (2022,2023,2024):
+        row=next(r for r in effects if r["year"]==str(year) and r["metric"]=="cap" and r["payment"]=="cached")
+        vals.append([float(row[v]) for v in ("mean_pct","lo","hi")])
+    np.testing.assert_allclose(vals[-2],saved["elite"]["shared_ci"])
+    b.set(xlim=(-.65,5.25),ylim=(-.47,7.43),xticks=[0,1,2,3,4,5],
+          yticks=[6,5,4,2,1,0],yticklabels=["2022","2023","2024"]*2,
           xlabel="Mean bill reduction (%)")
     b.xaxis.labelpad=3
     b.grid(False)
-    b.vlines([0,0],[-.37,1.03],[.36,3.46],lw=.72,ls=(0,(2.5,1.7)),color=SECOND)
-    b.axhline(1.03,lw=.57,color=RULE,xmin=-.2,clip_on=False)
-    for y,label in [(3.78,"Separate payments"),(.65,"Shared payments")]:
-        b.text(-2.07,y,label,fontsize=8.4,weight="bold",va="center",color=INK)
-    for j,((mean,lo,hi),y) in enumerate(zip(vals,[3.08,2.27,1.46,.05])):
+    b.vlines([0,0],[-.45,3.52],[2.4,6.45],lw=.72,ls=(0,(2.5,1.7)),color=SECOND)
+    for y,label in [(7.03,"Separate payments"),(3.02,"Shared payments")]:
+        b.text(-2.05,y,label,fontsize=8.4,weight="bold",va="center",color=INK)
+    for j,((mean,lo,hi),y) in enumerate(zip(vals,[6,5,4,2,1,0])):
         ink = TEAL if j<3 else OCHRE
         b.errorbar(mean,y,xerr=[[mean-lo],[hi-mean]],fmt="o" if j<3 else "D",
                    color=ink,lw=1.45,ms=3.85,capsize=2.8,mew=.78)
-        label = f"{mean:.2f}%" if j<3 else f"{mean:.3f}%".replace("-","−")
+        label = (f"{mean:.3f}%" if j==4 else f"{mean:.2f}%").replace("-","−")
         b.text(lo-.33 if j==1 else hi+.33,y,label,ha="right" if j==1 else "left",
                va="center",color=ink,weight="bold",fontsize=8.25)
     return p
@@ -412,7 +414,95 @@ def records_bill():
     return p
 
 
-FIGURES = (framework, envelopes, thresholds, billing, blindness, records_bill)
+def sensitivity():
+    p=Plate(141)
+    cmap=mpl.colors.LinearSegmentedColormap.from_list("freq",["#f3f7f9","#bddddc","#358888","#064854"])
+    for ix,(name,title,total) in enumerate([("long/main_grid","Main track  ·  2,177 pairs",2177),("sensitivity","Cloud–main  ·  268 pairs",268)]):
+        x0=ix*204
+        p.title(x0+1,7,"ab"[ix],title)
+        data=read(RESULTS/(name+".csv"))
+        for i,budget in enumerate([1,30,45,300,1000]):
+            p.txt(x0+38,31+18*i,str(budget),ha="right",color=SECOND)
+            for j,eps in enumerate([0,.01,.1,.5,1]):
+                rows=[r for r in data if int(r["a"])==budget and float(r["eps"])==eps]
+                assert len(rows)==total
+                value=sum(r["state"]=="R" for r in rows)
+                v=value/total
+                x=x0+42+30*j
+                y=22+18*i
+                p.box(x,y,29.3,17.3,cmap(v))
+                p.txt(x+14.65,y+8.65,f"{value:,}",8.2,"white" if v>.57 else INK,"bold" if i==1 and j==0 else "normal","center")
+                if i==1 and j==0:p.box(x,y,29.3,17.3,"none",OCHRE,lw=1.25)
+                if i==4:p.txt(x+14.65,119,str(eps),ha="center",color=SECOND)
+        p.txt(x0+117,133,"Mean tolerance (s)",ha="center")
+        p.txt(x0+6,67,"Start (s)",ha="center",rotation=90)
+    return p
+
+def coupling():
+    p=Plate(149)
+    p.title(1,7,"a","Excess queries per pair")
+    p.title(207,7,"b","Shared decisions, 2023")
+    a=p.axes(33,24,153,95)
+    b=p.axes(234,24,151,95)
+    rows=read(RESULTS/"long/joint_400_0_0.0.csv")
+    d=np.array([int(r["union"])-int(r["optimum"]) for r in rows])
+    assert len(d)==909 and d.sum()==6061
+    breaks=[0,1,5,10,15,20,31]
+    bins=np.histogram(d,breaks)[0]
+    a.bar(range(6),bins,color=[SECOND]+[BLUE]*5,width=.78,zorder=3)
+    a.set(xticks=range(6),xticklabels=["0","1–4","5–9","10–14","15–19","20+"],xlabel="Union size minus optimum",ylabel="Pairs",ylim=(0,max(bins)*1.20))
+    a.tick_params(axis="x",labelsize=7.8)
+    for j,value in enumerate(bins):a.text(j,value+9,str(value),ha="center",weight="bold",fontsize=8.1)
+    prog=[r for r in read(RESULTS/"long/progress.csv") if r["year"]=="2023"]
+    for arm,col,label,style in [("global",BLUE,"Cap","-"),("cycle",OCHRE,"Cycle","--"),("degree",TEAL,"Degree / cap",":")]:
+        x=np.arange(0,101,5)
+        z=[np.mean([int(r["settled"]) for r in prog if int(r["pct"])==k and r["arm"]==arm]) for k in x]
+        b.plot(x,z,lw=1.55,color=col,label=label,ls=style)
+    b.set(xlim=(0,100),ylim=(0,45),xticks=[0,25,50,75,100],yticks=[0,15,30,45],xlabel="Query allowance (%)",ylabel="Mean decided pairs")
+    b.legend(loc="upper left",fontsize=8.1,handlelength=1.4,handletextpad=.45,borderaxespad=.18)
+    for ax in [a,b]:ax.xaxis.labelpad=2;ax.yaxis.labelpad=1
+    return p
+
+def live():
+    p=Plate(151)
+    p.title(1,7,"a","Outcomes after resuming")
+    p.title(211,7,"b","Share left until validation")
+    a=p.axes(46,32,149,99)
+    b=p.axes(229,32,146,99)
+    rows={r["family"]:r for key in ["hold","competition"] for r in read(RESULTS/"live"/key/"online_totals.csv") if r["family"]!="all"}
+    order=["ssa","uf175","uf225","uuf225","sc2022","sc2023","sc2024"]
+    colors=[TEAL,BLUE,"#cad5de"]
+    for ax in [a,b]:
+        ax.grid(False)
+        ax.set(ylim=(6.47,-.55),xlim=(0,100),xticks=[0,25,50,75,100],yticks=[])
+        ax.tick_params(labelsize=8.15)
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v,p:f"{v:g}%"))
+        ax.axhline(3.5,color=RULE,lw=.6)
+    for ix,label in enumerate(["Initial","After query","Open"]):
+        x=[46,92,165][ix]
+        p.box(x,19,6,6,colors[ix]);p.txt(x+9,22,label,8.05,INK)
+    p.txt(229,22,"Records",8.05,TEAL,"bold");p.txt(302,22,"Active time",8.05,OCHRE,"bold")
+    p.canvas.plot(222,22,'o',color=TEAL,ms=4.6)
+    p.canvas.plot(295,22,'D',color=OCHRE,ms=4)
+    for i,key in enumerate(order):
+        r=rows[key]
+        n,init,end,allq,shadow,active,spent=[int(r[k]) for k in ["comparisons","initial","settled","paused","shadow","active_all_ns","active_query_ns"]]
+        a.text(-3,i,key.upper().replace("SC20","SC "),ha="right",va="center",fontsize=8.3)
+        start=0
+        for val,c in zip([init,end-init,n-end],colors):
+            if val:
+                a.barh(i,val*100/n,left=start,height=.70,color=c,edgecolor='white',linewidth=.3)
+                if val/n>.11:a.text(start+50*val/n,i,str(val),ha="center",va="center",fontsize=8,color=INK if c==colors[-1] else "white",weight="bold")
+                start+=val*100/n
+        q=100*shadow/allq;t=100*(active-spent)/active
+        b.plot([q,t],[i-.12,i+.12],lw=1,color="#99acb9")
+        b.plot(q,i-.12,'o',color=TEAL,ms=4.75,clip_on=False)
+        b.plot(t,i+.12,'D',color=OCHRE,ms=4,clip_on=False)
+        b.text(max(q,t)+4 if max(q,t)<73 else min(q,t)-4,i,f"{shadow}/{allq}",ha="left" if max(q,t)<73 else "right",va="center",fontsize=8.0,color=SECOND)
+    return p
+
+
+FIGURES = (framework, envelopes, thresholds, billing, blindness, records_bill, sensitivity, coupling, live)
 
 
 def main():

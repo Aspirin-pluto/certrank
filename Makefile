@@ -1,36 +1,37 @@
 PYTHON ?= python
+HOST ?= pc2
 
-.PHONY: test reproduce reproduce-full audit summarize figures clock-smoke clock pdf clean
+.PHONY: test verify full reproduce reproduce-full live-verify live-verify-native live-smoke figures pdf clean
 
 # 62 unit tests, no network.
 test:
 	cd code && $(PYTHON) -m unittest discover -s tests -q
 
-# 63 reported checks against the shipped results (fast).
-reproduce:
-	$(PYTHON) experiments/reproduce.py
+# Input hashes, released-panel checks, stored certificates, tests and static checks.
+verify:
+	$(PYTHON) run.py verify
 
-# 76 checks; also rebuilds every deterministic table in a temporary directory.
-reproduce-full:
-	$(PYTHON) experiments/reproduce.py --full
+# verify, plus rebuild of every deterministic table (C++17 compiler; takes minutes).
+full:
+	$(PYTHON) run.py full
 
-# Full fixed-panel audit, then its summary (written to scratch/full).
-audit:
-	$(PYTHON) experiments/audit.py --out scratch/full
+reproduce: verify
+reproduce-full: full
 
-summarize:
-	$(PYTHON) experiments/summarize.py scratch/full
+# Stored live evidence; verify-native also recomputes optima with C++17.
+live-verify:
+	$(PYTHON) replicate.py verify
 
-# Redraw the six figures from the shipped results into scratch/figs.
+live-verify-native:
+	$(PYTHON) replicate.py verify-native
+
+# Fresh measurements write only under scratch/.
+live-smoke:
+	$(PYTHON) replicate.py smoke --host $(HOST)
+
+# Redraw the nine figures from the shipped results.
 figures:
-	$(PYTHON) experiments/plots.py --out scratch/figs
-
-# Fresh timing observations; never overwrite the shipped tables.
-clock-smoke:
-	$(PYTHON) experiments/bench_clock.py --smoke --out scratch/smoke_clock.csv
-
-clock:
-	$(PYTHON) experiments/bench_clock.py --out scratch/clock.csv
+	$(PYTHON) experiments/plots.py --out scratch/figs --formats pdf svg png --dpi 300
 
 # Requires a full TeX Live installation (Overleaf works without one).
 pdf:

@@ -1,0 +1,4 @@
+engine,calls,sat,unsat,limited,pending,beyond_cap,finished_later,late_or_early,abs_radius_ns,process_ns
+cadical195,520,380,89,51,380,380,329,0,77703250,173769138831
+glucose4,520,370,61,89,305,305,216,0,29065583,192420309872
+minisat22,520,370,135,15,224,230,215,6,61506542,154095816329

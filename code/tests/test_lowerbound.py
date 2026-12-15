@@ -1,20 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Tight examples for the price-of-blindness lower bound.
+"""盲策略下界（price of blindness）的紧例子测试。
 
-Structure (all cap=10, H=100, a=1):
-- easy (solved, A faster): tA=1, tB=2 gives positive L at low budgets and
-  needs zero records on the L side;
-- hard (censored, B faster): tA=30, tB=20; revealing both sides exposes a
-  strongly negative U at intermediate budgets;
-- noise (censored, both slow): tA=30, tB=100; identical to hard on the A side
-  (tA=30), so revealing A cannot separate them.
+结构（全部 cap=10, H=100, a=1）：
+- easy（已解出，A 快）: tA=1, tB=2 —— 正 L（A 低预算小胜），0 条即满足 L 侧
+- hard（截断，B 快）:  tA=30, tB=20 —— 需补 A+B 才现出负 U（B 中预算大胜）
+- noise（截断，双超时）: tA=30, tB=100 —— 与 hard 的 A 侧相同（tA=30），补 A 无法区分
 
-Only the B side separates hard from noise, and a blind policy searching for
-the floor(m/10)+1 hard rows must waste B-side queries on noise rows. With m
-easy rows, N hard rows and N noise rows:
-  k*          = m + N + floor(m/10) + 1
-  blind lower = m + 2N + floor(m/10) + 1,
-and the A-first policy meets the bound, giving a tight factor of two."""
+关键不可区分性：hard 与 noise 的 tA 都等于 30，补 A 侧都得到 30，盲策略无法分辨；
+只有补 B 侧才暴露（hard=20, noise=100）。故盲策略为找到 ⌊m/10⌋+1 个真 hard，
+不得不在 noise 上浪费 B 侧补查。
+
+精确公式（严格证明见 Appendix A）：
+  k*            = m + N + ⌊m/10⌋ + 1        （离线最优，A 侧补满 + 最少 hard-B）
+  盲策略下界     = m + 2N + ⌊m/10⌋ + 1      （A 侧先查策略恰好达到，因子 2 紧）
+"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

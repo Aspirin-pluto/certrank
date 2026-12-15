@@ -1,10 +1,4 @@
-"""Query policies and cost summaries for the hidden-completion setting.
-
-Policies receive the archive and the list of items and reveal records one at
-a time; each Result records whether the final verdict matches the truth and
-the number and cap cost of queries. Ordering policies implement the
-round-robin, cheapest-first and related baselines, and the oracle policies
-provide post-hoc comparisons."""
+"""策略层与指标层：盲查策略、两序扫描基线、事后最优对照。"""
 
 from dataclasses import dataclass, field
 import numpy as np

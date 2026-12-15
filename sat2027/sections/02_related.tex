@@ -16,11 +16,39 @@ racing and successive budget allocation~\cite{smac,irace,hyperband} use
 observations to allocate subsequent evaluations. Fuchs et
 al.~\cite{fuchs2025} use active learning for SAT solver benchmarking.
 Matricon et al.~\cite{matricon2025} study ranking variants on few benchmarks,
-and the Sustainable Benchmarking Tool~\cite{iser2026} puts reduced-cost
-evaluation into a solver development workflow. A subset that predicts a
-ranking well can still admit a completion that reverses it. Our stopping
-criterion checks the residual uncertainty after each purchase. Any of these
-selection mechanisms could in principle propose the next record.
+and Iser et al.~\cite{iser2026} implement instance selection and statistical
+stopping in DikeBenchmarker. Their evaluation measures rank error against
+runtime expenditure. A Wilcoxon stopping rule can be useful for estimating
+rank even when some admissible completions disagree. Their selection rule
+could schedule evaluations before applying our stricter stopping test.
+
+\paragraph*{A common special case.}
+Sui and Tang~\cite{suitang} separate acquisition from certification of an
+exact top-$k$ set. Their one-cut test compares selected and excluded score
+bounds on information-disjoint rows. For empirical expected shortfall they
+also optimise hindsight query count. With two candidates, full tail mass
+and loss $\min(t,h)$, the score becomes the mean at one fixed $h$.
+Requiring strict separation in place of tie breaking gives our sign test at
+$h$. A reversal couples two such cuts with opposite winners and a shared
+query set. Summing two fixed-score minima can count the same reveal twice.
+
+\begin{table}[tb]
+\centering\small\raggedright
+\caption{Different targets for allocating evaluations. A cutoff record here
+denotes an interval for the same execution.}\label{tab:related}
+\begin{tabular}{@{}p{.175\linewidth}p{.24\linewidth}p{.255\linewidth}p{.24\linewidth}@{}}
+\toprule
+Method & Input & Decision & Offline objective\\
+\midrule
+Dike~\cite{iser2026} & Run matrix and new runs & Statistical rank estimate & Rank error vs.\ effort\\
+CAS~\cite{suitang} & Bounded scenario losses & Exact top-$k$ at one score & Minimum queries for empirical ES\\
+This work & Heterogeneous cutoff intervals & Strict signs over a window & Minimum shared proof of both signs\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:related} motivates a fixed-budget agreement check in
+Section~\ref{sec:released}. A speed comparison with ranking predictors
+would require a common target and an agreed error tolerance.
 
 \paragraph*{Certificates and priced information.}
 Partial identification~\cite{tamer2010} describes sets of values consistent

@@ -1,0 +1,13 @@
+method,level,scope,n,claims,wrong,different_strict,ref_open,abstain
+naive,whole,grid,126,98,3,3,28,28
+naive,whole,primary,21,21,3,3,0,0
+naive,blocks,grid,504,294,24,2,231,210
+naive,blocks,primary,84,67,4,0,21,17
+point,whole,grid,126,98,3,3,28,28
+point,whole,primary,21,21,3,3,0,0
+point,blocks,grid,504,294,24,2,231,210
+point,blocks,primary,84,67,4,0,21,17
+band,whole,grid,126,28,0,0,28,98
+band,whole,primary,21,7,0,0,0,14
+band,blocks,grid,504,122,0,0,231,382
+band,blocks,primary,84,28,0,0,21,56

@@ -1,0 +1,1181 @@
+{
+  "hosts": {
+    "m1": {
+      "profile": "public",
+      "host": "m1",
+      "workers": 1,
+      "solvers": [
+        "cadical195",
+        "glucose4",
+        "minisat22"
+      ],
+      "rounds": 10,
+      "limit_ms": 1000,
+      "tiers_ms": [
+        2,
+        10,
+        50,
+        250
+      ],
+      "cap_seed": 74019,
+      "shuffle_seed": 27185,
+      "params": "native defaults, fresh process",
+      "pysat": "1.9.dev27",
+      "python": "3.12.16",
+      "os": "macOS-27.0.1-arm64-arm-64bit",
+      "cpu": "Apple M1",
+      "threads": 8,
+      "memory_GiB": 8.0,
+      "driver": "6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0bff8dfbc"
+    },
+    "win": {
+      "profile": "public",
+      "host": "win",
+      "workers": 1,
+      "solvers": [
+        "cadical195",
+        "glucose4",
+        "minisat22"
+      ],
+      "rounds": 10,
+      "limit_ms": 1000,
+      "tiers_ms": [
+        2,
+        10,
+        50,
+        250
+      ],
+      "cap_seed": 74019,
+      "shuffle_seed": 27185,
+      "params": "native defaults, fresh process",
+      "pysat": "1.9.dev27",
+      "python": "3.12.14",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "threads": 32,
+      "memory_GiB": 31.7,
+      "driver": "6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0bff8dfbc"
+    }
+  },
+  "engines_public": {
+    "m1": {
+      "calls": 1560.0,
+      "sat": 1120.0,
+      "unsat": 285.0,
+      "limited": 155.0,
+      "beyond_cap": 915.0,
+      "finished_later": 760.0,
+      "process_ns": 520285265032.0
+    },
+    "win": {
+      "calls": 1560.0,
+      "sat": 1140.0,
+      "unsat": 399.0,
+      "limited": 21.0,
+      "beyond_cap": 889.0,
+      "finished_later": 868.0,
+      "process_ns": 794799166600.0
+    }
+  },
+  "engines_extended": {
+    "m1": {
+      "calls": 3600.0,
+      "sat": 1460.0,
+      "unsat": 1430.0,
+      "limited": 710.0,
+      "beyond_cap": 2227.0,
+      "finished_later": 1517.0,
+      "process_ns": 6534192672393.0
+    },
+    "win": {
+      "calls": 3600.0,
+      "sat": 1499.0,
+      "unsat": 1642.0,
+      "limited": 459.0,
+      "beyond_cap": 2031.0,
+      "finished_later": 1572.0,
+      "process_ns": 6273339772700.0
+    }
+  },
+  "totals_public": {
+    "naive/whole/grid": {
+      "m1": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "98",
+        "wrong": "3",
+        "different_strict": "3",
+        "ref_open": "28",
+        "abstain": "28"
+      },
+      "win": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "98",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "28"
+      }
+    },
+    "naive/whole/primary": {
+      "m1": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "3",
+        "different_strict": "3",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "win": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      }
+    },
+    "naive/blocks/grid": {
+      "m1": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "504",
+        "claims": "294",
+        "wrong": "24",
+        "different_strict": "2",
+        "ref_open": "231",
+        "abstain": "210"
+      },
+      "win": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "504",
+        "claims": "317",
+        "wrong": "31",
+        "different_strict": "17",
+        "ref_open": "196",
+        "abstain": "187"
+      }
+    },
+    "naive/blocks/primary": {
+      "m1": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "84",
+        "claims": "67",
+        "wrong": "4",
+        "different_strict": "0",
+        "ref_open": "21",
+        "abstain": "17"
+      },
+      "win": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "84",
+        "claims": "80",
+        "wrong": "4",
+        "different_strict": "4",
+        "ref_open": "0",
+        "abstain": "4"
+      }
+    },
+    "point/whole/grid": {
+      "m1": {
+        "method": "point",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "98",
+        "wrong": "3",
+        "different_strict": "3",
+        "ref_open": "28",
+        "abstain": "28"
+      },
+      "win": {
+        "method": "point",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "98",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "28"
+      }
+    },
+    "point/whole/primary": {
+      "m1": {
+        "method": "point",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "3",
+        "different_strict": "3",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "win": {
+        "method": "point",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      }
+    },
+    "point/blocks/grid": {
+      "m1": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "504",
+        "claims": "294",
+        "wrong": "24",
+        "different_strict": "2",
+        "ref_open": "231",
+        "abstain": "210"
+      },
+      "win": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "504",
+        "claims": "260",
+        "wrong": "28",
+        "different_strict": "16",
+        "ref_open": "196",
+        "abstain": "244"
+      }
+    },
+    "point/blocks/primary": {
+      "m1": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "84",
+        "claims": "67",
+        "wrong": "4",
+        "different_strict": "0",
+        "ref_open": "21",
+        "abstain": "17"
+      },
+      "win": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "84",
+        "claims": "67",
+        "wrong": "3",
+        "different_strict": "3",
+        "ref_open": "0",
+        "abstain": "17"
+      }
+    },
+    "band/whole/grid": {
+      "m1": {
+        "method": "band",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "28",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "98"
+      },
+      "win": {
+        "method": "band",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "0",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "126"
+      }
+    },
+    "band/whole/primary": {
+      "m1": {
+        "method": "band",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "7",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "14"
+      },
+      "win": {
+        "method": "band",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "0",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "21"
+      }
+    },
+    "band/blocks/grid": {
+      "m1": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "504",
+        "claims": "122",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "231",
+        "abstain": "382"
+      },
+      "win": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "504",
+        "claims": "69",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "196",
+        "abstain": "435"
+      }
+    },
+    "band/blocks/primary": {
+      "m1": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "84",
+        "claims": "28",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "21",
+        "abstain": "56"
+      },
+      "win": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "84",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "63"
+      }
+    }
+  },
+  "coverage_public": {
+    "naive/all": {
+      "m1": {
+        "method": "naive",
+        "cohort": "all",
+        "n": "630",
+        "covered": "83",
+        "conflict": "0",
+        "accepted_covered": "83"
+      },
+      "win": {
+        "method": "naive",
+        "cohort": "all",
+        "n": "630",
+        "covered": "11",
+        "conflict": "13",
+        "accepted_covered": "11"
+      }
+    },
+    "naive/finite": {
+      "m1": {
+        "method": "naive",
+        "cohort": "finite",
+        "n": "546",
+        "covered": "0",
+        "conflict": "0",
+        "accepted_covered": "0"
+      },
+      "win": {
+        "method": "naive",
+        "cohort": "finite",
+        "n": "609",
+        "covered": "0",
+        "conflict": "13",
+        "accepted_covered": "0"
+      }
+    },
+    "naive/horizon": {
+      "m1": {
+        "method": "naive",
+        "cohort": "horizon",
+        "n": "84",
+        "covered": "83",
+        "conflict": "0",
+        "accepted_covered": "83"
+      },
+      "win": {
+        "method": "naive",
+        "cohort": "horizon",
+        "n": "21",
+        "covered": "11",
+        "conflict": "0",
+        "accepted_covered": "11"
+      }
+    },
+    "point/all": {
+      "m1": {
+        "method": "point",
+        "cohort": "all",
+        "n": "630",
+        "covered": "83",
+        "conflict": "0",
+        "accepted_covered": "83"
+      },
+      "win": {
+        "method": "point",
+        "cohort": "all",
+        "n": "630",
+        "covered": "24",
+        "conflict": "13",
+        "accepted_covered": "11"
+      }
+    },
+    "point/finite": {
+      "m1": {
+        "method": "point",
+        "cohort": "finite",
+        "n": "546",
+        "covered": "0",
+        "conflict": "0",
+        "accepted_covered": "0"
+      },
+      "win": {
+        "method": "point",
+        "cohort": "finite",
+        "n": "609",
+        "covered": "13",
+        "conflict": "13",
+        "accepted_covered": "0"
+      }
+    },
+    "point/horizon": {
+      "m1": {
+        "method": "point",
+        "cohort": "horizon",
+        "n": "84",
+        "covered": "83",
+        "conflict": "0",
+        "accepted_covered": "83"
+      },
+      "win": {
+        "method": "point",
+        "cohort": "horizon",
+        "n": "21",
+        "covered": "11",
+        "conflict": "0",
+        "accepted_covered": "11"
+      }
+    },
+    "band/all": {
+      "m1": {
+        "method": "band",
+        "cohort": "all",
+        "n": "630",
+        "covered": "471",
+        "conflict": "0",
+        "accepted_covered": "471"
+      },
+      "win": {
+        "method": "band",
+        "cohort": "all",
+        "n": "630",
+        "covered": "569",
+        "conflict": "0",
+        "accepted_covered": "569"
+      }
+    },
+    "band/finite": {
+      "m1": {
+        "method": "band",
+        "cohort": "finite",
+        "n": "546",
+        "covered": "387",
+        "conflict": "0",
+        "accepted_covered": "387"
+      },
+      "win": {
+        "method": "band",
+        "cohort": "finite",
+        "n": "609",
+        "covered": "548",
+        "conflict": "0",
+        "accepted_covered": "548"
+      }
+    },
+    "band/horizon": {
+      "m1": {
+        "method": "band",
+        "cohort": "horizon",
+        "n": "84",
+        "covered": "84",
+        "conflict": "0",
+        "accepted_covered": "84"
+      },
+      "win": {
+        "method": "band",
+        "cohort": "horizon",
+        "n": "21",
+        "covered": "21",
+        "conflict": "0",
+        "accepted_covered": "21"
+      }
+    }
+  },
+  "totals_extended": {
+    "naive/whole/grid": {
+      "m1": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "103",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "21",
+        "abstain": "23"
+      },
+      "win": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "98",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "28"
+      }
+    },
+    "naive/whole/primary": {
+      "m1": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "win": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      }
+    },
+    "naive/blocks/grid": {
+      "m1": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "1125",
+        "wrong": "164",
+        "different_strict": "102",
+        "ref_open": "378",
+        "abstain": "387"
+      },
+      "win": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "1223",
+        "wrong": "87",
+        "different_strict": "43",
+        "ref_open": "315",
+        "abstain": "289"
+      }
+    },
+    "naive/blocks/primary": {
+      "m1": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "252",
+        "wrong": "40",
+        "different_strict": "40",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "win": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "252",
+        "wrong": "22",
+        "different_strict": "22",
+        "ref_open": "0",
+        "abstain": "0"
+      }
+    },
+    "point/whole/grid": {
+      "m1": {
+        "method": "point",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "103",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "21",
+        "abstain": "23"
+      },
+      "win": {
+        "method": "point",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "96",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "30"
+      }
+    },
+    "point/whole/primary": {
+      "m1": {
+        "method": "point",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "win": {
+        "method": "point",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      }
+    },
+    "point/blocks/grid": {
+      "m1": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "1125",
+        "wrong": "164",
+        "different_strict": "102",
+        "ref_open": "378",
+        "abstain": "387"
+      },
+      "win": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "1080",
+        "wrong": "63",
+        "different_strict": "28",
+        "ref_open": "315",
+        "abstain": "432"
+      }
+    },
+    "point/blocks/primary": {
+      "m1": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "252",
+        "wrong": "40",
+        "different_strict": "40",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "win": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "217",
+        "wrong": "13",
+        "different_strict": "13",
+        "ref_open": "0",
+        "abstain": "35"
+      }
+    },
+    "band/whole/grid": {
+      "m1": {
+        "method": "band",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "0",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "21",
+        "abstain": "126"
+      },
+      "win": {
+        "method": "band",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "35",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "91"
+      }
+    },
+    "band/whole/primary": {
+      "m1": {
+        "method": "band",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "0",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "21"
+      },
+      "win": {
+        "method": "band",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "0",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "21"
+      }
+    },
+    "band/blocks/grid": {
+      "m1": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "229",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "378",
+        "abstain": "1283"
+      },
+      "win": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "502",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "315",
+        "abstain": "1010"
+      }
+    },
+    "band/blocks/primary": {
+      "m1": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "27",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "225"
+      },
+      "win": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "91",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "161"
+      }
+    }
+  },
+  "coverage_extended": {
+    "naive/all": {
+      "m1": {
+        "method": "naive",
+        "cohort": "all",
+        "n": "1491",
+        "covered": "392",
+        "conflict": "0",
+        "accepted_covered": "392"
+      },
+      "win": {
+        "method": "naive",
+        "cohort": "all",
+        "n": "1435",
+        "covered": "301",
+        "conflict": "34",
+        "accepted_covered": "301"
+      }
+    },
+    "naive/finite": {
+      "m1": {
+        "method": "naive",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "0",
+        "conflict": "0",
+        "accepted_covered": "0"
+      },
+      "win": {
+        "method": "naive",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "0",
+        "conflict": "34",
+        "accepted_covered": "0"
+      }
+    },
+    "naive/horizon": {
+      "m1": {
+        "method": "naive",
+        "cohort": "horizon",
+        "n": "392",
+        "covered": "392",
+        "conflict": "0",
+        "accepted_covered": "392"
+      },
+      "win": {
+        "method": "naive",
+        "cohort": "horizon",
+        "n": "336",
+        "covered": "301",
+        "conflict": "0",
+        "accepted_covered": "301"
+      }
+    },
+    "point/all": {
+      "m1": {
+        "method": "point",
+        "cohort": "all",
+        "n": "1491",
+        "covered": "392",
+        "conflict": "0",
+        "accepted_covered": "392"
+      },
+      "win": {
+        "method": "point",
+        "cohort": "all",
+        "n": "1435",
+        "covered": "335",
+        "conflict": "34",
+        "accepted_covered": "301"
+      }
+    },
+    "point/finite": {
+      "m1": {
+        "method": "point",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "0",
+        "conflict": "0",
+        "accepted_covered": "0"
+      },
+      "win": {
+        "method": "point",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "34",
+        "conflict": "34",
+        "accepted_covered": "0"
+      }
+    },
+    "point/horizon": {
+      "m1": {
+        "method": "point",
+        "cohort": "horizon",
+        "n": "392",
+        "covered": "392",
+        "conflict": "0",
+        "accepted_covered": "392"
+      },
+      "win": {
+        "method": "point",
+        "cohort": "horizon",
+        "n": "336",
+        "covered": "301",
+        "conflict": "0",
+        "accepted_covered": "301"
+      }
+    },
+    "band/all": {
+      "m1": {
+        "method": "band",
+        "cohort": "all",
+        "n": "1491",
+        "covered": "1137",
+        "conflict": "0",
+        "accepted_covered": "1137"
+      },
+      "win": {
+        "method": "band",
+        "cohort": "all",
+        "n": "1435",
+        "covered": "1030",
+        "conflict": "1",
+        "accepted_covered": "1029"
+      }
+    },
+    "band/finite": {
+      "m1": {
+        "method": "band",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "745",
+        "conflict": "0",
+        "accepted_covered": "745"
+      },
+      "win": {
+        "method": "band",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "723",
+        "conflict": "1",
+        "accepted_covered": "722"
+      }
+    },
+    "band/horizon": {
+      "m1": {
+        "method": "band",
+        "cohort": "horizon",
+        "n": "392",
+        "covered": "392",
+        "conflict": "0",
+        "accepted_covered": "392"
+      },
+      "win": {
+        "method": "band",
+        "cohort": "horizon",
+        "n": "336",
+        "covered": "307",
+        "conflict": "0",
+        "accepted_covered": "307"
+      }
+    }
+  },
+  "paired_hosts": [
+    {
+      "profile": "extended",
+      "solver": "cadical195",
+      "left": "m1",
+      "right": "win",
+      "left_jobs": "4",
+      "right_jobs": "4",
+      "paired": "1200",
+      "finite_both": "967",
+      "formulas": "101",
+      "median_ratio_right_left": "0.7839917783341399",
+      "both_limit": "156",
+      "only_left_limit": "74",
+      "only_right_limit": "3"
+    },
+    {
+      "profile": "extended",
+      "solver": "glucose4",
+      "left": "m1",
+      "right": "win",
+      "left_jobs": "4",
+      "right_jobs": "4",
+      "paired": "1200",
+      "finite_both": "962",
+      "formulas": "101",
+      "median_ratio_right_left": "0.6812513181898364",
+      "both_limit": "151",
+      "only_left_limit": "87",
+      "only_right_limit": "0"
+    },
+    {
+      "profile": "extended",
+      "solver": "minisat22",
+      "left": "m1",
+      "right": "win",
+      "left_jobs": "4",
+      "right_jobs": "4",
+      "paired": "1200",
+      "finite_both": "952",
+      "formulas": "99",
+      "median_ratio_right_left": "0.5701053839844845",
+      "both_limit": "143",
+      "only_left_limit": "99",
+      "only_right_limit": "6"
+    },
+    {
+      "profile": "public",
+      "solver": "cadical195",
+      "left": "m1",
+      "right": "win",
+      "left_jobs": "1",
+      "right_jobs": "1",
+      "paired": "520",
+      "finite_both": "469",
+      "formulas": "51",
+      "median_ratio_right_left": "0.7693371061678396",
+      "both_limit": "10",
+      "only_left_limit": "41",
+      "only_right_limit": "0"
+    },
+    {
+      "profile": "public",
+      "solver": "glucose4",
+      "left": "m1",
+      "right": "win",
+      "left_jobs": "1",
+      "right_jobs": "1",
+      "paired": "520",
+      "finite_both": "431",
+      "formulas": "44",
+      "median_ratio_right_left": "0.6533792896636059",
+      "both_limit": "11",
+      "only_left_limit": "78",
+      "only_right_limit": "0"
+    },
+    {
+      "profile": "public",
+      "solver": "minisat22",
+      "left": "m1",
+      "right": "win",
+      "left_jobs": "1",
+      "right_jobs": "1",
+      "paired": "520",
+      "finite_both": "505",
+      "formulas": "51",
+      "median_ratio_right_left": "0.5647353485870039",
+      "both_limit": "0",
+      "only_left_limit": "15",
+      "only_right_limit": "0"
+    }
+  ],
+  "host_decisions": {
+    "extended/blocks": {
+      "n": 2160,
+      "both_strict": 1547,
+      "only_left_strict": 74,
+      "only_right_strict": 161,
+      "both_open": 378,
+      "changed": 575,
+      "changed_both_strict": 340,
+      "trans:R->R": 205,
+      "trans:?->?": 378,
+      "trans:A->R": 130,
+      "trans:A->A": 307,
+      "trans:R->B": 142,
+      "trans:R->?": 31,
+      "trans:B->B": 695,
+      "trans:R->A": 4,
+      "trans:?->R": 85,
+      "trans:?->B": 70,
+      "trans:A->B": 28,
+      "trans:A->?": 29,
+      "trans:B->R": 30,
+      "trans:B->?": 14,
+      "trans:?->A": 6,
+      "trans:B->A": 6
+    },
+    "extended/whole": {
+      "n": 180,
+      "both_strict": 125,
+      "only_left_strict": 10,
+      "only_right_strict": 15,
+      "both_open": 30,
+      "changed": 60,
+      "changed_both_strict": 35,
+      "trans:R->R": 10,
+      "trans:?->?": 30,
+      "trans:A->A": 30,
+      "trans:A->?": 5,
+      "trans:R->B": 35,
+      "trans:R->?": 5,
+      "trans:?->B": 15,
+      "trans:B->B": 50
+    },
+    "public/blocks": {
+      "n": 720,
+      "both_strict": 400,
+      "only_left_strict": 18,
+      "only_right_strict": 47,
+      "both_open": 255,
+      "changed": 129,
+      "changed_both_strict": 64,
+      "trans:B->B": 267,
+      "trans:?->?": 255,
+      "trans:A->B": 35,
+      "trans:R->R": 24,
+      "trans:?->B": 26,
+      "trans:A->A": 45,
+      "trans:R->?": 16,
+      "trans:R->B": 15,
+      "trans:?->R": 21,
+      "trans:A->R": 11,
+      "trans:A->?": 2,
+      "trans:B->R": 1,
+      "trans:B->A": 2
+    },
+    "public/whole": {
+      "n": 180,
+      "both_strict": 139,
+      "only_left_strict": 1,
+      "only_right_strict": 0,
+      "both_open": 40,
+      "changed": 10,
+      "changed_both_strict": 9,
+      "trans:R->R": 11,
+      "trans:?->?": 40,
+      "trans:A->R": 9,
+      "trans:A->A": 19,
+      "trans:B->B": 100,
+      "trans:A->?": 1
+    }
+  }
+}
