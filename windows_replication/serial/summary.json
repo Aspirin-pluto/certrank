@@ -1,0 +1,621 @@
+{
+  "hosts": {
+    "m1": {
+      "profile": "public",
+      "host": "win",
+      "workers": 1,
+      "solvers": [
+        "cadical195",
+        "glucose4",
+        "minisat22"
+      ],
+      "rounds": 10,
+      "limit_ms": 1000,
+      "tiers_ms": [
+        2,
+        10,
+        50,
+        250
+      ],
+      "cap_seed": 74019,
+      "shuffle_seed": 27185,
+      "params": "native defaults, fresh process",
+      "pysat": "1.9.dev27",
+      "python": "3.12.14",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "threads": 32,
+      "memory_GiB": 31.7,
+      "driver": "6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0bff8dfbc"
+    },
+    "second": {
+      "profile": "extended",
+      "host": "pc2serial",
+      "workers": 1,
+      "solvers": [
+        "cadical195",
+        "glucose4",
+        "minisat22"
+      ],
+      "rounds": 10,
+      "limit_ms": 5000,
+      "tiers_ms": [
+        25,
+        250,
+        1250,
+        2500
+      ],
+      "cap_seed": 74019,
+      "shuffle_seed": 27185,
+      "params": "native defaults, fresh process",
+      "pysat": "1.9.dev27",
+      "python": "3.12.14",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "threads": 32,
+      "memory_GiB": 31.7,
+      "driver": "6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0bff8dfbc"
+    }
+  },
+  "engines_extended": {
+    "m1": {
+      "calls": 3600.0,
+      "sat": 1499.0,
+      "unsat": 1642.0,
+      "limited": 459.0,
+      "beyond_cap": 2031.0,
+      "finished_later": 1572.0,
+      "process_ns": 6273339772700.0
+    },
+    "second": {
+      "calls": 3600.0,
+      "sat": 1502.0,
+      "unsat": 1642.0,
+      "limited": 456.0,
+      "beyond_cap": 2000.0,
+      "finished_later": 1544.0,
+      "process_ns": 6294140485800.0
+    }
+  },
+  "totals_extended": {
+    "naive/whole/grid": {
+      "m1": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "98",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "28"
+      },
+      "second": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "98",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "28"
+      }
+    },
+    "naive/whole/primary": {
+      "m1": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "second": {
+        "method": "naive",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      }
+    },
+    "naive/blocks/grid": {
+      "m1": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "1223",
+        "wrong": "87",
+        "different_strict": "43",
+        "ref_open": "315",
+        "abstain": "289"
+      },
+      "second": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "1176",
+        "wrong": "94",
+        "different_strict": "69",
+        "ref_open": "343",
+        "abstain": "336"
+      }
+    },
+    "naive/blocks/primary": {
+      "m1": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "252",
+        "wrong": "22",
+        "different_strict": "22",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "second": {
+        "method": "naive",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "252",
+        "wrong": "24",
+        "different_strict": "24",
+        "ref_open": "0",
+        "abstain": "0"
+      }
+    },
+    "point/whole/grid": {
+      "m1": {
+        "method": "point",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "96",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "30"
+      },
+      "second": {
+        "method": "point",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "98",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "28"
+      }
+    },
+    "point/whole/primary": {
+      "m1": {
+        "method": "point",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      },
+      "second": {
+        "method": "point",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "21",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "0"
+      }
+    },
+    "point/blocks/grid": {
+      "m1": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "1080",
+        "wrong": "63",
+        "different_strict": "28",
+        "ref_open": "315",
+        "abstain": "432"
+      },
+      "second": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "1107",
+        "wrong": "87",
+        "different_strict": "66",
+        "ref_open": "343",
+        "abstain": "405"
+      }
+    },
+    "point/blocks/primary": {
+      "m1": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "217",
+        "wrong": "13",
+        "different_strict": "13",
+        "ref_open": "0",
+        "abstain": "35"
+      },
+      "second": {
+        "method": "point",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "238",
+        "wrong": "23",
+        "different_strict": "23",
+        "ref_open": "0",
+        "abstain": "14"
+      }
+    },
+    "band/whole/grid": {
+      "m1": {
+        "method": "band",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "35",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "91"
+      },
+      "second": {
+        "method": "band",
+        "level": "whole",
+        "scope": "grid",
+        "n": "126",
+        "claims": "7",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "28",
+        "abstain": "119"
+      }
+    },
+    "band/whole/primary": {
+      "m1": {
+        "method": "band",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "0",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "21"
+      },
+      "second": {
+        "method": "band",
+        "level": "whole",
+        "scope": "primary",
+        "n": "21",
+        "claims": "0",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "21"
+      }
+    },
+    "band/blocks/grid": {
+      "m1": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "502",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "315",
+        "abstain": "1010"
+      },
+      "second": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "grid",
+        "n": "1512",
+        "claims": "401",
+        "wrong": "4",
+        "different_strict": "4",
+        "ref_open": "343",
+        "abstain": "1111"
+      }
+    },
+    "band/blocks/primary": {
+      "m1": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "91",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "161"
+      },
+      "second": {
+        "method": "band",
+        "level": "blocks",
+        "scope": "primary",
+        "n": "252",
+        "claims": "70",
+        "wrong": "0",
+        "different_strict": "0",
+        "ref_open": "0",
+        "abstain": "182"
+      }
+    }
+  },
+  "coverage_extended": {
+    "naive/all": {
+      "m1": {
+        "method": "naive",
+        "cohort": "all",
+        "n": "1435",
+        "covered": "301",
+        "conflict": "34",
+        "accepted_covered": "301"
+      },
+      "second": {
+        "method": "naive",
+        "cohort": "all",
+        "n": "1393",
+        "covered": "303",
+        "conflict": "17",
+        "accepted_covered": "303"
+      }
+    },
+    "naive/finite": {
+      "m1": {
+        "method": "naive",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "0",
+        "conflict": "34",
+        "accepted_covered": "0"
+      },
+      "second": {
+        "method": "naive",
+        "cohort": "finite",
+        "n": "1078",
+        "covered": "0",
+        "conflict": "17",
+        "accepted_covered": "0"
+      }
+    },
+    "naive/horizon": {
+      "m1": {
+        "method": "naive",
+        "cohort": "horizon",
+        "n": "336",
+        "covered": "301",
+        "conflict": "0",
+        "accepted_covered": "301"
+      },
+      "second": {
+        "method": "naive",
+        "cohort": "horizon",
+        "n": "315",
+        "covered": "303",
+        "conflict": "0",
+        "accepted_covered": "303"
+      }
+    },
+    "point/all": {
+      "m1": {
+        "method": "point",
+        "cohort": "all",
+        "n": "1435",
+        "covered": "335",
+        "conflict": "34",
+        "accepted_covered": "301"
+      },
+      "second": {
+        "method": "point",
+        "cohort": "all",
+        "n": "1393",
+        "covered": "320",
+        "conflict": "17",
+        "accepted_covered": "303"
+      }
+    },
+    "point/finite": {
+      "m1": {
+        "method": "point",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "34",
+        "conflict": "34",
+        "accepted_covered": "0"
+      },
+      "second": {
+        "method": "point",
+        "cohort": "finite",
+        "n": "1078",
+        "covered": "17",
+        "conflict": "17",
+        "accepted_covered": "0"
+      }
+    },
+    "point/horizon": {
+      "m1": {
+        "method": "point",
+        "cohort": "horizon",
+        "n": "336",
+        "covered": "301",
+        "conflict": "0",
+        "accepted_covered": "301"
+      },
+      "second": {
+        "method": "point",
+        "cohort": "horizon",
+        "n": "315",
+        "covered": "303",
+        "conflict": "0",
+        "accepted_covered": "303"
+      }
+    },
+    "band/all": {
+      "m1": {
+        "method": "band",
+        "cohort": "all",
+        "n": "1435",
+        "covered": "1030",
+        "conflict": "1",
+        "accepted_covered": "1029"
+      },
+      "second": {
+        "method": "band",
+        "cohort": "all",
+        "n": "1393",
+        "covered": "1211",
+        "conflict": "1",
+        "accepted_covered": "1210"
+      }
+    },
+    "band/finite": {
+      "m1": {
+        "method": "band",
+        "cohort": "finite",
+        "n": "1099",
+        "covered": "723",
+        "conflict": "1",
+        "accepted_covered": "722"
+      },
+      "second": {
+        "method": "band",
+        "cohort": "finite",
+        "n": "1078",
+        "covered": "901",
+        "conflict": "1",
+        "accepted_covered": "900"
+      }
+    },
+    "band/horizon": {
+      "m1": {
+        "method": "band",
+        "cohort": "horizon",
+        "n": "336",
+        "covered": "307",
+        "conflict": "0",
+        "accepted_covered": "307"
+      },
+      "second": {
+        "method": "band",
+        "cohort": "horizon",
+        "n": "315",
+        "covered": "310",
+        "conflict": "0",
+        "accepted_covered": "310"
+      }
+    }
+  },
+  "paired_hosts": [
+    {
+      "profile": "extended",
+      "solver": "cadical195",
+      "left": "win",
+      "right": "pc2serial",
+      "left_jobs": "4",
+      "right_jobs": "1",
+      "paired": "1200",
+      "finite_both": "1034",
+      "formulas": "105",
+      "median_ratio_right_left": "0.971679281294931",
+      "both_limit": "154",
+      "only_left_limit": "5",
+      "only_right_limit": "7"
+    },
+    {
+      "profile": "extended",
+      "solver": "glucose4",
+      "left": "win",
+      "right": "pc2serial",
+      "left_jobs": "4",
+      "right_jobs": "1",
+      "paired": "1200",
+      "finite_both": "1048",
+      "formulas": "105",
+      "median_ratio_right_left": "0.9637583701072748",
+      "both_limit": "148",
+      "only_left_limit": "3",
+      "only_right_limit": "1"
+    },
+    {
+      "profile": "extended",
+      "solver": "minisat22",
+      "left": "win",
+      "right": "pc2serial",
+      "left_jobs": "4",
+      "right_jobs": "1",
+      "paired": "1200",
+      "finite_both": "1039",
+      "formulas": "107",
+      "median_ratio_right_left": "0.9553502006901113",
+      "both_limit": "134",
+      "only_left_limit": "15",
+      "only_right_limit": "12"
+    }
+  ],
+  "host_decisions": {
+    "extended/blocks": {
+      "n": 2160,
+      "both_strict": 1641,
+      "only_left_strict": 67,
+      "only_right_strict": 71,
+      "both_open": 381,
+      "changed": 294,
+      "changed_both_strict": 156,
+      "trans:R->R": 347,
+      "trans:?->?": 381,
+      "trans:A->R": 22,
+      "trans:A->?": 24,
+      "trans:B->B": 884,
+      "trans:R->B": 66,
+      "trans:A->A": 254,
+      "trans:R->?": 31,
+      "trans:A->B": 23,
+      "trans:B->?": 12,
+      "trans:B->R": 33,
+      "trans:?->B": 29,
+      "trans:?->R": 30,
+      "trans:?->A": 12,
+      "trans:R->A": 6,
+      "trans:B->A": 6
+    },
+    "extended/whole": {
+      "n": 180,
+      "both_strict": 140,
+      "only_left_strict": 0,
+      "only_right_strict": 0,
+      "both_open": 40,
+      "changed": 0,
+      "changed_both_strict": 0,
+      "trans:R->R": 10,
+      "trans:?->?": 40,
+      "trans:A->A": 30,
+      "trans:B->B": 100
+    }
+  }
+}

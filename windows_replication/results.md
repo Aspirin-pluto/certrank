@@ -4,7 +4,7 @@
 
 ## Hosts and configuration
 
-| Item | M1 (archived) | Windows (replication) |
+| Item | M1 (archived) | Windows 11 (replication) |
 |---|---|---|
 | host | m1 | win |
 | OS | macOS-27.0.1-arm64-arm-64bit | Windows-11-10.0.26300-SP0 |
@@ -21,18 +21,18 @@
 | shuffle_seed | 27185 | 27185 |
 
 Driver digest M1: `6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0bff8dfbc`
-Driver digest Windows: `6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0bff8dfbc`
+Driver digest Windows 11: `6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0bff8dfbc`
 
 ## Timing and truncation
 
-- **public**: M1 1560 calls, 155 horizon hits, 915 completed beyond the alarm cap, 760 before the horizon (process time 520.3 s); Windows 1560 calls, 21 horizon hits, 889 beyond the cap, 868 before the horizon (process time 794.8 s).
-- **extended**: M1 3600 calls, 710 horizon hits, 2227 completed beyond the alarm cap, 1517 before the horizon (process time 6534.2 s); Windows 3600 calls, 459 horizon hits, 2031 beyond the cap, 1572 before the horizon (process time 6273.3 s).
+- **public**: M1 1560 calls, 155 horizon hits, 915 completed beyond the alarm cap, 760 before the horizon (process time 520.3 s); Windows 11 1560 calls, 21 horizon hits, 889 beyond the cap, 868 before the horizon (process time 794.8 s).
+- **extended**: M1 3600 calls, 710 horizon hits, 2227 completed beyond the alarm cap, 1517 before the horizon (process time 6534.2 s); Windows 11 3600 calls, 459 horizon hits, 2031 beyond the cap, 1572 before the horizon (process time 6273.3 s).
 
 ## Decision totals
 
 ### public
 
-| method/level/scope | M1 | Windows |
+| method/level/scope | M1 | Windows 11 |
 |---|---|---|
 | naive/whole/grid | claims 98 / wrong 3 / open 28 / abstain 28 | claims 98 / wrong 0 / open 28 / abstain 28 |
 | naive/whole/primary | claims 21 / wrong 3 / open 0 / abstain 0 | claims 21 / wrong 0 / open 0 / abstain 0 |
@@ -47,7 +47,7 @@ Driver digest Windows: `6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0
 | band/blocks/grid | claims 122 / wrong 0 / open 231 / abstain 382 | claims 69 / wrong 0 / open 196 / abstain 435 |
 | band/blocks/primary | claims 28 / wrong 0 / open 21 / abstain 56 | claims 21 / wrong 0 / open 0 / abstain 63 |
 
-| method/cohort | M1 | Windows |
+| method/cohort | M1 | Windows 11 |
 |---|---|---|
 | naive/all | covered 83/630, conflict 0 | covered 11/630, conflict 13 |
 | naive/finite | covered 0/546, conflict 0 | covered 0/609, conflict 13 |
@@ -61,7 +61,7 @@ Driver digest Windows: `6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0
 
 ### extended
 
-| method/level/scope | M1 | Windows |
+| method/level/scope | M1 | Windows 11 |
 |---|---|---|
 | naive/whole/grid | claims 103 / wrong 0 / open 21 / abstain 23 | claims 98 / wrong 0 / open 28 / abstain 28 |
 | naive/whole/primary | claims 21 / wrong 0 / open 0 / abstain 0 | claims 21 / wrong 0 / open 0 / abstain 0 |
@@ -76,7 +76,7 @@ Driver digest Windows: `6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0
 | band/blocks/grid | claims 229 / wrong 0 / open 378 / abstain 1283 | claims 502 / wrong 0 / open 315 / abstain 1010 |
 | band/blocks/primary | claims 27 / wrong 0 / open 0 / abstain 225 | claims 91 / wrong 0 / open 0 / abstain 161 |
 
-| method/cohort | M1 | Windows |
+| method/cohort | M1 | Windows 11 |
 |---|---|---|
 | naive/all | covered 392/1491, conflict 0 | covered 301/1435, conflict 34 |
 | naive/finite | covered 0/1099, conflict 0 | covered 0/1099, conflict 34 |
@@ -90,9 +90,9 @@ Driver digest Windows: `6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0
 
 ## Paired timing ratios
 
-Median Windows/M1 solve-time ratio on rows completed before the horizon on both hosts; medians are taken within a formula and then over formulas.
+Median Windows 11/M1 solve-time ratio on rows completed before the horizon on both hosts; medians are taken within a formula and then over formulas.
 
-| profile | solver | paired | formulas | median ratio | both limited | only M1 limited | only Windows limited |
+| profile | solver | paired | formulas | median ratio | both limited | only M1 limited | only Windows 11 limited |
 |---|---|---|---|---|---|---|---|
 | extended | cadical195 | 1200 | 101 | 0.7839917783341399 | 156 | 74 | 3 |
 | extended | glucose4 | 1200 | 101 | 0.6812513181898364 | 151 | 87 | 0 |
@@ -105,15 +105,15 @@ Median Windows/M1 solve-time ratio on rows completed before the horizon on both 
 
 Each setting is a (profile, panel, pass, solver pair, a, epsilon) tuple; labels are A, B, R or ?. `both strict` counts settings labelled strictly on both hosts; `changed` counts settings whose two labels differ.
 
-| profile | panel | settings | both strict | only M1 strict | only Windows strict | both ? | changed | changed among both strict |
+| profile | panel | settings | both strict | only M1 strict | only Windows 11 strict | both ? | changed | changed among both strict |
 |---|---|---|---|---|---|---|---|---|
 | extended | blocks | 2160 | 1547 | 74 | 161 | 378 | 575 | 21.98% |
 | extended | whole | 180 | 125 | 10 | 15 | 30 | 60 | 28.00% |
 | public | blocks | 720 | 400 | 18 | 47 | 255 | 129 | 16.00% |
 | public | whole | 180 | 139 | 1 | 0 | 40 | 10 | 6.47% |
 
-- extended/blocks transitions (left M1, right Windows): ?->?:378, ?->A:6, ?->B:70, ?->R:85, A->?:29, A->A:307, A->B:28, A->R:130, B->?:14, B->A:6, B->B:695, B->R:30, R->?:31, R->A:4, R->B:142, R->R:205
-- extended/whole transitions (left M1, right Windows): ?->?:30, ?->B:15, A->?:5, A->A:30, B->B:50, R->?:5, R->B:35, R->R:10
-- public/blocks transitions (left M1, right Windows): ?->?:255, ?->B:26, ?->R:21, A->?:2, A->A:45, A->B:35, A->R:11, B->A:2, B->B:267, B->R:1, R->?:16, R->B:15, R->R:24
-- public/whole transitions (left M1, right Windows): ?->?:40, A->?:1, A->A:19, A->R:9, B->B:100, R->R:11
+- extended/blocks transitions (left M1, right Windows 11): ?->?:378, ?->A:6, ?->B:70, ?->R:85, A->?:29, A->A:307, A->B:28, A->R:130, B->?:14, B->A:6, B->B:695, B->R:30, R->?:31, R->A:4, R->B:142, R->R:205
+- extended/whole transitions (left M1, right Windows 11): ?->?:30, ?->B:15, A->?:5, A->A:30, B->B:50, R->?:5, R->B:35, R->R:10
+- public/blocks transitions (left M1, right Windows 11): ?->?:255, ?->B:26, ?->R:21, A->?:2, A->A:45, A->B:35, A->R:11, B->A:2, B->B:267, B->R:1, R->?:16, R->B:15, R->R:24
+- public/whole transitions (left M1, right Windows 11): ?->?:40, A->?:1, A->A:19, A->R:9, B->B:100, R->R:11
 

@@ -25,12 +25,12 @@ could schedule evaluations before applying our stricter stopping test.
 \paragraph*{A common special case.}
 Sui and Tang~\cite{suitang} separate acquisition from certification of an
 exact top-$k$ set. Their one-cut test compares selected and excluded score
-bounds on information-disjoint rows. For empirical expected shortfall they
-also optimise hindsight query count. With two candidates, full tail mass
-and loss $\min(t,h)$, the score becomes the mean at one fixed $h$.
-Requiring strict separation in place of tie breaking gives our sign test at
-$h$. A reversal couples two such cuts with opposite winners and a shared
-query set. Summing two fixed-score minima can count the same reveal twice.
+bounds on information-disjoint rows, under Cartesian boxes, additive unit
+query costs, attained extrema and fixed identifier tie-breaking. For
+empirical expected shortfall they also optimise hindsight query count. With
+two candidates and loss $\min(t,h)$, the score reduces to our sign test at
+one $h$. A reversal couples two such cuts with opposite winners and a shared
+query set, where summing two fixed-score minima can count a reveal twice.
 
 \begin{table}[tb]
 \centering\small\raggedright

@@ -348,6 +348,34 @@ claim whose label differs from the reference, including an undecided
 reference. The generated formulas and short horizon restrict transfer to
 competition-scale executions.
 
+\section{Shared queries}\label{app:shared}
+\begin{proposition}[Exact shared frontier]\label{prop:sharedbounds}
+Suppose $J$ comparisons satisfy Theorem~\ref{thm:best} and share exactly the
+same $m$ uncertain records of $A$, and let
+$\beta_j=-n_jL_j(H)/(H-c)$, so $n_jU_j(H)/(H-c)=m-\beta_j$. For $k\le m$
+shared queries, write $N_A(k)=|\{j:b_{A,j}\le k\}|$ and
+$N_{\Rev}(k)=|\{j:b_{\Rev,j}\le k\}|$. The largest number of comparisons
+decidable over all compatible answers is
+\[
+ \max_{T}\bigl(\#\{j:\beta_j<T\}+\#\{j:\beta_j>m-k+T\}\bigr),
+\]
+where $T$ ranges over $[0,k]$ for continuous answers and over the tick grid
+$\{0,1/(H-c),\dots,k\}$ for integer ticks. In particular,
+$\max_v(N_A(v)+N_{\Rev}(k-v))\le\operatorname{OPT}(k)\le
+|\{j:b_{A,j}\le k\ \text{or}\ b_{\Rev,j}\le k\}|$, and both sides equal
+$\#\{j:b_{A,j}\le k\}$ if $\max_j b_{A,j}<\min_j b_{\Rev,j}$.
+\end{proposition}
+\begin{proof}
+Let $x_i=(t_i-c)/(H-c)$ for the $k$ answers and $S=\sum_i x_i$. By the proof
+of Theorem~\ref{thm:best}, pair $j$ has $n_jL_j(H)=(H-c)(k-S-\beta_j)$ and
+$n_jU_j(H)=(H-c)(m-\beta_j-S)$; its win test is $S<k-\beta_j$, its reversal
+test is $S>m-\beta_j$, and $k\le m$ makes them disjoint. Setting
+$T=k-S\in[0,k]$ gives the displayed maximum, and every such $S$ is
+attainable. The lower bound counts the integer choices $v\in\{0,\dots,k\}$;
+the upper bound holds because a pass requires $k\ge b_{A,j}$ or
+$k\ge b_{\Rev,j}$. Under separation the maximum is at $T=k$.
+\end{proof}
+
 \section{Live execution and repeated measurements}\label{app:timing}
 \paragraph*{Execution protocol.}
 For Section~\ref{sec:live} each block uses new single-threaded workers in a shuffled order. A POSIX
@@ -459,6 +487,33 @@ by the reference, including three different strict decisions. Intervals
 make 294 claims with no observed conflict. They leave 246 settings open
 against 139 for points. These dependent comparisons illustrate abstention
 under noise. The empirical radii do not guarantee simultaneous coverage.
+
+\paragraph*{Second host and a second load.}
+We repeated the generated panel on a Windows 11 machine with an Intel
+Core i9-13900HX and 32\,GiB, once with four workers and once with one,
+using the same code, seeds, cutoffs and PySAT version as the archived
+M1 run. On the public panel, 21 of 1\,560 calls hit the horizon against
+155 on M1; on the generated panel the counts were 456 (one worker),
+459 (four workers) and 710 (M1). Median per-formula solve-time ratios
+on jointly completed rows were 0.784, 0.681 and 0.570 for CaDiCaL,
+Glucose and MiniSat (Windows four workers over M1); one worker was
+slightly faster than four, with ratios 0.972, 0.964 and 0.955. Among settings
+strict on both machines, labels changed in 21.98\% (blocks) and
+28.00\% (whole panel) between M1 and Windows, and in 9.51\% and
+0.00\% between the two Windows runs. On the public panel with four
+workers, point substitution made 28 unsupported block-grid claims
+among 260 (24 among 294 on M1), while the band made none among 69
+(122 on M1). On the generated panel the corresponding point counts
+were 1125/164 on M1, 1080/63 with four workers and 1107/87 with one.
+The tolerance band made no unsupported claim on M1 or with four
+Windows workers, but with one worker it made four unsupported claims
+among 401 block-grid claims. All four concern the same block at a 1\%
+start and zero tolerance, where the band claimed a reversal and the
+pass-zero reference labelled B. Band coverage of finite later updates
+was 745/1099 on M1, 723/1099 with four workers and 901/1078 with one
+worker; each Windows run had one conflicting update and retained the
+original interval. The band reduces but does not eliminate unsupported
+claims under a change of host or load.
 \section{Process times and censoring}\label{app:clock}
 The short-run table contains one PicoSAT process per random 3-SAT formula,
 120 formulas of 180--300 variables, a clause-to-variable ratio near 4.267,
@@ -510,6 +565,8 @@ and CNFs, per-scenario results, Python implementation and a reviewer guide.
 From the extracted root run the commands below with Python 3.12.
 Native verification uses a C++17 compiler with 128-bit integer support.
 \begin{verbatim}
+python run.py verify
+python run.py bounds
 python experiments/reproduce.py --full
 python experiments/verify_long.py --full
 python replicate.py verify-native
@@ -522,7 +579,9 @@ SHA-256 digests for the three source archives. The results pages are
 \url{https://satcompetition.github.io/2022/results.html},
 \url{https://satcompetition.github.io/2023/results.html} and
 \url{https://satcompetition.github.io/2024/results.html}.
-An earlier project repository is at
-\url{https://github.com/Aspirin-pluto/certrank}. The authoritative version
-for these results is the submitted supplement. Repeated timings depend on
-the host.
+The project repository is at
+\url{https://github.com/Aspirin-pluto/certrank}. It carries the current
+manuscript sources, supplement, frozen results and the second-host
+replication of Appendix~\ref{app:timing}. The authoritative version for
+these results is the submitted supplement. Repeated timings depend on the
+host and its load.

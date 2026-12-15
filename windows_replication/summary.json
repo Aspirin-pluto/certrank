@@ -28,7 +28,7 @@
       "memory_GiB": 8.0,
       "driver": "6504befbb1c7b58d5aca61eb114e9ce27027e5452c470f6d4a5d36d0bff8dfbc"
     },
-    "win": {
+    "second": {
       "profile": "public",
       "host": "win",
       "workers": 1,
@@ -67,7 +67,7 @@
       "finished_later": 760.0,
       "process_ns": 520285265032.0
     },
-    "win": {
+    "second": {
       "calls": 1560.0,
       "sat": 1140.0,
       "unsat": 399.0,
@@ -87,7 +87,7 @@
       "finished_later": 1517.0,
       "process_ns": 6534192672393.0
     },
-    "win": {
+    "second": {
       "calls": 3600.0,
       "sat": 1499.0,
       "unsat": 1642.0,
@@ -110,7 +110,7 @@
         "ref_open": "28",
         "abstain": "28"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "level": "whole",
         "scope": "grid",
@@ -134,7 +134,7 @@
         "ref_open": "0",
         "abstain": "0"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "level": "whole",
         "scope": "primary",
@@ -158,7 +158,7 @@
         "ref_open": "231",
         "abstain": "210"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "level": "blocks",
         "scope": "grid",
@@ -182,7 +182,7 @@
         "ref_open": "21",
         "abstain": "17"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "level": "blocks",
         "scope": "primary",
@@ -206,7 +206,7 @@
         "ref_open": "28",
         "abstain": "28"
       },
-      "win": {
+      "second": {
         "method": "point",
         "level": "whole",
         "scope": "grid",
@@ -230,7 +230,7 @@
         "ref_open": "0",
         "abstain": "0"
       },
-      "win": {
+      "second": {
         "method": "point",
         "level": "whole",
         "scope": "primary",
@@ -254,7 +254,7 @@
         "ref_open": "231",
         "abstain": "210"
       },
-      "win": {
+      "second": {
         "method": "point",
         "level": "blocks",
         "scope": "grid",
@@ -278,7 +278,7 @@
         "ref_open": "21",
         "abstain": "17"
       },
-      "win": {
+      "second": {
         "method": "point",
         "level": "blocks",
         "scope": "primary",
@@ -302,7 +302,7 @@
         "ref_open": "28",
         "abstain": "98"
       },
-      "win": {
+      "second": {
         "method": "band",
         "level": "whole",
         "scope": "grid",
@@ -326,7 +326,7 @@
         "ref_open": "0",
         "abstain": "14"
       },
-      "win": {
+      "second": {
         "method": "band",
         "level": "whole",
         "scope": "primary",
@@ -350,7 +350,7 @@
         "ref_open": "231",
         "abstain": "382"
       },
-      "win": {
+      "second": {
         "method": "band",
         "level": "blocks",
         "scope": "grid",
@@ -374,7 +374,7 @@
         "ref_open": "21",
         "abstain": "56"
       },
-      "win": {
+      "second": {
         "method": "band",
         "level": "blocks",
         "scope": "primary",
@@ -397,7 +397,7 @@
         "conflict": "0",
         "accepted_covered": "83"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "cohort": "all",
         "n": "630",
@@ -415,7 +415,7 @@
         "conflict": "0",
         "accepted_covered": "0"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "cohort": "finite",
         "n": "609",
@@ -433,7 +433,7 @@
         "conflict": "0",
         "accepted_covered": "83"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "cohort": "horizon",
         "n": "21",
@@ -451,7 +451,7 @@
         "conflict": "0",
         "accepted_covered": "83"
       },
-      "win": {
+      "second": {
         "method": "point",
         "cohort": "all",
         "n": "630",
@@ -469,7 +469,7 @@
         "conflict": "0",
         "accepted_covered": "0"
       },
-      "win": {
+      "second": {
         "method": "point",
         "cohort": "finite",
         "n": "609",
@@ -487,7 +487,7 @@
         "conflict": "0",
         "accepted_covered": "83"
       },
-      "win": {
+      "second": {
         "method": "point",
         "cohort": "horizon",
         "n": "21",
@@ -505,7 +505,7 @@
         "conflict": "0",
         "accepted_covered": "471"
       },
-      "win": {
+      "second": {
         "method": "band",
         "cohort": "all",
         "n": "630",
@@ -523,7 +523,7 @@
         "conflict": "0",
         "accepted_covered": "387"
       },
-      "win": {
+      "second": {
         "method": "band",
         "cohort": "finite",
         "n": "609",
@@ -541,7 +541,7 @@
         "conflict": "0",
         "accepted_covered": "84"
       },
-      "win": {
+      "second": {
         "method": "band",
         "cohort": "horizon",
         "n": "21",
@@ -564,7 +564,7 @@
         "ref_open": "21",
         "abstain": "23"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "level": "whole",
         "scope": "grid",
@@ -588,7 +588,7 @@
         "ref_open": "0",
         "abstain": "0"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "level": "whole",
         "scope": "primary",
@@ -612,7 +612,7 @@
         "ref_open": "378",
         "abstain": "387"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "level": "blocks",
         "scope": "grid",
@@ -636,7 +636,7 @@
         "ref_open": "0",
         "abstain": "0"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "level": "blocks",
         "scope": "primary",
@@ -660,7 +660,7 @@
         "ref_open": "21",
         "abstain": "23"
       },
-      "win": {
+      "second": {
         "method": "point",
         "level": "whole",
         "scope": "grid",
@@ -684,7 +684,7 @@
         "ref_open": "0",
         "abstain": "0"
       },
-      "win": {
+      "second": {
         "method": "point",
         "level": "whole",
         "scope": "primary",
@@ -708,7 +708,7 @@
         "ref_open": "378",
         "abstain": "387"
       },
-      "win": {
+      "second": {
         "method": "point",
         "level": "blocks",
         "scope": "grid",
@@ -732,7 +732,7 @@
         "ref_open": "0",
         "abstain": "0"
       },
-      "win": {
+      "second": {
         "method": "point",
         "level": "blocks",
         "scope": "primary",
@@ -756,7 +756,7 @@
         "ref_open": "21",
         "abstain": "126"
       },
-      "win": {
+      "second": {
         "method": "band",
         "level": "whole",
         "scope": "grid",
@@ -780,7 +780,7 @@
         "ref_open": "0",
         "abstain": "21"
       },
-      "win": {
+      "second": {
         "method": "band",
         "level": "whole",
         "scope": "primary",
@@ -804,7 +804,7 @@
         "ref_open": "378",
         "abstain": "1283"
       },
-      "win": {
+      "second": {
         "method": "band",
         "level": "blocks",
         "scope": "grid",
@@ -828,7 +828,7 @@
         "ref_open": "0",
         "abstain": "225"
       },
-      "win": {
+      "second": {
         "method": "band",
         "level": "blocks",
         "scope": "primary",
@@ -851,7 +851,7 @@
         "conflict": "0",
         "accepted_covered": "392"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "cohort": "all",
         "n": "1435",
@@ -869,7 +869,7 @@
         "conflict": "0",
         "accepted_covered": "0"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "cohort": "finite",
         "n": "1099",
@@ -887,7 +887,7 @@
         "conflict": "0",
         "accepted_covered": "392"
       },
-      "win": {
+      "second": {
         "method": "naive",
         "cohort": "horizon",
         "n": "336",
@@ -905,7 +905,7 @@
         "conflict": "0",
         "accepted_covered": "392"
       },
-      "win": {
+      "second": {
         "method": "point",
         "cohort": "all",
         "n": "1435",
@@ -923,7 +923,7 @@
         "conflict": "0",
         "accepted_covered": "0"
       },
-      "win": {
+      "second": {
         "method": "point",
         "cohort": "finite",
         "n": "1099",
@@ -941,7 +941,7 @@
         "conflict": "0",
         "accepted_covered": "392"
       },
-      "win": {
+      "second": {
         "method": "point",
         "cohort": "horizon",
         "n": "336",
@@ -959,7 +959,7 @@
         "conflict": "0",
         "accepted_covered": "1137"
       },
-      "win": {
+      "second": {
         "method": "band",
         "cohort": "all",
         "n": "1435",
@@ -977,7 +977,7 @@
         "conflict": "0",
         "accepted_covered": "745"
       },
-      "win": {
+      "second": {
         "method": "band",
         "cohort": "finite",
         "n": "1099",
@@ -995,7 +995,7 @@
         "conflict": "0",
         "accepted_covered": "392"
       },
-      "win": {
+      "second": {
         "method": "band",
         "cohort": "horizon",
         "n": "336",

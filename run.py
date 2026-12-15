@@ -11,7 +11,7 @@ def run(file,*args):
 def main():
     if not __debug__:raise RuntimeError('Disable Python optimisation.')
     p=argparse.ArgumentParser()
-    p.add_argument('profile',choices=['verify','full','smoke','repeat','extend','scale','masks','stress'])
+    p.add_argument('profile',choices=['verify','full','bounds','smoke','repeat','extend','scale','masks','stress'])
     p.add_argument('--name',default='local',help='output subdirectory under scratch')
     a=p.parse_args()
     if not a.name.replace('_','').replace('-','').isalnum():p.error('Use letters, digits, underscores and hyphens.')
@@ -29,6 +29,8 @@ def main():
         more=['--solvers','cadical195','glucose4','minisat22'] if mode=='extend' else []
         run('repeat','--out',folder/'host','--n',n,'--rounds',passes,'--limit',limit,*more)
         run('timing_analysis',folder/'host',folder)
+    elif mode=='bounds':
+        run('shared_bounds','--out',folder)
     elif mode=='scale':
         run('scale','--out',folder)
     elif mode=='stress':

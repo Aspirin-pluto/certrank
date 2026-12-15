@@ -1,18 +1,26 @@
 --- a/experiments/live.py
 +++ b/experiments/live.py
-@@ -83,7 +83,13 @@ def measure(d,cfg,row):
+@@ -83,10 +83,21 @@
+             status,elapsed,cpu_ns,conf,decisions='LIMIT',h,'','',''
          ns=min(elapsed,h)
      finally:
 -        if proc.is_alive() and not a.poll(.002):proc.terminate()
 +        try:
 +            alive=proc.is_alive()
-+            if alive and not a.poll(.002):
-+                proc.terminate()
-+        except (EOFError,OSError):
-+            # Windows: the child can exit between is_alive() and poll();
-+            # poll() then raises BrokenPipeError/OSError instead of returning False.
-+            if proc.is_alive():
-+                proc.terminate()
++        except (EOFError,OSError,ValueError):
++            alive=False
++        if alive:
++            try:
++                if not a.poll(.002):proc.terminate()
++            except (EOFError,OSError,ValueError):
++                pass
          proc.join(2)
          if proc.is_alive():proc.kill();proc.join()
-         a.close()
+-        a.close()
++        try:
++            a.close()
++        except (EOFError,OSError,ValueError):
++            pass
+     return dict(**row,started_utc=start_utc,pid=proc.pid,live_event=event,seen_ns=seen,status=status,
+         ns=ns,raw_reply_ns=elapsed if cpu_ns!='' else '',cpu_ns=cpu_ns,conflicts=conf,decisions=decisions,
+         final_seen_ns=final,process_ns=clock()-t)

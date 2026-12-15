@@ -48,7 +48,7 @@ cannot choose the answers. Small perturbations above $c$ preserve a strict
 winning certificate, so the favourable win count is also attainable if
 an interruption means the runtime strictly exceeds $c$.
 
-\begin{corollary}[Shared favourable answers]\label{cor:shared}
+\begin{corollary}[Exact shared frontier under separation]\label{cor:shared}
 Suppose several comparisons satisfying Theorem~\ref{thm:best} share
 exactly the same missing records of $A$ and $\max_j b_{A,j}<\min_j b_{\Rev,j}$.
 The largest number decidable with $k\le m$ shared queries over all
@@ -58,7 +58,8 @@ compatible answers is $\#\{j:b_{A,j}\le k\}$.
 Before the first possible reversal, only wins can be certified, since
 every pair has a positive witness. Setting the same $k$ answers to $c$
 attains all eligible wins simultaneously. From $\max_j b_{A,j}$ onwards
-this construction already covers the entire panel.
+this construction already covers the entire panel. Without the separation
+inequality, Appendix~\ref{app:shared} gives the exact frontier.
 \end{proof}
 
 \subsection{Offline certificates and a two-sided cover}
@@ -250,3 +251,7 @@ A uniform random permutation attains equality for each location.
 This search cost can dominate the offline approximation gap. A less extreme
 family with growing optimum gives a deterministic ratio tending to two
 (Figure~\ref{fig:blind} and Appendix~\ref{app:family}).
+
+When all comparisons share the same $m$ records, Appendix~\ref{app:shared}
+gives the exact number decidable for every $k\le m$, together with
+computable bounds that hold without a separation condition.

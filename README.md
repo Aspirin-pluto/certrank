@@ -35,9 +35,11 @@ measurements, and an independent second-host timing replication.
 - **Sharper shared records, fewer queries.** The 38 open comparisons in the
   2022 two-track audit all share the same 179 unfinished `paracooba` records;
   their best-case thresholds are 3–41 queries for a cloud win and 139–177 for
-  a reversal. Across the 38, ten fast answers settle at most 3 comparisons,
-  twenty at most 10 and thirty at most 27; 41 fast answers certify the wins,
-  and 177 slow answers are needed for every reversal.
+  a reversal. Since 41 < 139, the shared frontier is exact for every query
+  count: ten fast answers settle 3 comparisons, twenty settle 10 and thirty
+  settle 27; 41 fast answers certify the wins, and 177 slow answers are
+  needed for every reversal. Proposition 7 gives the exact frontier for any
+  thresholds; with separation it reduces to this count.
 - **Offline certificates and online search.** For a reversal, the union of
   two independently computed one-sided witness sets is at most twice the
   optimum, and the factor is tight (Proposition 4). Finding a reversal
@@ -63,8 +65,11 @@ measurements, and an independent second-host timing replication.
   below the original lower bound. Across 5,160 repeated observations on the
   archived host, interval substitution removes spurious strict claims at the
   cost of more abstentions. The archived measurements were taken on one
-  Apple M1; `windows_replication/` adds a second-host timing replication and
-  compares the stability of the same decisions across hosts.
+  Apple M1; `windows_replication/` adds a second host and a single-worker
+  repeat on that host, and compares the stability of the same decisions
+  across runs. The empirical tolerance band is much more conservative than
+  point substitution but is not a guarantee: in the single-worker run it
+  made four unsupported block claims among 401 (Appendix D).
 
 All statements concern a fixed panel and a stated budget window and tolerance;
 they are not distributional claims.
@@ -76,13 +81,13 @@ they are not distributional claims.
 | `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (25 references), `sections/01–09`, nine vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 27-page `manuscript.pdf` |
 | `code/certrank/` | Library: interval archives, the integer decision rule (`ticks.py`, canonical), the exact search and witnesses, policies and ledgers |
 | `code/tests/` | 62 unit tests |
-| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
+| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
 | `results/` | Top-level long-paper tables, `long/` experiments, `live/` evidence; file-to-claim map in `results/README.md` |
 | `data/` | SAT Competition 2022–2024 result tables and 160 DIMACS CNFs; `data_sha256.json` at the root pins all 196 inputs |
 | `live_inputs/` | 52 SATLIB formulas, manifests and the 120 generated formulas |
 | `competition_inputs/` | The 24 competition CNFs used in the live competition arm and the 1,200-row candidate list |
 | `external_cssc/` | CSSC 2014 snapshots used for the external status audit |
-| `windows_replication/` | Second-host Windows timing replication: raw archive, comparison tables, evaluation script and cleanup patch |
+| `windows_replication/` | Second-host and single-worker Windows timing replications: raw archives, comparison tables, evaluation script and cleanup patch |
 | `docs/` | `derivations.md`: the reasoning the rules implement |
 | `LIVE.md` | Protocol and provenance of the live and repeated measurements |
 
@@ -96,6 +101,7 @@ scripts.
 ```bash
 python -m pip install numpy==2.3.5
 python run.py verify        # hashes, quick checks, 62 tests, static checks
+python run.py bounds        # shared-query bounds and exhaustive small panels
 python run.py full          # rebuilds every deterministic table; C++17 needed
 ```
 
@@ -142,7 +148,7 @@ The sources are in `sat2027/`: `main.tex` inputs the nine sections, `refs.bib`
 holds the 25 references, and `figs/` holds the nine figures as vector PDFs.
 Build with pdfLaTeX, BibTeX, then pdfLaTeX twice, or upload the directory to
 Overleaf with `main.tex` as the main document. `sat2027/manuscript.pdf` is the
-compiled 27-page manuscript. `python sat2027/tools/static_check.py` checks
+compiled manuscript. `python sat2027/tools/static_check.py` checks
 section labels, references, citations and bibliography entries across the
 source (0 errors, 0 warnings on the committed sources).
 
@@ -163,9 +169,9 @@ the committed data and shipped tables alone. Recorded process times
 those files; fresh timing runs depend on the machine and are not part of the
 checks. The canonical certification routine is the integer implementation in
 `code/certrank/ticks.py`; the floating-point modules are reference code used
-for tests and small examples. The second-host replication in
-`windows_replication/` uses the same driver digest as the archived M1 run and
-treats host differences as a comparison of machine plus load and scheduling,
+for tests and small examples. The second-host and single-worker replications
+in `windows_replication/` use the same driver digest as the archived M1 run
+and treat differences as a comparison of machine plus load and scheduling,
 not as a measurement of a first host's missing time.
 
 ## Licence

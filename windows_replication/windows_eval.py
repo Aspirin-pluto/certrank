@@ -1,24 +1,48 @@
 #!/usr/bin/env python
-"""Compare the Windows second-host timing replication with the M1 baseline.
+"""Compare a second-host timing replication with an archived baseline.
 
-Reads the archived M1 tables in ``results/live`` and an unpacked copy of
-``windows_replication/live_win.zip`` in ``scratch/live_win``; writes
-``results.md`` and ``summary.json`` next to this script.
+Reads the archived baseline tables in ``results/live`` (or, with
+``--base win``, an unpacked copy of ``scratch/live_win.zip``) and an unpacked
+copy of ``scratch/live_<host>.zip`` in ``scratch/live_<host>``; writes
+``results.md`` and ``summary.json`` to the output directory (next to this
+script by default). Use ``--host pc2serial --base win`` for the serial-load
+replication stored in ``windows_replication/serial``.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 M1 = ROOT / "results" / "live"
-WIN = ROOT / "scratch" / "live_win"
-CMP = WIN / "comparison"
-OUT = HERE
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--host", default="win")
+ap.add_argument("--base", choices=("m1", "win"), default="m1")
+ap.add_argument("--out-dir", default=None)
+args = ap.parse_args()
+ALIAS = "".join(ch for ch in args.host if ch.isalnum())
+SECOND = ROOT / "scratch" / f"live_{ALIAS}"
+BASE = M1 if args.base == "m1" else ROOT / "scratch" / "live_win"
+CMP = SECOND / ("comparison" if args.base == "m1" else "comparison_win")
+OUT = Path(args.out_dir).resolve() if args.out_dir else HERE
+OUT.mkdir(parents=True, exist_ok=True)
+if ALIAS == "win":
+    LABEL = "Windows 11"
+elif ALIAS == "pc2serial":
+    LABEL = "Windows 11, 1 worker"
+else:
+    LABEL = ALIAS
+if args.base == "m1":
+    BASE_TITLE = "M1"
+    BASE_TABLE = "M1 (archived)"
+else:
+    BASE_TITLE = "Windows 11 (4 workers)"
+    BASE_TABLE = "Windows 11 (4 workers)"
 
 
 def read(path: Path):
@@ -41,64 +65,71 @@ def fmt_pct(a, b):
 lines = []
 summary = {}
 
-lines.append("# Second-host timing replication: Windows 11 against the M1 baseline\n")
-lines.append("`live_win.zip` holds the raw observations written by "
-             "`replicate.py timing --host win`; the decisions and paired "
-             "tables in `comparison/` were produced by the same driver as the "
-             "archived M1 run. Ratios below compare machine plus load and "
+lines.append(f"# Second-host timing replication: {LABEL} against the {BASE_TITLE} baseline\n")
+run_cmd = ("replicate.py timing --host win" if ALIAS == "win"
+           else f"replicate.py extended --host {ALIAS} --jobs 1")
+cmp_name = CMP.relative_to(SECOND).as_posix()
+lines.append(f"`live_{ALIAS}.zip` holds the raw observations written by "
+             f"`{run_cmd}`; the decisions and paired "
+             f"tables in `{cmp_name}/` were produced by the same driver as the "
+             "archived baseline run. Ratios below compare machine plus load and "
              "scheduling; they are not a causal measurement.\n")
 
 lines.append("## Hosts and configuration\n")
-lines.append("| Item | M1 (archived) | Windows (replication) |")
+lines.append(f"| Item | {BASE_TABLE} | {LABEL} (replication) |")
 lines.append("|---|---|---|")
-m1h = hostinfo(M1 / "public")
-winh = hostinfo(WIN / "public")
+base_profile = "public" if (BASE / "public" / "host.json").is_file() else "extended"
+second_profile = "public" if (SECOND / "public" / "host.json").is_file() else "extended"
+base_h = hostinfo(BASE / base_profile)
+sec_h = hostinfo(SECOND / second_profile)
 rows = [
-    ("host", "host", "host"),
-    ("OS", "os", "os"),
-    ("CPU", "cpu", "cpu"),
-    ("Python", "python", "python"),
-    ("PySAT", "pysat", "pysat"),
-    ("threads", "threads", "threads"),
-    ("memory GiB", "memory_GiB", "memory_GiB"),
-    ("public workers", "workers", "workers"),
-    ("rounds", "rounds", "rounds"),
-    ("limit_ms", "limit_ms", "limit_ms"),
-    ("tiers_ms", "tiers_ms", "tiers_ms"),
-    ("cap_seed", "cap_seed", "cap_seed"),
-    ("shuffle_seed", "shuffle_seed", "shuffle_seed"),
+    ("host", "host"),
+    ("OS", "os"),
+    ("CPU", "cpu"),
+    ("Python", "python"),
+    ("PySAT", "pysat"),
+    ("threads", "threads"),
+    ("memory GiB", "memory_GiB"),
+    ("workers", "workers"),
+    ("rounds", "rounds"),
+    ("limit_ms", "limit_ms"),
+    ("tiers_ms", "tiers_ms"),
+    ("cap_seed", "cap_seed"),
+    ("shuffle_seed", "shuffle_seed"),
 ]
-for label, a, b in rows:
-    va, vb = m1h.get(a), winh.get(b)
+for label, key in rows:
+    va, vb = base_h.get(key), sec_h.get(key)
     if isinstance(va, list):
         va = "[" + ",".join(map(str, va)) + "]"
     if isinstance(vb, list):
         vb = "[" + ",".join(map(str, vb)) + "]"
     lines.append(f"| {label} | {va} | {vb} |")
 lines.append("")
-lines.append(f"Driver digest M1: `{m1h.get('driver')}`")
-lines.append(f"Driver digest Windows: `{winh.get('driver')}`\n")
-summary["hosts"] = {"m1": m1h, "win": winh}
+lines.append(f"Configuration is read from the `{base_profile}` profile of the baseline "
+             f"and the `{second_profile}` profile of the replication.\n")
+lines.append(f"Driver digest {BASE_TABLE}: `{base_h.get('driver')}`")
+lines.append(f"Driver digest {LABEL}: `{sec_h.get('driver')}`\n")
+summary["hosts"] = {"m1": base_h, "second": sec_h}
 
 lines.append("## Timing and truncation\n")
 for prof in ("public", "extended"):
-    wd = WIN / prof
+    wd = SECOND / prof
     if not (wd / "engines.csv").is_file():
         continue
-    m_eng = read(M1 / prof / "engines.csv")
+    m_eng = read(BASE / prof / "engines.csv")
     w_eng = read(wd / "engines.csv")
     def agg(rs):
         return {k: sum(float(r[k]) for r in rs) for k in
                 ("calls", "sat", "unsat", "limited", "beyond_cap",
                  "finished_later", "process_ns")}
     me, we = agg(m_eng), agg(w_eng)
-    summary[f"engines_{prof}"] = {"m1": me, "win": we}
-    lines.append(f"- **{prof}**: M1 {int(me['calls'])} calls, "
+    summary[f"engines_{prof}"] = {"m1": me, "second": we}
+    lines.append(f"- **{prof}**: {BASE_TITLE} {int(me['calls'])} calls, "
                  f"{int(me['limited'])} horizon hits, "
                  f"{int(me['beyond_cap'])} completed beyond the alarm cap, "
                  f"{int(me['finished_later'])} before the horizon "
                  f"(process time {me['process_ns']/1e9:.1f} s); "
-                 f"Windows {int(we['calls'])} calls, "
+                 f"{LABEL} {int(we['calls'])} calls, "
                  f"{int(we['limited'])} horizon hits, "
                  f"{int(we['beyond_cap'])} beyond the cap, "
                  f"{int(we['finished_later'])} before the horizon "
@@ -107,17 +138,17 @@ lines.append("")
 
 lines.append("## Decision totals\n")
 for prof in ("public", "extended"):
-    wd = WIN / prof
+    wd = SECOND / prof
     if not (wd / "totals.csv").is_file():
         continue
-    a = read(M1 / prof / "totals.csv")
+    a = read(BASE / prof / "totals.csv")
     b = read(wd / "totals.csv")
     key = lambda r: (r["method"], r["level"], r["scope"])
     amap = {key(r): r for r in a}
     bmap = {key(r): r for r in b}
     out = {}
     lines.append(f"### {prof}\n")
-    lines.append("| method/level/scope | M1 | Windows |")
+    lines.append(f"| method/level/scope | {BASE_TITLE} | {LABEL} |")
     lines.append("|---|---|---|")
     for k, ra in amap.items():
         rb = bmap.get(k)
@@ -127,17 +158,17 @@ for prof in ("public", "extended"):
               f"open {rb['ref_open']} / abstain {rb['abstain']}") if rb else "-"
         label = "/".join(k)
         lines.append(f"| {label} | {fa} | {fb} |")
-        out[label] = {"m1": ra, "win": rb}
+        out[label] = {"m1": ra, "second": rb}
     lines.append("")
     summary[f"totals_{prof}"] = out
 
-    a = read(M1 / prof / "coverage.csv")
+    a = read(BASE / prof / "coverage.csv")
     b = read(wd / "coverage.csv")
     key = lambda r: (r["method"], r["cohort"])
     amap = {key(r): r for r in a}
     bmap = {key(r): r for r in b}
     out = {}
-    lines.append("| method/cohort | M1 | Windows |")
+    lines.append(f"| method/cohort | {BASE_TITLE} | {LABEL} |")
     lines.append("|---|---|---|")
     for k, ra in amap.items():
         rb = bmap.get(k)
@@ -146,18 +177,18 @@ for prof in ("public", "extended"):
               if rb else "-")
         label = "/".join(k)
         lines.append(f"| {label} | {fa} | {fb} |")
-        out[label] = {"m1": ra, "win": rb}
+        out[label] = {"m1": ra, "second": rb}
     lines.append("")
     summary[f"coverage_{prof}"] = out
 
 lines.append("## Paired timing ratios\n")
 if (CMP / "paired_hosts.csv").is_file():
     ph = read(CMP / "paired_hosts.csv")
-    lines.append("Median Windows/M1 solve-time ratio on rows completed before "
-                 "the horizon on both hosts; medians are taken within a "
+    lines.append(f"Median {LABEL}/{BASE_TITLE} solve-time ratio on rows completed "
+                 "before the horizon on both hosts; medians are taken within a "
                  "formula and then over formulas.\n")
-    lines.append("| profile | solver | paired | formulas | median ratio | "
-                 "both limited | only M1 limited | only Windows limited |")
+    lines.append(f"| profile | solver | paired | formulas | median ratio | "
+                 f"both limited | only {BASE_TITLE} limited | only {LABEL} limited |")
     lines.append("|---|---|---|---|---|---|---|---|")
     for r in ph:
         lines.append(f"| {r['profile']} | {r['solver']} | {r['paired']} | "
@@ -174,8 +205,8 @@ if (CMP / "host_decisions.csv").is_file():
                  "epsilon) tuple; labels are A, B, R or ?. `both strict` "
                  "counts settings labelled strictly on both hosts; `changed` "
                  "counts settings whose two labels differ.\n")
-    lines.append("| profile | panel | settings | both strict | only M1 strict | "
-                 "only Windows strict | both ? | changed | changed among both strict |")
+    lines.append(f"| profile | panel | settings | both strict | only {BASE_TITLE} strict | "
+                 f"only {LABEL} strict | both ? | changed | changed among both strict |")
     lines.append("|---|---|---|---|---|---|---|---|---|")
     agg = defaultdict(Counter)
     for r in hd:
@@ -203,7 +234,7 @@ if (CMP / "host_decisions.csv").is_file():
         trans = ", ".join(
             f"{k.split(':', 1)[1]}:{v}" for k, v in sorted(c.items())
             if k.startswith("trans:") and v)
-        lines.append(f"- {prof}/{lvl} transitions (left M1, right Windows): {trans}")
+        lines.append(f"- {prof}/{lvl} transitions (left {BASE_TITLE}, right {LABEL}): {trans}")
     lines.append("")
     summary["host_decisions"] = out_hd
 else:

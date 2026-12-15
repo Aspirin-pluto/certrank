@@ -1,0 +1,4 @@
+profile,solver,left,right,left_jobs,right_jobs,paired,finite_both,formulas,median_ratio_right_left,both_limit,only_left_limit,only_right_limit
+extended,cadical195,m1,pc2serial,4,1,1200,969,103,0.7656325034256641,160,70,1
+extended,glucose4,m1,pc2serial,4,1,1200,962,101,0.6559386009853204,149,89,0
+extended,minisat22,m1,pc2serial,4,1,1200,953,99,0.5348853563503722,141,101,5

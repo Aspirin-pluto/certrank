@@ -97,13 +97,34 @@ This is Theorem 2 (Section 5.1). The audit applies it to the 38 open pairs in
 2022: the thresholds range from 3 to 41 queries for a cloud win and from 139
 to 177 for a reversal, and sum to 180 for every pair.
 
-Corollary 3 (shared favourable answers) applies the same construction when
-records are shared across comparisons. The 38 open pairs share the same 179
-unfinished `paracooba` records: ten fast answers can settle at most 3 of the
-comparisons, twenty at most 10 and thirty at most 27; 41 fast answers can
-certify the wins, while at least 177 slow answers are needed to obtain all
-reversals. The envelope at the end-point budgets is checked for all 180
-query counts in the appendix.
+Corollary 3 (exact shared frontier under separation) applies the same
+construction when records are shared across comparisons. The 38 open pairs
+share the same 179 unfinished `paracooba` records and their thresholds satisfy
+`max b_A = 41 < 139 = min b_R`, so the corollary gives a frontier that is
+exact at every query count: ten fast answers settle 3 comparisons, twenty
+settle 10 and thirty settle 27; 41 fast answers certify the wins, while at
+least 177 slow answers are needed to obtain all reversals. The envelope at
+the end-point budgets is checked for all 180 query counts in the appendix.
+
+Without that separation, Proposition 7 still gives the exact frontier for
+the same shared-record panel. Put `beta_j = -n_j L_j(H)/(H-c)`, so
+`n_j U_j(H)/(H-c) = m - beta_j`. If the `k` answers to `k <= m` shared
+queries have `x_i = (t_i - c)/(H-c)` and `S = sum_i x_i`, pair `j` passes
+the win test exactly when `S < k - beta_j` and the reversal test exactly
+when `S > m - beta_j`. Hence, with `T = k - S`,
+
+```
+OPT(k) = max_{0 <= T <= k} [ #{j : beta_j < T} + #{j : beta_j > m - k + T} ],
+```
+
+where `T` ranges over the tick grid when answers are integer ticks.
+Restricting `T` to integers gives the lower bound
+`max_v [N_A(v) + N_R(k - v)]`, and counting the pairs that could pass either
+test gives the upper bound `U(k) = #{j : b_{A,j} <= k or b_{R,j} <= k}`.
+The two bounds coincide with the corollary when the threshold sets are
+separated. `experiments/shared_bounds.py` checks the exact formula, both
+bounds, and the separated case on the 38 open pairs and by exhaustive
+enumeration of small shared panels (`python run.py bounds`).
 
 ## 4. Offline certificates: union bounds, hardness and a DP
 
@@ -209,6 +230,12 @@ restarts, and 10 of the 1,208 fresh measurements fell below the original
 lower bound. The repeated-measurement study (5,160 observations on one host)
 compares point and interval substitution: the calibrated band removes
 spurious strict claims but abstains more often; the counts are in Table 8.
+A second-host replication of both panels and a one-worker repeat of the
+extended panel are archived in `windows_replication/` and described in
+Appendix D; they change many strict labels. The separation between point and
+band replacement persists, but the band is an empirical guard rather than a
+guarantee: in the single-worker Windows run it made four unsupported claims
+among 401 block-grid claims.
 The short-run study (120 runs at 180–300 variables, 45 s ceiling) and the
 twelve fresh 120-second runs are timing observations; they say nothing about
 a competition-scale speed-up.

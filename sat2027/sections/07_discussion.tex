@@ -2,10 +2,16 @@
 An auditor must specify the deployment window and meaningful tolerance
 before interpreting the results. Widening uncertain inputs preserves
 soundness if they cover the original trajectories. A new run, particularly
-a distributed run, need not meet that requirement. Our measurements use one host. Repeated
-passes reuse formulas. The short competition panel was selected for low
-recorded times. Our pause mechanism needs resident processes and measures
-the interrupted trajectory, which can differ from an uninterrupted run. Competition extension times remain
+a distributed run, need not meet that requirement. Most measurements use
+one host; a second host and a serial-load repeat of the generated panel
+(Appendix~\ref{app:timing}) change the censoring pattern and many strict
+labels, so we treat cross-host comparisons as descriptive replications, not
+as estimates of hidden times. The tolerance band is an empirical guard, not a
+guarantee; the single-worker Windows run includes four unsupported block
+claims among 401 (Appendix~\ref{app:timing}). Repeated passes reuse formulas. The short
+competition panel was selected for low recorded times. Our pause mechanism
+needs resident processes and measures the interrupted trajectory, which can
+differ from an uninterrupted run. Competition extension times remain
 unobserved. The only jointly uncertain cloud panel comes from one solver
 in one year. More independent archives with actual extension traces would
 be needed to estimate the practical frequency of shared certificates.

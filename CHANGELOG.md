@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.3.1 — 2026-12-15
+
+- `windows_replication/serial/`: single-worker repeat of the extended
+  Windows panel (`live_pc2serial.zip`, comparison against both the 4-worker
+  Windows run and the M1 baseline). In this run the tolerance band made four
+  unsupported block claims among 401; the paper and README now state that the
+  band is an empirical guard, not a guarantee.
+- `sat2027/`: Proposition 7 gives the exact shared-query frontier for
+  arbitrary thresholds (and bounds without threshold separation), moved to
+  Appendix C; a corresponding sentence appears in the experiments;
+  Appendix D adds the second-host and single-worker results; discussion and
+  `manuscript.pdf` updated.
+- `experiments/shared_bounds.py`, `run.py bounds`, `README.md` and
+  `docs/derivations.md` document and check the shared frontier.
+- `windows_replication/live_windows_cleanup.patch` regenerated against the
+  shipped `experiments/live.py`; the shipped driver is unchanged so that all
+  archived runs retain driver digest `6504befb…`.
+
 ## v1.3.0 — 2026-12-15
 
 Long-paper revision and live evidence: the main-track reversal census, the

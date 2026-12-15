@@ -1,6 +1,6 @@
 # Live SAT measurements and host replication
 
-Use Python 3.12. All inputs to the reported experiments are included. The archived numbers are observations on one Apple M1 with 8 GB RAM, macOS 27.0.1. Other jobs, including the other arms, overlapped. No second machine was used. A replication compares machine plus load and scheduling. Avoid any causal interpretation of a between-host difference.
+Use Python 3.12. All inputs to the reported experiments are included. The archived primary numbers are observations on one Apple M1 with 8 GB RAM, macOS 27.0.1. Other jobs, including the other arms, overlapped. A second host (Windows 11, 32 GB RAM) repeated the public and extended panels with the same driver and repeated the extended panel once more with one worker. Those observations are archived in `windows_replication/` and summarised in Appendix D of the paper. A replication compares machine plus load and scheduling. Avoid any causal interpretation of a between-host difference.
 
 ## Verify saved evidence
 
@@ -17,7 +17,7 @@ From a fresh extraction, on Linux, WSL2 or macOS use a C11 compiler cc and a C++
     python replicate.py smoke --host pc2
     python replicate.py all --host pc2
 
-The all profile runs competition, hold, public and extended sequentially. It does not reproduce identical background load. Each profile can be selected in place of all. Native Windows can run the two uninterrupted measurement panels with python replicate.py timing --host pc2 if the pinned PySAT wheels are available. Use WSL2 for the complete experiment. No Windows timing is included in the paper. For a secondary load sensitivity study use a different alias and --jobs 1 with extended. Do not pool different worker counts. For the original pre-extension two-solver study see README.md.
+The all profile runs competition, hold, public and extended sequentially. It does not reproduce identical background load. Each profile can be selected in place of all. Native Windows can run the two uninterrupted measurement panels with python replicate.py timing --host pc2 if the pinned PySAT wheels are available. The archived Windows replication used this path; its rows and cross-host comparisons are in windows_replication/. Use WSL2 for the complete experiment. Windows timing appears in the paper only as a descriptive second-host replication. For a secondary load sensitivity study use a different alias and --jobs 1 with extended. Do not pool different worker counts. For the original pre-extension two-solver study see README.md.
 
 If interrupted, repeat the identical command. The timing driver skips completed solver invocations. The pause driver atomically commits a complete block including the validation suffix and restarts any interrupted block. This is experiment-level resumption. A suspended process cannot survive a reboot. Do not run two copies against the same output directory. Completed timeouts stay in the analysis. For the next independent replication use a fresh alias.
 

@@ -130,12 +130,16 @@ This checks the shared criterion without benchmarking acquisition policies.
 All 38 open pairs share the same 179 unknown \texttt{paracooba} times.
 The hypotheses of Theorem~\ref{thm:best} hold for each. Win thresholds
 are 3--41 and reversal thresholds 139--177 (Figure~\ref{fig:thresholds}).
-By Corollary~\ref{cor:shared}, 10, 20, 30 and 41 queries can settle at most
-3, 10, 27 and 38 pairs respectively. We verified both endpoint scenarios
+Thus $\max_j b_{A,j}=41<139=\min_j b_{\Rev,j}$, so Corollary~\ref{cor:shared}
+applies for every $k\le179$. At 10, 20, 30 and 41 queries the exact frontier
+is 3, 10, 27 and 38 decided pairs. We verified both endpoint scenarios
 at every $k=0,\ldots,179$. Forty-one fast answers can certify all wins.
 All reversals together require at least 177 answers and are attainable with
 that many slow answers. No success probability or actual extension time
 is identified. Even complete disclosure cannot guarantee 38 strict decisions.
+Without the threshold separation, Proposition~\ref{prop:sharedbounds} gives
+the exact shared frontier; its formula and the simpler integer bounds are
+checked by exhaustive enumeration on small shared panels in the supplement.
 
 \subsection{How does sharing change the comparison?}
 Use the top ten entries by released PAR-2 in each year, all 400 rows,
@@ -270,4 +274,5 @@ when interpreting agreement. On the full 120-formula generated panel,
 the band abstained in all 126 settings. Point substitution made 103
 claims with no observed conflict there, but 164 of 1\,125 claims on
 ten-formula blocks were unsupported. Appendix~\ref{app:timing} gives the complete
-design, results on generated formulas and the earlier two-solver study.
+design, results on generated formulas, the earlier two-solver study, and
+additional runs on a second host; there the band is not infallible.
