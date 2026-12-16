@@ -69,11 +69,13 @@ are decided on `F`:
   witnesses `p = argmax_F L` and `q = argmin_F U`;
 - otherwise: `?`.
 
-This is Theorem 1 (Section 4, Algorithm 1): the rule is exact for every
+This is Theorem 2 (Section 4, Algorithm 1): the rule is exact for every
 product archive and runs in `O(n log n)` time and `O(n)` space, using sorting
 and prefix sums or a linear merge. It checks both classes of assertions
 uniformly and does not need the completion probabilities or the
-efficiency of future solver runs.
+efficiency of future solver runs. Proposition 1 makes the same extremal
+completions available to the fixed-budget PAR-2 and solved-count scores; only
+the capped-mean score varies continuously with the budget.
 
 ## 3. Sharp thresholds in the two-cap archive
 
@@ -93,11 +95,11 @@ Each query answer `c` raises `nL(H)` by at most `H - c`; the favourable
 answers restore a concave lower envelope whose minimum lies at an endpoint,
 and the same holds for answers `H` and the upper envelope. The two thresholds
 satisfy `b_A + b_R` in `{m + 1, m + 2}` since `n(U(H) - L(H)) = m(H - c)`.
-This is Theorem 2 (Section 5.1). The audit applies it to the 38 open pairs in
+This is Theorem 3 (Section 5.1). The audit applies it to the 38 open pairs in
 2022: the thresholds range from 3 to 41 queries for a cloud win and from 139
 to 177 for a reversal, and sum to 180 for every pair.
 
-Corollary 3 (exact shared frontier under separation) applies the same
+Corollary 4 (exact shared frontier under separation) applies the same
 construction when records are shared across comparisons. The 38 open pairs
 share the same 179 unfinished `paracooba` records and their thresholds satisfy
 `max b_A = 41 < 139 = min b_R`, so the corollary gives a frontier that is
@@ -106,7 +108,7 @@ settle 10 and thirty settle 27; 41 fast answers certify the wins, while at
 least 177 slow answers are needed to obtain all reversals. The envelope at
 the end-point budgets is checked for all 180 query counts in the appendix.
 
-Without that separation, Proposition 7 gives matching lower and upper
+Without that separation, Proposition 8 gives matching lower and upper
 bounds on the number of decidable comparisons. Let
 `N_A(k) = #{j : b_{A,j} <= k}` and `N_R(k) = #{j : b_{R,j} <= k}`.
 Answering `v` shared queries at `c` and `k - v` at `H` certifies all pairs
@@ -139,7 +141,7 @@ For a reversal, let `S_L` be a minimum set making `L` exceed `eps` somewhere
 and `S_U` a minimum set making `U` fall below `-eps` somewhere. At each budget
 the shortest prefix of decreasing gains that clears the deficit is optimal,
 so each single-witness minimum is computable in polynomial time by scanning
-`F+`. Then (Proposition 4)
+`F+`. Then (Proposition 5)
 
 ```
 max(|S_L|, |S_U|) <= k* <= |S_L union S_U| <= 2 k*.
@@ -151,7 +153,7 @@ with weights 1, 2, 3 and target 4: weight 3 solves the upper witness alone,
 weight 1 the lower, while weight 2 solves both).
 
 Finding a reversal certificate within a query limit is nevertheless hard.
-Theorem 5: for binary-encoded rational inputs, deciding whether a specified
+Theorem 6: for binary-encoded rational inputs, deciding whether a specified
 completion admits a reversal certificate with at most `K` queries is
 NP-complete at zero tolerance with all uncertain intervals identical on one
 side, even when the fully revealed curve reverses. The reduction is from
@@ -190,7 +192,7 @@ The offline minimum is not the cost of finding a certificate. On a family of
 rows with `A = 2`, `B in [2, 3]`, one exceptional `B = 3`), no decision is
 possible until the exceptional record is revealed: a deterministic adaptive
 policy needs `N` queries in the worst case, and the optimal worst-case
-expected cost of a randomised policy is `(N + 1) / 2` (Proposition 6,
+expected cost of a randomised policy is `(N + 1) / 2` (Proposition 7,
 Section 5.4).
 
 Appendix A gives a family with a growing optimum: `m` known rows `(1, 2)` and
@@ -247,9 +249,17 @@ failures; the cloud and main configurations differ in hardware as well as
 engine. The main-track evidence is the 2,177 within-year pairs of the
 2022–2024 releases; 909 reversals appear on the 400-row panels between 30 and
 5,000 seconds, and the censoring masks in Section 6.1 are constructed from
-these complete panels. The query experiments hide values from complete
-main-track tables, so every answer is known, and the timing runs use fresh
-processes and never claim to disclose an original latent time. The
-`windows_replication/` archive is a second-host timing replication under the
-same driver; it compares machine plus load and scheduling, not a causal
-effect. Results concern the fixed panel and the stated window only.
+these complete panels. Adding 2021 gives 3,212 unordered pairs; over the
+continuous window the mean, PAR-2 and solved-count scores reverse 1,207, 1,421
+and 1,695 pairs, and a fixed budget uses the common one-sided envelopes of
+Proposition 1. The 2021 cloud–main audit covers 322 comparisons: charging
+`memout` at the 1,000-second cloud cap gives 44 reversals, while treating those
+cells as unknown gives none. The online band is an empirical guard: its
+coverage on finite updates ranges from 65.8% to 90.0%, and the report in
+Appendix D treats it as descriptive rather than a 95% confidence band. The
+query experiments hide values from complete main-track tables, so every answer
+is known, and the timing runs use fresh processes and never claim to disclose
+an original latent time. The `windows_replication/` archive is a second-host
+timing replication under the same driver; it compares machine plus load and
+scheduling, not a causal effect. Results concern the fixed panel and the stated
+window only.

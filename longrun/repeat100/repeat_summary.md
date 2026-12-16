@@ -2,7 +2,7 @@
 
 数据：`../run/runs.jsonl`（base，默认）与 `run/runs.jsonl`（3 次重复，100s cap）。
 重复设置：每个实例、每个求解器、3 次；CaDiCaL195 使用 seed=1/2/3，MergeSat 3 / Glucose 4 / MapleSAT 无 PySAT seed 接口，只做独立重跑。
-面板：本表 base 与重复均按 100 个实例计算（timeout 是有效行；base 的唯一 error 行在 MergeSat3，不进入 Glucose4−MapleSAT 差）。因此 base 的 CaDiCaL/MergeSat 列与正文 Table 11 的 99 个共同有效实例面板略不同，但 G−M 差与正文的 −0.62/+0.34 一致。
+面板：本表 base 与重复均按 100 个实例计算（timeout 是有效行；base 的唯一 error 行在 MergeSat3，不进入 Glucose4−MapleSAT 差）。因此 base 的 CaDiCaL/MergeSat 列与正文 Table 15 的 99 个共同有效实例面板略不同，但 G−M 差与正文的 −0.62/+0.34 一致。
 
 - 完成度：1200/1200；状态 {'UNSAT': 264, 'SAT': 619, 'timeout': 317}；timeout 317；error 0
 - 重复间 SAT/UNSAT 逻辑冲突：0

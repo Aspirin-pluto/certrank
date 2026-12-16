@@ -1,5 +1,47 @@
 # Changelog
 
+## v1.4.0 — 2026-12-16
+
+Second review round: the manuscript now states the fixed-archive scope in the
+title, reports the 2021 cloud--main audit and the 2021 extension of the score
+comparison, calibrates the online band, and records the six-pair coarsening
+audit by record rather than formula.
+
+- `sat2027/main.tex`, `01_intro.tex`, `03_model.tex`, `04_certification.tex`,
+  `06_experiments.tex`, `07_discussion.tex`, `08_conclusion.tex`: title is
+  **Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped
+  SAT Runtime**; Proposition 1 adds common one-sided score envelopes for PAR-2
+  and solved count; the abstract and conclusion state the fixed-archive and
+  named-score limits; additive query certificates are attributed to the
+  adaptive boundary of Sui and Tang; long and repeated runs are labelled
+  uniformly capped with heterogeneous censoring, and the robust contrast is
+  60 versus 5,000 seconds.
+- `06_experiments.tex`, Table 3: 2021--2024 score comparison on 3,212
+  unordered solver pairs. The six-budget reversing counts are 1,153 (capped
+  mean), 1,179 (PAR-2), 1,265 (solved count); the continuous window gives
+  1,207/1,421/1,695; strict 5,000-second disagreements are 126/193/67 and
+  Kendall tau is 0.209--0.639. For 2022--2024 alone the corresponding values
+  are 868/872/926, 909 and 86/132/46 (tau 0.209--0.517).
+- `06_experiments.tex`, Appendix B, Table 9: 2021 cloud--main audit over
+  7 × 46 = 322 comparisons. Charging `memout` at the 1,000-second cloud cap
+  gives 208 cloud wins, 44 reversals and 70 open; treating `memout` as unknown
+  gives 208 wins, 0 reversals and 114 open.
+- Appendix D, Tables 11--12: coverage of the empirical band on finite later
+  updates (65.8--90.0%) and decision precision/recall with Wilson intervals,
+  including the selection effect among the 28 conflict-free band claims.
+- Appendix F: retrospective coarsening at six caps for all six solver pairs
+  (36 pair--cap archives; 32 initially open, 5 pairs certified at c=100 s;
+  Table 17). The bootstrap sentence, 5,000-second counts and the 100-second
+  margin caveat are restated as record-level statements.
+- `experiments/sc2021.py`, `experiments/audit2021.py`,
+  `experiments/calibration_report.py` and `experiments/metric_alignment.py`
+  extended; `data/raw/sc2021/r_main.csv` and `r_cloud.csv` added and pinned in
+  `data_sha256.json` and `data/SHA256SUMS` (198 inputs). 36-page manuscript
+  (15 pages of body, 35 references); `run.py verify` passes 62 tests and
+  static checks.
+- `README.md`, `results/README.md`, `longrun/README.md`, `data/README.md` and
+  `CITATION.cff` updated.
+
 ## v1.3.5 — 2026-12-16
 
 - `sat2027/`: title and abstract tightened to pairwise order in mean-capped

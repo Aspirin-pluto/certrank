@@ -1,13 +1,778 @@
 {
   "n": 99,
-  "pair": "glucose4-maplesat",
   "window_s": [
     30,
     5000
   ],
-  "truth": "R",
+  "caps_s": [
+    30,
+    60,
+    100,
+    300,
+    600,
+    1000
+  ],
+  "pairs": {
+    "cadical195-mergesat3": {
+      "truth": "A",
+      "records": [
+        {
+          "pair": "cadical195-mergesat3",
+          "cap_s": 30,
+          "censored_records": 51,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 45,
+          "cheap_bill_s": 1350.0,
+          "rr_queries": 45,
+          "rr_bill_s": 1350.0
+        },
+        {
+          "pair": "cadical195-mergesat3",
+          "cap_s": 60,
+          "censored_records": 45,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 38,
+          "cheap_bill_s": 2280.0,
+          "rr_queries": 41,
+          "rr_bill_s": 2460.0
+        },
+        {
+          "pair": "cadical195-mergesat3",
+          "cap_s": 100,
+          "censored_records": 43,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 36,
+          "cheap_bill_s": 3600.0,
+          "rr_queries": 37,
+          "rr_bill_s": 3700.0
+        },
+        {
+          "pair": "cadical195-mergesat3",
+          "cap_s": 300,
+          "censored_records": 39,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 29,
+          "cheap_bill_s": 8700.0,
+          "rr_queries": 33,
+          "rr_bill_s": 9900.0
+        },
+        {
+          "pair": "cadical195-mergesat3",
+          "cap_s": 600,
+          "censored_records": 32,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 21,
+          "cheap_bill_s": 12600.0,
+          "rr_queries": 23,
+          "rr_bill_s": 13800.0
+        },
+        {
+          "pair": "cadical195-mergesat3",
+          "cap_s": 1000,
+          "censored_records": 30,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 20,
+          "cheap_bill_s": 20000.0,
+          "rr_queries": 21,
+          "rr_bill_s": 21000.0
+        }
+      ]
+    },
+    "cadical195-glucose4": {
+      "truth": "A",
+      "records": [
+        {
+          "pair": "cadical195-glucose4",
+          "cap_s": 30,
+          "censored_records": 56,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 39,
+          "cheap_bill_s": 1170.0,
+          "rr_queries": 41,
+          "rr_bill_s": 1230.0
+        },
+        {
+          "pair": "cadical195-glucose4",
+          "cap_s": 60,
+          "censored_records": 52,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 34,
+          "cheap_bill_s": 2040.0,
+          "rr_queries": 38,
+          "rr_bill_s": 2280.0
+        },
+        {
+          "pair": "cadical195-glucose4",
+          "cap_s": 100,
+          "censored_records": 52,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 33,
+          "cheap_bill_s": 3300.0,
+          "rr_queries": 38,
+          "rr_bill_s": 3800.0
+        },
+        {
+          "pair": "cadical195-glucose4",
+          "cap_s": 300,
+          "censored_records": 44,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 25,
+          "cheap_bill_s": 7500.0,
+          "rr_queries": 29,
+          "rr_bill_s": 8700.0
+        },
+        {
+          "pair": "cadical195-glucose4",
+          "cap_s": 600,
+          "censored_records": 37,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 19,
+          "cheap_bill_s": 11400.0,
+          "rr_queries": 21,
+          "rr_bill_s": 12600.0
+        },
+        {
+          "pair": "cadical195-glucose4",
+          "cap_s": 1000,
+          "censored_records": 36,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 17,
+          "cheap_bill_s": 17000.0,
+          "rr_queries": 18,
+          "rr_bill_s": 18000.0
+        }
+      ]
+    },
+    "cadical195-maplesat": {
+      "truth": "A",
+      "records": [
+        {
+          "pair": "cadical195-maplesat",
+          "cap_s": 30,
+          "censored_records": 57,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 43,
+          "cheap_bill_s": 1290.0,
+          "rr_queries": 46,
+          "rr_bill_s": 1380.0
+        },
+        {
+          "pair": "cadical195-maplesat",
+          "cap_s": 60,
+          "censored_records": 52,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 37,
+          "cheap_bill_s": 2220.0,
+          "rr_queries": 41,
+          "rr_bill_s": 2460.0
+        },
+        {
+          "pair": "cadical195-maplesat",
+          "cap_s": 100,
+          "censored_records": 49,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 34,
+          "cheap_bill_s": 3400.0,
+          "rr_queries": 37,
+          "rr_bill_s": 3700.0
+        },
+        {
+          "pair": "cadical195-maplesat",
+          "cap_s": 300,
+          "censored_records": 40,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 26,
+          "cheap_bill_s": 7800.0,
+          "rr_queries": 27,
+          "rr_bill_s": 8100.0
+        },
+        {
+          "pair": "cadical195-maplesat",
+          "cap_s": 600,
+          "censored_records": 35,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 22,
+          "cheap_bill_s": 13200.0,
+          "rr_queries": 26,
+          "rr_bill_s": 15600.0
+        },
+        {
+          "pair": "cadical195-maplesat",
+          "cap_s": 1000,
+          "censored_records": 33,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 18,
+          "cheap_bill_s": 18000.0,
+          "rr_queries": 19,
+          "rr_bill_s": 19000.0
+        }
+      ]
+    },
+    "mergesat3-glucose4": {
+      "truth": "A",
+      "records": [
+        {
+          "pair": "mergesat3-glucose4",
+          "cap_s": 30,
+          "censored_records": 59,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 49,
+          "cheap_bill_s": 1470.0,
+          "rr_queries": 51,
+          "rr_bill_s": 1530.0
+        },
+        {
+          "pair": "mergesat3-glucose4",
+          "cap_s": 60,
+          "censored_records": 57,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 46,
+          "cheap_bill_s": 2760.0,
+          "rr_queries": 49,
+          "rr_bill_s": 2940.0
+        },
+        {
+          "pair": "mergesat3-glucose4",
+          "cap_s": 100,
+          "censored_records": 55,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 44,
+          "cheap_bill_s": 4400.0,
+          "rr_queries": 47,
+          "rr_bill_s": 4700.0
+        },
+        {
+          "pair": "mergesat3-glucose4",
+          "cap_s": 300,
+          "censored_records": 51,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 39,
+          "cheap_bill_s": 11700.0,
+          "rr_queries": 41,
+          "rr_bill_s": 12300.0
+        },
+        {
+          "pair": "mergesat3-glucose4",
+          "cap_s": 600,
+          "censored_records": 41,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 30,
+          "cheap_bill_s": 18000.0,
+          "rr_queries": 34,
+          "rr_bill_s": 20400.0
+        },
+        {
+          "pair": "mergesat3-glucose4",
+          "cap_s": 1000,
+          "censored_records": 40,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 28,
+          "cheap_bill_s": 28000.0,
+          "rr_queries": 31,
+          "rr_bill_s": 31000.0
+        }
+      ]
+    },
+    "mergesat3-maplesat": {
+      "truth": "A",
+      "records": [
+        {
+          "pair": "mergesat3-maplesat",
+          "cap_s": 30,
+          "censored_records": 60,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 55,
+          "cheap_bill_s": 1650.0,
+          "rr_queries": 56,
+          "rr_bill_s": 1680.0
+        },
+        {
+          "pair": "mergesat3-maplesat",
+          "cap_s": 60,
+          "censored_records": 57,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 52,
+          "cheap_bill_s": 3120.0,
+          "rr_queries": 52,
+          "rr_bill_s": 3120.0
+        },
+        {
+          "pair": "mergesat3-maplesat",
+          "cap_s": 100,
+          "censored_records": 52,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 47,
+          "cheap_bill_s": 4700.0,
+          "rr_queries": 46,
+          "rr_bill_s": 4600.0
+        },
+        {
+          "pair": "mergesat3-maplesat",
+          "cap_s": 300,
+          "censored_records": 47,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 44,
+          "cheap_bill_s": 13200.0,
+          "rr_queries": 44,
+          "rr_bill_s": 13200.0
+        },
+        {
+          "pair": "mergesat3-maplesat",
+          "cap_s": 600,
+          "censored_records": 39,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 37,
+          "cheap_bill_s": 22200.0,
+          "rr_queries": 37,
+          "rr_bill_s": 22200.0
+        },
+        {
+          "pair": "mergesat3-maplesat",
+          "cap_s": 1000,
+          "censored_records": 37,
+          "initial": "?",
+          "truth": "A",
+          "cheap_queries": 30,
+          "cheap_bill_s": 30000.0,
+          "rr_queries": 33,
+          "rr_bill_s": 33000.0
+        }
+      ]
+    },
+    "glucose4-maplesat": {
+      "truth": "R",
+      "records": [
+        {
+          "pair": "glucose4-maplesat",
+          "cap_s": 30,
+          "censored_records": 65,
+          "initial": "?",
+          "truth": "R",
+          "cheap_queries": 58,
+          "cheap_bill_s": 1740.0,
+          "rr_queries": 58,
+          "rr_bill_s": 1740.0
+        },
+        {
+          "pair": "glucose4-maplesat",
+          "cap_s": 60,
+          "censored_records": 64,
+          "initial": "?",
+          "truth": "R",
+          "cheap_queries": 57,
+          "cheap_bill_s": 3420.0,
+          "rr_queries": 57,
+          "rr_bill_s": 3420.0
+        },
+        {
+          "pair": "glucose4-maplesat",
+          "cap_s": 100,
+          "censored_records": 61,
+          "initial": "R",
+          "truth": "R",
+          "cheap_queries": 0,
+          "cheap_bill_s": 0.0,
+          "rr_queries": 0,
+          "rr_bill_s": 0.0
+        },
+        {
+          "pair": "glucose4-maplesat",
+          "cap_s": 300,
+          "censored_records": 52,
+          "initial": "R",
+          "truth": "R",
+          "cheap_queries": 0,
+          "cheap_bill_s": 0.0,
+          "rr_queries": 0,
+          "rr_bill_s": 0.0
+        },
+        {
+          "pair": "glucose4-maplesat",
+          "cap_s": 600,
+          "censored_records": 44,
+          "initial": "R",
+          "truth": "R",
+          "cheap_queries": 0,
+          "cheap_bill_s": 0.0,
+          "rr_queries": 0,
+          "rr_bill_s": 0.0
+        },
+        {
+          "pair": "glucose4-maplesat",
+          "cap_s": 1000,
+          "censored_records": 43,
+          "initial": "R",
+          "truth": "R",
+          "cheap_queries": 0,
+          "cheap_bill_s": 0.0,
+          "rr_queries": 0,
+          "rr_bill_s": 0.0
+        }
+      ]
+    }
+  },
   "records": [
     {
+      "pair": "cadical195-mergesat3",
+      "cap_s": 30,
+      "censored_records": 51,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 45,
+      "cheap_bill_s": 1350.0,
+      "rr_queries": 45,
+      "rr_bill_s": 1350.0
+    },
+    {
+      "pair": "cadical195-mergesat3",
+      "cap_s": 60,
+      "censored_records": 45,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 38,
+      "cheap_bill_s": 2280.0,
+      "rr_queries": 41,
+      "rr_bill_s": 2460.0
+    },
+    {
+      "pair": "cadical195-mergesat3",
+      "cap_s": 100,
+      "censored_records": 43,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 36,
+      "cheap_bill_s": 3600.0,
+      "rr_queries": 37,
+      "rr_bill_s": 3700.0
+    },
+    {
+      "pair": "cadical195-mergesat3",
+      "cap_s": 300,
+      "censored_records": 39,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 29,
+      "cheap_bill_s": 8700.0,
+      "rr_queries": 33,
+      "rr_bill_s": 9900.0
+    },
+    {
+      "pair": "cadical195-mergesat3",
+      "cap_s": 600,
+      "censored_records": 32,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 21,
+      "cheap_bill_s": 12600.0,
+      "rr_queries": 23,
+      "rr_bill_s": 13800.0
+    },
+    {
+      "pair": "cadical195-mergesat3",
+      "cap_s": 1000,
+      "censored_records": 30,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 20,
+      "cheap_bill_s": 20000.0,
+      "rr_queries": 21,
+      "rr_bill_s": 21000.0
+    },
+    {
+      "pair": "cadical195-glucose4",
+      "cap_s": 30,
+      "censored_records": 56,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 39,
+      "cheap_bill_s": 1170.0,
+      "rr_queries": 41,
+      "rr_bill_s": 1230.0
+    },
+    {
+      "pair": "cadical195-glucose4",
+      "cap_s": 60,
+      "censored_records": 52,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 34,
+      "cheap_bill_s": 2040.0,
+      "rr_queries": 38,
+      "rr_bill_s": 2280.0
+    },
+    {
+      "pair": "cadical195-glucose4",
+      "cap_s": 100,
+      "censored_records": 52,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 33,
+      "cheap_bill_s": 3300.0,
+      "rr_queries": 38,
+      "rr_bill_s": 3800.0
+    },
+    {
+      "pair": "cadical195-glucose4",
+      "cap_s": 300,
+      "censored_records": 44,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 25,
+      "cheap_bill_s": 7500.0,
+      "rr_queries": 29,
+      "rr_bill_s": 8700.0
+    },
+    {
+      "pair": "cadical195-glucose4",
+      "cap_s": 600,
+      "censored_records": 37,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 19,
+      "cheap_bill_s": 11400.0,
+      "rr_queries": 21,
+      "rr_bill_s": 12600.0
+    },
+    {
+      "pair": "cadical195-glucose4",
+      "cap_s": 1000,
+      "censored_records": 36,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 17,
+      "cheap_bill_s": 17000.0,
+      "rr_queries": 18,
+      "rr_bill_s": 18000.0
+    },
+    {
+      "pair": "cadical195-maplesat",
+      "cap_s": 30,
+      "censored_records": 57,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 43,
+      "cheap_bill_s": 1290.0,
+      "rr_queries": 46,
+      "rr_bill_s": 1380.0
+    },
+    {
+      "pair": "cadical195-maplesat",
+      "cap_s": 60,
+      "censored_records": 52,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 37,
+      "cheap_bill_s": 2220.0,
+      "rr_queries": 41,
+      "rr_bill_s": 2460.0
+    },
+    {
+      "pair": "cadical195-maplesat",
+      "cap_s": 100,
+      "censored_records": 49,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 34,
+      "cheap_bill_s": 3400.0,
+      "rr_queries": 37,
+      "rr_bill_s": 3700.0
+    },
+    {
+      "pair": "cadical195-maplesat",
+      "cap_s": 300,
+      "censored_records": 40,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 26,
+      "cheap_bill_s": 7800.0,
+      "rr_queries": 27,
+      "rr_bill_s": 8100.0
+    },
+    {
+      "pair": "cadical195-maplesat",
+      "cap_s": 600,
+      "censored_records": 35,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 22,
+      "cheap_bill_s": 13200.0,
+      "rr_queries": 26,
+      "rr_bill_s": 15600.0
+    },
+    {
+      "pair": "cadical195-maplesat",
+      "cap_s": 1000,
+      "censored_records": 33,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 18,
+      "cheap_bill_s": 18000.0,
+      "rr_queries": 19,
+      "rr_bill_s": 19000.0
+    },
+    {
+      "pair": "mergesat3-glucose4",
+      "cap_s": 30,
+      "censored_records": 59,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 49,
+      "cheap_bill_s": 1470.0,
+      "rr_queries": 51,
+      "rr_bill_s": 1530.0
+    },
+    {
+      "pair": "mergesat3-glucose4",
+      "cap_s": 60,
+      "censored_records": 57,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 46,
+      "cheap_bill_s": 2760.0,
+      "rr_queries": 49,
+      "rr_bill_s": 2940.0
+    },
+    {
+      "pair": "mergesat3-glucose4",
+      "cap_s": 100,
+      "censored_records": 55,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 44,
+      "cheap_bill_s": 4400.0,
+      "rr_queries": 47,
+      "rr_bill_s": 4700.0
+    },
+    {
+      "pair": "mergesat3-glucose4",
+      "cap_s": 300,
+      "censored_records": 51,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 39,
+      "cheap_bill_s": 11700.0,
+      "rr_queries": 41,
+      "rr_bill_s": 12300.0
+    },
+    {
+      "pair": "mergesat3-glucose4",
+      "cap_s": 600,
+      "censored_records": 41,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 30,
+      "cheap_bill_s": 18000.0,
+      "rr_queries": 34,
+      "rr_bill_s": 20400.0
+    },
+    {
+      "pair": "mergesat3-glucose4",
+      "cap_s": 1000,
+      "censored_records": 40,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 28,
+      "cheap_bill_s": 28000.0,
+      "rr_queries": 31,
+      "rr_bill_s": 31000.0
+    },
+    {
+      "pair": "mergesat3-maplesat",
+      "cap_s": 30,
+      "censored_records": 60,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 55,
+      "cheap_bill_s": 1650.0,
+      "rr_queries": 56,
+      "rr_bill_s": 1680.0
+    },
+    {
+      "pair": "mergesat3-maplesat",
+      "cap_s": 60,
+      "censored_records": 57,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 52,
+      "cheap_bill_s": 3120.0,
+      "rr_queries": 52,
+      "rr_bill_s": 3120.0
+    },
+    {
+      "pair": "mergesat3-maplesat",
+      "cap_s": 100,
+      "censored_records": 52,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 47,
+      "cheap_bill_s": 4700.0,
+      "rr_queries": 46,
+      "rr_bill_s": 4600.0
+    },
+    {
+      "pair": "mergesat3-maplesat",
+      "cap_s": 300,
+      "censored_records": 47,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 44,
+      "cheap_bill_s": 13200.0,
+      "rr_queries": 44,
+      "rr_bill_s": 13200.0
+    },
+    {
+      "pair": "mergesat3-maplesat",
+      "cap_s": 600,
+      "censored_records": 39,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 37,
+      "cheap_bill_s": 22200.0,
+      "rr_queries": 37,
+      "rr_bill_s": 22200.0
+    },
+    {
+      "pair": "mergesat3-maplesat",
+      "cap_s": 1000,
+      "censored_records": 37,
+      "initial": "?",
+      "truth": "A",
+      "cheap_queries": 30,
+      "cheap_bill_s": 30000.0,
+      "rr_queries": 33,
+      "rr_bill_s": 33000.0
+    },
+    {
+      "pair": "glucose4-maplesat",
       "cap_s": 30,
       "censored_records": 65,
       "initial": "?",
@@ -18,6 +783,7 @@
       "rr_bill_s": 1740.0
     },
     {
+      "pair": "glucose4-maplesat",
       "cap_s": 60,
       "censored_records": 64,
       "initial": "?",
@@ -28,6 +794,7 @@
       "rr_bill_s": 3420.0
     },
     {
+      "pair": "glucose4-maplesat",
       "cap_s": 100,
       "censored_records": 61,
       "initial": "R",
@@ -36,6 +803,101 @@
       "cheap_bill_s": 0.0,
       "rr_queries": 0,
       "rr_bill_s": 0.0
+    },
+    {
+      "pair": "glucose4-maplesat",
+      "cap_s": 300,
+      "censored_records": 52,
+      "initial": "R",
+      "truth": "R",
+      "cheap_queries": 0,
+      "cheap_bill_s": 0.0,
+      "rr_queries": 0,
+      "rr_bill_s": 0.0
+    },
+    {
+      "pair": "glucose4-maplesat",
+      "cap_s": 600,
+      "censored_records": 44,
+      "initial": "R",
+      "truth": "R",
+      "cheap_queries": 0,
+      "cheap_bill_s": 0.0,
+      "rr_queries": 0,
+      "rr_bill_s": 0.0
+    },
+    {
+      "pair": "glucose4-maplesat",
+      "cap_s": 1000,
+      "censored_records": 43,
+      "initial": "R",
+      "truth": "R",
+      "cheap_queries": 0,
+      "cheap_bill_s": 0.0,
+      "rr_queries": 0,
+      "rr_bill_s": 0.0
+    }
+  ],
+  "summary": [
+    {
+      "cap_s": 30,
+      "open_archives": 6,
+      "certified_initially": 0,
+      "total_cheap_queries": 289,
+      "total_rr_queries": 297,
+      "censored_min": 51,
+      "censored_max": 65,
+      "total_censored": 348
+    },
+    {
+      "cap_s": 60,
+      "open_archives": 6,
+      "certified_initially": 0,
+      "total_cheap_queries": 264,
+      "total_rr_queries": 278,
+      "censored_min": 45,
+      "censored_max": 64,
+      "total_censored": 327
+    },
+    {
+      "cap_s": 100,
+      "open_archives": 5,
+      "certified_initially": 1,
+      "total_cheap_queries": 194,
+      "total_rr_queries": 205,
+      "censored_min": 43,
+      "censored_max": 61,
+      "total_censored": 312
+    },
+    {
+      "cap_s": 300,
+      "open_archives": 5,
+      "certified_initially": 1,
+      "total_cheap_queries": 163,
+      "total_rr_queries": 174,
+      "censored_min": 39,
+      "censored_max": 52,
+      "total_censored": 273
+    },
+    {
+      "cap_s": 600,
+      "open_archives": 5,
+      "certified_initially": 1,
+      "total_cheap_queries": 129,
+      "total_rr_queries": 141,
+      "censored_min": 32,
+      "censored_max": 44,
+      "total_censored": 228
+    },
+    {
+      "cap_s": 1000,
+      "open_archives": 5,
+      "certified_initially": 1,
+      "total_cheap_queries": 113,
+      "total_rr_queries": 122,
+      "censored_min": 30,
+      "censored_max": 43,
+      "total_censored": 219
     }
   ]
 }

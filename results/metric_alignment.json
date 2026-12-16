@@ -1,4 +1,59 @@
 {
+  "2021": {
+    "pairs": 1035,
+    "solvers": 46,
+    "reversals": {
+      "mean": 285,
+      "par2": 307,
+      "solved": 339
+    },
+    "continuous": {
+      "mean": 298,
+      "par2": 384,
+      "solved": 500
+    },
+    "continuous_budgets": 22275,
+    "tau_30_5000": {
+      "mean": 0.6263896333373516,
+      "par2": 0.6263896333373516,
+      "solved": 0.6386686491550845
+    },
+    "top1_changes": {
+      "mean": false,
+      "par2": false,
+      "solved": false
+    },
+    "top3_overlap": {
+      "mean": 2,
+      "par2": 1,
+      "solved": 2
+    },
+    "top5_overlap": {
+      "mean": 3,
+      "par2": 3,
+      "solved": 3
+    },
+    "top10_overlap": {
+      "mean": 9,
+      "par2": 8,
+      "solved": 8
+    },
+    "disagreements_5000": {
+      "mean-par2": 40,
+      "mean-solved": 61,
+      "par2-solved": 21
+    },
+    "top1_30": {
+      "mean": "Kissat_MAB",
+      "par2": "Kissat_MAB",
+      "solved": "Kissat_MAB"
+    },
+    "top1_5000": {
+      "mean": "Kissat_MAB",
+      "par2": "Kissat_MAB",
+      "solved": "Kissat_MAB"
+    }
+  },
   "2022": {
     "pairs": 1225,
     "solvers": 50,
@@ -7,6 +62,12 @@
       "par2": 532,
       "solved": 576
     },
+    "continuous": {
+      "mean": 542,
+      "par2": 643,
+      "solved": 736
+    },
+    "continuous_budgets": 24585,
     "tau_30_5000": {
       "mean": 0.47591836734693876,
       "par2": 0.5085714285714286,
@@ -56,6 +117,12 @@
       "par2": 300,
       "solved": 308
     },
+    "continuous": {
+      "mean": 331,
+      "par2": 351,
+      "solved": 410
+    },
+    "continuous_budgets": 15003,
     "tau_30_5000": {
       "mean": 0.33797909407665505,
       "par2": 0.4076655052264808,
@@ -105,6 +172,12 @@
       "par2": 40,
       "solved": 42
     },
+    "continuous": {
+      "mean": 36,
+      "par2": 43,
+      "solved": 49
+    },
+    "continuous_budgets": 6695,
     "tau_30_5000": {
       "mean": 0.2967032967032967,
       "par2": 0.2087912087912088,
@@ -147,16 +220,26 @@
     }
   },
   "totals": {
-    "pairs": 2177,
+    "pairs": 3212,
     "reversals": {
-      "mean": 868,
-      "par2": 872,
-      "solved": 926
+      "mean": 1153,
+      "par2": 1179,
+      "solved": 1265
+    },
+    "continuous": {
+      "mean": 1207,
+      "par2": 1421,
+      "solved": 1695
     },
     "disagreements_5000": {
-      "mean-par2": 86,
-      "mean-solved": 132,
-      "par2-solved": 46
+      "mean-par2": 126,
+      "mean-solved": 193,
+      "par2-solved": 67
+    },
+    "top3_overlap": {
+      "mean": 5,
+      "par2": 4,
+      "solved": 5
     }
   }
 }

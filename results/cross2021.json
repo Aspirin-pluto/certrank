@@ -1,0 +1,108 @@
+{
+  "unknown": {
+    "pairs": 322,
+    "states": [
+      208,
+      0,
+      0,
+      114
+    ],
+    "by_cloud": {
+      "mergehordesat": [
+        26,
+        0,
+        0,
+        20
+      ],
+      "mallobhc": [
+        46,
+        0,
+        0,
+        0
+      ],
+      "mallob": [
+        46,
+        0,
+        0,
+        0
+      ],
+      "slime": [
+        32,
+        0,
+        0,
+        14
+      ],
+      "pmcompspsmpi": [
+        38,
+        0,
+        0,
+        8
+      ],
+      "pmcomspscommpi": [
+        14,
+        0,
+        0,
+        32
+      ],
+      "paracooba": [
+        6,
+        0,
+        0,
+        40
+      ]
+    }
+  },
+  "at_cap": {
+    "pairs": 322,
+    "states": [
+      208,
+      0,
+      44,
+      70
+    ],
+    "by_cloud": {
+      "mergehordesat": [
+        26,
+        0,
+        20,
+        0
+      ],
+      "mallobhc": [
+        46,
+        0,
+        0,
+        0
+      ],
+      "mallob": [
+        46,
+        0,
+        0,
+        0
+      ],
+      "slime": [
+        32,
+        0,
+        14,
+        0
+      ],
+      "pmcompspsmpi": [
+        38,
+        0,
+        5,
+        3
+      ],
+      "pmcomspscommpi": [
+        14,
+        0,
+        2,
+        30
+      ],
+      "paracooba": [
+        6,
+        0,
+        3,
+        37
+      ]
+    }
+  }
+}

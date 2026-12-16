@@ -1,26 +1,33 @@
 \section{Discussion and limitations}\label{sec:disc}
-An auditor must specify the deployment window and tolerance before
-interpreting the results; widening uncertain inputs preserves soundness only
-if they cover the original trajectories, which a new run need not. Most
-measurements use one host; a second host and serial-load repeat
-(Appendix~\ref{app:timing}) change censoring and labels, so cross-host
-comparisons are descriptive, not estimates of hidden times. The tolerance
-band is an empirical guard, not a guarantee; a single-worker Windows run has
-four unsupported block claims among 401. Repeated passes reuse formulas, and
-the short competition panel was selected for low recorded times. Our pause
-mechanism measures an interrupted trajectory, which can differ from a
-continuous run; competition extension times remain unobserved. More archives
-with extension traces are needed to estimate shared-certificate frequency.
+An auditor should fix the deployment window $[a,H]$, tolerance $\eps$, score
+and archive before interpreting certificates. The interval test then decides
+whether both signs are already forced; if it returns $\Und$, the thresholds
+and bounds quantify which reveals can settle a comparison and at what cap
+cost. The price of a record is a modelling choice, and cap billing is one
+convention.
+
+Two limits qualify the evidence. The 909 reversals are a stress test under
+one mixed-cap design with caps below $a=30$ and a zero tolerance, not an
+estimate of how often censoring creates reversals in competition logs; the
+high-cap control, nonzero tolerance and subsampling show how the count moves.
+The 38 open comparisons are a single solver in a single year, and the 2021
+cloud audit shows that charging \texttt{memout} at the cap rather than leaving
+it unknown changes 0--44 reversals. The long runs cover 100 formulas,
+including 24 selected convenience formulas, with one execution per cell on
+one host; the repeat sweep is capped at 100\,s and exposes a seed only for
+CaDiCaL. Most remaining measurements use one host; a second host and
+serial-load repeat (Appendix~\ref{app:timing}) change censoring and labels.
+The tolerance band is an empirical guard, not a guarantee: across stored
+panels and hosts its finite-update coverage is 65.8--90.0\%, and the online
+band's precision comes with high abstention. Only the interval bounds are
+certified; fresh runs require measured timing uncertainty, and 10 of 1\,208
+re-measurements fall below the original lower bound.
 
 The object we certify is an order in a fixed archive under a named score, not
-a guarantee for a fresh execution, another metric or a wider window.
-Section~\ref{sec:exp} exhibits strict order changes under all three metrics and
-on uncensored long runs; the cloud audit remains one solver in one year.
-Future work includes instrumenting a benchmark release to record partial logs
-and acquisition costs, repeated paired runs with timing bands, wider cloud
-audits and sharper shared-query bounds without threshold separation.
-
-A minimum certificate measures information in hindsight. The price of a
-record is an extra modelling choice, and replay assumes a stable trajectory.
-Appendix~\ref{app:clock} reports separate process measurements. We infer
-no competition-scale wall-clock speedup from the simulated purchases.
+a fresh execution, another metric or a wider window. Future work should record
+partial logs and acquisition costs, run repeated paired measurements with
+calibrated bands, extend the audit to more years and solvers, and sharpen
+shared-query bounds without threshold separation. A minimum certificate
+measures information in hindsight; replay also assumes a stable trajectory.
+Appendix~\ref{app:clock} reports separate process measurements, and we infer
+no competition-scale speedup from simulated purchases.

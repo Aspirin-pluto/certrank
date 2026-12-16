@@ -194,5 +194,7 @@
  "data/raw/sc2024/detailed_nolimits.csv": "1bb543252f4048f89ac5a575ab4d341b37129b916c5485859765facdafb05015",
  "data/raw/sc2024/detailed_parallel.csv": "4c41dabf1d9e00edccebafe07f61a3071db8e4f163075ed8f851011b4e5ecf2b",
  "data/raw/sc2024/detailed_results.zip": "dfdf1d515fc95e95d3b76f907a2ce67932af1f8905f90c3dd7f743ea6c2b751a",
+ "data/raw/sc2021/r_cloud.csv": "49669cc03f4feda46cf4a13b610154d3bab6835ca72464c5ff605dee381612e9",
+ "data/raw/sc2021/r_main.csv": "8b3e871fce119cb1e1a216fb16d503d9947271d61c0a7f2d0d769dff39a8fa6f",
  "data/raw/sc2024/meta.csv": "c8703ab84f28b4369c96bbdfd3d6cc0f00b0b5212bc58cd2d5d7eca48cafc0ce"
 }

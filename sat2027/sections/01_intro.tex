@@ -18,11 +18,12 @@ both signs at different budgets. How far from optimal is it to recover
 a smallest proof of each sign independently and take their union?
 
 We study these questions for a fixed set of instances and a specified interval
-of budgets. The unit of information is one solver run on one instance.
-A query discloses its horizon-capped time. This model applies directly when
-a finer log exists and only a coarsened version has been released. It also
-describes a deterministic replay if the original execution can be reproduced.
-A fresh, noisy timing measurement needs separate assumptions.
+of budgets. The unit of information is one solver run on one instance; a
+query discloses its horizon-capped time. This applies when a finer log exists
+and only a coarsened table has been released, or when a deterministic replay
+is possible. A fresh, noisy timing measurement needs separate assumptions.
+We keep the score and window explicit, and use both masked and naturally
+incomplete or repeated evidence.
 
 Figure~\ref{fig:framework} illustrates why an auditor can sometimes stop
 early. Revealing just one of two unfinished runs fixes the sign of the
@@ -47,19 +48,23 @@ Our main results concern the information needed to pass it.
 \item For a fixed completion we prove hardness for the minimum reversal
 certificate (Theorem~\ref{thm:hard}), give an integer dynamic programme and
 a complete branch-and-bound search using the geometry of capped times
-(Appendix~\ref{app:search}). The union bound is tight
-(Proposition~\ref{prop:union}).
-\item We separate offline minima, favourable-answer thresholds and adaptive
-search (Theorem~\ref{thm:best}, Proposition~\ref{prop:hidden}). For shared
+(Appendix~\ref{app:search}). The union of two single-sign certificates
+gives a tight generic factor-two guarantee (Proposition~\ref{prop:union});
+the one-budget special cases are attributed in Section~\ref{sec:related}.
+\item At a fixed budget, the same two extremal completions bound capped mean,
+PAR-2 and solved-count comparisons (Proposition~\ref{prop:envelope}). For a
+coupled pair we give sharp best-case thresholds (Theorem~\ref{thm:best})
+and a one-cut adaptive search bound that specializes the boundary of
+Sui and Tang~\cite{suitang} (Proposition~\ref{prop:hidden}). For shared
 queries we give lower and upper bounds on the decidable set; they coincide
 when thresholds separate (Corollary~\ref{cor:shared},
-Proposition~\ref{prop:sharedbounds}). Even a one-record offline certificate
-can require linear search.
+Proposition~\ref{prop:sharedbounds}).
 \item We measure the coupling on complete main-track panels under controlled
-censoring, and compare the resulting order with PAR-2 and solved-count orders
-at the same budgets. We then examine how shared purchases, price conventions
-and variation across repeated executions affect the interpretation of an
-audit. We also acquire certificates by resuming live solver invocations.
+censoring, compare three canonical ranking scores on the 2021--2024
+releases, and audit naturally incomplete two-track and cloud records. We
+examine how shared purchases, price conventions and repeated executions
+affect interpretation, and acquire certificates by resuming live solver
+invocations.
 \end{enumerate}
 Sections~\ref{sec:related}--\ref{sec:cert} situate the test and establish its validity for the model in Section~\ref{sec:model}.
 Section~\ref{sec:minverify} develops the certificate algorithms.

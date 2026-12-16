@@ -9,8 +9,8 @@
 
 \bibliographystyle{plainurl}
 
-\title{Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across Time Budgets}
-\titlerunning{Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime}
+\title{Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped SAT Runtime}
+\titlerunning{Fixed-Archive Certification of Order Reversals in SAT Runtime}
 
 \author{Ruilin Li}%
        {Xinjiang University, Urumqi, Xinjiang, China}%
@@ -36,30 +36,36 @@
 
 \begin{abstract}
 How many hidden runtimes would establish that two SAT solvers exchange
-places as the time budget changes? We compare mean capped runtimes over
-a continuous budget window, keeping one fixed archive of intervals. Interval
-bounds give an exact test for two opposite signs. For a specified completion,
-deciding whether at most $K$ reveals suffice to certify a reversal is weakly
-NP-complete for integer times. Combining two minimum single-sign certificates
-gives a tight factor-two approximation. We give a dynamic programme and an
-exact branch-and-bound algorithm.
+places as the time budget changes? We compare scores of one solver pair over
+a continuous budget window, keeping a fixed archive of intervals. Interval
+bounds give an exact test for two opposite signs. Deciding whether at most
+$K$ reveals suffice for a specified completion is weakly NP-complete for
+binary-encoded integer times; a dynamic programme and an exact
+branch-and-bound algorithm solve that case. Combining two minimum single-sign
+certificates gives a tight factor-two approximation. The same extremal
+completions bound fixed-budget comparisons under PAR-2 and solved-count
+scores, although the continuous-window statement remains tied to capped time.
+We characterize the reveal thresholds and give shared-query bounds.
 
-On all 2\,177 within-year main-track pairs from three SAT Competitions,
-909 reverse between 30 and 5\,000 seconds under capped means. Switching to
-PAR-2 or solved-count scores changes 86 or 132 strict pairwise orders at
-5\,000 seconds, and reversals occur under all three metrics. Under one
-mixed-cap censoring design, all 909 capped-mean reversals lose both witnesses.
-The union uses 2.64\% more records in aggregate than joint optimisation.
-When every cap exceeds the window start, every one of the 909 reversals
-retains at least one witness at zero tolerance. A separate audit finds 38 open
-comparisons sharing 179 missing times; all are from one solver and one year.
-We give the exact number of decisions favourable answers could support, and
-bounds without threshold separation. In 117 online comparisons we pause
-actual solver calls; of 1\,208 suspended records, 127 are needed only for
-validation. A 5\,000-second sweep and a 100-second repeat confirm budget
-dependence on uncensored long trajectories; fresh reruns sometimes
-contradict the original evidence. All certificates concern a fixed archive
-and a named metric, not future runs.
+On 2\,177 within-year main-track solver pairs (each an unordered pair
+represented by its mean over 400 instances) from three SAT Competitions, 909
+reverse between 30 and 5\,000 seconds under capped means. On 3\,212 pairs
+from 2021--2024, all three scores reverse, and at 5\,000 seconds their strict
+orders disagree on 126 or 193 pairs. Under one mixed-cap censoring design,
+all 909 reversals lose both witnesses; the union uses 2.64\% more records in
+aggregate than joint optimisation, and with caps above the window start each
+retains at least one witness. A separate audit finds 38 open comparisons
+sharing 179 missing times, all from one solver and one year; in the 2021
+cloud--main archive, charging \texttt{memout} at the cap creates 44 reversals
+absent when those cells are unknown. In 117 block-level online comparisons
+(not independent trials) we pause actual solver calls; of 1\,208 suspended
+records, 127 are needed only for validation, and 10 of 1\,208 fresh
+measurements fall below the original lower bound. A 5\,000-second sweep
+(400 runs, 50 timeouts) and a 100-second repeat (1\,200 runs) make the
+60-to-100-second direction repeatable but leave its 100-second margin
+unresolved; the robust contrast is 60 versus 5\,000 seconds. All certificates
+concern a fixed archive and a named score; fresh runs require measured timing
+uncertainty.
 \end{abstract}
 
 \input{sections/01_intro}

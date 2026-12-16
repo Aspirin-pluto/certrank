@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the manuscript below."
-title: "Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across Time Budgets"
+title: "Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped SAT Runtime"
 type: software
 authors:
   - family-names: "Li"
@@ -20,7 +20,7 @@ keywords:
   - minimum re-verification
 preferred-citation:
   type: article
-  title: "Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across Time Budgets"
+  title: "Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped SAT Runtime"
   authors:
     - family-names: "Li"
       given-names: "Ruilin"

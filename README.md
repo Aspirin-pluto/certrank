@@ -2,8 +2,8 @@
 
 Code, data, and the manuscript for
 
-**Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across
-Time Budgets** — Ruilin Li, Xinjiang University.
+**Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped SAT
+Runtime** — Ruilin Li, Xinjiang University.
 
 A solver ranking read from a time-capped log is a statement about the
 completions of censored runs, not about one realised sample. A run stopped at
@@ -13,7 +13,7 @@ comparison the sign of the mean difference is not identified by the released
 table. This repository treats the log as a box of completions. It contains
 the exact decision rule for a continuous budget window, the minimum
 re-verification results, the offline/online search bounds, the long-paper
-experiments on the 2022–2024 SAT Competition tables, the live pause/resume
+experiments on the 2021–2024 SAT Competition tables, the live pause/resume
 measurements, and an independent second-host timing replication.
 
 ## What the paper establishes
@@ -22,8 +22,10 @@ measurements, and an independent second-host timing replication.
   the mean capped difference `D(h)` for every budget `h`. Checking the bounds
   on the record and window endpoints decides whether every completion supports
   an A win, a B win or a reversal, or abstains. The rule is exact for every
-  product archive, runs in `O(n log n)` time and `O(n)` space (Theorem 1,
-  Algorithm 1).
+  product archive, runs in `O(n log n)` time and `O(n)` space (Theorem 2,
+  Algorithm 1). Proposition 1 extends the same extremal completions to the
+  fixed-budget PAR-2 and solved-count scores; the continuous-window statement
+  remains tied to capped mean runtime.
 - **Reversal certificates on the main track.** Across the 2022–2024
   releases, 2,177 within-year main-track pairs are compared and 909 reversals
   appear on the 400-row panels between 30 and 5,000 seconds. After masking
@@ -32,12 +34,20 @@ measurements, and an independent second-host timing replication.
   against 229,485 for the joint optimum (+2.64%). The exact search solves all
   909 cases in median 49.7 ms (p95 315.2 ms, peak RSS 136.1 MiB), and the
   scaling table compares it with the integer dynamic programme.
-- **The choice of score.** Across the same 2,177 pairs and six budgets
-  (30, 60, 100, 300, 1,000 and 5,000 s), capped mean reverses 868 pairs,
-  PAR-2 reverses 872 and solved count 926; the continuous window [30, 5000]
-  reverses 909 mean pairs. At 5,000 s, strict pairwise orders disagree on 86
-  pairs (mean vs PAR-2), 132 (mean vs solved count) and 46 (PAR-2 vs solved);
-  Kendall tau between the 30 and 5,000 s orders lies between 0.209 and 0.517.
+- **The choice of score.** Across the 3,212 unordered solver pairs of
+  2021–2024 and six budgets (30, 60, 100, 300, 1,000 and 5,000 s), capped
+  mean reverses 1,153 pairs, PAR-2 1,179 and solved count 1,265; the
+  continuous window [30, 5000] reverses 1,207/1,421/1,695 pairs. At 5,000 s,
+  strict pairwise orders disagree on 126 (mean vs PAR-2), 193 (mean vs solved)
+  and 67 (PAR-2 vs solved) pairs; Kendall tau between the 30 and 5,000 s
+  orders lies between 0.209 and 0.639. For 2022–2024 alone the corresponding
+  six-budget counts are 868/872/926, the window counts 909, and the 5,000 s
+  disagreements 86/132/46 (tau 0.209–0.517).
+- **The 2021 cloud--main archive.** Across its 7 × 46 = 322 cloud--main
+  comparisons, charging `memout` at the 1,000-second cloud cap gives 208 cloud
+  wins, 44 reversals and 70 open comparisons; treating those cells as unknown
+  gives 208 wins, no reversals and 114 open comparisons. A reversal count is
+  therefore partly a convention for missing cloud time.
 - **Long and repeated runs.** A 5,000-second, one-host sweep of 100 formulas
   and four solvers (400 runs; 50 timeouts) shows a Glucose 4--MapleSAT
   difference of -0.62 s at 60 s, +0.34 s at 100 s and +250.07 s at 5,000 s,
@@ -52,17 +62,17 @@ measurements, and an independent second-host timing replication.
   a reversal. Since 41 < 139, the shared frontier is exact for every query
   count: ten fast answers settle 3 comparisons, twenty settle 10 and thirty
   settle 27; 41 fast answers certify the wins, and 177 slow answers are
-  needed for every reversal. Proposition 7 gives matching lower and upper
+  needed for every reversal. Proposition 8 gives matching lower and upper
   bounds for any thresholds; with separation they coincide with this count.
 - **Offline certificates and online search.** For a reversal, the union of
   two independently computed one-sided witness sets is at most twice the
-  optimum, and the factor is tight (Proposition 4). Finding a reversal
-  certificate within a query limit is NP-complete (Theorem 5), while on
+  optimum, and the factor is tight (Proposition 5). Finding a reversal
+  certificate within a query limit is NP-complete (Theorem 6), while on
   integer ticks an exact pseudo-polynomial dynamic programme solves the
   offline problem. Without knowledge of the completion, one exceptional
   record among `N` can make the optimum 1 while every deterministic strategy
   needs `N` queries in the worst case, and randomisation costs `(N + 1) / 2`
-  (Proposition 6).
+  (Proposition 7).
 - **Query order and the price of a record.** On 180 censored 2023 scenarios
   all policies return the same 148 decisions as full disclosure and exhaust
   the remaining 32. On the 40 comparisons that need purchases, cheapest-first
@@ -92,12 +102,12 @@ they are not distributional claims.
 
 | Path | Contents |
 |---|---|
-| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (33 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 33-page `manuscript.pdf` |
+| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (35 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 36-page `manuscript.pdf` |
 | `code/certrank/` | Library: interval archives, the integer decision rule (`ticks.py`, canonical), the exact search and witnesses, policies and ledgers |
 | `code/tests/` | 62 unit tests |
-| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `metric_alignment.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
+| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `sc2021.py`, `metric_alignment.py`, `audit2021.py`, `calibration_report.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
 | `results/` | Top-level long-paper tables, `long/` experiments, `live/` evidence; file-to-claim map in `results/README.md` |
-| `data/` | SAT Competition 2022–2024 result tables and 160 DIMACS CNFs; `data_sha256.json` at the root pins all 196 inputs |
+| `data/` | SAT Competition 2021–2024 result tables and 160 DIMACS CNFs; `data_sha256.json` at the root pins all 198 inputs |
 | `live_inputs/` | 52 SATLIB formulas, manifests and the 120 generated formulas |
 | `competition_inputs/` | The 24 competition CNFs used in the live competition arm and the 1,200-row candidate list |
 | `external_cssc/` | CSSC 2014 snapshots used for the external status audit |
@@ -120,7 +130,7 @@ python run.py bounds        # shared-query bounds and exhaustive small panels
 python run.py full          # rebuilds every deterministic table; C++17 needed
 ```
 
-`run.py verify` checks all 196 input hashes, the released-panel checks, the
+`run.py verify` checks all 198 input hashes, the released-panel checks, the
 7,950 stored offline certificates, the repeated-run analysis, the unit tests
 and the LaTeX static checks. `run.py full` also requires a C++17 compiler
 supporting `__int128` and shared libraries (`c++` or `CXX`), regenerates the
@@ -172,12 +182,14 @@ The long-run figure is regenerated from the shipped logs by
 bootstrap are regenerated by `python longrun/coarsening_audit.py` and
 `python longrun/bootstrap_strata.py`. The repeat-sweep comparison is regenerated by
 `python longrun/repeat100/analyze_repeat.py`. The score comparison in Table 3
-is regenerated by `python experiments/metric_alignment.py`.
+is regenerated by `python experiments/metric_alignment.py`; the 2021
+cloud--main audit and the coverage/decision tables by
+`python experiments/audit2021.py` and `python experiments/calibration_report.py`.
 
 ## Manuscript
 
 The sources are in `sat2027/`: `main.tex` inputs the nine sections, `refs.bib`
-holds the 33 references, and `figs/` holds the ten figures as vector PDFs.
+holds the 35 references, and `figs/` holds the ten figures as vector PDFs.
 Build with pdfLaTeX, BibTeX, then pdfLaTeX twice, or upload the directory to
 Overleaf with `main.tex` as the main document. `sat2027/manuscript.pdf` is the
 compiled manuscript. `python sat2027/tools/static_check.py` checks
@@ -186,7 +198,7 @@ source (0 errors, 0 warnings on the committed sources).
 
 ## Data and live inputs
 
-`data/raw/` holds the published 2022–2024 SAT Competition result tables in
+`data/raw/` holds the published 2021–2024 SAT Competition result tables in
 long format; `data/r3sat/` holds 40 random 3-SAT CNFs and `data/r3sat120/` the
 120 CNFs of the short-run timing study. Conventions and source links are in
 `data/README.md` and `LIVE.md`; `data_sha256.json` and `live_sha256.json`
@@ -217,7 +229,7 @@ SAT Competition reports.
 
 ```bibtex
 @article{Li2026certifying,
-  title  = {Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across Time Budgets},
+  title  = {Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped SAT Runtime},
   author = {Li, Ruilin},
   year   = {2026},
   note   = {Preprint; code at https://github.com/Aspirin-pluto/certrank}

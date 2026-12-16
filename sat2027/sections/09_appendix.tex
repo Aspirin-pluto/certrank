@@ -79,6 +79,61 @@ reversals. The all-pairs analysis in Table~\ref{tab:joint} removes the pair sele
 Figure~\ref{fig:envelopes} shows the 2023 example and a second comparison
 illustrating the shared thresholds. For the latter, the two extremes at
 $H$ imply minimum favourable counts of 3 and 177.
+
+\paragraph*{Two revealing examples.}
+Both bounds can move at once. For one row with $B=20$ and
+$A\in[10,100]$, the gap at budget 50 lies in $[-30,10]$; learning $A=30$
+fixes it at $-10$. An apparently neutral row can still matter. Take
+$[a,H]=[3,10]$, $\eps=0$, one known pair $(1,2)$ and another with $A=10$,
+$B\in[2,10]$. The second row has true times $(10,10)$ and contributes zero.
+Before the query $2L(10)=1+2-10=-7$, while $2U=1$ throughout. Revealing
+$B=10$ certifies $A$ on the entire window.
+
+\begin{table}[tb]
+\centering\small
+\caption{Unordered solver pairs at six budgets
+$30,60,100,300,1{,}000,5{,}000$\,s on the released main-track tables
+(1,035; 1,225; 861 and 91 pairs in 2021--2024, each pair a mean over 400
+instances). Reversing pairs have strict opposite order at two of the six
+budgets. $\tau(30,5000)$ compares the full orders. Strict disagreements at
+5\,000\,s are mean vs.\ PAR-2 (m/P), mean vs.\ solved count (m/s), and
+PAR-2 vs.\ solved count (P/s); ties are undecided. The continuous window
+$[30,5000]$ gives 1\,207/1\,421/1\,695 reversals for mean/PAR-2/solved
+over all four years.}\label{tab:metrics}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Reversing pairs} & \multicolumn{3}{c}{$\tau(30,5000)$}
+ & \multicolumn{3}{c}{Strict disagreements at 5\,000\,s}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Year & Pairs & mean & PAR-2 & solved & mean & PAR-2 & solved & m/P & m/s & P/s\\
+\midrule
+2021 & 1\,035 & 285 & 307 & 339 & 0.626 & 0.626 & 0.639 & 40 & 61 & 21\\
+2022 & 1\,225 & 513 & 532 & 576 & 0.476 & 0.509 & 0.517 & 41 & 68 & 27\\
+2023 & 861 & 322 & 300 & 308 & 0.338 & 0.408 & 0.427 & 35 & 50 & 15\\
+2024 & 91 & 33 & 40 & 42 & 0.297 & 0.209 & 0.240 & 10 & 14 & 4\\
+\midrule
+All & 3\,212 & 1\,153 & 1\,179 & 1\,265 & -- & -- & -- & 126 & 193 & 67\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Computational limits.}
+On an Apple M1 with 8\,GB RAM, the exact search solved all 909 cases in the
+first mask, with 477--646 unknown records. Median and 95th-percentile times
+per pair were 49.7 and 315.2\,ms, including gain construction and
+certificate checking. The process peaked at 136.1\,MiB. The sparse dynamic
+programme and the C++ branch-and-bound search agreed on all 30 joint
+finishes, and independent subset enumeration agreed on 1\,000 small generated
+reversals, including 497 coupled cases. For each year and each
+$n\in\{6,8,12,16,32,80,400\}$ we take the first coupled reversal in
+source-column order on the mixed panel. For $n<400$ we draw $n$ distinct
+rows with seed 0. Round times to the nearest tick before censoring, ties
+upwards. All 21 curves still reverse at each precision; rounding can change
+the archive and the optimum. Table~\ref{tab:scale} gives the method
+comparison. The columns are observed maxima under limits.
+
 \begin{figure}[tb]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_envelopes.pdf}
@@ -397,6 +452,61 @@ pairs. Censoring every run above 1\,000 seconds instead leaves 14 cloud wins,
 one reversal and 253 open pairs. Both use $a=30,\eps=0$ and keep $H=5000$.
 The second operation deliberately discards known main runtimes.
 
+\paragraph*{Choosing records jointly.}
+We also buy in 20 batches, each allowing a further 5\% of the original
+unknown count, rounding cumulative allowances down. Each reveal updates
+all incident pairs. Among records touching open pairs we compare increasing
+cap, cycling through solvers in rank order with cheapest records first,
+and decreasing number of open incident pairs per unit cap. We recompute
+priorities after each batch using visible intervals only. At half the query
+allowance, the three orders settle on average 13.00, 13.16, 14.06 pairs
+in 2022, 10.41, 10.94, 12.25 in 2023 and 14.88, 16.66, 17.19 in 2024.
+Against increasing cap, the paired 95\% bootstrap intervals for the
+additional decisions at half allowance are $[1.00,1.16]$, $[1.56,2.16]$
+and $[1.84,2.81]$ pairs. We resample 32 entire assignments 20\,000 times
+within each year. These descriptive intervals condition on the solver panel
+and carry no adjustment for inspecting several budgets. The degree rule
+loses to cap order at 75\% in 2023 (29.97 versus 30.75). Exhaustion leaves
+23, 8 and 18 open pairs per year. A larger budget cannot resolve a fully
+observed curve that satisfies none of the strict assertions.
+
+\paragraph*{2021 cloud--main archive.}
+The 2021 main table has 46 solvers and the cloud table seven entries over
+the same 400 hashes~\cite{data2021}. We form all $7\times46=322$ cloud--main
+comparisons. Cloud timeouts are charged $[1000,5000]$; the cloud table has
+372 \texttt{memout} cells with no recorded time. Table~\ref{tab:cloud2021}
+reports outcomes under both conventions. Treating \texttt{memout} as unknown
+gives 208 cloud wins, no reversal and 114 open comparisons; charging those
+cells at the 1\,000-second cap instead gives 208 wins, 44 reversals and 70
+open. The reversal count is convention-sensitive, so the conservative
+convention is primary. Across all seven entries the two conventions never
+change a cloud win, and no main solver wins a comparison outright.
+\begin{table}[tb]
+\centering\small
+\caption{2021 cloud--main comparisons by cloud entry ($7\times46=322$ total,
+each entry over 400 formulas). A/R/? are cloud wins, reversals and
+undecided comparisons; B is always zero. Unknown: \texttt{memout} has no
+recorded time. At cap: \texttt{memout} is charged at the 1\,000-second
+cloud limit.}\label{tab:cloud2021}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Unknown} & \multicolumn{3}{c}{At cap}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Cloud entry & A & R & ? & A & R & ?\\
+\midrule
+\texttt{mergehordesat} & 26 & 0 & 20 & 26 & 20 & 0\\
+\texttt{mallobhc}      & 46 & 0 & 0  & 46 & 0  & 0\\
+\texttt{mallob}        & 46 & 0 & 0  & 46 & 0  & 0\\
+\texttt{slime}         & 32 & 0 & 14 & 32 & 14 & 0\\
+\texttt{pmcompspsmpi}  & 38 & 0 & 8  & 38 & 5  & 3\\
+\texttt{pmcompspscommpi} & 14 & 0 & 32 & 14 & 2 & 30\\
+\texttt{paracooba}     & 6  & 0 & 40 & 6  & 3  & 37\\
+\midrule
+All & 208 & 0 & 114 & 208 & 44 & 70\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph*{Repeated SAT executions.}
 For the earlier two-solver study below take the first 60 files in name order.
 PySAT 1.9.dev27 uses the same native defaults, including seed settings,
@@ -624,6 +734,67 @@ was 745/1099 on M1, 723/1099 with four workers and 901/1078 with one
 worker; each Windows run had one conflicting update and retained the
 original interval. The band reduces but does not eliminate unsupported
 claims under a change of host or load.
+
+\paragraph*{Coverage and decision accuracy.}
+The radius is an empirical guard, not a simultaneous confidence band.
+Table~\ref{tab:coverage} reports finite-update coverage on every stored
+panel and host: it ranges from 65.8\% to 90.0\%, below the nominal 95\%.
+The shortfall reflects estimating the radius from two calibration passes
+and applying it across passes, tolerances and changing load; the tables
+are descriptive and the rows are dependent. Table~\ref{tab:decisions}
+reports strict claims, unsupported claims, precision, recall and
+abstentions. Point substitution makes 24--164 unsupported claims per panel
+and abstains on 25.6--48.4\% of cells; the band makes 0--4 unsupported
+claims and abstains on 66.8--86.3\%. The 28 public M\,1 band claims are
+selected: 98 of 126 public settings abstained. We therefore use the band
+as a heuristic guard, never as a guaranteed interval; a recalibrated radius
+would require held-out coverage validation.
+
+\begin{table}[tb]
+\centering\small
+\caption{Empirical coverage of the band interval on finite later updates.
+Intervals in brackets are 95\% Wilson score intervals; they treat the
+dependent settings as if independent and are descriptive only. A conflict
+is a finite update that does not contain the pass-zero reference time.}
+\label{tab:coverage}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Panel & Host & Covered/updates & Coverage [95\% CI] & Conflicts\\
+\midrule
+public & M1 1w & 387/546 & 70.9\% [66.9, 74.5] & 0\\
+public & Win 4w & 548/609 & 90.0\% [87.3, 92.1] & 0\\
+extended & M1 4w & 745/1099 & 67.8\% [65.0, 70.5] & 0\\
+extended & Win 4w & 723/1099 & 65.8\% [62.9, 68.5] & 1\\
+extended & Win 1w & 901/1078 & 83.6\% [81.3, 85.7] & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tb]
+\centering\small
+\caption{Strict claims, unsupported claims, precision, recall and
+abstentions over all settings and blocks. Precision is correct/claimed;
+recall is correct/reference-strict. Brackets are 95\% Wilson score intervals,
+descriptive because settings share measurements. The last column counts
+abstentions out of all settings.}\label{tab:decisions}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+Panel & Host & Guard & Claims & Unsupported & Precision & Recall & Abstain\\
+\midrule
+public & M1 1w & point & 294 & 24 & 91.8\% [88.1, 94.5] & 98.9\% [96.8, 99.6] & 210\\
+public & M1 1w & band & 122 & 0 & 100.0\% [96.9, 100.0] & 44.7\% [38.9, 50.6] & 382\\
+public & Win 4w & point & 260 & 28 & 89.2\% [84.9, 92.4] & 75.3\% [70.2, 79.8] & 244\\
+public & Win 4w & band & 69 & 0 & 100.0\% [94.7, 100.0] & 22.4\% [18.1, 27.4] & 435\\
+extended & M1 4w & point & 1\,125 & 164 & 85.4\% [83.2, 87.4] & 84.7\% [82.5, 86.7] & 387\\
+extended & M1 4w & band & 229 & 0 & 100.0\% [98.4, 100.0] & 20.2\% [18.0, 22.6] & 1\,283\\
+extended & Win 4w & point & 1\,080 & 63 & 94.2\% [92.6, 95.4] & 85.0\% [82.8, 86.9] & 432\\
+extended & Win 4w & band & 502 & 0 & 100.0\% [99.2, 100.0] & 41.9\% [39.2, 44.8] & 1\,010\\
+extended & Win 1w & point & 1\,107 & 87 & 92.1\% [90.4, 93.6] & 87.3\% [85.2, 89.0] & 405\\
+extended & Win 1w & band & 401 & 4 & 99.0\% [97.5, 99.6] & 34.0\% [31.3, 36.7] & 1\,111\\
+\bottomrule
+\end{tabular}
+\end{table}
 \section{Process times and censoring}\label{app:clock}
 The short-run table contains one PicoSAT process per random 3-SAT formula,
 120 formulas of 180--300 variables, a clause-to-variable ratio near 4.267,
@@ -813,19 +984,44 @@ robust contrast remains the 60-second versus 5\,000-second gap.
 
 \paragraph*{Retrospective coarsening.}
 To separate reveal cost from cross-host noise, we coarsen the same
-99-formula records retrospectively to a cap $c\in\{30,60,100\}$\,s while
-keeping the 5\,000-second horizon. At $c=100$\,s, 61 of the 198 records are
-censored, yet the archive already certifies the reversal: both sides of the
-crossing (60 and 100\,s) lie at or below the cap, so their capped values
-are known exactly. At $c=60$\,s, 64 records are censored and the archive is
-undecided; cheapest-first and round-robin each need 57 reveals, or
+99-formula records retrospectively to caps $c\in\{30,60,100,300,600,1000\}$\,s
+while keeping the 5\,000-second horizon, for all six solver pairs. There are
+36 pair--cap archives; five pairs have truth A and Glucose~4 versus MapleSAT
+has truth R at every cap. At $c=100$\,s the latter's archive already
+certifies the reversal: both sides of the crossing (60 and 100\,s) lie at or
+below the cap, so their capped values are known exactly; 61 of its 198
+records are censored. At $c=60$\,s, 64 records are censored and the archive
+is undecided; cheapest-first and round-robin each need 57 reveals, or
 3\,420\,s of billed caps on the 99-formula pair, to recover the reversal.
 At $c=30$\,s, 65 records are censored and 58 reveals (1\,740\,s of caps)
-suffice. The truth under the 5\,000-second horizon is a reversal in all
-three archives. This is a simulated cap on real trajectories rather than a
-rerun: it shows that the query cost is governed by where the crossing sits
-relative to the cap, and that 31--33\% missing records can hide a reversal
-over the full window.
+suffice. Across all six pairs, 32 of 36 archives are initially open and only
+the Glucose--MapleSAT archive at $c\ge100$ is initially certified. This is a
+simulated cap on real trajectories rather than a rerun: the query cost is
+governed by where the crossing sits relative to the cap. The counts are
+record-level shares, not formula shares; at $c=30$\,s, 51--65 of 198 records
+are missing per pair, whereas the 100-second archive hides no record whose
+value is below 60\,s. Table~\ref{tab:coarsening} summarises the six-pair
+grid.
+
+\begin{table}[tb]
+\centering\small
+\caption{Retrospective caps on the 99-formula common panel, all six solver
+pairs. Censored records is the range across pairs (out of 198 records per
+pair); Certified is the number of pairs initially decided; Open the rest.
+Cheapest and round-robin totals are summed reveals over six pairs.}\label{tab:coarsening}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Cap $c$ (s) & Censored & Certified & Open & Cheapest & Round-robin\\
+\midrule
+30 & 51--65 & 0 & 6 & 289 & 297\\
+60 & 45--64 & 0 & 6 & 264 & 278\\
+100 & 43--61 & 1 & 5 & 194 & 205\\
+300 & 39--52 & 1 & 5 & 163 & 174\\
+600 & 32--44 & 1 & 5 & 129 & 141\\
+1\,000 & 30--43 & 1 & 5 & 113 & 122\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph*{Limits.}
 This is one host and local builds of four solvers; the 5\,000-second sweep
@@ -850,20 +1046,25 @@ python experiments/reproduce.py --full
 python experiments/verify_long.py --full
 python replicate.py verify-native
 python experiments/metric_alignment.py
+python experiments/audit2021.py
+python experiments/calibration_report.py
 python longrun/analyze_strata.py
 python longrun/coarsening_audit.py
 python longrun/bootstrap_strata.py
 \end{verbatim}
-Install the dependencies in the README first. The first command checks the
+{\sloppy Install the dependencies in the README first. The first command checks the
 input hashes, quick checks, unit tests and LaTeX static checks. The second
 checks the shared-query bounds and the separated frontier. The third rebuilds
 the deterministic tables. The fourth checks stored observations, regenerates
 panels and shared purchases, and recomputes offline minima. The fifth replays
-the live observations and checks the stored optima. The last four regenerate
-Table~\ref{tab:metrics}, the long-run strata, the retrospective coarsening
-audit and the instance bootstrap, respectively; they also write the JSON and
-LaTeX row files in the results directory. The README gives fresh timing
-commands and SHA-256 digests for the source archives. The results pages are
+the live observations and checks the stored optima. The last six regenerate
+Table~\ref{tab:metrics}, Table~\ref{tab:cloud2021},
+Tables~\ref{tab:coverage}--\ref{tab:decisions}, the long-run strata, the
+six-pair coarsening audit and the instance bootstrap, respectively; they
+also write JSON and LaTeX row files in the results directory. The README
+gives fresh timing commands and SHA-256 digests for the source archives.
+The results pages are
+\url{https://satcompetition.github.io/2021/results.html},
 \url{https://satcompetition.github.io/2022/results.html},
 \url{https://satcompetition.github.io/2023/results.html} and
 \url{https://satcompetition.github.io/2024/results.html}.
@@ -872,4 +1073,4 @@ The project repository is at
 manuscript sources, supplement, frozen results and the second-host
 replication of Appendix~\ref{app:timing}. The authoritative version for
 these results is the submitted supplement. Repeated timings depend on the
-host and its load.
+host and its load.\par}

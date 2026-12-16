@@ -54,12 +54,7 @@ prefix sums and binary search for $j$, with the same overall bound.
 
 A query can only increase $L$ and decrease $U$. Thus a certified assertion
 survives all further consistent reveals. In Figure~\ref{fig:framework}, the first
-query collapses the band through budget 85. More generally, both bounds
-can move at once. For one row with $B=20$ and $A\in[10,100]$, the gap
-at budget 50 lies in $[-30,10]$. Learning $A=30$ fixes it at $-10$.
-
-An apparently neutral row can still matter.
-Take $[a,H]=[3,10]$, $\eps=0$, one known pair $(1,2)$ and another with
-$A=10$, $B\in[2,10]$. The second row has true times $(10,10)$ and contributes
-zero. Before the query $2L(10)=1+2-10=-7$, while $2U=1$ throughout. Revealing
-$B=10$ certifies $A$ on the entire window.
+query collapses the band through budget 85. More generally, both bounds can
+move at once. Proposition~\ref{prop:envelope} shows that the same endpoints
+bound fixed-budget PAR-2 and solved-count comparisons; Appendix~\ref{app:details}
+collects two revealing examples and panel controls.

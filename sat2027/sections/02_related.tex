@@ -46,6 +46,24 @@ empirical expected shortfall they also optimise hindsight query count. With
 two candidates and loss $\min(t,h)$, the score reduces to our sign test at
 one $h$. A reversal couples two such cuts with opposite winners and a shared
 query set, where summing two fixed-score minima can count a reveal twice.
+The single-cut adaptive boundary in their Proposition~4 also specializes
+our one-cut search bound (Proposition~\ref{prop:hidden}); likewise the
+generic union of two monotone single-sign certificates is a factor-two
+argument rather than a new approximation technique. The coupling across
+two budgets, the shared-query thresholds and the exact optimization are
+where the two-budget problem differs. Erlebach and Hoffmann's survey of
+query-competitive computation with uncertainty~\cite{erlebach2015}
+provides the broader oracle and price model.
+
+\paragraph*{Fixed archives and sampling.}
+Our feasible set is a product of released intervals, so a certificate is a
+partial-identification statement about a fixed archive, in the sense of
+Tamer~\cite{tamer2010}; it is not a confidence region for fresh runs. The
+singular case with a finer log and deterministic replay concerns
+information, while the empirical timing band studied later is a separate
+heuristic device. Keeping these inferential objects distinct is important:
+multiplying nominal per-coordinate percentiles need not yield a simultaneous
+coverage guarantee.
 
 \begin{table}[tb]
 \centering\small\raggedright

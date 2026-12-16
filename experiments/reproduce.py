@@ -28,7 +28,7 @@ def main():
         results.append(ok)
         print('PASS' if ok else 'FAIL',name,('' if ok else f'got {str(x)[:120]} expected {str(want)[:120]}'))
     manifest=json.loads((ROOT/'data_sha256.json').read_text())
-    check('input hashes',len(manifest)==196 and all(hashlib.sha256((ROOT/k).read_bytes()).hexdigest()==h for k,h in manifest.items()))
+    check('input hashes',len(manifest)==198 and all(hashlib.sha256((ROOT/k).read_bytes()).hexdigest()==h for k,h in manifest.items()))
     with tempfile.TemporaryDirectory() as td:
         out=Path(td) if args.full else shipped
         if args.full:

@@ -111,6 +111,11 @@ witnesses by monotonicity and has size at most the sum of the minima.
 When one minimum is zero the two bounds coincide. We give the tight
 example just after Theorem~\ref{thm:hard}.
 \end{proof}
+The union argument is generic and is not claimed as a new approximation
+technique; the content of the coupled problem is the exact joint optimum
+and the shared-query structure below. The one-budget special cases,
+including the single-cut adaptive boundary, are those of Sui and
+Tang~\cite{suitang}; see Section~\ref{sec:related}.
 
 \subsection{Complexity of coupling two witness budgets}
 \begin{theorem}\label{thm:hard}
@@ -257,7 +262,10 @@ A uniform random permutation attains equality for each location.
 
 This search cost can dominate the offline approximation gap. A less extreme
 family with growing optimum gives a deterministic ratio tending to two
-(Figure~\ref{fig:blind} and Appendix~\ref{app:family}).
+(Figure~\ref{fig:blind} and Appendix~\ref{app:family}). When only one cut is
+present this is the adaptive boundary of Sui and Tang~\cite{suitang}; the
+two-budget coupling here additionally forces both signs to share the same
+queries, which is the new search question studied above.
 
 When all comparisons share the same $m$ records, Appendix~\ref{app:shared}
 gives lower and upper bounds on the number decidable for every

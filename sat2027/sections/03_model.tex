@@ -25,10 +25,41 @@ A solved count at $h$ reports only one point on the underlying completion
 curve. PAR-2 charges a solved run its elapsed time and an unsolved run $2h$.
 It adds $h$ times the unsolved fraction to each capped mean, provided the
 solve indicator is retained. A solved-count score reports the number of
-runs finished by $h$, with ties broken consistently. All three scores use
-the same revealed records but can induce different pairwise orders; we
-compare them in Sections~\ref{sec:exp} and~\ref{sec:released}. A
-certificate always refers to the named score and to the fixed archive.
+runs finished by $h$, with ties broken consistently; strict comparisons
+below discard ties, and a fixed identifier tie-break cannot change a strict
+sign. All three scores use the same revealed records but can induce
+different pairwise orders; we compare them in Sections~\ref{sec:exp} and
+\ref{sec:released}. A certificate always refers to the named score and to
+the fixed archive.
+
+\paragraph*{Monotone score families.}
+At a fixed budget $h$, all three scores use a nondecreasing cost
+$c_h$ of the capped time:
+$c^{\mathrm{mean}}_h(t)=\min(t,h)$,
+$c^{\mathrm{PAR2}}_h(t)=t$ if $t\le h$ and $2h$ otherwise, and
+$c^{\mathrm{solved}}_h(t)=-\mathbf 1[t\le h]$; lower cost is better.
+For a generic cost, write
+$\Delta_h^c(\mathbf t)=\frac1n\sum_i(c_h(t_i^B)-c_h(t_i^A))$;
+positive values still favour $A$.
+
+\begin{proposition}[Common score envelopes]\label{prop:envelope}
+For every product archive and every nondecreasing $c_h$,
+\[
+\max_{\mathbf t}\Delta_h^c(\mathbf t)
+=\Delta_h^c(\mathbf l^A,\mathbf u^B),\qquad
+\min_{\mathbf t}\Delta_h^c(\mathbf t)
+=\Delta_h^c(\mathbf u^A,\mathbf l^B).
+\]
+The maximizing and minimizing completions are independent of $h$ and of the
+choice of cost. Thus the fixed-budget envelope test for capped means uses
+the same archive endpoints as the tests for PAR-2 and solved count.
+\end{proposition}
+\begin{proof}
+Coordinatewise, $c_h(u_i^A)\ge c_h(t_i^A)\ge c_h(l_i^A)$ and
+$c_h(l_i^B)\le c_h(t_i^B)\le c_h(u_i^B)$. Summing over $i$ gives both
+bounds, and the product archive contains each endpoint vector. A score tie
+is left undecided in all three conventions.
+\end{proof}
 
 \paragraph*{Three assertions.}
 Fix a tolerance $\eps\ge0$ in seconds. A completion supports $A$ if
