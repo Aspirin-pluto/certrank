@@ -41,7 +41,9 @@ def check_real():
     checked = 0
     for k in range(180):
         wins = sum(1 for x in b_a if x <= k)
-        assert by_k[k][0] == wins and by_k[k][2] == wins
+        slow = sum(1 for x in b_r if x <= k)
+        assert by_k[k][0] == wins and by_k[k][1] == slow
+        assert by_k[k][2] == wins
         checked += 1
     return dict(real_pairs=len(rows), win_thresholds=[min(b_a), max(b_a)],
                 reversal_thresholds=[min(b_r), max(b_r)],

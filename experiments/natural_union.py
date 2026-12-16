@@ -57,6 +57,7 @@ def analyse(year, ranked_only=True):
     for tag, (lc, uc) in intervals.items():
         archive = []
         hidden = []
+        union_excess = 0
         for j, cname in enumerate(cloud):
             for k, mname in enumerate(main):
                 lo = np.column_stack((lc[:, j], T[:, k]))
@@ -69,11 +70,19 @@ def analyse(year, ranked_only=True):
                     f, L, U, X, Y, ids = gains(lo, hi, t, START, H)
                     p = shortest(L, X, 0, ids)
                     q = shortest(-U, Y, 0, ids)
-                    kl = len(p) if p is not None else -1
-                    ku = len(q) if q is not None else -1
+                    assert p is not None and q is not None
+                    kl, ku = len(p), len(q)
+                    union = set(p) | set(q)
+                    # If a hidden reversal is one-sided, the non-empty
+                    # single-sign witness is already optimal.  With coupled
+                    # signs the union excess is reported only when the exact
+                    # two-sided optimum is also computed (none occur here).
+                    union_excess += len(union) - max(kl, ku)
                     hidden.append((cname, mname, kl, ku, len(ids)))
         coupled = [r for r in hidden if r[2] > 0 and r[3] > 0]
         one_sided = [r for r in hidden if (r[2] == 0) != (r[3] == 0)]
+        assert not coupled, "coupled hidden reversals need an exact optimum"
+        assert union_excess == 0, union_excess
         out[tag] = {
             "pairs": len(archive),
             "archive_truth": {"".join(k): v for k, v in Counter(archive).items()},
@@ -81,7 +90,7 @@ def analyse(year, ranked_only=True):
             "hidden_reversals": len(hidden),
             "one_sided_hidden": len(one_sided),
             "coupled_hidden": len(coupled),
-            "union_minus_opt": 0,
+            "union_minus_opt": union_excess,
             "examples": hidden[:3],
         }
     return out

@@ -59,8 +59,45 @@ Before the first possible reversal, only wins can be certified, since
 every pair has a positive witness. Setting the same $k$ answers to $c$
 attains all eligible wins simultaneously. From $\max_j b_{A,j}$ onwards
 this construction already covers the entire panel. Without the separation
-inequality, Appendix~\ref{app:shared} gives lower and upper bounds; they
-coincide when thresholds separate.
+inequality, Proposition~\ref{prop:sharedbounds} gives lower and upper bounds;
+they coincide when thresholds separate.
+\end{proof}
+
+\begin{proposition}[Bounds for shared queries]\label{prop:sharedbounds}
+Suppose $J$ comparisons satisfy Theorem~\ref{thm:best} and share exactly the
+same $m$ uncertain records of $A$, and let $b_{A,j}$ and $b_{\Rev,j}$ be
+their thresholds from Theorem~\ref{thm:best}. For $k\le m$ shared queries,
+write $N_A(k)=|\{j:b_{A,j}\le k\}|$ and
+$N_{\Rev}(k)=|\{j:b_{\Rev,j}\le k\}|$. Then
+\[
+ \max_{0\le v\le k}\bigl(N_A(v)+N_{\Rev}(k-v)\bigr)
+ \le \operatorname{OPT}(k)
+ \le |\{j:b_{A,j}\le k\ \text{or}\ b_{\Rev,j}\le k\}|,
+\]
+where $\operatorname{OPT}(k)$ is the largest number of comparisons
+decidable over all compatible answers. Both bounds equal $N_A(k)$ if
+$\max_j b_{A,j}<\min_j b_{\Rev,j}$.
+\end{proposition}
+\begin{proof}
+Let $\beta_j=-n_jL_j(H)/(H-c)$, so $b_{A,j}=\lfloor\beta_j\rfloor+1$ and
+$b_{\Rev,j}=\lfloor m-\beta_j\rfloor+1$. For the lower bound, answer $v$ of
+the $k$ queried records at $c$ and the remaining $k-v$ at $H$; then $v$ are
+revealed at $c$ and the total decrease in $nU(H)$ is $(k-v)(H-c)$. Pair $j$
+passes the win test iff $\beta_j<v$ and the reversal test iff
+$\beta_j>m-k+v$; the two conditions are disjoint because $k\le m$.
+Counting them gives $N_A(v)+N_{\Rev}(k-v)$. Maximising over $v$ proves the
+lower bound.
+
+For the upper bound, any pair decided after $k$ queries is certified as an
+$A$ win or as a reversal. A win requires at least $b_{A,j}$ queries and a
+reversal at least $b_{\Rev,j}$ queries, so the pair belongs to the set on
+the right.
+
+If $\max_j b_{A,j}<\min_j b_{\Rev,j}$, every pair with $b_{\Rev,j}\le k$
+already has $b_{A,j}\le k$, so the upper bound is $N_A(k)$. The lower bound
+is $N_A(k)$ at $v=k$, and no pair can be counted twice in
+$N_A(v)+N_{\Rev}(k-v)$: otherwise $b_{A,j}+b_{\Rev,j}\le k\le m$, while
+Theorem~\ref{thm:best} gives $b_{A,j}+b_{\Rev,j}\in\{m+1,m+2\}$.
 \end{proof}
 
 \subsection{Offline certificates and a two-sided cover}
@@ -267,7 +304,7 @@ present this is the adaptive boundary of Sui and Tang~\cite{suitang}; the
 two-budget coupling here additionally forces both signs to share the same
 queries, which is the new search question studied above.
 
-When all comparisons share the same $m$ records, Appendix~\ref{app:shared}
-gives lower and upper bounds on the number decidable for every
-$k\le m$; they coincide under the threshold separation used in
-Corollary~\ref{cor:shared}.
+When all comparisons share the same $m$ records,
+Proposition~\ref{prop:sharedbounds} gives lower and upper bounds on the number
+decidable for every $k\le m$; they coincide under the threshold separation
+used in Corollary~\ref{cor:shared}.
