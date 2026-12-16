@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.3.4 — 2026-12-16
+
+- `sat2027/`: Appendix F adds a `Repeatability` paragraph. Three 100-second
+  repeats over the same 100 formulas (1,200 runs, no errors) preserve the
+  sign of the 60/100-second Glucose 4--MapleSAT reversal, while its crossing
+  moves from 88.7 s in the 5,000-second sweep to 95.3--99.6 s; the base
+  crossing is now labelled as this sweep's. The Limits paragraph distinguishes
+  the one-run 5,000-second sweep from the 100-second repeats and notes that
+  only CaDiCaL exposes a seed in these builds. Layout is unchanged at 31
+  pages (Appendix F on pp. 29--30; artifact Appendix G on pp. 30--31).
+- `longrun/`: adds `repeat100_instances.json`, `repeat100_runner.py`,
+  `repeat100_worker.py`, `repeat100/run/` (1,200 rows, no errors) and
+  `repeat100/analyze_repeat.py` with `repeat_results.json`,
+  `repeat_summary.md` and `fig_repeat_gap.{pdf,png}`. CaDiCaL 1.9.5 uses
+  seeds 1--3; the other three builds expose no seed and repeat in fresh
+  processes.
+- `README.md`, `results/README.md`, `longrun/README.md` and
+  `sat2027/manuscript.pdf` updated.
+
 ## v1.3.3 — 2026-12-16
 
 - `longrun/`: new 5,000-second, four-solver, 100-formula sweep (52 SATLIB, 24

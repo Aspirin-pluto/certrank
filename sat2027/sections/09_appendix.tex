@@ -665,7 +665,7 @@ reports the mean capped solve time at selected budgets on the 99
 formulas on which all four solvers have a valid row. Between Glucose~4 and
 MapleSAT the difference of means is $-0.62$\,s at 60\,s, $+0.34$\,s at
 100\,s and $+250.07$\,s at 5\,000\,s on the 100 formulas valid for both
-solvers; the curves cross at about 88.7\,s and the difference is $+695.98$\,s
+solvers; in this sweep the curves cross at about 88.7\,s and the difference is $+695.98$\,s
 at 5\,000\,s on the 24 added formulas. At 5\,000\,s the order is
 CaDiCaL 1.9.5 $<$ MergeSat 3 $<$ MapleSAT $<$ Glucose~4, while at 10\,s it is
 CaDiCaL 1.9.5 $<$ MergeSat 3 $<$ Glucose~4 $<$ MapleSAT. The comparison
@@ -700,13 +700,28 @@ $h$ (s) & CaDiCaL 1.9.5 & MergeSat 3 & Glucose 4 & MapleSAT\\
 \caption{Long runs at a 5\,000-second horizon. (a) Mean capped solve time on
 the common panel. (b) Mean difference between the capped solve times of
 Glucose~4 and MapleSAT; positive values mean Glucose~4 is slower. The sign
-changes at about 89 seconds, while every record remains exact at every budget
-up to 5\,000 seconds.}\label{fig:longrun}
+changes at about 89 seconds in this sweep, while every record remains exact at
+every budget up to 5\,000 seconds.}\label{fig:longrun}
 \end{figure}
 
+\paragraph*{Repeatability.}
+A second sweep reran the 100 formulas with all four solvers three times
+under a 100-second cap (1,200 runs, no errors). CaDiCaL 1.9.5 used seeds
+1--3; the other three interfaces expose no seed in these builds, so their
+repeats are fresh-process repeats of the same build. The 60-second
+Glucose~4 minus MapleSAT difference stays negative ($-0.59$, $-0.83$,
+$-0.68$\,s versus $-0.62$\,s in the 5\,000-second sweep) and the
+100-second difference stays positive but shrinks ($+0.01$, $+0.05$,
+$+0.19$\,s versus $+0.34$\,s); the crossing moves from 88.7\,s to
+95.3--99.6\,s. The direction of the 60/100-second reversal is therefore
+repeatable, while its exact crossing and 100-second margin are not. The
+robust contrast remains the 60-second versus 5\,000-second gap.
+
 \paragraph*{Limits.}
-This is one host, one run per pair and local builds of four solvers; it does
-not reproduce the competition cluster or claim a distribution. The added
+This is one host and local builds of four solvers; the 5\,000-second sweep
+has one run per pair, while the repeat sweep is capped at 100 seconds and
+exposes a seed only for CaDiCaL. It does not reproduce the competition
+cluster or claim a distribution. The added
 formulas were chosen subject to the size bounds above, so they are not a
 random sample. Solver internal time and wall time are recorded separately;
 the mean tables use internal solve time. The source logs, scripts and the
