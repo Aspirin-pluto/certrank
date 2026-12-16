@@ -1,69 +1,60 @@
 \section{Related work}\label{sec:related}
-\paragraph*{Comparing solvers across budgets.}
+\paragraph*{Comparison across budgets.}
 Van Gelder~\cite{vangelder2011} studies how timeouts and ties affect SAT
-rankings. Performance profiles~\cite{dolan2002} report performance over a
-range of factors relative to the best solver. Our horizontal axis is a common
-time allowance. At any fixed allowance, a capped mean is the area under the
-empirical fraction of unfinished runs up to that allowance. This identity
-explains why a solver that discharges many instances early can lose its
-advantage later. We ask which statements about that area survive every
-completion of a particular table.
+rankings, and performance profiles~\cite{dolan2002} compare solvers over a
+range of factors. With a common time allowance on the horizontal axis, the
+capped mean at budget $h$ is the area under the empirical fraction of
+unfinished runs up to $h$. This representation explains why early solved
+instances can create a lead that disappears at a larger budget, and it makes
+the budget a variable of the comparison. We ask the complementary
+identification question: which order statements hold for every completion of
+an incomplete table, and which additional runs resolve them?
 
-\paragraph*{What a ranking score measures.}
-Each ranking task fixes a score before it compares solvers: capped mean
-runtime, PAR-2, or a solved-count score with timeout penalties. Portfolio
-builders and algorithm selectors optimise one of these choices
-explicitly~\cite{satzilla,bischl2016}. A capped mean is the area under the
-empirical fraction of unfinished runs; PAR-2 adds $h$ times that fraction to
-the mean. The three orders can differ at the same budget. They can also
-change with the budget alone: solver runtimes are heavy-tailed~\cite{gomes1997},
-so moving a cutoff can reorder a pair even when every record is known.
-Distributed solvers such as Paracooba and Mallob~\cite{heisinger2020,
-schreiber2021,sanders2022} add configurations whose resource scale also
-differs from single-core runs. Our certificates fix the archive and the
-metric; they do not treat a score as a property of a solver independent of
-the task.
+\paragraph*{Scores and query allocation.}
+Benchmark comparisons, algorithm selection and hyperparameter optimisation
+commit to a score before observing outcomes: capped mean runtime, PAR-2, or a
+solved-count score with timeout penalties~\cite{bischl2016,satzilla,smac,irace,hyperband}.
+Heavy-tailed runtimes~\cite{gomes1997} make the induced order sensitive to the
+cutoff, and distributed configurations such as Paracooba and
+Mallob~\cite{heisinger2020,schreiber2021,sanders2022} add resource scale as
+another dimension of comparison. Active benchmarking and racing allocate new
+evaluations~\cite{fuchs2025,matricon2025,iser2026}. In particular,
+DikeBenchmarker measures rank error against runtime spend and applies a
+Wilcoxon stopping rule that can operate when admissible completions
+disagree~\cite{iser2026}. Such selection rules decide which runs to measure
+first; our test specifies when the measurements already made determine a
+strict order. Table~\ref{tab:related} summarizes the difference in target and
+offline objective.
 
-\paragraph*{Selecting new runs.}
-Algorithm selection libraries such as ASlib~\cite{bischl2016} provide runtime
-matrices and features for choosing algorithms. Model-based configuration,
-racing and successive budget allocation~\cite{smac,irace,hyperband} use
-observations to allocate subsequent evaluations. Fuchs et
-al.~\cite{fuchs2025} use active learning for SAT solver benchmarking.
-Matricon et al.~\cite{matricon2025} study ranking variants on few benchmarks,
-and Iser et al.~\cite{iser2026} implement instance selection and statistical
-stopping in DikeBenchmarker. Their evaluation measures rank error against
-runtime expenditure. A Wilcoxon stopping rule can be useful for estimating
-rank even when some admissible completions disagree~\cite{iser2026}. Their selection rule
-could schedule evaluations before applying our stricter stopping test.
+\paragraph*{Certifying from incomplete information.}
+Partial identification~\cite{tamer2010} describes the set of values compatible
+with observed restrictions, and certifying algorithms~\cite{mcconnell2011}
+pair an answer with independently checkable evidence. The priced information
+model of Charikar et al.~\cite{charikar} compares a query strategy with a
+cheapest proof on the same input; stochastic Boolean function
+evaluation~\cite{deshpande} evaluates expected cost under an input
+distribution; Schl\"oter~\cite{schloeter} studies offline verification with
+interval-valued profits; Erlebach and Hoffmann survey query-competitive
+computation with uncertainty~\cite{erlebach2015}. Our oracle model follows
+these precedents, with one structural feature of capped runtimes: revealing a
+run splits an interval's width into two gains that may be needed at different
+budgets. This coupling drives the reduction in Theorem~\ref{thm:hard} and the
+shared-query thresholds.
 
-\paragraph*{A common special case.}
+\paragraph*{One-cut tests and this work.}
 Sui and Tang~\cite{suitang} separate acquisition from certification of an
 exact top-$k$ set. Their one-cut test compares selected and excluded score
-bounds on information-disjoint rows, under Cartesian boxes, additive unit
-query costs, attained extrema and fixed identifier tie-breaking. For
-empirical expected shortfall they also optimise hindsight query count. With
-two candidates and loss $\min(t,h)$, the score reduces to our sign test at
-one $h$. A reversal couples two such cuts with opposite winners and a shared
-query set, where summing two fixed-score minima can count a reveal twice.
-The single-cut adaptive boundary in their Proposition~4 also specializes
-our one-cut search bound (Proposition~\ref{prop:hidden}); likewise the
-generic union of two monotone single-sign certificates is a factor-two
-argument rather than a new approximation technique. The coupling across
-two budgets, the shared-query thresholds and the exact optimization are
-where the two-budget problem differs. Erlebach and Hoffmann's survey of
-query-competitive computation with uncertainty~\cite{erlebach2015}
-provides the broader oracle and price model.
-
-\paragraph*{Fixed archives and sampling.}
-Our feasible set is a product of released intervals, so a certificate is a
-partial-identification statement about a fixed archive, in the sense of
-Tamer~\cite{tamer2010}; it is not a confidence region for fresh runs. The
-singular case with a finer log and deterministic replay concerns
-information, while the empirical timing band studied later is a separate
-heuristic device. Keeping these inferential objects distinct is important:
-multiplying nominal per-coordinate percentiles need not yield a simultaneous
-coverage guarantee.
+bounds on information-disjoint rows under Cartesian boxes, additive unit query
+costs, attained extrema and fixed identifier tie-breaking; for two candidates
+and loss $\min(t,h)$, it reduces to our sign test at one budget. A reversal
+couples two such cuts with opposite winners on a shared query set, where
+independent minima can count one reveal twice. The single-cut adaptive
+boundary in their Proposition~4 is the one-budget case of our
+Proposition~\ref{prop:hidden}, and the union of two monotone single-sign
+certificates gives a generic factor-two guarantee. The two-budget coupling,
+the shared-query frontier and the exact offline optimum distinguish the
+problem studied here; Section~\ref{sec:exp} shows that they arise in released
+competition data.
 
 \begin{table}[tb]
 \centering\small\raggedright
@@ -79,21 +70,13 @@ This work & Heterogeneous cutoff intervals & Strict signs over a window & Minimu
 \bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:related} motivates a fixed-budget agreement check in
-Section~\ref{sec:released}. A speed comparison with ranking predictors
-would require a common target and an agreed error tolerance.
 
-\paragraph*{Certificates and priced information.}
-Partial identification~\cite{tamer2010} describes sets of values consistent
-with observed restrictions. Certifying algorithms~\cite{mcconnell2011}
-separate an answer from its checkable evidence. Here the evidence consists of
-logged intervals and any additional point values. The priced information
-model of Charikar et al.~\cite{charikar} already compares a query strategy
-with a cheapest proof on the same input. Stochastic Boolean function
-evaluation~\cite{deshpande} instead uses an input distribution to evaluate
-expected cost. Schl\"oter~\cite{schloeter} studies offline verification with
-interval-valued knapsack profits. These precedents motivate our oracle
-benchmark. The structure specific to capped times is that one reveal splits
-an interval's width between two gains, and the two gains may be needed at
-different budgets. This coupling drives the reduction in
-Theorem~\ref{thm:hard}.
+\paragraph*{Fixed archives and fresh runs.}
+Our feasible set is a Cartesian product of released intervals, so a certificate
+is a partial-identification statement about a fixed archive in the sense of
+Tamer~\cite{tamer2010}, not a confidence region for fresh runs. The distinction
+between a finer-log query and a fresh timing measurement recurs throughout: a
+singleton record from deterministic replay belongs to the first object,
+whereas the empirical tolerance band studied in Section~\ref{sec:reruns} is a
+descriptive device. These objects answer different questions and are kept
+separate.

@@ -255,9 +255,11 @@ scores reverse 1,187, 1,397 and 1,669 pairs, and a fixed budget uses the common
 one-sided envelopes of Proposition 1. On the ranked 2021 cloud–main tables
 (6 × 45 = 270 comparisons) treating `memout` as unknown gives 159 cloud wins,
 no reversal and 111 open in [30, 5000]; charging it at the 1,000-second cap
-gives 159 wins, 43 reversals and 68 open. At the official 1,000-second horizon
-the corresponding counts are 227/0/43 and 227/43/0. The HC-inclusive 7 × 46 =
-322 totals are 208/0/114 and 208/44/70. The online band is an empirical guard: its
+gives 159 wins, 43 reversals and 68 open. On the window [30, 1,000] the same
+conventions give 227/0/43 and 227/43/0; at the fixed 1,000-second budget they
+give 267/0/0/3 and 267/3/0/0 (A/B/reversal/undecided), and at 5,000 seconds
+both conventions give 186/0/0/84. The HC-inclusive 7 × 46 = 322 totals are
+208/0/114 and 208/44/70. The online band is an empirical guard: its
 coverage on finite updates ranges from 65.8% to 90.0%, and the report in
 Appendix D treats it as descriptive rather than a 95% confidence band. The
 query experiments hide values from complete main-track tables, so every answer

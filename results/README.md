@@ -18,10 +18,11 @@ checks. `python run.py full` rebuilds every deterministic table in a
 temporary directory and compares all fields. `python replicate.py verify`
 checks the live evidence and its host metadata. `experiments/sc2021.py`,
 `experiments/metric_alignment.py`, `experiments/audit2021.py`,
-`experiments/cross_protocol.py`, `experiments/natural_union.py` and
-`experiments/calibration_report.py` cover the 2021 inputs, the score and
-protocol-horizon comparisons, the natural union check and the band-coverage
-tables. The conventions below follow Appendix B of the manuscript.
+`experiments/cross_protocol.py`, `experiments/natural_union.py`,
+`experiments/verify_onecut.py` and `experiments/calibration_report.py` cover
+the 2021 inputs, the score and protocol-horizon comparisons, the natural union
+check, the one-cut certificate checks and the band-coverage tables. The
+conventions below follow Appendix B of the manuscript.
 
 | Manuscript item | Files | Reading |
 |---|---|---|
@@ -34,7 +35,7 @@ tables. The conventions below follow Appendix B of the manuscript.
 | Table 4 | `long/scale.csv` | One coupled pair per size and year at microsecond precision; `status` marks timeouts and memory stops; time, peak RSS and largest `m` refer to solved cases. |
 | Tables 5–7, Figures 6–7 | `primary.csv`, `elite.csv`, `other_years.csv`, `shared.csv`, `long/cache.csv`, `long/effects.csv`, `long/progress.csv`, `summary.json` | Fixed-prefix payment, adaptive batch purchasing, the two query objectives and panel sensitivity; initial and exhausted cases stay in the denominator. `primary.csv` holds the three selected 80-row comparisons; `elite.csv` the 180 scenarios; `other_years.csv` the annual top-ten panels. |
 | Table 8 | `difficulty.csv`, `tie_order.csv` | Additional cap orders for the selected comparisons and the tie-order control. |
-| Table 9 | `cross2021.json`, `cross2021.csv`, `cross_protocol.json`, `natural_union.json`, `data/raw/sc2021/r_main.csv`, `data/raw/sc2021/r_cloud.csv`, `experiments/audit2021.py`, `experiments/cross_protocol.py`, `experiments/natural_union.py` | The 2021 cloud--main audit: 270 ranked pairs (6 × 45) by cloud entry under the at-cap and unknown-memout conventions; HC-inclusive 322-pair totals in the text; official 1,000 s and window-horizon conventions and the natural union benchmark. |
+| Table 9 | `cross2021.json`, `cross2021.csv`, `cross_protocol.json`, `natural_union.json`, `cross_onecut.csv`, `data/raw/sc2021/r_main.csv`, `data/raw/sc2021/r_cloud.csv`, `experiments/audit2021.py`, `experiments/cross_protocol.py`, `experiments/natural_union.py`, `experiments/verify_onecut.py` | The 2021 cloud--main audit: 270 ranked pairs (6 × 45) by cloud entry under the at-cap and unknown-memout conventions; HC-inclusive 322-pair totals in the text; fixed 1,000 s and window-horizon conventions, the 15-pair internal cloud order and the natural union benchmark. |
 | Figure 8 | `live/public/`, `live/extended/`, `live/hold/`, `live/competition/` | Online acquisition: quota and validation resumption counts; host metadata, runs, labels, coverage and totals. |
 | Figure 9, Table 10 | `primary.csv`, `long/host/host.json`, `long/host/runs.csv`, `long/variability.csv`, `long/updates.csv`, `long/decisions.csv` | Recorded cap bills for the fixed 80-row comparisons and repeated SAT solves: file digests, clocks, the temporal split, every setting and the raw point/interval substitution. |
 | Tables 11–12 | `results/calibration.json`, `results/coverage_rows.tex`, `results/decision_rows.tex`, `experiments/calibration_report.py`, `windows_replication/` | Empirical coverage of the band on finite later updates and strict claims, unsupported claims, precision, recall and abstentions over all settings and blocks. |

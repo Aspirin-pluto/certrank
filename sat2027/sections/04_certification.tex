@@ -1,13 +1,14 @@
 \section{Certification on a continuous budget window}\label{sec:cert}
-Define $L$ by giving $A$ its slowest time and $B$ its fastest on every row.
-Interchanging fast and slow gives $U$. In the notation of~\eqref{eq:D},
+The extremal envelopes compare two fixed completions of the archive. Let $L$
+be obtained by giving $A$ its slowest time and $B$ its fastest on every row,
+and let $U$ exchange fast and slow. In the notation of~\eqref{eq:D},
 \begin{equation}\label{eq:LU}
  L(h)=D(h;u^A,l^B),\qquad U(h)=D(h;l^A,u^B).
 \end{equation}
-Each term is monotone in its time, with opposite signs for the two solvers.
-Hence $L(h)\le D(h;\mathbf t)\le U(h)$. Both extremes are attained by fixed
-completions, simultaneously for all $h$. The budget at which one evaluates a
-bound has no effect on which completion attains it.
+Each capped term is monotone in its time with opposite signs for the two
+solvers, so $L(h)\le D(h;\mathbf t)\le U(h)$. Both extremes are attained by
+fixed completions simultaneously for every $h$; the budget does not change
+which completion attains a bound.
 
 Let $F$ contain $a,H$ and all record endpoints in $[a,H]$. There are at most
 $4n+2$ distinct points. Both envelopes are affine between consecutive points
@@ -52,9 +53,10 @@ advances at most $n$ times. Sorting dominates. The implementation uses
 prefix sums and binary search for $j$, with the same overall bound.
 \end{proof}
 
-A query can only increase $L$ and decrease $U$. Thus a certified assertion
-survives all further consistent reveals. In Figure~\ref{fig:framework}, the first
-query collapses the band through budget 85. More generally, both bounds can
-move at once. Proposition~\ref{prop:envelope} shows that the same endpoints
-bound fixed-budget PAR-2 and solved-count comparisons; Appendix~\ref{app:details}
+Revealing a record can only increase $L$ and decrease $U$, so a certified
+assertion survives all further consistent reveals. In
+Figure~\ref{fig:framework}, the first query collapses the band through budget
+85; in general, both bounds can move at once.
+Proposition~\ref{prop:envelope} shows that the same endpoints bound
+fixed-budget PAR-2 and solved-count comparisons; Appendix~\ref{app:details}
 collects two revealing examples and panel controls.

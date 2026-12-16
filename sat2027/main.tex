@@ -35,39 +35,35 @@
 \maketitle
 
 \begin{abstract}
-How many hidden runtimes would establish that two SAT solvers exchange
-places as the time budget changes? We compare one solver pair on a fixed
-archive of intervals over a continuous budget window. Two extremal
-completions bound the mean capped-time difference from above and below; they
-yield an exact $O(n\log n)$ certificate test for the two opposite signs.
-Deciding whether at most $K$ reveals suffice for a specified completion is
-weakly NP-complete for binary-encoded integer times; a dynamic programme and
-an exact branch-and-bound search solve current panels. Combining two minimum
-single-sign certificates gives a tight generic factor-two guarantee. At a
-fixed budget the same extremal completions bound PAR-2 and solved-count
-comparisons, although continuous-window certificates remain tied to capped
-means. We characterize best-case and shared-query thresholds.
+SAT solver rankings depend on the time budget and on the score used to
+summarize censored runs. We study pairwise order reversals on a fixed archive
+of runtime intervals. Over a continuous budget window, two extremal
+completions bound the capped-mean difference from both sides; testing them
+decides whether every completion supports one winner, a reversal, or neither,
+in $O(n\log n)$ time. At a fixed budget the same completions bound PAR-2 and
+solved-count comparisons, while the continuous-window certificate remains
+specific to capped means. For a fixed completion, deciding whether at most $K$
+reveals suffice for a reversal is weakly NP-complete; we give a dynamic
+programme and an exact branch-and-bound search for current panels. Two minimum
+single-sign certificates yield a tight factor-two guarantee, and we
+characterize best-case and shared-query thresholds.
 
-On 3\,167 unordered solver pairs from the 2021--2024 SAT Competition main
-tracks, capped-mean, PAR-2 and solved-count orders reverse at 1\,187, 1\,397
-and 1\,669 pairs over $[30,5000]$; at fixed 5\,000 seconds strict pairwise
-orders disagree on 126, 192 and 66 pairs. In a mixed-cap stress archive all
-909 mean-capped reversals of 2022--2024 hide both witnesses, and the union
-uses 2.64\% more records than joint optimisation; in natural cloud--main
-archives every hidden reversal is one-sided and the union is optimal. At the
-fixed 1\,000-second cloud budget all 268 recent cloud--main comparisons are
-cloud wins; over $[30,1000]$ one reverses, and at 5\,000 seconds 38 remain
-open, sharing 179 \texttt{paracooba} timeout penalties. In 2021, conservative
-handling of \texttt{memout} leaves three of 270 comparisons open at 1\,000
-seconds, while charging it at the cap creates 43 window reversals; the
-six-entry cloud order needs the latter convention. In 117 block-level live
-comparisons, 127 of 1\,208 paused records are needed only for validation, 10
-fresh measurements fall below the original lower bound, and 3 of 85 strict
-substitution claims are unsupported. A 5\,000-second sweep (400 runs, 50
-timeouts) and a 100-second repeat (1\,200 runs) show the 60-to-100-second
-direction is repeatable, while its 100-second margin and crossing are not.
-All certificates concern a fixed archive and a named score; fresh runs
-require measured timing uncertainty.
+Across 3\,167 unordered solver pairs from the 2021--2024 SAT Competition main
+tracks, capped mean, PAR-2 and solved count reverse on 1\,187, 1\,397 and
+1\,669 pairs over $[30,5000]$, and their strict orders disagree on 126, 192
+and 66 pairs at 5\,000\,s. A mixed-cap stress archive with 909 capped-mean
+reversals shows that joint certification uses 2.64\% fewer records than a
+union of single-sign witnesses, whereas natural cloud--main archives contain
+only one-sided hidden reversals. Endpoint conventions shape the cloud
+evidence: at 1\,000\,s all 268 recent cloud--main comparisons are cloud wins,
+while over $[30,1000]$ one reverses; at 5\,000\,s 38 comparisons stay open and
+share 179 timeout penalties. In the 2021 archive, treating \texttt{memout} as
+unknown or at its cap changes the 1\,000-second open count from three to zero
+and produces 43 window reversals. Paused-run experiments, a 5\,000-second
+sweep (400 runs) and a 100-second repeat (1\,200 runs) show that the
+60-to-100-second reversal is repeatable but its margin is not. All
+certificates concern a fixed archive and a named score; new runs require new
+timing uncertainty.
 \end{abstract}
 
 \input{sections/01_intro}

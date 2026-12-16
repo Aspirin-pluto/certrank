@@ -1,5 +1,34 @@
 # Changelog
 
+## v1.6.0 — 2026-12-16
+
+Fifth revision round: submission-oriented prose pass for the SAT 2027 long
+paper, with the main body self-contained and the supplementary evidence kept
+separate.
+
+- `main.tex`, `sections/01`--`08`: rewrote the abstract, introduction, related
+  work, model, certification and minimum-re-verification sections, and the
+  experiments, discussion and conclusion for claim-first, non-defensive
+  prose; every theorem, table and reported number is retained. The compiled
+  manuscript has a 15-page body and 37 pages in total (38 references).
+- `06_experiments.tex`: experiments reorganized into protocol, main-track
+  identification, two-track audits, sharing, live pause/resume and repeated
+  runs; the fixed-budget versus window distinction is stated once in the
+  opening paragraph. `09_appendix.tex` lists the one-cut verifier in the
+  artifact commands.
+- `experiments/audit_pair.py`, `examples/audit_example.csv`: a small
+  command-line auditor for one pair archive, reporting the verdict, witnesses,
+  cap bill and censored-record count.
+- `README.md`: corrected the 2021 fixed-horizon audit to 267 cloud wins and
+  3 undecided (unknown memout) or 267 wins and 3 main wins (at cap) at 1,000
+  seconds, 186/84 at 5,000 seconds, and the 15-pair internal cloud order; added
+  `audit_pair.py` and `verify_onecut.py`; layout now reports 37 pages.
+- `experiments/verify_onecut.py`, `results/cross_onecut.csv`: one-cut sign
+  checks for the 2021--2024 cloud--main comparisons at 30, 1,000 and 5,000
+  seconds (268/268/229 decided; counts in the results directory).
+- Validation: `run.py verify` passes all 64 checks and 62 unit tests; the
+  LaTeX static check reports 0 errors and 0 warnings.
+
 ## v1.5.0 — 2026-12-16
 
 Third review round: official SAT Competition protocol (PAR-2) is now the

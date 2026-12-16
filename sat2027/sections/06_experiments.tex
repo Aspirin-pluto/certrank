@@ -1,186 +1,177 @@
 \section{Experiments}\label{sec:exp}
-We first evaluate the offline problem on matched main-track records with
-known horizon-capped times. We then audit incomplete published comparisons,
-simulate shared purchases and test substitution with fresh executions.
-Decisions on published competition tables use decimal entries converted to integer
-microseconds and unnormalised sum thresholds.
+We evaluate the tests on four kinds of data: released competition tables,
+where an interrupted run is an interval; two-track archives, where cloud and
+main entries share instances but not budgets; deliberately mixed-cap panels,
+where both witnesses can be hidden; and fresh runs, where a query is a new
+execution. Decimal entries are converted to integer microseconds and sum
+thresholds are unnormalised. Pairs are unordered solver pairs and each entry
+is the mean over 400 instances; pairs share solvers and instances, so the
+counts describe the released archive rather than independent trials.
 
 \paragraph*{Protocol.}
-The released competitions rank by PAR-2, charging an unfinished run twice
-the limit (5\,000\,s main, 1\,000\,s cloud)~\cite{satcomp2021,satcomp2022,satcomp2026}.
+The competitions rank by PAR-2, charging an unfinished run twice the limit
+(5\,000\,s main, 1\,000\,s cloud)~\cite{satcomp2021,satcomp2022,satcomp2026}.
 We report capped mean, PAR-2 and solved count, naming the score and interval
 in every claim. A fixed-budget comparison evaluates at one $h$; a window
 comparison quantifies over $a\le h\le H$. A 2\,000 cloud penalty read as a
-\texttt{timeout} certifies the value $1\,000$ at the official cloud budget
-but only $[1000,5000]$ when the comparison extends to 5\,000\,s. The 909
-capped-mean reversals of 2022--2024 are a what-if budget-shortening analysis
-on $[30,5000]$. Over the 3\,167 pairs of 2021--2024, continuous window counts
-are 1\,187 (mean), 1\,397 (PAR-2) and 1\,669 (solved count), and at fixed
-$H=5\,000$ the strict orders disagree on 126, 192 and 66 pairs
-(Table~\ref{tab:metrics}, Appendix~\ref{app:details}). An auditor can run
-the decision procedure on a small archive with
-\texttt{experiments/audit\_pair.py}: the CSV columns are
-\texttt{instance,A\_lo,A\_hi,B\_lo,B\_hi}, together with $a,H,\eps$; the
-JSON report gives the verdict, the certificate budgets when they exist, and
-the count of censored records. The file \texttt{examples/audit\_example.csv}
-reproduces Figure~\ref{fig:framework}.
+\texttt{timeout} fixes the value $1\,000$ at the official cloud budget but
+only the interval $[1000,5000]$ when the window extends to 5\,000\,s. Over
+the 3\,167 main-track pairs of 2021--2024, window counts are 1\,187 (capped
+mean), 1\,397 (PAR-2) and 1\,669 (solved count), and at $H=5\,000$ the strict
+orders disagree on 126, 192 and 66 pairs (Table~\ref{tab:metrics},
+Appendix~\ref{app:details}). The decision rule is available as
+\texttt{experiments/audit\_pair.py}: its CSV columns are
+\texttt{instance,A\_lo,A\_hi,B\_lo,B\_hi} together with $a,H,\eps$; the JSON
+report gives the verdict, the certificate budgets and the number of censored
+records, and \texttt{examples/audit\_example.csv} reproduces
+Figure~\ref{fig:framework}.
 
-\subsection{How often are both witnesses missing?}
+\subsection{Both witnesses can be hidden in a mixed-cap panel}
 Each annual main table has 400 distinct instances and 50, 42 and 14 solver
 columns in 2022--2024~\cite{proc2022,proc2023,proc2024,data2022,data2023,data2024};
 the 2022 detailed file omits two MergeSat release candidates that appear on
 the official score page, so its 50 columns expose 1\,225 rather than
-$\binom{52}{2}=1\,326$ pairs. The 2021 table has 45 ranked solver columns,
-an unranked stability column (Appendix~\ref{app:details}), and 6\,157
+$\binom{52}{2}=1\,326$ pairs. The 2021 table has 45 ranked solver columns, an
+unranked stability column (Appendix~\ref{app:details}), and 6\,157
 \texttt{timeout} plus 285 \texttt{unverified} cells, both read as unfinished
-at $H$~\cite{data2021}. We use all unordered pairs within a release; each
-pair is its mean over the 400 instances, so pairs are not independent. A
-penalty of 10\,000 seconds is a run unfinished at $H=5000$, assuming no
+at $H$~\cite{data2021}. Unfinished runs are charged the budget, assuming no
 early failure. We use $a=30$\,s as an illustrative short allowance;
 Figure~\ref{fig:grid} varies both track cutoffs and the effect size.
 
-On $[30,5000]$ at $\eps=0$, the three main tracks give 542 of 1\,225,
-331 of 861 and 36 of 91 reversals. We keep \emph{every} reversal.
-For each solver--instance cell draw a cap uniformly from
-$\{10,60,600,3600\}$ seconds, reusing it across comparisons. A time
-$t>c$ becomes $[c,H]$. A control uses $\{60,600,1250,3600\}$ with
-the same random tier indices. When every cap exceeds $a$, the difference
-at $a$ is known. If its magnitude exceeds $\eps$, at least one witness is
-free. The mixed design deliberately allows both signs to be hidden.
-
-Table~\ref{tab:joint} (Appendix~\ref{app:details}) compares independent
-shortest prefixes with joint optimisation. At zero tolerance the mixed design hides both signs in all
-909 cases. With high caps, 279 already have both signs and 630 one, so the
-union is optimal; at $\eps=0.5$ even high caps leave 302 coupled cases. On
-the full mixed panel the union costs up to 30 extra records
-(Figure~\ref{fig:coupling}a); four further masks give excesses from 2.60\%
-to 2.87\%. Counts condition on the masks and reuse solvers and instances;
-they measure neither independent replications nor the prevalence of this
-censoring pattern in competition logs.
+On $[30,5000]$ at $\eps=0$, the three main tracks give 542 of 1\,225, 331 of
+861 and 36 of 91 reversals. We keep every reversal and draw, for each
+solver--instance cell, a cap uniformly from $\{10,60,600,3600\}$, reused
+across comparisons. A time $t>c$ becomes $[c,H]$. A control uses
+$\{60,600,1250,3600\}$ with the same random tier indices. When every cap
+exceeds $a$, the difference at $a$ is known; if its magnitude exceeds $\eps$,
+at least one witness is free. The mixed design permits both signs to be
+hidden and thus makes shared optimisation matter. Table~\ref{tab:joint}
+(Appendix~\ref{app:details}) compares independent shortest prefixes with joint
+optimisation. At zero tolerance the mixed design hides both signs in all 909
+cases. With high caps, 279 already have both signs and 630 one, so the union
+is optimal; at $\eps=0.5$ even high caps leave 302 coupled cases. On the full
+mixed panel the union costs up to 30 extra records (Figure~\ref{fig:coupling}a),
+and four further masks give excesses from 2.60\% to 2.87\%.
 
 \paragraph*{Metric alignment.}
-Table~\ref{tab:metrics} (Appendix~\ref{app:details}) gives pairwise order
+Table~\ref{tab:metrics} (Appendix~\ref{app:details}) reports pairwise order
 changes on 2021--2024. On the six budgets $30,60,100,300,1{,}000,5{,}000$\,s,
 grid counts are 1\,133, 1\,157 and 1\,243 (mean/PAR-2/solved), continuous
 counts are 1\,187, 1\,397 and 1\,669, and Kendall $\tau$ is 0.209--0.640.
 At 5\,000\,s, strict disagreements are 126, 192 and 66 pairs
 (mean/PAR-2, mean/solved, PAR-2/solved). The top solver changes in 2022 and
-2023 under all three scores; top-3 sets share $(2,1,2)$, $(0,0,1)$,
-$(2,2,1)$ and $(1,1,1)$ solvers in 2021--2024. Ties are undecided; at a fixed
-budget the three scores share the extremal endpoints of
-Proposition~\ref{prop:envelope}.
+2023 under all three scores; top-3 sets share $(2,1,2)$, $(0,0,1)$, $(2,2,1)$
+and $(1,1,1)$ solvers in 2021--2024. Ties are undecided; at a fixed budget all
+three scores share the extremal endpoints of Proposition~\ref{prop:envelope}.
 
-\subsection{What can a two-track archive settle?}\label{sec:released}
+\subsection{Two-track comparisons under fixed and extended budgets}
+\label{sec:released}
 We match the same 400 hashes per year across tracks. The cloud entries
 (2, 3 and 3) ran on 100 machines for up to 1\,000 seconds
-\cite{sc2022,sc2023,sc2024}; they are whole-configuration comparisons, so
-each entry is a distinct record and certificates are conditional on the
-released records. A cloud penalty of 2\,000 gives $[1000,5000]$; widening
-every penalty to $[0,H]$ leaves three cloud wins and 265 open comparisons.
+\cite{sc2022,sc2023,sc2024}; each is a whole-configuration entry, so
+certificates are conditional on the released records. A cloud penalty of
+2\,000 gives $[1000,5000]$; widening every penalty to $[0,H]$ leaves three
+cloud wins and 265 open comparisons. At zero tolerance on $[30,5000]$ the
+released records imply 229 uniform cloud wins, one reversal and 38 open
+comparisons. All open cases and the reversal are from 2022. The pair combines
+\texttt{paracooba} with \texttt{glucose-reboot}; its
+$L(1796.92)=130.88$\,s and $U(30)=-0.07741$\,s require zero purchases, and
+this small negative margin disappears at $\eps=0.1$ or $a=45$
+(Figure~\ref{fig:grid}). All 38 open pairs share the same 179
+\texttt{paracooba} timeout penalties, each in $[1000,5000]$: the panel is one
+year and one solver. At the fixed 1\,000-second cloud budget all 268 released
+2022--2024 comparisons are cloud wins; the 267 wins and one reversal appear
+over the window $[30,1000]$, and the 38 open cases only at 5\,000 seconds.
 
-At zero tolerance on $[30,5000]$ the released records imply 229 uniform
-cloud wins, one reversal and 38 open comparisons. All open cases and
-the reversal are from 2022. The latter pairs \texttt{paracooba} with
-\texttt{glucose-reboot}. Its $L(1796.92)=130.88$\,s and
-$U(30)=-0.07741$\,s require zero purchases. This small negative margin
-disappears at $\eps=0.1$ or $a=45$ (Figure~\ref{fig:grid}). A mathematical
-sign change alone gives little reason to switch configurations. The 38
-open pairs all share the same 179 \texttt{paracooba} timeout penalties,
-each in $[1000,5000]$, so this is a single-year, single-solver audit rather
-than a prevalence estimate. At the fixed 1\,000-second cloud budget all 268 released 2022--2024
-cloud--main comparisons are cloud wins; the 267 wins and one reversal
-appear only over the window $[30,1000]$, and the 38 open cases only at
-5\,000 seconds.
-
-The 2021 release supplies an earlier natural check~\cite{data2021}: 45
-ranked main solvers and six ranked cloud entries give 270 comparisons
-(322 including the stability column and \texttt{mallobhc};
-Appendix~\ref{app:details}). At fixed 1\,000\,s the two \texttt{memout}
-conventions give 267 cloud wins with 3 undecided, or 267 wins with 3 main
-wins; at 5\,000\,s both give 186 wins and 84 undecided, and window counts
-are convention-sensitive (Appendix~\ref{app:details}). The 2021 cloud track
-ranks six entries internally: unknown memout decides 5/15 pairs and certifies
-\texttt{mallob} first, while at cap all 15 reproduce the released order; the
-2022--2024 cloud tracks have 1, 3 and 3 internal pairs, all decided at
-1\,000\,s.
+The 2021 release supplies an earlier natural check~\cite{data2021}: 45 ranked
+main solvers and six ranked cloud entries give 270 comparisons (322 including
+the stability column and \texttt{mallobhc}; Appendix~\ref{app:details}). At
+fixed 1\,000\,s the two \texttt{memout} conventions give 267 cloud wins with
+3 undecided, or 267 wins with 3 main wins; at 5\,000\,s both give 186 wins
+and 84 undecided, while window counts depend on the convention. The 2021
+cloud track ranks six entries internally: unknown \texttt{memout} decides
+5/15 pairs and certifies \texttt{mallob} first, while at cap all 15 reproduce
+the released order; the 2022--2024 cloud tracks have 1, 3 and 3 internal
+pairs, all decided at 1\,000\,s.
 
 \paragraph*{Natural union benchmark.}
 After setting every unfinished run to $H$, all hidden reversals in the
 2021--2024 cloud--main archives are one-sided (111, 68 and 38 pairs under
-the 2021 unknown, 2021 at-cap and 2022 conventions), so independent minimum
-witnesses are optimal and the union has zero excess; the 2.64\% excess of
-Table~\ref{tab:joint} is a mixed-cap artifact. For the common fixed-budget
-task of Table~\ref{tab:related}, the strict two-row one-cut inequality
-agrees with the sign bounds on all $268\times3$ endpoint tests and certifies
-268, 268 and 229 winners at 30, 1\,000 and 5\,000 seconds.
+the 2021 unknown, 2021 at-cap and 2022 conventions), so the independently
+minimum witnesses are optimal and the union has zero excess. The 2.64\%
+excess of Table~\ref{tab:joint} is therefore a property of the mixed-cap
+stress panel. For the common fixed-budget task of Table~\ref{tab:related},
+the strict two-row one-cut inequality agrees with the sign bounds on all
+$268\times3$ endpoint tests and certifies 268, 268 and 229 winners at 30,
+1\,000 and 5\,000 seconds.
 
 \paragraph*{How many comparisons can one purchase set settle?}
-All 38 open pairs share the same 179 unknown \texttt{paracooba} times.
-Win thresholds are 3--41 and reversal thresholds 139--177
+All 38 open pairs share the same 179 unknown \texttt{paracooba} times. Win
+thresholds are 3--41 and reversal thresholds 139--177
 (Figure~\ref{fig:thresholds}), so $b_{A}=41<139=\min b_{\Rev}$ and
-Corollary~\ref{cor:shared} applies for every $k\le179$. At 10, 20, 30 and
-41 queries the exact frontier is 3, 10, 27 and 38 decided pairs; both
-endpoint scenarios are verified for every $k$. Forty-one fast answers can
-certify all wins; all reversals need at least 177 answers and are
-attainable. No success probability or extension time is identified, and
-complete disclosure cannot guarantee 38 strict decisions. Without
-separation, Proposition~\ref{prop:sharedbounds} gives bounds that coincide
-at the separated frontier; exhaustive small-panel enumeration checks both.
+Corollary~\ref{cor:shared} applies for every $k\le179$. At 10, 20, 30 and 41
+queries the exact frontier is 3, 10, 27 and 38 decided pairs; both endpoint
+scenarios are verified for every $k$. Forty-one fast answers suffice for all
+wins; all reversals need at least 177 answers and are attainable. Complete
+disclosure cannot guarantee 38 strict decisions. Without separation,
+Proposition~\ref{prop:sharedbounds} gives lower and upper bounds that
+coincide at the separated frontier.
 
-\subsection{How does sharing change the comparison?}
-Use the top ten PAR-2 entries each year, all 400 rows, $a=30$, $\eps=0.5$
-and 32 cap assignments per year with caps drawn uniformly from
-$\{500,1250,2500,4000\}$, and compare increasing-cap with alternating-side
-orders. With separate payments the mean cap reductions are 0.46\%, 3.79\%
-and 1.71\% (Figure~\ref{fig:billing}); after sharing they become 0.00\%,
-$-0.085$\% and 1.48\%. In 2023, separate query count, simulated restart and
-ideal resume reductions are 1.98\%, 2.24\% and 1.46\%, with shared
-counterparts $-0.038$\%, $-0.043$\% and $-0.014$\%. On the selected 2022
-pair, cap ordering lowers the mean cap bill from 415 to 361 seconds while
-increasing simulated restart time from 53\,809 to 55\,408 seconds.
-Appendix~\ref{app:details} reports the pair-level counts and the batch design.
+\subsection{Sharing payments across comparisons}
+For the top ten PAR-2 entries each year, all 400 rows, $a=30$, $\eps=0.5$ and
+32 cap assignments per year with caps drawn uniformly from
+$\{500,1250,2500,4000\}$, we compare increasing-cap with alternating-side
+orders. With separate payments the mean cap reductions are 0.46\%, 3.79\% and
+1.71\% (Figure~\ref{fig:billing}); after sharing they become 0.00\%,
+$-0.085$\% and 1.48\%. In 2023, separate query-count, simulated-restart and
+ideal-resume reductions are 1.98\%, 2.24\% and 1.46\%, with shared
+counterparts $-0.038$\%, $-0.043$\% and $-0.014$\%; the selected 2022 pair
+lowers the mean cap bill from 415 to 361 seconds while raising simulated
+restart time from 53\,809 to 55\,408 seconds. Appendix~\ref{app:details}
+reports pair-level counts and the batch design.
 
-\subsection{Can the auditor stop an actual running experiment?}\label{sec:live}
+\subsection{Pausing a live solver}\label{sec:live}
 We pause live solver invocations on one Apple M1, using all three unordered
-pairs of CaDiCaL 1.9.5, Glucose 4 and MiniSat 2.2; the panels (52 SATLIB
-formulas~\cite{satlib} and 24 from the 2022--2024 main tracks~\cite{satdb}),
-alarms and local builds are in Appendix~\ref{app:timing} and
-Figure~\ref{fig:live}.
+pairs of CaDiCaL 1.9.5, Glucose 4 and MiniSat 2.2. The panels comprise 52
+SATLIB formulas~\cite{satlib} and 24 formulas from the 2022--2024 main
+tracks~\cite{satdb}; alarms and local builds are described in
+Appendix~\ref{app:timing} and Figure~\ref{fig:live}.
 
-The two panels produce 117 block-level comparisons (90 SATLIB, 27 competition),
-not independent trials: comparisons share formulas, solver pairs and passes.
-Sixteen were decisive immediately and 68 after querying; 57 of the latter
-stopped with records hidden, all strict decisions survived complete
-disclosure, and 33 remained open (all nine 2022). On SATLIB, 20 of 21
-reversals lacked both signs initially; the online order resumed 204 records
-versus 191 for the union and 176 for joint optimisation. On the competition
-formulas all five reversals lacked both signs, with counts 40, 39 and 39.
-Only 1\,081 of 1\,208 paused records were needed before stopping; the
-remaining 127 account for 10.5\% of the count and 4.8\% of active
-continuation time. Fresh reruns took 403.04 seconds against 310.10 seconds;
-10 of 1\,208 fresh measurements fell below the original lower bound, and
-retaining intervals still yielded three unsupported strict claims.
+The two panels produce 117 block-level comparisons (90 SATLIB, 27
+competition), sharing formulas, solver pairs and passes. Sixteen were decisive
+immediately and 68 after querying; 57 of the latter stopped with records
+hidden, all strict decisions survived complete disclosure, and 33 remained
+open (all nine 2022). On SATLIB, 20 of 21 reversals lacked both signs
+initially; the online order resumed 204 records versus 191 for the union and
+176 for joint optimisation. On the competition formulas all five reversals
+lacked both signs, with counts 40, 39 and 39. Only 1\,081 of 1\,208 paused
+records were needed before stopping; the remaining 127 account for 10.5\% of
+the count and 4.8\% of active continuation time. Fresh reruns took 403.04
+seconds against 310.10 seconds; 10 of 1\,208 fresh measurements fell below the
+original lower bound, and retaining intervals still yielded 3 of 85 strict
+substitution claims unsupported by the same-call reference.
 
-\subsection{How sensitive are decisions to repeated measurements?}\label{sec:reruns}
-We run ten shuffled passes on 52 public and 120 generated formulas with all
-three solvers (horizons 1 and 5\,s). Pass zero is the reference, passes one
-and two calibrate a solver-specific 95th-percentile radius, and seven test
-point or band substitution; incompatible updates retain the original
-interval. Finite-update coverage is 65.8--90.0\%; the band is a heuristic
-guard, not a simultaneous confidence band. On the public panel (126 dependent
-comparisons) point substitution made 98 strict claims with three conflicts,
-bands 28 with none; 387 of 546 finite updates had coverage
-(Appendix~\ref{app:timing}).
+\subsection{Repeatability and long horizons}\label{sec:reruns}
+Ten shuffled passes on 52 public and 120 generated formulas with all three
+solvers (horizons 1 and 5\,s) measure how repeated timing changes a decision.
+Pass zero is the reference, passes one and two calibrate a solver-specific
+95th-percentile radius, and seven test point or band substitution; incompatible
+updates retain the original interval. Finite-update coverage is 65.8--90.0\%;
+the band is a heuristic guard, not a simultaneous confidence band. On the
+public panel (126 dependent comparisons) point substitution made 98 strict
+claims with three conflicts, while bands made 28 with none; 387 of 546 finite
+updates had coverage (Appendix~\ref{app:timing}).
 
 \paragraph*{Long and repeated sweeps.}
 A 5\,000-second sweep ran one execution per formula--solver pair on 100
 formulas (400 runs, 50 timeouts, one MergeSat error). Between Glucose~4 and
 MapleSAT the mean capped difference is $-0.62$\,s at 60\,s, $+0.34$\,s at
-100\,s and $+250.07$\,s at 5\,000\,s on the 100 valid formulas; curves cross
-near 88.7\,s. This is one run per cell, with pooled 95\% interval
-$[66.13,462.93]$ at 5\,000\,s; the 76 easy formulas have a 100-second gap of
-$-0.02$\,s. A three-fold 100-second-capped repeat (1\,200 runs) kept the
-signs, shrank the 100-second gap to $+0.01$--$+0.19$\,s, and moved the
-crossing to 95.3--99.6\,s; its interval includes zero. Coarsening the
-99-formula panel to 100\,s certifies the reversal (61/198 censored), while
-30--60-second caps hide it (Appendix~\ref{app:longrun}).
+100\,s and $+250.07$\,s at 5\,000\,s on the 100 valid formulas; the curves
+cross near 88.7\,s. This is one run per cell; a formula-level bootstrap over
+all 100 formulas gives $[66.13,462.93]$ at 5\,000\,s, and the 76 easy formulas
+have a 100-second gap of $-0.02$\,s. A three-fold 100-second-capped repeat
+(1\,200 runs) kept the signs, shrank the 100-second gap to $+0.01$--$+0.19$\,s,
+and moved the crossing to 95.3--99.6\,s; its interval includes zero.
+Coarsening the 99-formula panel to 100\,s certifies the reversal (61/198
+censored), while 30--60-second caps hide it; pooled and stratified bootstrap
+intervals and the six-pair coarsening grid are in Appendix~\ref{app:longrun}.

@@ -2,35 +2,34 @@
 Fix $n\ge1$ matched instances and two solver--environment configurations
 $A,B$. For a horizon $H$ and window $0<a<H$, write $t_i^s\in[0,H]$ for
 the time of configuration $s$ on instance $i$, clipped at $H$. An unresolved
-run at the horizon and a completion at exactly $H$ contribute equally to
-the capped mean. A completed record gives $[l_i^s,u_i^s]=[t_i^s,t_i^s]$.
-An interruption at $c_i^s$ gives $[c_i^s,H]$. We include the lower endpoint
-as a conservative convention for reported precision. For a convention
-excluding it, equality at a threshold can change the answer.
+run at the horizon and a completion at exactly $H$ contribute equally to the
+capped mean. A completed record gives the point interval
+$[l_i^s,u_i^s]=[t_i^s,t_i^s]$; an interruption at $c_i^s$ gives $[c_i^s,H]$.
+We use closed intervals throughout and let the strict tests below decide
+threshold cases.
 
-An archive $\Arc$ specifies the Cartesian product of these closed intervals.
-A completion $\mathbf t$ is any element of that product. This is a feasibility
-assumption. It imposes no probability distribution and permits every joint
-choice of endpoints. Additional constraints, such as coupled timings of
-replicated runs, can invalidate completeness of the rule below.
+An archive $\Arc$ is the Cartesian product of these intervals. A completion
+$\mathbf t$ selects one value from each interval. This product model is the
+feasibility assumption: any combination of interval values is admissible and
+no probability distribution is imposed. If timings of distinct runs are
+coupled by additional constraints, the oracle changes accordingly.
 
 For $r(t,h)=\min(t,h)$ define the mean difference at budget $h$ by
 \begin{equation}\label{eq:D}
  D(h;\mathbf t)=\frac1n\sum_{i=1}^n
  \bigl(r(t_i^B,h)-r(t_i^A,h)\bigr),\qquad a\le h\le H .
 \end{equation}
-Positive values favour $A$. The mean is over instances. The budget remains
-a free variable. Indeed, $r(t,h)=\int_0^h\mathbf 1\{t>x\}\,dx$.
-A solved count at $h$ reports only one point on the underlying completion
-curve. PAR-2 charges a solved run its elapsed time and an unsolved run $2h$.
-It adds $h$ times the unsolved fraction to each capped mean, provided the
-solve indicator is retained. A solved-count score reports the number of
-runs finished by $h$, with ties broken consistently; strict comparisons
-below discard ties, and a fixed identifier tie-break cannot change a strict
-sign. All three scores use the same revealed records but can induce
-different pairwise orders; we compare them in Sections~\ref{sec:exp} and
-\ref{sec:released}. A certificate always refers to the named score and to
-the fixed archive.
+Positive values favour $A$. The mean is over instances, and the budget remains
+a free variable: $r(t,h)=\int_0^h\mathbf 1\{t>x\}\,dx$. A solved count at $h$
+reports one point on the underlying completion curve. PAR-2 charges a solved
+run its elapsed time and an unfinished run $2h$; it adds $h$ times the
+unfinished fraction to each capped mean, provided the solve indicator is
+retained. A solved-count score reports the number of runs finished by $h$, with
+ties resolved consistently; strict comparisons below discard ties, and a fixed
+identifier tie-break cannot change a strict sign. All three scores use the
+same revealed records but can induce different pairwise orders, which we
+compare in Sections~\ref{sec:exp} and~\ref{sec:released}. A certificate always
+refers to the named score and to the fixed archive.
 
 \paragraph*{Monotone score families.}
 At a fixed budget $h$, all three scores use a nondecreasing cost
@@ -79,7 +78,7 @@ the set $S$. We count queries and separately bill each query its original
 cap $c$. The latter is an observable price convention. Under a replay of
 exactly the same trajectory, the restart time is $t\ge c$ and an ideal
 checkpoint resume takes $t-c$. The cap alone need not fund the query.
-We report four quantities separately, distinguishing count, cap bill, simulated
-restart and ideal resume. Only a clock on a new execution gives a measured
-runtime. All prices are in seconds
-per run, without a conversion from parallel resources to core-seconds.
+We report four quantities separately: query count, cap bill, simulated restart
+and ideal resume. Only a clock on a new execution gives a measured runtime.
+All prices are in seconds per run, without converting parallel resources to
+core-seconds.

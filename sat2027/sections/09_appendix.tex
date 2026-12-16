@@ -1067,6 +1067,7 @@ python experiments/calibration_report.py
 python longrun/analyze_strata.py
 python longrun/coarsening_audit.py
 python longrun/bootstrap_strata.py
+python experiments/verify_onecut.py
 \end{verbatim}
 {\sloppy Install the dependencies in the README first. The first command checks the
 input hashes, quick checks, unit tests and LaTeX static checks. The second
@@ -1074,12 +1075,13 @@ checks the shared-query bounds and the separated frontier. The third rebuilds
 the deterministic tables. The fourth checks stored observations, regenerates
 panels and shared purchases, and recomputes offline minima. The fifth replays
 the live observations and checks the stored optima. The audit command
-reproduces the Figure~\ref{fig:framework} example. The last eight regenerate
+reproduces the Figure~\ref{fig:framework} example. The next eight regenerate
 Table~\ref{tab:metrics}, Table~\ref{tab:cloud2021}, the protocol-horizon
 comparisons, the natural union audit, Tables~\ref{tab:coverage}--\ref{tab:decisions},
 the long-run strata, the six-pair coarsening audit and the instance bootstrap,
-respectively; they also write JSON and LaTeX row files in the results
-directory. The README
+respectively; the final command writes the one-cut checks of cloud--main
+comparisons to \texttt{results/cross\_onecut.csv}. These commands also write
+JSON and LaTeX row files in the results directory. The README
 gives fresh timing commands and SHA-256 digests for the source archives.
 The results pages are
 \url{https://satcompetition.github.io/2021/results.html},

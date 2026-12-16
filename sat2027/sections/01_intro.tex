@@ -1,35 +1,26 @@
 \section{Introduction}\label{sec:intro}
-Suppose a SAT solver will be given thirteen minutes per instance. Is the
-winner at the competition timeout a good choice? Consider
-\texttt{SBVA-sbva\_cadical} ($A$) and \texttt{Kissat\_MAB\_prop} ($B$) on
-the 400 main-track instances of the 2023 SAT Competition~\cite{sc2023}.
-At 780 seconds, $B$ uses 32.16 fewer seconds per instance on average
-when unfinished runs are charged the budget. At 5\,000 seconds, $A$ uses
-165.42 fewer. On $[1,5000]$ the ordering changes once, at 1\,557.40 seconds.
-The source table determines this entire curve; no run needs to be repeated.
-The certificate below concerns this fixed table, not a distribution over
-fresh executions. Competitions rank by PAR-2, charging twice the limit to
-unfinished runs; we report it alongside capped mean and solved count, and
-name the score in every claim~\cite{satcomp2021,satcomp2022,satcomp2026}.
+The ordering between two SAT solvers can depend on the time budget at which
+their runs are compared. Consider \texttt{SBVA-sbva\_cadical} ($A$) and
+\texttt{Kissat\_MAB\_prop} ($B$) on the 400 main-track instances of the 2023
+SAT Competition~\cite{sc2023}. At 780 seconds, $B$ uses 32.16 fewer seconds
+per instance on average when unfinished runs are charged the budget. At
+5\,000 seconds, $A$ uses 165.42 fewer. On $[1,5000]$ the ordering changes
+once, at 1\,557.40 seconds. The released table determines this entire curve
+without repeating any run. SAT competitions rank by PAR-2, charging twice the
+limit to unfinished runs~\cite{satcomp2021,satcomp2022,satcomp2026}; we
+therefore compare capped mean, PAR-2 and solved count throughout, naming the
+score in every claim.
 
-Suppose instead that both runs on each instance had been logged only up to
-an earlier cutoff. A single long run may then be consistent with either
-ordering at a given budget. An auditor with a finer log can recover some
-missing times; a useful choice may support both signs at different budgets.
-How far from optimal is it to recover a smallest proof of each sign
-independently and take their union?
-
-We fix a set of instances and a budget interval. The unit of information is
-one solver run on one instance; a query discloses its horizon-capped time.
-This applies when a finer log exists and only a coarsened table was released,
-or when a deterministic replay is possible; fresh, noisy timing needs
-separate assumptions. We keep score and window explicit and use both masked
-and naturally incomplete or repeated evidence.
-
-Figure~\ref{fig:framework} illustrates why an auditor can sometimes stop
-early. Revealing just one of two unfinished runs fixes the sign of the
-mean difference at two budgets. The gap at larger budgets remains uncertain, but the
-two signs already prove a reversal.
+Published tables are often incomplete in a second way: a run may be recorded
+only as interrupted at an earlier cutoff. A single long run is then consistent
+with either ordering at a given budget. An auditor with access to a finer log
+can recover selected missing times, and a useful reveal may support opposite
+signs at different budgets. How many reveals are needed to establish a sign
+change for certain, and when can the same reveals serve several comparisons?
+Figure~\ref{fig:framework} illustrates the idea on three instances. Revealing
+one of two unfinished runs fixes the mean difference at two budgets; the two
+signs then certify a reversal even though the gap at larger budgets remains
+unknown.
 
 \begin{figure}[tb]
 \centering
@@ -42,35 +33,49 @@ gap at $+5$ seconds at budget 20 and $-5$ at budget 70. Every possible
 time for $B$ on row 3 preserves both signs.}\label{fig:framework}
 \end{figure}
 
+We fix a set of matched instances, two solver configurations and a budget
+window $[a,H]$. The unit of information is one solver run on one instance; a
+query discloses its horizon-capped time. This model applies to released tables
+for which a finer log exists, and to deterministic replay of a stored
+trajectory. Certificates are universal statements over all completions of a
+fixed archive and always name the score; fresh, noisy timing measurements
+require separate uncertainty. We develop exact tests for this identification
+problem, characterize the queries needed to complete a certificate, and
+evaluate the resulting rules on competition data, paused solver runs and
+repeated measurements.
+
 \paragraph*{Contributions.}
-An elementary envelope sweep provides the certification test used throughout.
-Our main results concern the information needed to pass it.
+Our main results concern what an incomplete runtime archive can establish and
+what additional evidence changes that verdict.
 \begin{enumerate}
-\item For a fixed completion we prove hardness for the minimum reversal
-certificate (Theorem~\ref{thm:hard}), give an integer dynamic programme and
-a complete branch-and-bound search using the geometry of capped times
-(Appendix~\ref{app:search}). The union of two single-sign certificates
-gives a tight generic factor-two guarantee (Proposition~\ref{prop:union});
-the one-budget special cases are attributed in Section~\ref{sec:related}.
-\item At a fixed budget, the same two extremal completions bound capped mean,
-PAR-2 and solved-count comparisons (Proposition~\ref{prop:envelope}). For a
-coupled pair we give sharp best-case thresholds (Theorem~\ref{thm:best})
-and a one-cut adaptive search bound that specializes the boundary of
-Sui and Tang~\cite{suitang} (Proposition~\ref{prop:hidden}). For shared
-queries we give lower and upper bounds on the decidable set; they coincide
-when thresholds separate (Corollary~\ref{cor:shared},
-Proposition~\ref{prop:sharedbounds}).
-\item We measure the coupling on complete main-track panels under controlled
-censoring, compare the three canonical scores on the 2021--2024 releases,
-and audit naturally incomplete two-track and cloud records. On 3\,167 pairs
-the scores reverse on 1\,187, 1\,397 and 1\,669 pairs; the natural
-cloud--main archives have only one-sided hidden reversals, so their
-independent certificates are optimal, and the 2021 cloud ranking exposes the
-fixed-budget versus window distinction. We examine how shared purchases,
-price conventions and repeated executions affect interpretation, and
-acquire certificates by resuming live solver invocations.
+\item \emph{Exact certificate tests.} Two extremal completions bound the
+capped-mean difference over the entire budget window and can be evaluated at
+$O(n)$ endpoints. Testing them gives an $O(n\log n)$ decision rule that
+returns a winner or a reversal exactly when every completion supports it
+(Theorem~\ref{thm:exact}). At a fixed budget the same extremal completions
+bound PAR-2 and solved-count comparisons (Proposition~\ref{prop:envelope});
+the continuous-window statement remains specific to capped means.
+\item \emph{The cost of a certificate.} We characterize the reveals that
+turn an undecided archive into a proof: sharp two-cap thresholds
+(Theorem~\ref{thm:best}), exact shared-query frontiers
+(Corollary~\ref{cor:shared}) and bounds without threshold separation
+(Proposition~\ref{prop:sharedbounds}), a tight factor-two union bound
+(Proposition~\ref{prop:union}), and an adaptive query lower bound
+(Proposition~\ref{prop:hidden}). For a fixed completion, minimum reversal
+certification is NP-complete (Theorem~\ref{thm:hard}), while an integer
+dynamic programme and an exact branch-and-bound search solve the panels
+studied here. Single-budget one-cut cases are due to Sui and
+Tang~\cite{suitang}; the two-budget coupling and shared reveals are new.
+\item \emph{An empirical identification audit.} On 3\,167 unordered
+main-track pairs from 2021--2024, capped mean, PAR-2 and solved count reverse
+on 1\,187, 1\,397 and 1\,669 pairs over $[30,5000]$; at 5\,000\,s their strict
+orders disagree on 126, 192 and 66 pairs. A mixed-cap stress archive of 909
+reversals probes witness coupling, while natural cloud--main archives expose
+the role of endpoint conventions at fixed and extended budgets. Paused-run
+experiments, a 5\,000-second sweep and a 100-second repeat measure how
+resumption and new timing observations change the certificates.
 \end{enumerate}
-Sections~\ref{sec:related}--\ref{sec:cert} situate the test and establish its validity for the model in Section~\ref{sec:model}.
-Section~\ref{sec:minverify} develops the certificate algorithms.
-Sections~\ref{sec:exp} and~\ref{sec:disc} evaluate their scope.
-Appendix~\ref{app:avail} describes the supplement.
+Section~\ref{sec:related} positions the work; Sections~\ref{sec:model}
+and~\ref{sec:cert} develop the model and the certificate test;
+Section~\ref{sec:minverify} gives the query results; Sections~\ref{sec:exp}
+and~\ref{sec:disc} report and interpret the empirical findings. Appendix~\ref{app:avail} describes the artifact.

@@ -1,19 +1,32 @@
 \section{Discussion and limitations}\label{sec:disc}
-An auditor fixes archive, score, window $[a,H]$ and tolerance $\eps$, applies
-the interval test, orders reveals by the two-sided thresholds and reports
-$\Und$. Fixed-budget and window claims stay separate: a run charged at the
-1\,000-second cloud cap is known at 1\,000 but only bounded above that point,
-and a 2\,000 penalty is a timeout, not a missing time.
+An auditor first fixes the archive, the score, the window $[a,H]$ and the
+tolerance $\eps$, applies the interval test, and orders reveals by the
+two-sided thresholds. Fixed-budget and window claims remain separate: a run
+charged at the 1\,000-second cloud cap is known at 1\,000 and only bounded
+above that point, while a 2\,000 penalty is a timeout rather than a missing
+time. Query count, cap bill, simulated restart and ideal resumption are
+likewise distinct costs; only a clock on a new execution measures runtime.
 
-Limits qualify the evidence. The 909 reversals are a mixed-cap stress test,
-not a prevalence estimate; natural archives hide only one-sided reversals,
-and the 2021 cloud--main reversal count moves between 0 and 43 with
-\texttt{memout} (0--44 with HC). The 38 open comparisons are one solver in
-one year sharing 179 penalties; the 2022 table exposes 50 solvers against 52
-official, the 2021 table has 285 \texttt{unverified} cells, and a 2021 cloud
-rescoring is part of the record. In live runs 10 of 1\,208 fresh measurements
-fall below the original lower bound and 3 of 85 strict substitution claims
-fail; the 5\,000-second sweep is one run per pair and the repeat is capped at
-100 seconds, exposing a seed only for CaDiCaL. The tolerance band covers
-65.8--90.0\% of finite updates and is a heuristic, not a confidence band;
-audits are descriptive and fresh runs need measured uncertainty.
+The three empirical layers answer different questions. The mixed-cap archive
+of 909 reversals tests the certificate algorithms under maximal coupling, not
+the prevalence of such censoring in competition logs. Natural cloud--main
+archives show what released tables actually hide: their reversals are
+one-sided under the at-horizon completion, and the 2021 count moves between 0
+and 43 with the \texttt{memout} convention. The 38 open comparisons involve
+one solver and one year and share 179 penalties; the 2022 detailed table
+exposes 50 solvers against 52 on the official page, the 2021 table contains
+285 \texttt{unverified} cells, and a 2021 cloud rescoring is part of the
+record. Live, long and repeated runs measure how fresh timing enters: 10 of
+1\,208 measurements fall below the original lower bound and 3 of 85 strict
+substitution claims fail, while the 5\,000-second sweep uses one run per pair
+and the repeat is capped at 100 seconds and exposes a seed only for CaDiCaL.
+The tolerance band covers 65.8--90.0\% of finite updates and remains a
+heuristic guard, not a simultaneous confidence band.
+
+These boundaries delimit a useful role for the certificate: it states what a
+fixed archive and a named score support for every compatible completion, and
+it identifies where a finer log or a calibrated new measurement would change
+that statement. Extending the framework to coupled cloud runs, multi-machine
+logs and probabilistically calibrated timing models would widen its scope
+without altering the fixed-archive distinction on which the present results
+rely.
