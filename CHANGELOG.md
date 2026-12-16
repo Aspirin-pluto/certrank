@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.3.5 — 2026-12-16
+
+- `sat2027/`: title and abstract tightened to pairwise order in mean-capped
+  runtime on a fixed archive; the abstract now reports the 5,000-second sweep
+  and the 100-second repeats. Table 3 (`metric_alignment.py`) compares capped
+  mean, PAR-2 and solved count over six budgets: 868/872/926 reversing pairs,
+  strict disagreements at 5,000 s of 86/132/46 and Kendall tau 0.209–0.517.
+  Table 13 adds stratified Glucose 4--MapleSAT margins (109.3 s on the easy
+  formulas vs 696.0 s on the added 24 at 5,000 s). The query model is framed
+  as a coarsened-log audit; the 38-open-pair audit is explicitly single-year,
+  single-solver; a threat paragraph and a future-work paragraph are added;
+  the long-run/scale floats move to Appendix B and the body returns to 15
+  pages (33 pages total, 33 references). Related work adds SATzilla, the
+  DPLL finite-amplification argument, Paracooba, Mallob and
+  Schreiber--Sanders.
+- `experiments/metric_alignment.py`: deterministic PAR-2/solved/mean order
+  comparison on the released main-track tables; writes
+  `results/metric_alignment.json` and `results/metric_alignment_rows.tex`.
+- `longrun/analyze_strata.py`: class-stratified capped margins on the
+  5,000-second sweep; writes `longrun/results/strata.json` and
+  `longrun/results/strata_rows.tex`. Appendix F now adds an instance
+  bootstrap for the 100-formula margin (95% intervals: 60 s
+  [-1.19,-0.25], 100 s [-0.75,+1.67], 5,000 s [+66.1,+462.9]) and a
+  retrospective-coarsening audit: at a 60-second cap, 64 of 198 records are
+  censored and 57 reveals recover the Glucose 4--MapleSAT reversal.
+- `longrun/coarsening_audit.py`, `longrun/bootstrap_strata.py` and
+  `longrun/results/{coarsening,bootstrap}.json`; `longrun/README.md` and
+  Appendix G commands updated.
+- `README.md`, `results/README.md`, `longrun/README.md`, `CITATION.cff` and
+  `sat2027/manuscript.pdf` updated; new `verify`/static checks pass.
+
 ## v1.3.4 — 2026-12-16
 
 - `sat2027/`: Appendix F adds a `Repeatability` paragraph. Three 100-second

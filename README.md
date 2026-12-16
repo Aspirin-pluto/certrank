@@ -2,8 +2,8 @@
 
 Code, data, and the manuscript for
 
-**Certifying Ranking Reversals in SAT Solver Benchmarking Across Time
-Budgets** — Ruilin Li, Xinjiang University.
+**Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across
+Time Budgets** — Ruilin Li, Xinjiang University.
 
 A solver ranking read from a time-capped log is a statement about the
 completions of censored runs, not about one realised sample. A run stopped at
@@ -32,6 +32,20 @@ measurements, and an independent second-host timing replication.
   against 229,485 for the joint optimum (+2.64%). The exact search solves all
   909 cases in median 49.7 ms (p95 315.2 ms, peak RSS 136.1 MiB), and the
   scaling table compares it with the integer dynamic programme.
+- **The choice of score.** Across the same 2,177 pairs and six budgets
+  (30, 60, 100, 300, 1,000 and 5,000 s), capped mean reverses 868 pairs,
+  PAR-2 reverses 872 and solved count 926; the continuous window [30, 5000]
+  reverses 909 mean pairs. At 5,000 s, strict pairwise orders disagree on 86
+  pairs (mean vs PAR-2), 132 (mean vs solved count) and 46 (PAR-2 vs solved);
+  Kendall tau between the 30 and 5,000 s orders lies between 0.209 and 0.517.
+- **Long and repeated runs.** A 5,000-second, one-host sweep of 100 formulas
+  and four solvers (400 runs; 50 timeouts) shows a Glucose 4--MapleSAT
+  difference of -0.62 s at 60 s, +0.34 s at 100 s and +250.07 s at 5,000 s,
+  with a crossing near 88.7 s; the instance-bootstrap 95% interval at 100 s
+  is [-0.75, +1.67]. A retrospective 60-second cap censors 64 of 198 records
+  and needs 57 reveals to recover the reversal (Appendix F). Three 100-second repeat sweeps (1,200 runs)
+  preserve the sign at 60 s and 100 s but move the crossing to
+  95.3--99.6 s; the exact crossing and small 100-second margin are not robust.
 - **Sharper shared records, fewer queries.** The 38 open comparisons in the
   2022 two-track audit all share the same 179 unfinished `paracooba` records;
   their best-case thresholds are 3–41 queries for a cloud win and 139–177 for
@@ -78,17 +92,17 @@ they are not distributional claims.
 
 | Path | Contents |
 |---|---|
-| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (28 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 31-page `manuscript.pdf` |
+| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (33 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 33-page `manuscript.pdf` |
 | `code/certrank/` | Library: interval archives, the integer decision rule (`ticks.py`, canonical), the exact search and witnesses, policies and ledgers |
 | `code/tests/` | 62 unit tests |
-| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
+| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `metric_alignment.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
 | `results/` | Top-level long-paper tables, `long/` experiments, `live/` evidence; file-to-claim map in `results/README.md` |
 | `data/` | SAT Competition 2022–2024 result tables and 160 DIMACS CNFs; `data_sha256.json` at the root pins all 196 inputs |
 | `live_inputs/` | 52 SATLIB formulas, manifests and the 120 generated formulas |
 | `competition_inputs/` | The 24 competition CNFs used in the live competition arm and the 1,200-row candidate list |
 | `external_cssc/` | CSSC 2014 snapshots used for the external status audit |
 | `windows_replication/` | Second-host and single-worker Windows timing replications: raw archives, comparison tables, evaluation script and cleanup patch |
-| `longrun/` | 5,000-second, four-solver, 100-formula sweep and its three 100-second repeat runs: CNFs, manifests, runner and retry scripts, logs, per-run results, milestones, repeat analysis and the plotted figures (see `longrun/README.md`) |
+| `longrun/` | 5,000-second, four-solver, 100-formula sweep and its three 100-second repeat runs: CNFs, manifests, runner and retry scripts, logs, per-run results, milestones, repeat analysis, coarsening/bootstrap audits and the plotted figures (see `longrun/README.md`) |
 | `docs/` | `derivations.md`: the reasoning the rules implement |
 | `LIVE.md` | Protocol and provenance of the live and repeated measurements |
 
@@ -153,13 +167,17 @@ python experiments/plots.py --out scratch/figs --formats pdf svg png --dpi 300
 ```
 
 The long-run figure is regenerated from the shipped logs by
-`python longrun/plot_longrun.py`. The repeat-sweep comparison is regenerated by
-`python longrun/repeat100/analyze_repeat.py`.
+`python longrun/plot_longrun.py`; its stratified margins are regenerated by
+`python longrun/analyze_strata.py`; the retrospective coarsening and instance
+bootstrap are regenerated by `python longrun/coarsening_audit.py` and
+`python longrun/bootstrap_strata.py`. The repeat-sweep comparison is regenerated by
+`python longrun/repeat100/analyze_repeat.py`. The score comparison in Table 3
+is regenerated by `python experiments/metric_alignment.py`.
 
 ## Manuscript
 
 The sources are in `sat2027/`: `main.tex` inputs the nine sections, `refs.bib`
-holds the 28 references, and `figs/` holds the ten figures as vector PDFs.
+holds the 33 references, and `figs/` holds the ten figures as vector PDFs.
 Build with pdfLaTeX, BibTeX, then pdfLaTeX twice, or upload the directory to
 Overleaf with `main.tex` as the main document. `sat2027/manuscript.pdf` is the
 compiled manuscript. `python sat2027/tools/static_check.py` checks
@@ -199,7 +217,7 @@ SAT Competition reports.
 
 ```bibtex
 @article{Li2026certifying,
-  title  = {Certifying Ranking Reversals in SAT Solver Benchmarking Across Time Budgets},
+  title  = {Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across Time Budgets},
   author = {Li, Ruilin},
   year   = {2026},
   note   = {Preprint; code at https://github.com/Aspirin-pluto/certrank}

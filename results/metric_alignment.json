@@ -1,0 +1,162 @@
+{
+  "2022": {
+    "pairs": 1225,
+    "solvers": 50,
+    "reversals": {
+      "mean": 513,
+      "par2": 532,
+      "solved": 576
+    },
+    "tau_30_5000": {
+      "mean": 0.47591836734693876,
+      "par2": 0.5085714285714286,
+      "solved": 0.5167238377123801
+    },
+    "top1_changes": {
+      "mean": true,
+      "par2": true,
+      "solved": true
+    },
+    "top3_overlap": {
+      "mean": 0,
+      "par2": 0,
+      "solved": 1
+    },
+    "top5_overlap": {
+      "mean": 2,
+      "par2": 1,
+      "solved": 3
+    },
+    "top10_overlap": {
+      "mean": 6,
+      "par2": 5,
+      "solved": 5
+    },
+    "disagreements_5000": {
+      "mean-par2": 41,
+      "mean-solved": 68,
+      "par2-solved": 27
+    },
+    "top1_30": {
+      "mean": "glucose-reboot",
+      "par2": "Kissat_MAB_ESA",
+      "solved": "Kissat_MAB_ESA"
+    },
+    "top1_5000": {
+      "mean": "Kissat_MAB-HyWalk",
+      "par2": "Kissat_MAB-HyWalk",
+      "solved": "Kissat_MAB-HyWalk"
+    }
+  },
+  "2023": {
+    "pairs": 861,
+    "solvers": 42,
+    "reversals": {
+      "mean": 322,
+      "par2": 300,
+      "solved": 308
+    },
+    "tau_30_5000": {
+      "mean": 0.33797909407665505,
+      "par2": 0.4076655052264808,
+      "solved": 0.4265405837559336
+    },
+    "top1_changes": {
+      "mean": true,
+      "par2": true,
+      "solved": true
+    },
+    "top3_overlap": {
+      "mean": 2,
+      "par2": 2,
+      "solved": 1
+    },
+    "top5_overlap": {
+      "mean": 3,
+      "par2": 3,
+      "solved": 4
+    },
+    "top10_overlap": {
+      "mean": 3,
+      "par2": 4,
+      "solved": 4
+    },
+    "disagreements_5000": {
+      "mean-par2": 35,
+      "mean-solved": 50,
+      "par2-solved": 15
+    },
+    "top1_30": {
+      "mean": "Kissat_MAB_prop-no_sym",
+      "par2": "Kissat_MAB_prop-no_sym",
+      "solved": "Kissat_MAB_prop-no_sym"
+    },
+    "top1_5000": {
+      "mean": "SBVA-sbva_cadical",
+      "par2": "SBVA-sbva_cadical",
+      "solved": "SBVA-sbva_cadical"
+    }
+  },
+  "2024": {
+    "pairs": 91,
+    "solvers": 14,
+    "reversals": {
+      "mean": 33,
+      "par2": 40,
+      "solved": 42
+    },
+    "tau_30_5000": {
+      "mean": 0.2967032967032967,
+      "par2": 0.2087912087912088,
+      "solved": 0.24003527308078781
+    },
+    "top1_changes": {
+      "mean": false,
+      "par2": false,
+      "solved": false
+    },
+    "top3_overlap": {
+      "mean": 1,
+      "par2": 1,
+      "solved": 1
+    },
+    "top5_overlap": {
+      "mean": 2,
+      "par2": 2,
+      "solved": 1
+    },
+    "top10_overlap": {
+      "mean": 8,
+      "par2": 8,
+      "solved": 8
+    },
+    "disagreements_5000": {
+      "mean-par2": 10,
+      "mean-solved": 14,
+      "par2-solved": 4
+    },
+    "top1_30": {
+      "mean": "kissat-sc2024",
+      "par2": "kissat-sc2024",
+      "solved": "kissat-sc2024"
+    },
+    "top1_5000": {
+      "mean": "kissat-sc2024",
+      "par2": "kissat-sc2024",
+      "solved": "kissat-sc2024"
+    }
+  },
+  "totals": {
+    "pairs": 2177,
+    "reversals": {
+      "mean": 868,
+      "par2": 872,
+      "solved": 926
+    },
+    "disagreements_5000": {
+      "mean-par2": 86,
+      "mean-solved": 132,
+      "par2-solved": 46
+    }
+  }
+}

@@ -101,6 +101,70 @@ share the same 179 unknown times. Each endpoint assumes answers favourable
 to its own conclusion.}\label{fig:thresholds}
 \end{figure}
 
+The remaining displays referenced from Section~\ref{sec:exp} collect the
+sensitivity grid, the cap-billing comparison, the two query objectives and
+the scale comparison of the two exact solvers.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_sensitivity.pdf}
+\caption{Reversals certified from the releases before additional censoring.
+Each cell counts pairs, with colour showing the fraction of that panel.
+Outlines mark the working scenario. The horizon is 5\,000 seconds.}\label{fig:grid}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_billing.pdf}
+\caption{Query order and payment rules. (a) Of the 1\,440 comparisons on
+the 2023 panel, 1\,184 are decided by full disclosure, 160 of them
+initially; 256 remain undecided. Markers show the counts at half of each
+pair's full cap bill.
+(b) Mean bill reduction for cheapest-first relative to round-robin.
+Bars show 95\% percentile intervals from resampling 32 entire cap
+assignments per year. The bottom three rows charge each record only once across
+the 45 stopping prefixes in an assignment.}\label{fig:billing}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_coupling.pdf}
+\caption{Two different query objectives. (a) Offline excess for the
+909 full-panel reversals under the first mixed mask. (b) Mean numbers
+of certified pairs among 45 under a shared query allowance, averaged
+over the 32 assignments for 2023. Eight remain open at full disclosure.}\label{fig:coupling}
+\end{figure}
+
+\begin{table}[tb]
+\centering\small
+\caption{One process per case and method. Counts out of 21 per grid.
+Time and Mem.\ count watchdog stops at 2\,s and 320\,MiB RSS.
+Median milliseconds, peak RSS in MiB and largest $m$ refer to solved cases.
+Process start and compilation are excluded from elapsed times.}\label{tab:scale}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Method & Tick & Solved & Timeout & Mem.\ stop & Median & Peak & Max $m$\\
+\midrule
+Sparse DP & s &10&11&0&16.74&49.0&20\\
+ & ms &10&7&4&19.33&48.5&20\\
+ & $\mu$s &10&7&4&19.67&50.9&20\\
+Branch and bound & s &21&0&0&3.65&50.0&564\\
+ & ms &21&0&0&3.72&55.0&565\\
+ & $\mu$s &21&0&0&3.65&54.8&565\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_live.pdf}
+\caption{Online acquisition. (a) Counts within each family, with 15
+comparisons for SSA, 45 for UF175, 15 each for UF225 and UUF225 and
+nine per competition year. (b) Records resumed only for validation
+over all suspended records, and their share of active continuation
+time. Only two SSA invocations paused.}\label{fig:live}
+\end{figure}
+
 \paragraph*{One budget and two scores.}
 Replacing each cloud timeout by $H$ gives the lower difference $L(H)$
 for the capped mean. For 39 pairs the resulting strict sign is not forced
@@ -367,10 +431,10 @@ $\max_j b_{A,j}<\min_j b_{\Rev,j}$.
 \begin{proof}
 Let $\beta_j=-n_jL_j(H)/(H-c)$, so $b_{A,j}=\lfloor\beta_j\rfloor+1$ and
 $b_{\Rev,j}=\lfloor m-\beta_j\rfloor+1$. For the lower bound, answer $v$ of
-the $k$ queried records at $c$ and the remaining $k-v$ at $H$. Then
-$\sum_i x_i=k-v$ in the notation of the proof of Theorem~\ref{thm:best}.
-Pair $j$ passes the win test iff $\beta_j<v$ and the reversal test iff
-$\beta_j>m-k+v$; the two conditions are disjoint because $k\le m$.
+the $k$ queried records at $c$ and the remaining $k-v$ at $H$. Then $v$ queried records are revealed at $c$ and the remaining
+$k-v$ at $H$; in particular the total decrease in $nU(H)$ is
+$(k-v)(H-c)$. Pair $j$ passes the win test iff $\beta_j<v$ and the reversal
+test iff $\beta_j>m-k+v$; the two conditions are disjoint because $k\le m$.
 Counting them gives $N_A(v)+N_{\Rev}(k-v)$. Maximising over $v$ proves the
 lower bound.
 
@@ -694,6 +758,36 @@ $h$ (s) & CaDiCaL 1.9.5 & MergeSat 3 & Glucose 4 & MapleSAT\\
 \end{tabular}
 \end{table}
 
+Table~\ref{tab:longrun_means} uses the 99-formula common panel. For Glucose~4
+and MapleSAT all 100 formulas have valid rows; their 100-formula margins are
+$-0.62$, $+0.34$ and $+250.07$\,s at 60, 100 and 5\,000\,s, versus $-0.63$,
+$+0.34$ and $+217.93$\,s on the 99-formula panel. Table~\ref{tab:longrun_strata}
+separates the 76 easy from the 24 added formulas: the 100-second margin is
+slightly negative on the easy formulas and positive only on the added set,
+so the sign change is not visible on the easy panel alone. In an instance
+bootstrap (10\,000 resamples, seed 20261216), the 95\% interval for the
+100-formula margin is $[-1.19,-0.25]$ at 60\,s, $[-0.75,+1.67]$ at 100\,s
+and $[+66.1,+462.9]$ at 5\,000\,s; the 100-second sign is not resolved at
+this sample size, while the 60-second and 5\,000-second signs are.
+
+\begin{table}[tb]
+\centering\small
+\caption{Glucose~4 minus MapleSAT mean capped solve time (seconds) by
+formula class and budget, with a positive value meaning Glucose~4 is slower.
+All records have original cap 5\,000\,s; censored values are set to the
+budget and the one error row is absent only from MergeSat-based panels.}
+\label{tab:longrun_strata}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class & $h=60$ & $h=100$ & $h=1{,}000$ & $h=5{,}000$\\
+\midrule
+All 100 & $-0.621$ & $+0.339$ & $+31.040$ & $+250.073$\\
+Easy 76 & $-0.818$ & $-0.025$ & $+10.331$ & $+109.261$\\
+Added 24 & $+0.000$ & $+1.489$ & $+96.618$ & $+695.975$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[tb]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_longrun.pdf}
@@ -717,6 +811,22 @@ $+0.19$\,s versus $+0.34$\,s); the crossing moves from 88.7\,s to
 repeatable, while its exact crossing and 100-second margin are not. The
 robust contrast remains the 60-second versus 5\,000-second gap.
 
+\paragraph*{Retrospective coarsening.}
+To separate reveal cost from cross-host noise, we coarsen the same
+99-formula records retrospectively to a cap $c\in\{30,60,100\}$\,s while
+keeping the 5\,000-second horizon. At $c=100$\,s, 61 of the 198 records are
+censored, yet the archive already certifies the reversal: both sides of the
+crossing (60 and 100\,s) lie at or below the cap, so their capped values
+are known exactly. At $c=60$\,s, 64 records are censored and the archive is
+undecided; cheapest-first and round-robin each need 57 reveals, or
+3\,420\,s of billed caps on the 99-formula pair, to recover the reversal.
+At $c=30$\,s, 65 records are censored and 58 reveals (1\,740\,s of caps)
+suffice. The truth under the 5\,000-second horizon is a reversal in all
+three archives. This is a simulated cap on real trajectories rather than a
+rerun: it shows that the query cost is governed by where the crossing sits
+relative to the cap, and that 31--33\% missing records can hide a reversal
+over the full window.
+
 \paragraph*{Limits.}
 This is one host and local builds of four solvers; the 5\,000-second sweep
 has one run per pair, while the repeat sweep is capped at 100 seconds and
@@ -739,14 +849,21 @@ python run.py bounds
 python experiments/reproduce.py --full
 python experiments/verify_long.py --full
 python replicate.py verify-native
+python experiments/metric_alignment.py
+python longrun/analyze_strata.py
+python longrun/coarsening_audit.py
+python longrun/bootstrap_strata.py
 \end{verbatim}
 Install the dependencies in the README first. The first command checks the
 input hashes, quick checks, unit tests and LaTeX static checks. The second
 checks the shared-query bounds and the separated frontier. The third rebuilds
 the deterministic tables. The fourth checks stored observations, regenerates
-panels and shared purchases, and recomputes offline minima. The last replays
-the live observations and checks the stored optima. The README gives fresh
-timing commands and SHA-256 digests for the source archives. The results pages are
+panels and shared purchases, and recomputes offline minima. The fifth replays
+the live observations and checks the stored optima. The last four regenerate
+Table~\ref{tab:metrics}, the long-run strata, the retrospective coarsening
+audit and the instance bootstrap, respectively; they also write the JSON and
+LaTeX row files in the results directory. The README gives fresh timing
+commands and SHA-256 digests for the source archives. The results pages are
 \url{https://satcompetition.github.io/2022/results.html},
 \url{https://satcompetition.github.io/2023/results.html} and
 \url{https://satcompetition.github.io/2024/results.html}.

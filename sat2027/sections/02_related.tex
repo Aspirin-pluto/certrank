@@ -9,6 +9,21 @@ explains why a solver that discharges many instances early can lose its
 advantage later. We ask which statements about that area survive every
 completion of a particular table.
 
+\paragraph*{What a ranking score measures.}
+Each ranking task fixes a score before it compares solvers: capped mean
+runtime, PAR-2, or a solved-count score with timeout penalties. Portfolio
+builders and algorithm selectors optimise one of these choices
+explicitly~\cite{satzilla,bischl2016}. A capped mean is the area under the
+empirical fraction of unfinished runs; PAR-2 adds $h$ times that fraction to
+the mean. The three orders can differ at the same budget. They can also
+change with the budget alone: solver runtimes are heavy-tailed~\cite{gomes1997},
+so moving a cutoff can reorder a pair even when every record is known.
+Distributed solvers such as Paracooba and Mallob~\cite{heisinger2020,
+schreiber2021,sanders2022} add configurations whose resource scale also
+differs from single-core runs. Our certificates fix the archive and the
+metric; they do not treat a score as a property of a solver independent of
+the task.
+
 \paragraph*{Selecting new runs.}
 Algorithm selection libraries such as ASlib~\cite{bischl2016} provide runtime
 matrices and features for choosing algorithms. Model-based configuration,

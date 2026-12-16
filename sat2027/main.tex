@@ -9,8 +9,8 @@
 
 \bibliographystyle{plainurl}
 
-\title{Certifying Ranking Reversals in SAT Solver Benchmarking Across Time Budgets}
-\titlerunning{Certifying Ranking Reversals in SAT Solver Benchmarking}
+\title{Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across Time Budgets}
+\titlerunning{Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime}
 
 \author{Ruilin Li}%
        {Xinjiang University, Urumqi, Xinjiang, China}%
@@ -37,24 +37,29 @@
 \begin{abstract}
 How many hidden runtimes would establish that two SAT solvers exchange
 places as the time budget changes? We compare mean capped runtimes over
-a continuous budget window. Interval bounds give an exact test for two
-opposite signs. For a specified completion, deciding whether at most $K$
-reveals suffice to certify a reversal is weakly NP-complete for integer
-times. Combining two minimum single-sign certificates gives a tight
-factor-two approximation. We give a dynamic programme and an exact
-branch-and-bound algorithm.
+a continuous budget window, keeping one fixed archive of intervals. Interval
+bounds give an exact test for two opposite signs. For a specified completion,
+deciding whether at most $K$ reveals suffice to certify a reversal is weakly
+NP-complete for integer times. Combining two minimum single-sign certificates
+gives a tight factor-two approximation. We give a dynamic programme and an
+exact branch-and-bound algorithm.
 
 On all 2\,177 within-year main-track pairs from three SAT Competitions,
-909 reverse between 30 and 5\,000 seconds. Under one mixed-cap censoring
-design, all 909 lose both witnesses. The union uses 2.64\% more records
-in aggregate than joint optimisation. When every cap exceeds the window
-start, every one of the 909 reversals retains at least one witness at zero
-tolerance. A separate audit finds 38 open comparisons sharing 179 missing
-times. For those 38 comparisons we give the exact number of decisions
-favourable answers could support, and bounds without threshold separation.
-In 117 online comparisons on public and competition formulas we pause
-actual solver calls. Of 1\,208 suspended records, 127 are needed only for
-validation. Fresh reruns sometimes contradict the original evidence.
+909 reverse between 30 and 5\,000 seconds under capped means. Switching to
+PAR-2 or solved-count scores changes 86 or 132 strict pairwise orders at
+5\,000 seconds, and reversals occur under all three metrics. Under one
+mixed-cap censoring design, all 909 capped-mean reversals lose both witnesses.
+The union uses 2.64\% more records in aggregate than joint optimisation.
+When every cap exceeds the window start, every one of the 909 reversals
+retains at least one witness at zero tolerance. A separate audit finds 38 open
+comparisons sharing 179 missing times; all are from one solver and one year.
+We give the exact number of decisions favourable answers could support, and
+bounds without threshold separation. In 117 online comparisons we pause
+actual solver calls; of 1\,208 suspended records, 127 are needed only for
+validation. A 5\,000-second sweep and a 100-second repeat confirm budget
+dependence on uncensored long trajectories; fresh reruns sometimes
+contradict the original evidence. All certificates concern a fixed archive
+and a named metric, not future runs.
 \end{abstract}
 
 \input{sections/01_intro}

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the manuscript below."
-title: "Certifying Ranking Reversals in SAT Solver Benchmarking Across Time Budgets"
+title: "Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across Time Budgets"
 type: software
 authors:
   - family-names: "Li"
@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/Aspirin-pluto/certrank"
 url: "https://github.com/Aspirin-pluto/certrank"
 license: MIT
-version: "2026-12-15"
-date-released: "2026-12-15"
+version: "2026-12-16"
+date-released: "2026-12-16"
 keywords:
   - certified comparison
   - censored runtime
@@ -20,7 +20,7 @@ keywords:
   - minimum re-verification
 preferred-citation:
   type: article
-  title: "Certifying Ranking Reversals in SAT Solver Benchmarking Across Time Budgets"
+  title: "Certifying Pairwise Order Reversals in Mean-Capped SAT Runtime Across Time Budgets"
   authors:
     - family-names: "Li"
       given-names: "Ruilin"

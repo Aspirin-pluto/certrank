@@ -1,0 +1,41 @@
+{
+  "n": 99,
+  "pair": "glucose4-maplesat",
+  "window_s": [
+    30,
+    5000
+  ],
+  "truth": "R",
+  "records": [
+    {
+      "cap_s": 30,
+      "censored_records": 65,
+      "initial": "?",
+      "truth": "R",
+      "cheap_queries": 58,
+      "cheap_bill_s": 1740.0,
+      "rr_queries": 58,
+      "rr_bill_s": 1740.0
+    },
+    {
+      "cap_s": 60,
+      "censored_records": 64,
+      "initial": "?",
+      "truth": "R",
+      "cheap_queries": 57,
+      "cheap_bill_s": 3420.0,
+      "rr_queries": 57,
+      "rr_bill_s": 3420.0
+    },
+    {
+      "cap_s": 100,
+      "censored_records": 61,
+      "initial": "R",
+      "truth": "R",
+      "cheap_queries": 0,
+      "cheap_bill_s": 0.0,
+      "rr_queries": 0,
+      "rr_bill_s": 0.0
+    }
+  ]
+}

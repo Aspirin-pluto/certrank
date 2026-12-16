@@ -24,8 +24,11 @@ a free variable. Indeed, $r(t,h)=\int_0^h\mathbf 1\{t>x\}\,dx$.
 A solved count at $h$ reports only one point on the underlying completion
 curve. PAR-2 charges a solved run its elapsed time and an unsolved run $2h$.
 It adds $h$ times the unsolved fraction to each capped mean, provided the
-solve indicator is retained. We compare the two metrics in
-Section~\ref{sec:released}.
+solve indicator is retained. A solved-count score reports the number of
+runs finished by $h$, with ties broken consistently. All three scores use
+the same revealed records but can induce different pairwise orders; we
+compare them in Sections~\ref{sec:exp} and~\ref{sec:released}. A
+certificate always refers to the named score and to the fixed archive.
 
 \paragraph*{Three assertions.}
 Fix a tolerance $\eps\ge0$ in seconds. A completion supports $A$ if

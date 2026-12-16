@@ -7,6 +7,8 @@ At 780 seconds, $B$ uses 32.16 fewer seconds per instance on average
 when unfinished runs are charged the budget. At 5\,000 seconds, $A$ uses
 165.42 fewer. On $[1,5000]$ the ordering changes once, at 1\,557.40 seconds.
 The source table determines this entire curve. No run needs to be repeated.
+The certificate below concerns this fixed table, however, not a distribution
+over fresh executions.
 
 Suppose instead that both runs on each instance had been logged only
 up to an earlier cutoff. A single long run may then be consistent with
@@ -49,14 +51,15 @@ a complete branch-and-bound search using the geometry of capped times
 (Proposition~\ref{prop:union}).
 \item We separate offline minima, favourable-answer thresholds and adaptive
 search (Theorem~\ref{thm:best}, Proposition~\ref{prop:hidden}). For shared
-queries we give matching lower and upper bounds on the decidable set; they
-coincide when thresholds separate (Corollary~\ref{cor:shared},
+queries we give lower and upper bounds on the decidable set; they coincide
+when thresholds separate (Corollary~\ref{cor:shared},
 Proposition~\ref{prop:sharedbounds}). Even a one-record offline certificate
 can require linear search.
 \item We measure the coupling on complete main-track panels under controlled
-censoring. We then examine how shared purchases, price conventions and
-variation across repeated executions affect the interpretation of an audit.
-We also acquire certificates by resuming live solver invocations.
+censoring, and compare the resulting order with PAR-2 and solved-count orders
+at the same budgets. We then examine how shared purchases, price conventions
+and variation across repeated executions affect the interpretation of an
+audit. We also acquire certificates by resuming live solver invocations.
 \end{enumerate}
 Sections~\ref{sec:related}--\ref{sec:cert} situate the test and establish its validity for the model in Section~\ref{sec:model}.
 Section~\ref{sec:minverify} develops the certificate algorithms.
