@@ -17,9 +17,11 @@ This directory is the record of the numbers reported in
 checks. `python run.py full` rebuilds every deterministic table in a
 temporary directory and compares all fields. `python replicate.py verify`
 checks the live evidence and its host metadata. `experiments/sc2021.py`,
-`experiments/audit2021.py` and `experiments/calibration_report.py` cover the
-2021 inputs and the band-coverage tables. The conventions below follow
-Appendix B of the manuscript.
+`experiments/metric_alignment.py`, `experiments/audit2021.py`,
+`experiments/cross_protocol.py`, `experiments/natural_union.py` and
+`experiments/calibration_report.py` cover the 2021 inputs, the score and
+protocol-horizon comparisons, the natural union check and the band-coverage
+tables. The conventions below follow Appendix B of the manuscript.
 
 | Manuscript item | Files | Reading |
 |---|---|---|
@@ -28,11 +30,11 @@ Appendix B of the manuscript.
 | Figure 2 | `experiments/plots.py` | Analytic search family; no data file is involved. |
 | Figures 3–4 | `main_pairs.csv`, `cross_pairs.csv` | Envelope examples and the best-case thresholds for the 38 open pairs (`best_A`, `best_R`). |
 | Figure 5, Table 2 | `long/census.csv`, `long/main_grid.csv`, `long/joint_*.csv`, `sensitivity.csv`, `subsets.csv` | Figure 5 plots reversal counts and panel denominators from the census and the cap sensitivity; `joint_*.csv` holds every reversing pair in each mask, with `kL`, `kU`, `union`, `lower`, `upper`, `optimum`, status and witness; the `_high` suffix uses caps 60, 600, 1250 and 3600 seconds. |
-| Table 3 | `metric_alignment.json`, `metric_alignment_rows.tex`, `experiments/metric_alignment.py`, `experiments/sc2021.py`, `data/raw/sc2021/` | Pairwise order dependence on capped mean, PAR-2 and solved count over six budgets for 2021--2024 (3,212 pairs); per-year counts, Kendall tau, strict disagreements at 5,000 s and the continuous-window scan. |
+| Table 3 | `metric_alignment.json`, `metric_alignment_rows.tex`, `experiments/metric_alignment.py`, `experiments/sc2021.py`, `data/raw/sc2021/` | Pairwise order dependence on capped mean, PAR-2 and solved count over six budgets for 2021--2024 (3,167 pairs, using the 45 ranked 2021 main solvers); per-year counts, Kendall tau, strict disagreements at 5,000 s and the continuous-window scan. |
 | Table 4 | `long/scale.csv` | One coupled pair per size and year at microsecond precision; `status` marks timeouts and memory stops; time, peak RSS and largest `m` refer to solved cases. |
 | Tables 5–7, Figures 6–7 | `primary.csv`, `elite.csv`, `other_years.csv`, `shared.csv`, `long/cache.csv`, `long/effects.csv`, `long/progress.csv`, `summary.json` | Fixed-prefix payment, adaptive batch purchasing, the two query objectives and panel sensitivity; initial and exhausted cases stay in the denominator. `primary.csv` holds the three selected 80-row comparisons; `elite.csv` the 180 scenarios; `other_years.csv` the annual top-ten panels. |
 | Table 8 | `difficulty.csv`, `tie_order.csv` | Additional cap orders for the selected comparisons and the tie-order control. |
-| Table 9 | `cross2021.json`, `cross2021.csv`, `data/raw/sc2021/r_main.csv`, `data/raw/sc2021/r_cloud.csv`, `experiments/audit2021.py` | The 2021 cloud--main audit: 322 pairs by cloud entry under the at-cap and unknown-memout conventions. |
+| Table 9 | `cross2021.json`, `cross2021.csv`, `cross_protocol.json`, `natural_union.json`, `data/raw/sc2021/r_main.csv`, `data/raw/sc2021/r_cloud.csv`, `experiments/audit2021.py`, `experiments/cross_protocol.py`, `experiments/natural_union.py` | The 2021 cloud--main audit: 270 ranked pairs (6 × 45) by cloud entry under the at-cap and unknown-memout conventions; HC-inclusive 322-pair totals in the text; official 1,000 s and window-horizon conventions and the natural union benchmark. |
 | Figure 8 | `live/public/`, `live/extended/`, `live/hold/`, `live/competition/` | Online acquisition: quota and validation resumption counts; host metadata, runs, labels, coverage and totals. |
 | Figure 9, Table 10 | `primary.csv`, `long/host/host.json`, `long/host/runs.csv`, `long/variability.csv`, `long/updates.csv`, `long/decisions.csv` | Recorded cap bills for the fixed 80-row comparisons and repeated SAT solves: file digests, clocks, the temporal split, every setting and the raw point/interval substitution. |
 | Tables 11–12 | `results/calibration.json`, `results/coverage_rows.tex`, `results/decision_rows.tex`, `experiments/calibration_report.py`, `windows_replication/` | Empirical coverage of the band on finite later updates and strict claims, unsupported claims, precision, recall and abstentions over all settings and blocks. |

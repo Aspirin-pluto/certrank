@@ -1,0 +1,215 @@
+{
+  "2021": {
+    "unknown": {
+      "pairs": 270,
+      "archive_truth": {
+        "?R": 111,
+        "AA": 159
+      },
+      "certified_reversals": 0,
+      "hidden_reversals": 111,
+      "one_sided_hidden": 111,
+      "coupled_hidden": 0,
+      "union_minus_opt": 0,
+      "examples": [
+        [
+          "mergehordesat",
+          "cadical_hack_gb",
+          0,
+          46,
+          131
+        ],
+        [
+          "mergehordesat",
+          "CaDiCaL_PriPro",
+          0,
+          44,
+          131
+        ],
+        [
+          "mergehordesat",
+          "CaDiCaL_PriPro_no_bin",
+          0,
+          44,
+          131
+        ]
+      ]
+    },
+    "at_cap": {
+      "pairs": 270,
+      "archive_truth": {
+        "RR": 43,
+        "AA": 159,
+        "?R": 68
+      },
+      "certified_reversals": 43,
+      "hidden_reversals": 68,
+      "one_sided_hidden": 68,
+      "coupled_hidden": 0,
+      "union_minus_opt": 0,
+      "examples": [
+        [
+          "pmcompspsmpi",
+          "hKis_unsat",
+          0,
+          140,
+          146
+        ],
+        [
+          "pmcompspsmpi",
+          "Kissat_sc2021_default",
+          0,
+          138,
+          146
+        ],
+        [
+          "pmcompspsmpi",
+          "Kissat_sc2021_sweep",
+          0,
+          135,
+          146
+        ]
+      ]
+    },
+    "ranked_only": true
+  },
+  "2022": {
+    "actual": {
+      "pairs": 100,
+      "archive_truth": {
+        "AA": 61,
+        "?R": 38,
+        "RR": 1
+      },
+      "certified_reversals": 1,
+      "hidden_reversals": 38,
+      "one_sided_hidden": 38,
+      "coupled_hidden": 0,
+      "union_minus_opt": 0,
+      "examples": [
+        [
+          "paracooba",
+          "CaDiCaL-watchsat-lto",
+          0,
+          151,
+          179
+        ],
+        [
+          "paracooba",
+          "CaDiCaL_DVDL_V1",
+          0,
+          153,
+          179
+        ],
+        [
+          "paracooba",
+          "CaDiCaL_DVDL_V2",
+          0,
+          157,
+          179
+        ]
+      ]
+    }
+  },
+  "2023": {
+    "actual": {
+      "pairs": 126,
+      "archive_truth": {
+        "AA": 126
+      },
+      "certified_reversals": 0,
+      "hidden_reversals": 0,
+      "one_sided_hidden": 0,
+      "coupled_hidden": 0,
+      "union_minus_opt": 0,
+      "examples": []
+    }
+  },
+  "2024": {
+    "actual": {
+      "pairs": 42,
+      "archive_truth": {
+        "AA": 42
+      },
+      "certified_reversals": 0,
+      "hidden_reversals": 0,
+      "one_sided_hidden": 0,
+      "coupled_hidden": 0,
+      "union_minus_opt": 0,
+      "examples": []
+    }
+  },
+  "hc_inclusive_2021": {
+    "unknown": {
+      "pairs": 322,
+      "archive_truth": {
+        "?R": 114,
+        "AA": 208
+      },
+      "certified_reversals": 0,
+      "hidden_reversals": 114,
+      "one_sided_hidden": 114,
+      "coupled_hidden": 0,
+      "union_minus_opt": 0,
+      "examples": [
+        [
+          "mergehordesat",
+          "cadical_hack_gb",
+          0,
+          46,
+          131
+        ],
+        [
+          "mergehordesat",
+          "CaDiCaL_PriPro",
+          0,
+          44,
+          131
+        ],
+        [
+          "mergehordesat",
+          "CaDiCaL_PriPro_no_bin",
+          0,
+          44,
+          131
+        ]
+      ]
+    },
+    "at_cap": {
+      "pairs": 322,
+      "archive_truth": {
+        "RR": 44,
+        "AA": 208,
+        "?R": 70
+      },
+      "certified_reversals": 44,
+      "hidden_reversals": 70,
+      "one_sided_hidden": 70,
+      "coupled_hidden": 0,
+      "union_minus_opt": 0,
+      "examples": [
+        [
+          "pmcompspsmpi",
+          "hKis_unsat",
+          0,
+          140,
+          146
+        ],
+        [
+          "pmcompspsmpi",
+          "Kissat_sc2021_default",
+          0,
+          138,
+          146
+        ],
+        [
+          "pmcompspsmpi",
+          "Kissat_sc2021_sweep",
+          0,
+          135,
+          146
+        ]
+      ]
+    }
+  }
+}

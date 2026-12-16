@@ -27,27 +27,36 @@ measurements, and an independent second-host timing replication.
   fixed-budget PAR-2 and solved-count scores; the continuous-window statement
   remains tied to capped mean runtime.
 - **Reversal certificates on the main track.** Across the 2022–2024
-  releases, 2,177 within-year main-track pairs are compared and 909 reversals
-  appear on the 400-row panels between 30 and 5,000 seconds. After masking
+  releases, 2,177 within-year main-track pairs are compared and 909 capped-mean
+  reversals appear on the 400-row panels between 30 and 5,000 seconds. This
+  is a what-if shortened-budget count, not the official ranking rule; under
+  official PAR-2 the corresponding window count is 1,037. After masking
   both-cap times with caps drawn from `{10, 60, 600, 3600}`, all 909 reversals
   lose both witnesses. The union of two one-sided minima uses 235,546 records
   against 229,485 for the joint optimum (+2.64%). The exact search solves all
   909 cases in median 49.7 ms (p95 315.2 ms, peak RSS 136.1 MiB), and the
   scaling table compares it with the integer dynamic programme.
-- **The choice of score.** Across the 3,212 unordered solver pairs of
-  2021–2024 and six budgets (30, 60, 100, 300, 1,000 and 5,000 s), capped
-  mean reverses 1,153 pairs, PAR-2 1,179 and solved count 1,265; the
-  continuous window [30, 5000] reverses 1,207/1,421/1,695 pairs. At 5,000 s,
-  strict pairwise orders disagree on 126 (mean vs PAR-2), 193 (mean vs solved)
-  and 67 (PAR-2 vs solved) pairs; Kendall tau between the 30 and 5,000 s
-  orders lies between 0.209 and 0.639. For 2022–2024 alone the corresponding
-  six-budget counts are 868/872/926, the window counts 909, and the 5,000 s
+- **The choice of score.** Across the 3,167 unordered solver pairs of
+  2021–2024 (45 ranked 2021 main solvers and 50/42/14 for 2022–2024) and six
+  budgets (30, 60, 100, 300, 1,000 and 5,000 s), capped mean reverses 1,133
+  pairs, PAR-2 1,157 and solved count 1,243; the continuous window
+  [30, 5000] reverses 1,187/1,397/1,669 pairs. At 5,000 s, strict pairwise
+  orders disagree on 126 (mean vs PAR-2), 192 (mean vs solved) and 66
+  (PAR-2 vs solved) pairs; Kendall tau between the 30 and 5,000 s orders lies
+  between 0.209 and 0.640. For 2022–2024 alone the six-budget counts are
+  868/872/926, the capped-mean window count is 909, and the 5,000 s
   disagreements 86/132/46 (tau 0.209–0.517).
-- **The 2021 cloud--main archive.** Across its 7 × 46 = 322 cloud--main
-  comparisons, charging `memout` at the 1,000-second cloud cap gives 208 cloud
-  wins, 44 reversals and 70 open comparisons; treating those cells as unknown
-  gives 208 wins, no reversals and 114 open comparisons. A reversal count is
-  therefore partly a convention for missing cloud time.
+- **The 2021 cloud--main archives.** The ranked 2021 tables give
+  6 × 45 = 270 cloud--main comparisons. In [30, 5000], treating `memout` as
+  unknown gives 159 cloud wins, no reversals and 111 open comparisons;
+  charging those cells at the 1,000-second cloud cap gives 159 wins, 43
+  reversals and 68 open. At the official 1,000-second horizon the conservative
+  convention gives 227 wins, no reversal and 43 open, while the at-cap
+  convention gives the same 227 wins, 43 window reversals and none open. The
+  HC-inclusive totals (including the unranked stability column and
+  hors-concours `mallobhc`) are 7 × 46 = 322 comparisons, giving 208/0/114 or
+  208/44/70. A reversal count is therefore partly a convention for missing
+  cloud time.
 - **Long and repeated runs.** A 5,000-second, one-host sweep of 100 formulas
   and four solvers (400 runs; 50 timeouts) shows a Glucose 4--MapleSAT
   difference of -0.62 s at 60 s, +0.34 s at 100 s and +250.07 s at 5,000 s,
@@ -102,10 +111,10 @@ they are not distributional claims.
 
 | Path | Contents |
 |---|---|
-| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (35 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 36-page `manuscript.pdf` |
+| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (38 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 36-page `manuscript.pdf` |
 | `code/certrank/` | Library: interval archives, the integer decision rule (`ticks.py`, canonical), the exact search and witnesses, policies and ledgers |
 | `code/tests/` | 62 unit tests |
-| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `sc2021.py`, `metric_alignment.py`, `audit2021.py`, `calibration_report.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
+| `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `sc2021.py`, `metric_alignment.py`, `audit2021.py`, `cross_protocol.py`, `natural_union.py`, `calibration_report.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
 | `results/` | Top-level long-paper tables, `long/` experiments, `live/` evidence; file-to-claim map in `results/README.md` |
 | `data/` | SAT Competition 2021–2024 result tables and 160 DIMACS CNFs; `data_sha256.json` at the root pins all 198 inputs |
 | `live_inputs/` | 52 SATLIB formulas, manifests and the 120 generated formulas |
@@ -183,13 +192,15 @@ bootstrap are regenerated by `python longrun/coarsening_audit.py` and
 `python longrun/bootstrap_strata.py`. The repeat-sweep comparison is regenerated by
 `python longrun/repeat100/analyze_repeat.py`. The score comparison in Table 3
 is regenerated by `python experiments/metric_alignment.py`; the 2021
-cloud--main audit and the coverage/decision tables by
-`python experiments/audit2021.py` and `python experiments/calibration_report.py`.
+cloud--main audit, the protocol-horizon comparisons, the natural union check
+and the coverage/decision tables by `python experiments/audit2021.py`,
+`python experiments/cross_protocol.py`, `python experiments/natural_union.py`
+and `python experiments/calibration_report.py`.
 
 ## Manuscript
 
 The sources are in `sat2027/`: `main.tex` inputs the nine sections, `refs.bib`
-holds the 35 references, and `figs/` holds the ten figures as vector PDFs.
+holds the 38 references, and `figs/` holds the ten figures as vector PDFs.
 Build with pdfLaTeX, BibTeX, then pdfLaTeX twice, or upload the directory to
 Overleaf with `main.tex` as the main document. `sat2027/manuscript.pdf` is the
 compiled manuscript. `python sat2027/tools/static_check.py` checks

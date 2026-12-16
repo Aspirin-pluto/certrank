@@ -6,24 +6,25 @@ the 400 main-track instances of the 2023 SAT Competition~\cite{sc2023}.
 At 780 seconds, $B$ uses 32.16 fewer seconds per instance on average
 when unfinished runs are charged the budget. At 5\,000 seconds, $A$ uses
 165.42 fewer. On $[1,5000]$ the ordering changes once, at 1\,557.40 seconds.
-The source table determines this entire curve. No run needs to be repeated.
-The certificate below concerns this fixed table, however, not a distribution
-over fresh executions.
+The source table determines this entire curve; no run needs to be repeated.
+The certificate below concerns this fixed table, not a distribution over
+fresh executions. Competitions rank by PAR-2, charging twice the limit to
+unfinished runs; we report it alongside capped mean and solved count, and
+name the score in every claim~\cite{satcomp2021,satcomp2022,satcomp2026}.
 
-Suppose instead that both runs on each instance had been logged only
-up to an earlier cutoff. A single long run may then be consistent with
-either ordering at a given budget. An auditor with access to a more detailed
-log can recover some of the missing times. A useful choice may support
-both signs at different budgets. How far from optimal is it to recover
-a smallest proof of each sign independently and take their union?
+Suppose instead that both runs on each instance had been logged only up to
+an earlier cutoff. A single long run may then be consistent with either
+ordering at a given budget. An auditor with a finer log can recover some
+missing times; a useful choice may support both signs at different budgets.
+How far from optimal is it to recover a smallest proof of each sign
+independently and take their union?
 
-We study these questions for a fixed set of instances and a specified interval
-of budgets. The unit of information is one solver run on one instance; a
-query discloses its horizon-capped time. This applies when a finer log exists
-and only a coarsened table has been released, or when a deterministic replay
-is possible. A fresh, noisy timing measurement needs separate assumptions.
-We keep the score and window explicit, and use both masked and naturally
-incomplete or repeated evidence.
+We fix a set of instances and a budget interval. The unit of information is
+one solver run on one instance; a query discloses its horizon-capped time.
+This applies when a finer log exists and only a coarsened table was released,
+or when a deterministic replay is possible; fresh, noisy timing needs
+separate assumptions. We keep score and window explicit and use both masked
+and naturally incomplete or repeated evidence.
 
 Figure~\ref{fig:framework} illustrates why an auditor can sometimes stop
 early. Revealing just one of two unfinished runs fixes the sign of the
@@ -61,10 +62,12 @@ when thresholds separate (Corollary~\ref{cor:shared},
 Proposition~\ref{prop:sharedbounds}).
 \item We measure the coupling on complete main-track panels under controlled
 censoring, compare three canonical ranking scores on the 2021--2024
-releases, and audit naturally incomplete two-track and cloud records. We
-examine how shared purchases, price conventions and repeated executions
-affect interpretation, and acquire certificates by resuming live solver
-invocations.
+releases, and audit naturally incomplete two-track and cloud records. On
+3\,167 pairs the three scores reverse on 1\,187, 1\,397 and 1\,669 pairs,
+and the natural cloud--main archives have only one-sided hidden reversals,
+so their independent certificates are optimal. We examine how shared
+purchases, price conventions and repeated executions affect interpretation,
+and acquire certificates by resuming live solver invocations.
 \end{enumerate}
 Sections~\ref{sec:related}--\ref{sec:cert} situate the test and establish its validity for the model in Section~\ref{sec:model}.
 Section~\ref{sec:minverify} develops the certificate algorithms.

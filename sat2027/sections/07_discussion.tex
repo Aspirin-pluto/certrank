@@ -1,33 +1,14 @@
 \section{Discussion and limitations}\label{sec:disc}
-An auditor should fix the deployment window $[a,H]$, tolerance $\eps$, score
-and archive before interpreting certificates. The interval test then decides
-whether both signs are already forced; if it returns $\Und$, the thresholds
-and bounds quantify which reveals can settle a comparison and at what cap
-cost. The price of a record is a modelling choice, and cap billing is one
-convention.
+An auditor should fix archive, score, window $[a,H]$ and tolerance $\eps$.
+The interval test decides whether both signs are forced; otherwise thresholds
+and shared-query bounds quantify which reveals settle a comparison and their
+cap cost. A protocol is: freeze archive and score; choose $[a,H]$ and $\eps$;
+run the test; order reveals by the two-sided thresholds; report $\Und$.
 
 Two limits qualify the evidence. The 909 reversals are a stress test under
-one mixed-cap design with caps below $a=30$ and a zero tolerance, not an
-estimate of how often censoring creates reversals in competition logs; the
-high-cap control, nonzero tolerance and subsampling show how the count moves.
-The 38 open comparisons are a single solver in a single year, and the 2021
-cloud audit shows that charging \texttt{memout} at the cap rather than leaving
-it unknown changes 0--44 reversals. The long runs cover 100 formulas,
-including 24 selected convenience formulas, with one execution per cell on
-one host; the repeat sweep is capped at 100\,s and exposes a seed only for
-CaDiCaL. Most remaining measurements use one host; a second host and
-serial-load repeat (Appendix~\ref{app:timing}) change censoring and labels.
-The tolerance band is an empirical guard, not a guarantee: across stored
-panels and hosts its finite-update coverage is 65.8--90.0\%, and the online
-band's precision comes with high abstention. Only the interval bounds are
-certified; fresh runs require measured timing uncertainty, and 10 of 1\,208
-re-measurements fall below the original lower bound.
-
-The object we certify is an order in a fixed archive under a named score, not
-a fresh execution, another metric or a wider window. Future work should record
-partial logs and acquisition costs, run repeated paired measurements with
-calibrated bands, extend the audit to more years and solvers, and sharpen
-shared-query bounds without threshold separation. A minimum certificate
-measures information in hindsight; replay also assumes a stable trajectory.
-Appendix~\ref{app:clock} reports separate process measurements, and we infer
-no competition-scale speedup from simulated purchases.
+one mixed-cap design with caps below $a=30$ and zero tolerance, not a
+prevalence estimate; natural archives have only one-sided hidden reversals.
+The 38 open comparisons are one solver in one year; charging \texttt{memout}
+at the cap in the ranked 2021 archive changes 0--43 reversals (0--44 with
+HC). The tolerance band has 65.8--90.0\% coverage; only interval bounds are
+certified.

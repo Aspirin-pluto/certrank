@@ -6,6 +6,12 @@ main track, and ``timeout`` on the cloud track, are encoded by the released
 tables as twice the nominal cap (2H or 2*1000 seconds).  Cloud-track
 ``memout`` rows have no recorded runtime; callers choose whether these are
 treated as at-cap [1000, H] or as unknown [0, H].
+
+The official 2021 result page ranks 45 main-track solvers and six cloud
+solvers.  The released tables also contain ``CaDiCaL_Stability_HC`` and the
+hors-concours entry ``mallobhc``.  ``load_main`` and ``load_cloud`` therefore
+take ``ranked_only`` (default true); the full tables remain available for the
+sensitivity analysis.
 """
 from decimal import Decimal
 import csv
@@ -25,6 +31,8 @@ SHA = {
 }
 MAIN_TOKENS = {"timeout", "unverified"}
 CLOUD_TOKENS = {"timeout", "memout"}
+HC_MAIN = "CaDiCaL_Stability_HC"
+HC_CLOUD = "mallobhc"
 
 
 def sha256(path):
@@ -68,11 +76,16 @@ def _ticks(text, tokens):
     return int(value)
 
 
-def load_main():
-    """Return keys, solver names and the 400 x 46 time matrix (microseconds)."""
+def load_main(ranked_only=True):
+    """Return keys, solver names and a 400 x n time matrix (microseconds).
+
+    The default removes the unranked stability column; pass
+    ``ranked_only=False`` to obtain all 46 source columns.
+    """
     head, keys, body = _read(checked_files()["r_main.csv"])
+    keep = [j for j, name in enumerate(head) if not (ranked_only and name == HC_MAIN)]
     cols = []
-    for j in range(len(head)):
+    for j in keep:
         vals = []
         for row in body:
             v = _ticks(row[j], MAIN_TOKENS)
@@ -80,20 +93,25 @@ def load_main():
         x = np.array(vals, dtype=np.int64)
         assert ((x > 0) & ((x <= H) | (x == 2 * H))).all()
         cols.append(x)
-    return keys, head, np.array(cols).T.copy()
+    return keys, [head[j] for j in keep], np.array(cols).T.copy()
 
 
-def load_cloud():
-    """Return keys, cloud names and raw token rows (400 x 7)."""
+def load_cloud(ranked_only=True):
+    """Return keys, cloud names and raw token rows (400 x n).
+
+    The default removes the hors-concours entry; pass ``ranked_only=False``
+    to obtain all seven source columns.
+    """
     head, keys, body = _read(checked_files()["r_cloud.csv"])
+    keep = [j for j, name in enumerate(head) if not (ranked_only and name == HC_CLOUD)]
     rows = []
     for row in body:
         parsed = []
-        for j in range(len(head)):
+        for j in keep:
             v = _ticks(row[j], CLOUD_TOKENS)
             parsed.append(row[j].strip() if v is None else v)
         rows.append(parsed)
-    return keys, head, rows
+    return keys, [head[j] for j in keep], rows
 
 
 def cloud_intervals(raw, memout_at_cap=True):

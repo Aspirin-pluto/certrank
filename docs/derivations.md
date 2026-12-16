@@ -249,12 +249,15 @@ failures; the cloud and main configurations differ in hardware as well as
 engine. The main-track evidence is the 2,177 within-year pairs of the
 2022–2024 releases; 909 reversals appear on the 400-row panels between 30 and
 5,000 seconds, and the censoring masks in Section 6.1 are constructed from
-these complete panels. Adding 2021 gives 3,212 unordered pairs; over the
-continuous window the mean, PAR-2 and solved-count scores reverse 1,207, 1,421
-and 1,695 pairs, and a fixed budget uses the common one-sided envelopes of
-Proposition 1. The 2021 cloud–main audit covers 322 comparisons: charging
-`memout` at the 1,000-second cloud cap gives 44 reversals, while treating those
-cells as unknown gives none. The online band is an empirical guard: its
+these complete panels. Adding the 45 ranked 2021 main solvers gives 3,167
+unordered pairs; over the continuous window the mean, PAR-2 and solved-count
+scores reverse 1,187, 1,397 and 1,669 pairs, and a fixed budget uses the common
+one-sided envelopes of Proposition 1. On the ranked 2021 cloud–main tables
+(6 × 45 = 270 comparisons) treating `memout` as unknown gives 159 cloud wins,
+no reversal and 111 open in [30, 5000]; charging it at the 1,000-second cap
+gives 159 wins, 43 reversals and 68 open. At the official 1,000-second horizon
+the corresponding counts are 227/0/43 and 227/43/0. The HC-inclusive 7 × 46 =
+322 totals are 208/0/114 and 208/44/70. The online band is an empirical guard: its
 coverage on finite updates ranges from 65.8% to 90.0%, and the report in
 Appendix D treats it as descriptive rather than a 95% confidence band. The
 query experiments hide values from complete main-track tables, so every answer

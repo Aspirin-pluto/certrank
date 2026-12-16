@@ -93,13 +93,14 @@ $B=10$ certifies $A$ on the entire window.
 \centering\small
 \caption{Unordered solver pairs at six budgets
 $30,60,100,300,1{,}000,5{,}000$\,s on the released main-track tables
-(1,035; 1,225; 861 and 91 pairs in 2021--2024, each pair a mean over 400
-instances). Reversing pairs have strict opposite order at two of the six
-budgets. $\tau(30,5000)$ compares the full orders. Strict disagreements at
-5\,000\,s are mean vs.\ PAR-2 (m/P), mean vs.\ solved count (m/s), and
-PAR-2 vs.\ solved count (P/s); ties are undecided. The continuous window
-$[30,5000]$ gives 1\,207/1\,421/1\,695 reversals for mean/PAR-2/solved
-over all four years.}\label{tab:metrics}
+(990; 1,225; 861 and 91 pairs in 2021--2024, each pair a mean over 400
+instances; 2021 uses the 45 ranked main solvers). Reversing pairs have
+strict opposite order at two of the six budgets. $\tau(30,5000)$ compares
+the full orders. Strict disagreements at 5\,000\,s are mean vs.\ PAR-2
+(m/P), mean vs.\ solved count (m/s), and PAR-2 vs.\ solved count (P/s);
+ties are undecided. The continuous window $[30,5000]$ gives
+1\,187/1\,397/1\,669 reversals for mean/PAR-2/solved over all four
+years.}\label{tab:metrics}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrrrrrr@{}}
@@ -109,12 +110,12 @@ over all four years.}\label{tab:metrics}
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
 Year & Pairs & mean & PAR-2 & solved & mean & PAR-2 & solved & m/P & m/s & P/s\\
 \midrule
-2021 & 1\,035 & 285 & 307 & 339 & 0.626 & 0.626 & 0.639 & 40 & 61 & 21\\
+2021 & 990 & 265 & 285 & 317 & 0.634 & 0.634 & 0.640 & 40 & 60 & 20\\
 2022 & 1\,225 & 513 & 532 & 576 & 0.476 & 0.509 & 0.517 & 41 & 68 & 27\\
 2023 & 861 & 322 & 300 & 308 & 0.338 & 0.408 & 0.427 & 35 & 50 & 15\\
 2024 & 91 & 33 & 40 & 42 & 0.297 & 0.209 & 0.240 & 10 & 14 & 4\\
 \midrule
-All & 3\,212 & 1\,153 & 1\,179 & 1\,265 & -- & -- & -- & 126 & 193 & 67\\
+All & 3\,167 & 1\,133 & 1\,157 & 1\,243 & -- & -- & -- & 126 & 192 & 66\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -471,38 +472,43 @@ loses to cap order at 75\% in 2023 (29.97 versus 30.75). Exhaustion leaves
 observed curve that satisfies none of the strict assertions.
 
 \paragraph*{2021 cloud--main archive.}
-The 2021 main table has 46 solvers and the cloud table seven entries over
-the same 400 hashes~\cite{data2021}. We form all $7\times46=322$ cloud--main
-comparisons. Cloud timeouts are charged $[1000,5000]$; the cloud table has
-372 \texttt{memout} cells with no recorded time. Table~\ref{tab:cloud2021}
-reports outcomes under both conventions. Treating \texttt{memout} as unknown
-gives 208 cloud wins, no reversal and 114 open comparisons; charging those
-cells at the 1\,000-second cap instead gives 208 wins, 44 reversals and 70
-open. The reversal count is convention-sensitive, so the conservative
-convention is primary. Across all seven entries the two conventions never
-change a cloud win, and no main solver wins a comparison outright.
+The 2021 main table has 45 ranked solvers and the cloud table six ranked
+entries over the same 400 hashes~\cite{data2021}; the released files also
+contain an unranked stability column and the hors-concours entry
+\texttt{mallobhc}. Table~\ref{tab:cloud2021} uses the ranked fields and
+$6\times45=270$ comparisons; including both HC entries gives $7\times46=322$.
+Cloud timeouts are charged $[1000,5000]$, and 372 \texttt{memout} cells in
+the seven-entry table have no recorded time. Treating \texttt{memout} as
+unknown gives 159 cloud wins, no reversal and 111 open comparisons; charging
+those cells at the 1\,000-second cap instead gives 159 wins, 43 reversals and
+68 open. The HC-inclusive totals are 208/0/114 and 208/44/70 respectively.
+At the official 1\,000-second horizon the ranked conservative archive has
+227 cloud wins, no reversal and 43 open; charging \texttt{memout} at the cap
+gives 227 wins, 43 window reversals and none open. The reversal count is
+convention-sensitive, so the conservative convention is primary; across all
+ranked entries neither convention lets a main solver win a comparison
+outright.
 \begin{table}[tb]
 \centering\small
-\caption{2021 cloud--main comparisons by cloud entry ($7\times46=322$ total,
-each entry over 400 formulas). A/R/? are cloud wins, reversals and
+\caption{2021 cloud--main comparisons by ranked cloud entry ($6\times45=270$
+total, each entry over 400 formulas). A/R/? are cloud wins, reversals and
 undecided comparisons; B is always zero. Unknown: \texttt{memout} has no
 recorded time. At cap: \texttt{memout} is charged at the 1\,000-second
-cloud limit.}\label{tab:cloud2021}
+cloud limit. HC-inclusive totals ($7\times46=322$) are in the text.}\label{tab:cloud2021}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
  & \multicolumn{3}{c}{Unknown} & \multicolumn{3}{c}{At cap}\\
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
 Cloud entry & A & R & ? & A & R & ?\\
 \midrule
-\texttt{mergehordesat} & 26 & 0 & 20 & 26 & 20 & 0\\
-\texttt{mallobhc}      & 46 & 0 & 0  & 46 & 0  & 0\\
-\texttt{mallob}        & 46 & 0 & 0  & 46 & 0  & 0\\
-\texttt{slime}         & 32 & 0 & 14 & 32 & 14 & 0\\
-\texttt{pmcompspsmpi}  & 38 & 0 & 8  & 38 & 5  & 3\\
-\texttt{pmcompspscommpi} & 14 & 0 & 32 & 14 & 2 & 30\\
-\texttt{paracooba}     & 6  & 0 & 40 & 6  & 3  & 37\\
+\texttt{mergehordesat} & 26 & 0 & 19 & 26 & 19 & 0\\
+\texttt{mallob}        & 45 & 0 & 0  & 45 & 0  & 0\\
+\texttt{slime}         & 31 & 0 & 14 & 31 & 14 & 0\\
+\texttt{pmcompspsmpi}  & 37 & 0 & 8  & 37 & 5  & 3\\
+\texttt{pmcomspscommpi} & 14 & 0 & 31 & 14 & 2 & 29\\
+\texttt{paracooba}     & 6  & 0 & 39 & 6  & 3  & 36\\
 \midrule
-All & 208 & 0 & 114 & 208 & 44 & 70\\
+All & 159 & 0 & 111 & 159 & 43 & 68\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -578,12 +584,13 @@ feasible subset.
 +\beta(\sum_{top}y_j-s)\ge0$ be the slack of the current top-$k$ set,
 $\tau$ the $k$th-largest score and $\lambda$ the smallest score in the
 top-$k$ set. Replacing a selected item by an unselected one loses at least
-$\tau+\sigma$ when the selected score exceeds $\tau+\sigma$; hence every
-feasible $k$-subset contains such an item. Symmetrically, an unselected
-item of score below $\lambda-\sigma$ cannot replace any selected item and
-belongs to no feasible subset. Fixing these items and deleting the others
-is sound, and recursion reduces $(r,s)$ by the forced gains and $k$ by the
-number of forced items.
+the selected score minus $\tau$. If that loss exceeds the slack $\sigma$,
+the replacement cannot preserve feasibility; hence every feasible
+$k$-subset contains every selected item whose score exceeds $\tau+\sigma$.
+Symmetrically, an unselected item of score below $\lambda-\sigma$ loses
+more than $\sigma$ against every selected item and belongs to no feasible
+subset. Fixing these items and deleting the others is sound, and recursion
+reduces $(r,s)$ by the forced gains and $k$ by the number of forced items.
 
 \emph{Branching.} Pick an item $z$. Every feasible subset either contains
 $z$ or not. Search the include branch with residuals reduced by
@@ -856,7 +863,8 @@ MapleSAT. The host is a Windows 11 laptop with an Intel Core i9-13900HX and
 Each formula--solver pair is run once with a 5\,000-second cap and no restarts;
 24 workers pinned to the 24 physical cores run concurrently. We store the
 solver's internal solve time and the process wall time, which also includes
-loading and startup.
+loading and startup. Appendix~\ref{app:clock} reports the process-time
+measurements used in Section~6.5.
 
 \paragraph*{Completion.}
 Of the 400 scheduled runs, 226 are SAT, 123 UNSAT, 50 timeout and 1 error. One MergeSat 3 worker exited after 3269.8\,s without a result on \texttt{hard\_2024\_5865fb9a65}; the row is recorded as an error. The pair was rerun after the sweep and failed again, so all common-panel statistics use the 99 formulas for which every solver has a valid row. Table~\ref{tab:longrun_solvers} lists solved runs
@@ -935,11 +943,12 @@ $-0.62$, $+0.34$ and $+250.07$\,s at 60, 100 and 5\,000\,s, versus $-0.63$,
 $+0.34$ and $+217.93$\,s on the 99-formula panel. Table~\ref{tab:longrun_strata}
 separates the 76 easy from the 24 added formulas: the 100-second margin is
 slightly negative on the easy formulas and positive only on the added set,
-so the sign change is not visible on the easy panel alone. In an instance
-bootstrap (10\,000 resamples, seed 20261216), the 95\% interval for the
-100-formula margin is $[-1.19,-0.25]$ at 60\,s, $[-0.75,+1.67]$ at 100\,s
-and $[+66.1,+462.9]$ at 5\,000\,s; the 100-second sign is not resolved at
-this sample size, while the 60-second and 5\,000-second signs are.
+so the sign change is not visible on the easy panel alone. A descriptive
+formula-level bootstrap (10\,000 resamples of formulas within their classes,
+seed 20261216; it does not capture run-to-run variation) gives the 95\%
+interval $[-1.19,-0.25]$ at 60\,s, $[-0.75,+1.67]$ at 100\,s and
+$[+66.1,+462.9]$ at 5\,000\,s; the 100-second sign is not resolved at this
+sample size, while the 60-second and 5\,000-second signs are.
 
 \begin{table}[tb]
 \centering\small
@@ -1047,6 +1056,8 @@ python experiments/verify_long.py --full
 python replicate.py verify-native
 python experiments/metric_alignment.py
 python experiments/audit2021.py
+python experiments/cross_protocol.py
+python experiments/natural_union.py
 python experiments/calibration_report.py
 python longrun/analyze_strata.py
 python longrun/coarsening_audit.py
@@ -1057,11 +1068,12 @@ input hashes, quick checks, unit tests and LaTeX static checks. The second
 checks the shared-query bounds and the separated frontier. The third rebuilds
 the deterministic tables. The fourth checks stored observations, regenerates
 panels and shared purchases, and recomputes offline minima. The fifth replays
-the live observations and checks the stored optima. The last six regenerate
-Table~\ref{tab:metrics}, Table~\ref{tab:cloud2021},
-Tables~\ref{tab:coverage}--\ref{tab:decisions}, the long-run strata, the
-six-pair coarsening audit and the instance bootstrap, respectively; they
-also write JSON and LaTeX row files in the results directory. The README
+the live observations and checks the stored optima. The last eight regenerate
+Table~\ref{tab:metrics}, Table~\ref{tab:cloud2021}, the protocol-horizon
+comparisons, the natural union audit, Tables~\ref{tab:coverage}--\ref{tab:decisions},
+the long-run strata, the six-pair coarsening audit and the instance bootstrap,
+respectively; they also write JSON and LaTeX row files in the results
+directory. The README
 gives fresh timing commands and SHA-256 digests for the source archives.
 The results pages are
 \url{https://satcompetition.github.io/2021/results.html},

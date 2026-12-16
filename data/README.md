@@ -8,7 +8,7 @@ instance, one column per solver).
 
 | Directory | Main track (5 000 s cap) | Cloud track (1 000 s cap) |
 |---|---|---|
-| `raw/sc2021/` | `r_main.csv` (46 solvers) | `r_cloud.csv` (7 solvers) |
+| `raw/sc2021/` | `r_main.csv` (46 solvers; 45 ranked plus the unranked `CaDiCaL_Stability_HC` column) | `r_cloud.csv` (7 solvers; 6 ranked plus hors-concours `mallobhc`) |
 | `raw/sc2022/` | `results_main_detailed.csv`, `main-clo.csv` | `main-clo.csv` |
 | `raw/sc2023/` | `results_main_detailed.csv` | `results_cloud_detailed.csv` |
 | `raw/sc2024/` | `detailed_main.csv`, `meta.csv` | `detailed_cloud.csv` |
@@ -28,8 +28,10 @@ Conventions:
   nominal penalties to twice the cap (10 000 for the 5 000-second main-track
   cap, 2 000 for the 1 000-second cloud cap) and lets the caller decide whether a
   cloud `memout` cell is at the cap or unknown.
-- Only the columns named in the manuscript's appendix are used; the remaining
-  solvers are kept so that the files stay a faithful copy of the published tables.
+- The main analysis uses the 45 ranked 2021 main-track columns and the six
+  ranked cloud columns; the stability column and `mallobhc` are retained for
+  the HC-inclusive sensitivity reported in the appendix. The remaining columns
+  are kept so that the files stay a faithful copy of the published tables.
 - Runtimes are in seconds, wall clock, as published.
 
 `experiments/audit.py` and `experiments/sc2021.py` read these CSVs directly;

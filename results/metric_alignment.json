@@ -1,22 +1,22 @@
 {
   "2021": {
-    "pairs": 1035,
-    "solvers": 46,
+    "pairs": 990,
+    "solvers": 45,
     "reversals": {
-      "mean": 285,
-      "par2": 307,
-      "solved": 339
+      "mean": 265,
+      "par2": 285,
+      "solved": 317
     },
     "continuous": {
-      "mean": 298,
-      "par2": 384,
-      "solved": 500
+      "mean": 278,
+      "par2": 360,
+      "solved": 474
     },
-    "continuous_budgets": 22275,
+    "continuous_budgets": 21781,
     "tau_30_5000": {
-      "mean": 0.6263896333373516,
-      "par2": 0.6263896333373516,
-      "solved": 0.6386686491550845
+      "mean": 0.633653441179566,
+      "par2": 0.633653441179566,
+      "solved": 0.6398125059226669
     },
     "top1_changes": {
       "mean": false,
@@ -40,8 +40,8 @@
     },
     "disagreements_5000": {
       "mean-par2": 40,
-      "mean-solved": 61,
-      "par2-solved": 21
+      "mean-solved": 60,
+      "par2-solved": 20
     },
     "top1_30": {
       "mean": "Kissat_MAB",
@@ -220,21 +220,21 @@
     }
   },
   "totals": {
-    "pairs": 3212,
+    "pairs": 3167,
     "reversals": {
-      "mean": 1153,
-      "par2": 1179,
-      "solved": 1265
+      "mean": 1133,
+      "par2": 1157,
+      "solved": 1243
     },
     "continuous": {
-      "mean": 1207,
-      "par2": 1421,
-      "solved": 1695
+      "mean": 1187,
+      "par2": 1397,
+      "solved": 1669
     },
     "disagreements_5000": {
       "mean-par2": 126,
-      "mean-solved": 193,
-      "par2-solved": 67
+      "mean-solved": 192,
+      "par2-solved": 66
     },
     "top3_overlap": {
       "mean": 5,

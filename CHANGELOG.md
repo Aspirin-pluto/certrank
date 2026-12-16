@@ -1,5 +1,47 @@
 # Changelog
 
+## v1.5.0 — 2026-12-16
+
+Third review round: official SAT Competition protocol (PAR-2) is now the
+organizing reference, the 2021 and 2022 cloud--main archives are presented
+with ranked fields and HC sensitivity, and the score comparison uses the 45
+ranked 2021 main solvers.
+
+- `main.tex`, `01_intro.tex`, `06_experiments.tex`, `07_discussion.tex`,
+  `08_conclusion.tex`, `09_appendix.tex`: abstract, introduction and
+  discussion now distinguish capped-mean what-if counts from official PAR-2,
+  report 1,187/1,397/1,669 window reversals and 126/192/66 strict
+  5,000-second disagreements over 3,167 pairs (45 ranked 2021 main solvers),
+  and state that the 2022 cloud track's `2 000` entries are timeout penalties
+  in `[1000,5000]`, not missing values. At the official `[30,1000]` window,
+  267 of the 268 2022--2024 cloud--main comparisons are uniform cloud wins
+  and one is a reversal; the 38 open cases appear only at 5,000 seconds.
+  On the ranked 2021 archive, the official 1,000-second horizon gives 227
+  wins, no reversal and 43 open under the conservative convention (227 wins,
+  43 reversals and none open when charging `memout`), while the HC-inclusive
+  7 × 46 totals are 208/0/114 and 208/44/70. Appendix B adds Table 9 (ranked
+  cloud entries), the protocol-horizon comparisons and the natural union
+  benchmark on 2021--2024 cloud--main archives (all hidden reversals
+  one-sided; union equals optimum).
+- `06_experiments.tex`, Table 3 in Appendix B, abstract: score comparison over
+  3,167 pairs; six-budget reversing counts 1,133/1,157/1,243; continuous
+  window 1,187/1,397/1,669; strict 5,000-second disagreements 126/192/66;
+  Kendall tau 0.209--0.640; top solver changes between 30 and 5,000 s in 2022
+  and 2023.
+- `05_minimum.tex`, `02_related.tex`: added the reference to Sui and Tang's
+  adaptive boundary and the common envelope proposition for fixed-budget
+  PAR-2 and solved-count scores.
+- `refs.bib`: added `data2021` and official protocol sources (2021 slides,
+  2022 scoring README, 2026 track rules); 38 references.
+- `experiments/sc2021.py`, `metric_alignment.py`, `audit2021.py`,
+  `cross_protocol.py`, `natural_union.py`, `longrun/coarsening_audit.py`:
+  ranked-field handling, 2021 score/top-line checks, official-horizon
+  comparisons, natural union audit, and six-pair retrospective caps.
+- `README.md`, `results/README.md`, `data/README.md`, `docs/derivations.md`,
+  `CITATION.cff`: updated counts, 2021 ranked-field conventions and commands.
+  36-page manuscript (15 pages of body, 38 references); 62 tests and static
+  checks pass.
+
 ## v1.4.0 — 2026-12-16
 
 Second review round: the manuscript now states the fixed-archive scope in the
