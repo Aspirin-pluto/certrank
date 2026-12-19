@@ -1,6 +1,6 @@
 # Minimum disclosure for SAT solver rank reversals
 
-[CertRank](../README.md) · [中文导读](GUIDE.zh-CN.md) · [Methods and sources](REPRODUCING.md) · [Figures](FIGURES.md)
+[F1 paper](../sat2027/manuscript.pdf) · [CertRank](../README.md) · [中文导读](GUIDE.zh-CN.md) · [Methods and sources](REPRODUCING.md) · [Figures](FIGURES.md)
 
 The public table gives every final outcome and the solve times through a checkpoint. For the main comparison, each later success can occur independently between 60.000001 and 5,000 seconds. Both scores include every instance. A certificate discloses some of those times and specifies two budgets. At one budget solver A must win, at the other B must win, whatever values the undisclosed times take.
 
@@ -15,6 +15,8 @@ Run the commands below from this directory. From the repository root, first run 
 | See the main results | `python -B demo.py` | Python standard library and the archived tables |
 | Verify both wins as a reader | `python -B examples/verify.py` | [Public checkpoint and three separate lists](examples/) |
 | Determine whether 257 entries suffice | `python -B verify_switch.py` | [Corrected 2026 scores](data/raw/sc2026/scores.csv) |
+| Recompute the mean Tails excess in §6.2 | `python -B excess.py` | [Interval costs](results/tails_costs.csv) and [per-pair summaries](results/tails_summary.csv) |
+| Check all ten figures | `bash check_figures.sh` | Bash, Python, NumPy and the [drawing inputs](FIGURES.md) |
 | Check the parametric separation on 100 small tables | `python -B experiments/check_combined.py` | Python standard library |
 | Redraw the introductory chart | `python -B docs/render_transition.py` | [Decision windows](results/decision_windows.csv) and [path thresholds](results/path_caps.csv) |
 
@@ -37,7 +39,7 @@ Peak fixes the largest leads. Separate minimises the cost of each win in isolati
 | 5.900 | 288 | 288 | 288 | 288 |
 | 7.750 | 293 | 291 | 291 | 291 |
 
-At 1.352 s the path skips a feasible choice of two runs. The [raw-score replay](verify_switch.py) narrows 5,540 candidate site pairs to one and checks 45 choices across two quota allocations. The minimum changes at exactly 1.35355 s. To try these margins, select **Download raw file** on the [offline explorer page](docs/margins.html) and open the saved HTML in a browser.
+At 1.352 s the path skips a feasible choice of two runs. The [raw-score replay](verify_switch.py) narrows 5,540 candidate site pairs to one and checks 45 choices across two quota allocations. The minimum changes at exactly 1.35355 s. [Figure 2](plots/framework.pdf) shows which pair is missed on the path. To try these margins, select **Download raw file** on the [offline explorer page](docs/margins.html) and open the saved HTML in a browser.
 
 ## Rebuild the results
 
@@ -55,7 +57,7 @@ python -B run.py --workers 4
 |---|---|---|
 | Exchange thresholds and decision windows | `python -B run.py --path --workers 4` | [Per-pair windows](results/decision_windows.csv) · [Summary](results/decision_rates.csv) |
 | LP and counting bounds | `python -B run.py --bounds --workers 4` | [Method](LP.md) · [Breakpoints](lp/breaks.csv) |
-| Nine vector plots | `python -B plot.py` | [TeX dependencies and figure sources](FIGURES.md) |
+| Nine TikZ plots | `python -B plot.py` | [TeX dependencies and figure sources](FIGURES.md) |
 | Explorer regression checks | `node docs/check_query.js` | [Browser-independent tests](docs/check_query.js) |
 
 The plotting command writes to `plots/`. Use a separate copy if you want to keep the archived files untouched. The replay verifies `SHA256SUMS` before running. On success the full command ends with `PASS full`.

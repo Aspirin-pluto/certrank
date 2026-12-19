@@ -33,14 +33,27 @@ live-smoke:
 figures:
 	$(PYTHON) experiments/plots.py --out scratch/figs --formats pdf svg png --dpi 300
 
-# Build the earlier fixed-archive manuscript with TeX Live.
+# The two studies have independent manuscript sources.
+.PHONY: paper-check archive-pdf rank-smoke rank-figures
+paper-check:
+	$(PYTHON) -B sat2027/check.py
+
+rank-smoke:
+	$(PYTHON) -B rank_reversal/run.py --smoke --workers 2
+
+rank-figures:
+	PYTHON="$(PYTHON)" bash rank_reversal/check_figures.sh
+
+archive-pdf:
+	cd archive/fixed_archive && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+
 pdf:
 	cd sat2027 && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 clean:
 	$(PYTHON) -c "import pathlib, shutil; [shutil.rmtree(p) for p in pathlib.Path('.').rglob('__pycache__') if p.is_dir()]"
 	$(PYTHON) -c "import pathlib, shutil; [shutil.rmtree(p) for p in (pathlib.Path('scratch'), pathlib.Path('build')) if p.exists()]"
-	$(PYTHON) -c "import pathlib; [p.unlink() for p in pathlib.Path('sat2027').glob('main.*') if p.suffix in {'.aux', '.log', '.out', '.toc', '.bbl', '.blg', '.fls', '.fdb_latexmk'}]"
+	$(PYTHON) -c "import pathlib; [p.unlink() for d in ('sat2027', 'archive/fixed_archive') for p in pathlib.Path(d).glob('main.*') if p.suffix in {'.aux', '.log', '.out', '.toc', '.bbl', '.blg', '.fls', '.fdb_latexmk', '.vtc', '.pdf'}]"
 
 # Single-checkpoint PAR-2 experiments, independent of the fixed-archive pipeline.
 .PHONY: demo rank-replay

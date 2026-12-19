@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## F1 — 2026-12-19
+
+- Publish the [PAR-2 manuscript](sat2027/manuscript.pdf) and its [Overleaf project](sat2027/SAT2027_F1_Overleaf.zip).
+- Recompute the mean Tails excess from per-pair cost profiles. Check Figure 2 against the 2026 scores, the disclosed list and the SVG coordinates.
+- Compare ten figures and four table bodies with the paper in CI.
+- Move the earlier manuscript to [archive/fixed_archive/](archive/fixed_archive/). Historical references to `sat2027/` below refer to that study. Use `make archive-pdf` to rebuild it.
+
+## PAR-2 experiment archive
 
 - Add a self-contained PAR-2 study with six SAT Competition editions, a standard-library demonstration, an interactive margin explorer and checks against the corrected 2026 scores.
 - Separate fixed-margin savings from the share of each pair’s margin range on which a minimum can be certified. Retain the [earlier fixed-archive study](FIXED_ARCHIVE.md) and all previous commands.

@@ -1,7 +1,7 @@
 # Why the rules are what they are
 
 A short, self-contained account of the reasoning the code implements. Section,
-theorem and figure numbers refer to `sat2027/manuscript.pdf`, which carries
+theorem and figure numbers refer to [the fixed-archive manuscript](../archive/fixed_archive/manuscript.pdf), which carries
 the full proofs. `code/certrank/ticks.py` is the canonical implementation for
 integer inputs.
 

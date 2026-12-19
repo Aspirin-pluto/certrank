@@ -85,6 +85,10 @@ def run():
             bounds()
             print('PASS bounds',round(time.monotonic()-start,1),'s')
             return
+        # Check the published panels before the replay overwrites temporary results.
+        print('Checking the ten figures and the Tails profile', flush=True)
+        subprocess.run(['bash', 'check_figures.sh'], cwd=folder, check=True,
+                       env={**os.environ, 'PYTHON': sys.executable})
         call('experiments/profiles.py')
         call('experiments/check_domain.py')
         call('experiments/check_tails_profile.py')
@@ -128,7 +132,6 @@ def run():
         same('results/cloud_correction.json')
         call('experiments/check_background.py',report='results/background.json')
         same('results/background.json')
-        call('par2/check_witnesses.py','--root','.')
         call('par2/par2_exact.py','--root','.','--out','par2/results',*workers,*flag)
         call('par2/check_witnesses.py','--root','.','--results','par2/results',*flag)
         if not opts.smoke:
@@ -168,6 +171,8 @@ def run():
         call('experiments/check_list.py')
         call('verify_inset.py')
         call('numbers9.py')
+        if not opts.smoke:
+            call('excess.py')
         call('decision_table.py')
         same('tables/decision.tex')
         bounds()

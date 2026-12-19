@@ -1,6 +1,6 @@
 # 证明 SAT 求解器排名反转，最少要公开多少条记录？
 
-[仓库首页](../README.md) · [逐对结果](results/heldout_exact.csv) · [完整复现实验](README.md#rebuild-the-results)
+[论文 PDF](../sat2027/manuscript.pdf) · [仓库首页](../README.md) · [逐对结果](results/heldout_exact.csv) · [完整复现实验](README.md#rebuild-the-results)
 
 同一批 400 道题，时限较短时 A 胜，时限较长时 B 胜。读者知道每次运行最终是否成功，也知道前 60 秒内解出的题各用了多久。其余成功记录只知道求解时间在 60 秒之后、5,000 秒以内。
 
@@ -44,7 +44,7 @@ Tails 多出的 7 条集中在 3 对，分别多了 5、1、1 条。**其余 35 
 | 1.35355 | 257 | 257 | 257 | 258 | 258 | **258** |
 | 1.354 | 257 | 257 | 257 | 258 | 258 | **258** |
 
-在 1.352 秒处，可以隐去中间的 45 条记录，再隐去耗时 62.56 秒和 61.80 秒的两条，留下 257 条。门槛升到 1.35355 秒时，领先幅度必须严格超过这个值，所有 257 条的方案都不再满足要求。
+[论文图 2](plots/framework.pdf) 把这一步展开。配置 10 的 9 条候选记录中，两两组合共有 36 种，交换路径访问了 15 种。在 1.352 秒处，只有路径外的第 7、8 条组合符合要求。隐去中间的 45 条记录，再隐去耗时 62.56 秒和 61.80 秒的两条，留下 257 条。门槛升到 1.35355 秒时，领先幅度必须严格超过这个值，所有 257 条的方案都不再满足要求。
 
 [离线查询页](docs/margins.html)可以查看不同门槛下的清单长度。在 GitHub 点击 **Download raw file**，用浏览器打开保存的 HTML 文件即可。
 
@@ -60,17 +60,24 @@ Tails 多出的 7 条集中在 3 对，分别多了 5、1、1 条。**其余 35 
 
 [按年份汇总](results/decision_rates.csv) · [712 段区间及变化位置](results/decision_windows.csv) · [配额与线性规划](LP.md)
 
+## 比最优解多用多少条记录？
+
+固定 1 秒时，38 对合计只差 7 条。比较完整门槛范围时，先按每段的长度对多用的记录数加权，再把 102 对等权平均，得到 **1.83 条**。2025 年和 2026 年分别为 2.31 和 0.44 条。运行 [excess.py](excess.py) 可从逐段结果重算这些数字。
+
 ## 独立核验
 
-从仓库根目录进入 `rank_reversal/` 后运行三个脚本。建议使用 Python 3.12，均只依赖标准库。
+从仓库根目录进入 `rank_reversal/` 后运行以下脚本。建议使用 Python 3.12，均只依赖标准库。
 
 ```sh
 cd rank_reversal
 python -B demo.py
 python -B examples/verify.py
 python -B verify_switch.py
+python -B excess.py
 ```
 
 演示脚本核对主要结果。`examples/verify.py` 只用[公开信息和三份独立清单](examples/)，逐份验证两次胜负。`verify_switch.py` 从 [2026 年原始成绩](data/raw/sc2026/scores.csv) 出发，筛查 5,540 个候选时点组合，最后核对 45 种选择，以确定分界点两侧的最少条数。
+
+核对图中数值和标记需要 NumPy。在该目录执行 `python -m pip install -r requirements.txt` 和 `bash check_figures.sh`，检查范围见[图表索引](FIGURES.md)。
 
 [2021–2024 年开发数据](REPRODUCING.md#development-data-and-population) · [2025–2026 年数据来源和处理](MARGINS.md#published-data) · [早期固定档案研究](../FIXED_ARCHIVE.md)

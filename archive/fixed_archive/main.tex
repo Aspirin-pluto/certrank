@@ -1,0 +1,85 @@
+\documentclass[a4paper,UKenglish]{lipics-v2021}
+% NOTE: this is lipics-v2021 v3.1.3 (May 2023). Options available:
+%   numberwithinsect, authorcolumns, oldauthorstyle, pdfa, anonymous,
+%   cleveref, autoref, thm-restate.  We keep the default (sequential) numbering.
+
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+
+\bibliographystyle{plainurl}
+
+\title{Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped SAT Runtime}
+\titlerunning{Fixed-Archive Certification of Order Reversals in SAT Runtime}
+
+\author{Ruilin Li}%
+       {Xinjiang University, Urumqi, Xinjiang, China}%
+       {2840580454@qq.com}%
+       {}%
+       {}
+\authorrunning{R. Li}
+\Copyright{Ruilin Li}
+
+\ccsdesc[500]{Theory of computation~Design and analysis of algorithms}
+\ccsdesc[300]{General and reference~Empirical studies}
+
+\keywords{certified comparison, censored runtime logs, budget dependence,
+  minimum re-verification, query complexity, SAT competition data}
+
+\newcommand{\cert}{\mathsf{Cert}}
+\newcommand{\Arc}{\mathcal A}
+\newcommand{\Rev}{\mathsf{R}}
+\newcommand{\Und}{\mathsf{?}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+SAT solver rankings depend on the time budget and on the score used to
+summarize censored runs. We study pairwise order reversals on a fixed archive
+of runtime intervals. Over a continuous budget window, two extremal
+completions bound the capped-mean difference from both sides; testing them
+decides whether every completion supports one winner, a reversal, or neither,
+in $O(n\log n)$ time. At a fixed budget the same completions bound PAR-2 and
+solved-count comparisons, while the continuous-window certificate remains
+specific to capped means. For a fixed completion, deciding whether at most $K$
+reveals suffice for a reversal is weakly NP-complete; we give a dynamic
+programme and an exact branch-and-bound search for current panels. Two minimum
+single-sign certificates yield a tight factor-two guarantee, and we
+characterize best-case and shared-query thresholds.
+
+Across 3\,167 unordered solver pairs from the 2021--2024 SAT Competition main
+tracks, capped mean, PAR-2 and solved count reverse on 1\,187, 1\,397 and
+1\,669 pairs over $[30,5000]$, and their strict orders disagree on 126, 192
+and 66 pairs at 5\,000\,s. A mixed-cap stress archive with 909 capped-mean
+reversals shows that joint certification uses 2.64\% fewer records than a
+union of single-sign witnesses, whereas natural cloud--main archives contain
+only one-sided hidden reversals. Endpoint conventions shape the cloud
+evidence: at 1\,000\,s all 268 recent cloud--main comparisons are cloud wins,
+while over $[30,1000]$ one reverses; at 5\,000\,s 38 comparisons stay open and
+share 179 timeout penalties. In the 2021 archive, treating \texttt{memout} as
+unknown or at its cap changes the 1\,000-second open count from three to zero
+and produces 43 window reversals. Paused-run experiments, a 5\,000-second
+sweep (400 runs) and a 100-second repeat (1\,200 runs) show that the
+60-to-100-second reversal is repeatable but its margin is not. All
+certificates concern a fixed archive and a named score; new runs require new
+timing uncertainty.
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_model}
+\input{sections/04_certification}
+\input{sections/05_minimum}
+\input{sections/06_experiments}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\clearpage
+\bibliography{refs}
+
+\clearpage
+\appendix
+\input{sections/09_appendix}
+
+\end{document}

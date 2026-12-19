@@ -6,6 +6,7 @@ from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import excess
 from experiments.path_summary import ONE, measures, rows, selected, thresholds
 
 ROOT = Path(__file__).resolve().parent
@@ -99,4 +100,6 @@ if __name__ == "__main__":
     one_second(fixed, widths)
     switch(caps[SATSUMA])
     all_margins(widths)
+    print()
+    excess.report()
     print("\nPASS  Archived profiles, public certificates and the raw-score replay agree.")

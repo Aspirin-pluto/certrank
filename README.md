@@ -1,47 +1,55 @@
 # CertRank
 
-[中文导读](rank_reversal/GUIDE.zh-CN.md) · [Reproduction guide](rank_reversal/) · [Data sources](rank_reversal/MARGINS.md#published-data) · [Tests](https://github.com/Aspirin-pluto/certrank/actions/workflows/test.yml)
+**[Paper · F1 (PDF)](sat2027/manuscript.pdf)** · **[中文导读](rank_reversal/GUIDE.zh-CN.md)** · [Overleaf 源码](sat2027/SAT2027_F1_Overleaf.zip) · [实验与数据](rank_reversal/) · [复现指南](rank_reversal/REPRODUCING.md) · [CI](https://github.com/Aspirin-pluto/certrank/actions/workflows/test.yml)
 
-Two SAT solvers can trade places when the time limit changes. CertRank finds the shortest list of solve times that proves both wins.
+*How Many Solve Times Certify a Rank Reversal Between Two SAT Solvers?*  
+Ruilin Li · Xinjiang University
 
-同一批题，换个时限，两个 SAT 求解器的排名就可能反转。最少还要公开多少条记录，才能让读者独立核实两次胜负？
+同一批 SAT 实例，改变时限后两位求解器的排名可能反转。已知最终求解状态和前 60 秒的求解时间，最少还要公开多少条记录，才能独立核实两次胜负？[第 2 页的实例](sat2027/framework.pdf)展示了为什么有时只差一条记录，却需要再做一次精确判断。
 
-The reader knows which runs eventually succeeded and the exact times of those solved within 60 seconds. Each undisclosed success may fall anywhere from the next clock tick through 5,000 seconds, independently of the others. A certificate specifies two time limits and **one list of additional times**. Each solver must win at its own limit even if every unlisted time takes the least favourable value for that win.
+CertRank chooses two time limits and one shared list of solve times. At each limit, the claimed winner must keep its PAR-2 lead even if every undisclosed time takes the least favourable admissible value. A record used twice counts once.
 
-## A seven-record gap across 38 pairs
+## When does one record change the answer?
 
-We found 38 pairs on the 2025 and 2026 SAT Competition main tracks where each solver could win by more than one second per instance and both wins required additional records. Each comparison covers 400 instances. PAR-2 charges the solve time for a success and twice the chosen time limit for a timeout. The lower mean wins.
+For Satsuma 9 and 10 in the 2026 SAT Competition, three lower bounds stay at 257. Both Tails and the exchange path return 258 records. The minimum changes within that interval.
 
-| Choice of time limits and records | Records disclosed across 38 pairs | Pairs at the minimum |
+[![Satsuma 9 and 10. A 257-record certificate works at 1.352 seconds. The minimum rises to 258 at 1.35355 seconds.](rank_reversal/docs/transition.svg)](sat2027/framework.pdf)
+
+At 1.352 seconds per instance, the path skips the only feasible pair of omissions. That pair guarantees a total lead of 541.42 seconds on 400 instances. At **541.42 / 400 = 1.35355** seconds the required lead is no longer strictly exceeded.
+
+[Figure 2](sat2027/framework.pdf) · [2026 scores](rank_reversal/data/raw/sc2026/scores.csv) · [257-record certificate](rank_reversal/examples/Satsuma_1.352.json) · [Boundary check](rank_reversal/verify_switch.py)
+
+## How close is a simple rule?
+
+Tails discloses all late solves of one solver and a prefix and suffix of the other's sorted late solves. At a one-second margin, 38 pairs from the 2025 and 2026 main tracks need evidence for both wins. Each pair has 400 instances. Counts below are summed across pairs.
+
+| Choice of time limits and records | Records disclosed | Pairs at the minimum |
 |---|---:|---:|
-| Better of Peak and Separate, chosen per pair | 12,001 | 8 |
-| Tails | 10,731 | 35 |
-| Joint optimum | 10,724 | 38 |
+| Better of Peak and Separate for each pair | 12,001 | 8/38 |
+| Tails | 10,731 | 35/38 |
+| Joint optimum | 10,724 | 38/38 |
 
-Peak fixes each win at its largest lead. Separate picks limits where each win on its own needs the fewest records. Both then minimise the shared list. Tails discloses all late times of one solver and a prefix and suffix of the other solver's sorted late times.
+Tails uses just **seven extra records**. Of the 35 pairs where it is optimal at one second, only 12 stay optimal throughout their eligible margin range. [Pairwise results](rank_reversal/results/heldout_exact.csv)
 
-**Tails requires seven extra records** across the 38 pairs. The three gaps are five, one and one. Tails is optimal for 35 pairs at one second. A different required lead makes it suboptimal for 23 of those 35 pairs. [Pair results](rank_reversal/results/heldout_exact.csv) · [Margin profiles](rank_reversal/results/tails_summary.csv)
+Across all **102 pairs** that need evidence for both wins at some margin, Tails uses **1.83 extra records** on average. The exchange path and quota lower bound certify a minimum over **99.83%** of the eligible range on average. Each calculation averages over margin length within a pair, then weights pairs equally.
 
-## Where one record matters
+[Cost profiles](rank_reversal/results/tails_costs.csv) · [Coverage by year](rank_reversal/results/decision_rates.csv) · [Data sources](rank_reversal/MARGINS.md#published-data)
 
-For Satsuma configurations 9 and 10 in 2026, the minimum changes at a required mean lead of **1.35355 seconds per instance**. Throughout the interval in the figure, the count, rounded LP and quota lower bounds stay at 257. Both Tails and the exchange path produce 258 records. At the threshold itself, a 257-record list can no longer guarantee a strictly larger lead.
+## Reproduce the numbers
 
-![Minimum disclosures for Satsuma 9 and 10. The minimum is 257 at 1.352 s and 258 at and above 1.35355 s within the plotted range.](rank_reversal/docs/transition.svg)
+From the repository root, run the offline demo with Python 3.12. It uses only the standard library.
 
-[Verify the boundary from the scores](rank_reversal/verify_switch.py) · [Inspect the 257-record list](rank_reversal/examples/Satsuma_1.352.json)
-
-In all, 102 pairs have a range of leads at which both wins are possible and both need evidence. The exchange path matches the quota lower bound over **99.83%** of that range on average. A match proves the list is shortest. Each pair contributes its own covered fraction with equal weight. [Coverage by year](rank_reversal/results/decision_rates.csv)
-
-## Reproduce the results
-
-Run the offline demo from the repository root with Python 3.12. It checks three certificates, reconstructs the Satsuma boundary from the corrected scores and checks the summaries against the archived tables.
-
-```sh
+~~~sh
 python -B rank_reversal/demo.py
-```
+~~~
 
-For the full PAR-2 calculation, follow the [build instructions](rank_reversal/README.md#rebuild-the-results). The [offline explorer](rank_reversal/docs/margins.html) is a self-contained Chinese-language HTML file. On GitHub, select **Download raw file** and open the saved file in a browser.
+| Task | Entry point |
+|---|---|
+| Check the paper against its figures, tables and Overleaf package | `python -B sat2027/check.py` |
+| Inspect the 36 candidate pairs in Figure 2 | [Drawing and verification](rank_reversal/FIGURES.md#framework) |
+| Rebuild the competition results | [Linux / WSL setup and commands](rank_reversal/README.md#rebuild-the-results) |
+| Explore individual margins in Chinese | [Download the offline HTML](https://github.com/Aspirin-pluto/certrank/raw/refs/heads/main/rank_reversal/docs/margins.html) and open it locally |
 
-The earlier [fixed-archive study](FIXED_ARCHIVE.md) covers capped means and [pause/resume measurements](LIVE.md). The [manuscript in this repository](sat2027/) belongs to that study.
+The [earlier fixed-archive study](FIXED_ARCHIVE.md) uses a different score and has its own [archived paper](archive/fixed_archive/manuscript.pdf). Its original inputs and timing runs remain available.
 
-[Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md) · [Change log](CHANGELOG.md) · [License](LICENSE)
+[Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md) · [Change log](CHANGELOG.md) · [Code license](LICENSE)

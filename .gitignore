@@ -16,3 +16,8 @@ build/
 *.toc
 
 .venv-certrank/
+
+# Local manuscript builds
+*.vtc
+sat2027/main.pdf
+archive/fixed_archive/main.pdf

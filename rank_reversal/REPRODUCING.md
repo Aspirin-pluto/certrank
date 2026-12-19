@@ -1,8 +1,17 @@
 # How Many Solve Times Certify a Rank Reversal Between Two SAT Solvers?
 
-[Overview](README.md) · [中文导读](GUIDE.zh-CN.md)
+[F1 manuscript](../sat2027/manuscript.pdf) · [Quick start](README.md) · [中文导读](GUIDE.zh-CN.md)
 
 We measure certificate size by counting the exact runtimes needed to force two opposite strict PAR-2 orders. On six main-track releases we construct partial releases retrospectively, taking the recorded statuses and the exact values supplied in a certificate as given. A separate replay of the [2021 Cloud correction](CLOUD.md) distinguishes specified from free time limits. The Cloud pair is excluded from all main-track totals.
+
+Run all commands from `rank_reversal/`. To check the figures separately, install the [Python requirements](requirements.txt) and run `bash check_figures.sh`. The [figure index](FIGURES.md) maps each plot to its source.
+
+| Paper | Rows or files |
+|---|---|
+| Figures 1–5 | plots/witnesses.pdf, framework.pdf, event.pdf, exchange.pdf and margins.pdf |
+| Tables 1–3 | tables/later.tex, tables/choices_full.tex and tables/path.tex |
+| Figures 6–10 | plots/bands.pdf, intervals.pdf, reuse.pdf, case.pdf and excess.pdf |
+| Table 4 | tables/joint.tex |
 
 [TAILS_PROFILE.md](TAILS_PROFILE.md) links the running example, the Tails algorithm and the comparison of list lengths to the underlying records.
 
@@ -10,9 +19,11 @@ Start with [MARGINS.md](MARGINS.md) for the exact cost profiles, matched 280 com
 
 See [INTERVALS.md](INTERVALS.md) for the count bound, interval test, sharpness examples and independent census. See [REUSE.md](REUSE.md) for the main matched comparisons, lower bounds, programs and file formats.
 
+To reproduce the mean excess over the optimum in Section 6.2, run `python -B excess.py`. It integrates each pair's excess over its joint domain before averaging over pairs. The input is results/tails_costs.csv. The independent summary in results/tails_summary.csv is used for cross-checking.
+
 ## Reproduce
 
-From the repository root, enter `rank_reversal/` first. Run all commands on this page in that directory. The full offline replay uses
+Run the full study offline with
 
 ```sh
 python -B run.py --workers 4
@@ -25,11 +36,11 @@ The tested environment was x86-64 Linux, Python 3.12.16, NumPy 2.3.5 and GCC 14.
 | Command | Scope |
 |---|---|
 | `python -B par2/check_witnesses.py --root .` | Standard-library check of the full PAR-2 population and 3,519 archived selections at 7,038 rational budgets. This checks feasibility. |
-| `python -B run.py --smoke` | Small regression cases, background counts and archived witness checks plus a limited optimisation run. |
+| `python -B run.py --smoke` | Figure checks, regression cases, archived witnesses and a limited optimisation run. |
 | `python -B run.py --path --workers 4` | Rebuild the exchange paths from the two later competition releases, verify their witnesses and regenerate the path comparison. |
 | `python -B run.py --core --workers 4` | Recompute the main paper including optimality exclusions, the individually cheapest budget comparator, the heuristic comparisons and rounding. |
 | `python -B run.py --workers 4` | Also run the distinct supplementary panels in DISCLOSURE.md. |
-| `python -B plot.py` | Regenerate all nine vector figures from raw data and archived tables using TikZ and pdfLaTeX. |
+| `python -B plot.py` | Regenerate the nine TikZ plots from raw data and archived tables using TikZ and pdfLaTeX. |
 
 The elapsed times in `par2/results/timing.json` describe a particular exact-search run. Timing is excluded from equality comparisons. The replay checks the archived results. The plotting scripts also check the new event and exchange examples before drawing them. PDF rendering depends on the font and plotting environment.
 
@@ -39,7 +50,7 @@ Use [LP.md](LP.md) for the linear comparison, independent boundary check and exa
 
 ## Exchange paths
 
-For a reader-side check, copy only [examples/](examples/) and run python -B verify.py inside it. The checker sees the 60-second partial table and one list at a time. It checks the two strict wins. The first two lists correspond to Figure 4(b). The third uses a choice missed by the path. For a curator-side calculation, run python -B experiments/export_path.py 2026 9 10 1.220 from `rank_reversal/`. The exporter computes the path from the recorded times, gives physical budgets and identifies whether the quota bound proves minimum length. The corresponding 2025 keys are within-solver ranks. See [examples/README.md](examples/README.md).
+For a reader-side check, copy only [examples/](examples/) and run python -B verify.py inside it. The checker sees the 60-second partial table and one list at a time. It checks the two strict wins. The first two lists correspond to Figure 5(b). The third uses a choice missed by the path. For a curator-side calculation, run python -B experiments/export_path.py 2026 9 10 1.220 from this supplement root. The exporter computes the path from the recorded times, gives physical budgets and identifies whether the quota bound proves minimum length. The corresponding 2025 keys are within-solver ranks. See [examples/README.md](examples/README.md).
 
 Run `python -B run.py --path --workers 4` for the path calculations alone. The full and core runs include these checks. The smoke test checks indexing, the two three-row families and the summary using the archived thresholds.
 
@@ -58,11 +69,11 @@ The path and full commands above include all three checks below. They use the sa
 
 ## Main results and checks
 
-* Figure 1 uses the 2026 score table and results/heldout_witnesses.jsonl. Figure 2 rescans both 2022 solver columns, including the left limits at their solve times. Figure 3 instantiates Theorem 4 with weight 2 and target 1, checks all 84 choices of six hidden variables and evaluates the five-run intersection directly. Figure 4 uses exact step endpoints in results/tails_costs.csv.
-* Run python -B figures.py to regenerate the four main figures. Run python -B plot.py to include Figures 5–9. Both commands write self-contained TeX and PDF versions to plots/. PyMuPDF adds SVG exports. See FIGURES.md for the data and file names.
+* Figure 1 uses the 2026 score table and results/heldout_witnesses.jsonl. Figure 2 follows both losses through the 36 candidate pairs for Satsuma using verify_switch.py. Figure 3 rescans both 2022 solver columns, including the left limits at their solve times. Figure 4 instantiates Theorem 4 with weight 2 and target 1, checks all 84 choices of six hidden variables and evaluates the five-run intersection directly. Figure 5 uses exact step endpoints in results/tails_costs.csv.
+* Run python -B figures.py to regenerate Figures 1 and 3–5. Run python -B plot.py to include Figures 6–10. Both commands write self-contained TeX and PDF versions to plots/. PyMuPDF adds SVG exports. See FIGURES.md for the data and file names.
 * `python -B verify_inset.py` verifies the two thresholds for 48 hidden records directly from raw scores. `python -B numbers9.py` also checks the 6 s and 7.75 s cases, the fixed sample, the full sample, and the sites used after selecting the Reuse lists.
-* `python -B decision_table.py` regenerates the separate Tails decision breakdown by exact rational averaging over pair-specific domains, including all three values or ranges of d. `tables/tails.tex` supplies the additional breakdown by edition in Appendix C.
-* `python -B experiments/test_tails_gap.py` checks the Tails separation on 2,333 small or structured inputs. `python -B experiments/check_list.py` checks the two eight-record tables in Appendix C and the two sites at the horizon. These finite checks complement the general proofs.
+* `python -B decision_table.py` regenerates the separate Tails decision breakdown by exact rational averaging over pair-specific domains, including all three values or ranges of d. `tables/tails.tex` supplies an additional breakdown by edition for the later pairs.
+* `python -B experiments/test_tails_gap.py` checks the Tails separation on 2,333 small or structured inputs. `python -B experiments/check_list.py` checks two additional eight-record examples and the two sites at the horizon. These finite checks complement the general proofs.
 * Units in the CSV files are total microseconds unless indicated otherwise. For n rows, divide by n times one million to get mean seconds. A row [low, high) includes its left endpoint only. Tables use full precision before rounding.
 
 ## Reading the evidence
@@ -82,7 +93,7 @@ The path and full commands above include all three checks below. They use the sa
 | Historical Cloud replay | `results/cloud_correction.json` | `experiments/cloud_correction.py` applies the two historical scoring cutoffs and then computes a conditional minimum by sorted losses. |
 | Additional checks | `results/disclosure/summary.json` and its three adjacent CSVs | `experiments/check_disclosure.py` |
 
-See [tables/](tables/) for the generated LaTeX rows and [plots/](plots/) for nine vector figures. The additional grid rows are in `tables/grid.tex` here. The solved-count implementation in the supplementary experiments evaluates the closed-form binary optimum. The separate implementation in experiments/count_sweep.py runs the single sweep for solved count and checks its decisions against exhaustive search. The Separate bound is tested by grouping interchangeable records at all relevant budgets for k = 1 through 20, 32, 64, 128 and 256. Regression tests provide consistency checks for the constructions and do not replace the proofs.
+The LaTeX project includes the four typeset tables and all ten vector figures. The additional grid rows are in `tables/grid.tex` here. The solved-count implementation in the supplementary experiments evaluates the closed-form binary optimum. The separate implementation in experiments/count_sweep.py runs the single sweep for solved count and checks its decisions against exhaustive search. An additional tightness example for Separate is tested by grouping interchangeable records at all relevant budgets for k = 1 through 20, 32, 64, 128 and 256. Regression tests provide consistency checks for the constructions and do not replace the proofs.
 
 ## Development data and population
 
@@ -111,7 +122,7 @@ The heuristic witness file `results/window_round.csv` gives IDs and actual budge
 
 ## Common-checkpoint reduction
 
-Theorem 4 uses a common checkpoint. The appendix on zero tolerance treats general intervals. The file `experiments/test_checkpoint.py` instantiates the same one-second threshold and a common checkpoint with all uncertain times on one side. It calculates raw PAR-2 sums at events, left limits and an ordinary rational budget using integer arithmetic. It groups identical times when enumerating sets, with a multiplicity check. The test covers 383 source instances and 38,525 grouped patterns. Here the checkpoint and horizon are input parameters. The final group solves at H minus three ticks, strictly before the horizon. The test also checks the two-site identity, the size K+1 witness, and the fractional solution with value K in the general rounding theorem by evaluating costs in integer multiples of the common denominator. The fractional check verifies feasibility. The lower bound follows from the proof.
+Theorem 4 uses a common checkpoint. The file `experiments/test_checkpoint.py` instantiates the same one-second threshold and a common checkpoint with all uncertain times on one side. It calculates raw PAR-2 sums at events, left limits and an ordinary rational budget using integer arithmetic. It groups identical times when enumerating sets, with a multiplicity check. The test covers 383 source instances and 38,525 grouped patterns. Here the checkpoint and horizon are input parameters. The final group solves at H minus three ticks, strictly before the horizon. The test also checks the two-site identity, the size K+1 witness, and the fractional solution with value K in the general rounding theorem by evaluating costs in integer multiples of the common denominator. The fractional check verifies feasibility. The lower bound follows from the proof.
 
 ## Secondary data
 

@@ -12,7 +12,7 @@ Use the full command in README.md. The input panel is the 280 main-track pairs w
 
 ## Construction and lower bound
 
-The following commands run independently from `rank_reversal/`.
+The following commands run independently from the supplement root.
 
 ~~~sh
 python -B experiments/tails.py --csv results/tails.csv
@@ -29,7 +29,7 @@ The lower-bound program generates eligible pairs directly from the raw tracks an
 
 Each column counts site pairs surviving the specified filter. Zero proves infeasibility. A positive count is inconclusive. Targets reuse, tails, d1, d2 and free ask for one less than Reuse, one less than Tails, d−1, d−2 and one less than the derived lower bound, respectively. The script starts at d−1 and decreases K until strong excludes the entire window. Only then does it open the exact witness file to check the resulting bound. On these inputs each lower bound equals the size of a verified feasible list. No off-the-shelf LP or exact optimiser is used to compute these bounds. At d−1 only 191 site pairs in 12 comparisons survive, out of 21,451,773. No claim about elapsed speed follows from these counts.
 
-The regression scripts test_reuse.py and sweep_gap.py in experiments/ enumerate grouped disclosure sets directly on the two families in the paper. The former tests 17 scales, the latter eight. These are checks on the derivations.
+The regression scripts test_reuse.py and sweep_gap.py in experiments/ enumerate grouped disclosure sets directly on a family for Reuse and an additional family for the unrestricted first limit. The former tests 17 scales, the latter eight. These are checks on the derivations.
 
 ## Construct the lists independently
 

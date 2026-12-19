@@ -1,7 +1,7 @@
 # Results
 
 This directory is the record of the numbers reported in
-`sat2027/manuscript.pdf`. It has three parts:
+[the earlier fixed-archive paper](../archive/fixed_archive/manuscript.pdf). It has three parts:
 
 - the top-level tables and JSON files: fixed-panel audit, two-track
   sensitivity, minimum-certificate oracles, selected-pair query order
@@ -26,7 +26,7 @@ conventions below follow Appendix B of the manuscript.
 
 | Manuscript item | Files | Reading |
 |---|---|---|
-| Table 1 | `sat2027/sections/02_related.tex` | Conceptual comparison of allocation targets; no data file is involved. |
+| Table 1 | [Section 2](../archive/fixed_archive/sections/02_related.tex) | Conceptual comparison of allocation targets; no data file is involved. |
 | Figure 1 | `experiments/plots.py` | Three-row worked example, checked with the integer decision rule. |
 | Figure 2 | `experiments/plots.py` | Analytic search family; no data file is involved. |
 | Figures 3–4 | `main_pairs.csv`, `cross_pairs.csv` | Envelope examples and the best-case thresholds for the 38 open pairs (`best_A`, `best_R`). |

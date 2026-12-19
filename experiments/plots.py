@@ -507,7 +507,7 @@ FIGURES = (framework, envelopes, thresholds, billing, blindness, records_bill, s
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out",type=Path,default=ROOT/"sat2027/figs")
+    parser.add_argument("--out",type=Path,default=ROOT/"scratch/figs")
     parser.add_argument("--formats",nargs="+",choices=("pdf","svg","png"),default=["pdf"])
     parser.add_argument("--dpi",type=int,default=600,help="resolution for optional PNGs")
     args = parser.parse_args()

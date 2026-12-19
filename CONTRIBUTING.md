@@ -2,6 +2,14 @@
 
 Run commands on this page from the repository root. The two studies use different scores and different assumptions about the recorded runs. Check which study produced a result before trying to reproduce it.
 
+## Paper and figures
+
+The current [paper](sat2027/) uses the plots and table bodies in `rank_reversal/`.
+Run `make paper-check` to compare the two copies and `make pdf` to compile the paper.
+For changes to the data or drawings, run `make rank-figures` after installing the PAR-2 dependencies.
+Regenerate plots in a working copy. Keep the paper PDF, Overleaf package and checksums in
+`sat2027/SHA256SUMS` together when publishing a revision.
+
 ## PAR-2 rank reversals
 
 The [demo](rank_reversal/demo.py) uses the Python standard library. It checks archived results and reconstructs one transition from raw scores.

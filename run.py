@@ -23,7 +23,8 @@ def main():
         run('verify_long',*opts)
         run('report','results/long')
         subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-q'],cwd='code',check=True)
-        subprocess.run([sys.executable,'sat2027/tools/static_check.py'],check=True)
+        subprocess.run([sys.executable, 'archive/fixed_archive/tools/static_check.py'], check=True)
+        subprocess.run([sys.executable, 'sat2027/check.py'], check=True)
         subprocess.run([sys.executable, '-B', 'rank_reversal/demo.py'], check=True)
     elif mode in ('smoke','repeat','extend'):
         n,passes,limit={'smoke':(4,4,.1),'repeat':(60,8,1),'extend':(120,10,5)}[mode]

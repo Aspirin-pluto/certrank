@@ -7,5 +7,6 @@ results/** linguist-generated
 par2/results/** linguist-generated
 tables/*.tex linguist-generated
 plots/*.svg linguist-generated
+framework_src/framework.svg linguist-generated
 plots/*.pdf binary
 docs/transition.svg linguist-generated

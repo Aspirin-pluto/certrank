@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this software with the commit you used. For the earlier fixed-archive study, see FIXED_ARCHIVE.md. Cite the SAT Competition data separately."
 title: "CertRank: Certifying rank reversals between SAT solvers"
 type: software
+version: "F1"
 authors:
   - family-names: "Li"
     given-names: "Ruilin"
@@ -15,4 +16,5 @@ keywords:
   - censored runtime
   - algorithm benchmarking
   - SAT competition
-  - minimum re-verification
+  - PAR-2
+  - minimum disclosure

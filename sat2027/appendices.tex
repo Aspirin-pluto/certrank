@@ -1,0 +1,112 @@
+\section{Reading the loss intervals}\label{app:examples}
+Figure~\ref{fig:extra} gives absolute sizes for the Satsuma comparison in Figure~\ref{fig:bands}
+and a second pair where the difference between two thresholds is only two ticks.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{bands.pdf}
+\caption{Two comparisons from 2026. (a) The vertical segment at 7.75\,s spans the gap
+from the count bound to the minimum. (b) Margins passing each test for eight omissions.
+Open endpoints are excluded. Labels are rounded.}\label{fig:extra}
+\end{figure}
+
+For $(9,10)$ at both 5.9 and 6\,s, $k_c=281$ and $k_I=k_T=288$. The LP ceiling
+rises from 287 to 288 at 5.944779565\,s. For $(0,1)$, the largest integer demand that
+admits eight omissions is $16\,647\,920\,002$ total microseconds. Overlap admits
+$16\,647\,920\,004$. At the scale in Figure~\ref{fig:extra}(b) the endpoints coincide.
+The spacing test stops earlier, at a mean margin of 41.35171251\,s.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{intervals.pdf}
+\caption{Two comparisons from 2022 at one second. Shading marks the target after
+subtracting $W_-$ separately for each split. Diamonds mark sums in the target.
+(a) Consecutive path states. (b) Attainable sums near the target on opposite sides
+of a solve event.}\label{fig:intervals}
+\end{figure}
+
+In Figure~\ref{fig:intervals}(a), the sites are $210.845^-$ and $2725.46^-$ seconds. Hide five
+late solves of the earlier winner after the first site and twelve of its 62 by that site.
+The target $[4178.092684,4188.443699]$ lies strictly between the extreme sums
+$2685.617$ and $4254.4934$. Its width exceeds the largest adjacent gap, 9.552\,s.
+Exchange 574 reaches $4181.2585$\,s.
+
+In panel (b), hold the second site at $4982.12^-$ seconds and hide 182 runs.
+At $72.4669^-$ the only overlapping split requires five of ten early solves.
+At the event it requires six of eleven. The width stays at $0.386380$\,s and
+$\Delta=2.2198$\,s in both cases. The first target contains no sum, the second three.
+
+\clearpage
+\section{How a change of limit shortens the list}\label{app:limits}
+Both examples use the 60-second checkpoint and a one-second margin.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{reuse.pdf}
+\caption{(a) Both lists fix all 231 late solves of \texttt{kissat-sc2022-bulky}.
+Solid segments show the disclosed times of \texttt{Kissat\_cfexp} in solve order.
+(b) Excess over Free against the bound in Theorem~\ref{thm:tails}. Circle area indicates
+multiplicity. The diamond marks the comparison in (a).}\label{fig:reuse}
+\end{figure}
+
+In Figure~\ref{fig:reuse}(a) the two shortest one-sided lists have 246 and 224 records.
+The first proves a lead just before 258.02\,s and fixes 69 of the earlier winner's
+218 late solves. Reuse ends with 327 records. Retaining just one cheapest limit
+still costs at least 318. At 143.161\,s Tails needs only the first 42 and last 28,
+giving the optimum $231+42+28=301$. Here $\delta=0$ and $w=27$.
+Reuse spends 26 extra records, one below the bound.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{case.pdf}
+\caption{The 2021 comparison of \texttt{Relaxed\_LCMDCBDL\_BLB} ($A$) and
+\texttt{SLIME\_hess\_rnd} ($B$). The panels use the same 533 sites at 279 distinct times
+for $A$, fixing $B$ at $4888.57^-$. The circle marks the largest lead of $A$ and
+the diamond a shortest certificate. Both horizontal axes are logarithmic.}\label{fig:case}
+\end{figure}
+
+At $2259.23^-$, 213 of $A$'s 237 late solves have finished. Hiding one costs over
+2\,259 seconds of its total lead. The peak sites need 462 of 487 times (Figure~\ref{fig:case}).
+At 90.129\,s only twelve have finished. The other 225 already incur the timeout
+penalty. Hiding them costs $A$ nothing there and 307 records suffice for both wins.
+
+\clearpage
+\section{Certificate sizes by edition}\label{app:edition}
+Table~\ref{tab:joint} separates the two restrictions combined in Table~\ref{tab:choices}.
+Here each solver pair contributes once. A time used in two different comparisons
+counts once in each. The two wins within a comparison share a single list.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Total disclosures at a 60-second checkpoint and a one-second margin for the
+280 development pairs needing evidence for both wins. Peak, Separate and Free are
+exact optima for their respective choices of limits.}\label{tab:joint}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Edition & Pairs & Peak & Separate & Union & Reuse & Round & Free\\\midrule
+\tablerows{joint}
+\bottomrule\end{tabular*}
+\end{table}
+
+Free discloses 88\,249 of 125\,020 late times and leaves 36\,771 hidden. The saving
+over Peak is 14\,385 records and over Separate 19\,669. Taking the cheaper option
+\emph{per pair} costs 96\,749 records, less than either column total. Reuse removes
+20\,878 of Union's 21\,682 excess records.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{excess.pdf}
+\caption{Number of pairs requiring strictly more than $x$ records above Free, out
+of the 280 in Table~\ref{tab:joint}. The right panel uses a finer horizontal scale.
+At $x=0$ the curves count comparisons on which a method misses the optimum.}\label{fig:excess}
+\end{figure}
+
+\emph{Round} starts with the Reuse list. Given an incumbent of size $s$, search for
+a fractional solution of cost at most $s-2$. If one exists, rounding an optimal
+vertex at those sites gives a list of at most $s-1$ records by Theorem~\ref{thm:one}.
+Repeat until no such solution remains. Then $s\le b+1$. Round improves 149 lists
+and attains the optimum on 184 pairs (Figure~\ref{fig:excess}).
+
+The remaining record can come from either the relaxation or rounding.
+On 92 pairs fractional cost $k^*-1$ is feasible, so $b=k^*-1$ and Round is exact.
+On the other 188 pairs $b=k^*$. Round matches this value on 92 and spends one
+extra record on 96.

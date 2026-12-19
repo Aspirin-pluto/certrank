@@ -1,6 +1,6 @@
 # Fixed-archive experiments
 
-[Back to CertRank](README.md) · [PAR-2 experiments](rank_reversal/)
+[Back to CertRank](README.md) · [Current PAR-2 paper](sat2027/manuscript.pdf) · [Earlier paper (PDF)](archive/fixed_archive/manuscript.pdf)
 
 The commands below are run from the repository root. The claims and manuscript links on this page refer to the earlier fixed-archive study.
 
@@ -119,7 +119,7 @@ they are not distributional claims.
 
 | Path | Contents |
 |---|---|
-| `sat2027/` | LIPIcs manuscript: `main.tex`, `refs.bib` (38 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 37-page `manuscript.pdf` |
+| `archive/fixed_archive/` | LIPIcs manuscript: `main.tex`, `refs.bib` (38 references), `sections/01–09`, ten vector figures in `figs/`, official `lipics-v2021.cls`, `tools/static_check.py`, and the compiled 37-page `manuscript.pdf` |
 | `code/certrank/` | Library: interval archives, the integer decision rule (`ticks.py`, canonical), the exact search and witnesses, policies and ledgers |
 | `code/tests/` | 62 unit tests |
 | `experiments/` | Verification and experiment drivers: `reproduce.py`, `verify_long.py`, `report.py`, `shared_bounds.py`, `joint.py`/`joint.cpp`, `scale.py`, `shared_policy.py`, `census.py`, `audit.py`, `sc2021.py`, `metric_alignment.py`, `audit2021.py`, `cross_protocol.py`, `natural_union.py`, `verify_onecut.py`, `calibration_report.py`, `audit_pair.py`, `summarize.py`, `repeat.py`, `live.py`, `hold_worker.py`, `plots.py`, `bench_clock.py` and the remaining analyses |
@@ -177,7 +177,7 @@ protocol and the files written to `scratch/live_win/`.
 
 The same entry points are available through `make verify`, `make full`,
 `make live-verify`, `make live-verify-native`, `make live-smoke`, `make
-figures` and `make pdf`.
+figures` and `make archive-pdf`.
 
 The long-run sweep is self-contained under `longrun/`; its runner, analysis and
 plotting scripts are documented in `longrun/README.md`.
@@ -209,11 +209,11 @@ The certificate procedure on one archive is exercised by
 
 ## Manuscript
 
-The sources are in `sat2027/`: `main.tex` inputs the nine sections, `refs.bib`
+The sources are in `archive/fixed_archive/`: `main.tex` inputs the nine sections, `refs.bib`
 holds the 38 references, and `figs/` holds the ten figures as vector PDFs.
 Build with pdfLaTeX, BibTeX, then pdfLaTeX twice, or upload the directory to
-Overleaf with `main.tex` as the main document. `sat2027/manuscript.pdf` is the
-compiled manuscript. `python sat2027/tools/static_check.py` checks
+Overleaf with `main.tex` as the main document. `archive/fixed_archive/manuscript.pdf` is the
+compiled manuscript. `python archive/fixed_archive/tools/static_check.py` checks
 section labels, references, citations and bibliography entries across the
 source (0 errors, 0 warnings on the committed sources).
 
@@ -241,7 +241,7 @@ not as a measurement of a first host's missing time.
 
 ## Licence
 
-MIT (see `LICENSE`), except `sat2027/`, which includes the Dagstuhl
+MIT (see `LICENSE`), except `archive/fixed_archive/`, which includes the Dagstuhl
 `lipics-v2021` class file, licence and logos under their own terms. The
 competition data are distributed for research use; cite the corresponding
 SAT Competition reports.

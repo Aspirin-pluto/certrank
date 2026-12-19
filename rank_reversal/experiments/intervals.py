@@ -1,4 +1,4 @@
-"""Classify R5 count-bound targets from the raw timing tables.
+"""Classify count-bound targets from the raw timing tables.
 
 Stage 1 uses sorted losses, extrema, adjacent gaps and counts. It never
 calls a solver, builds a disclosure list or opens a previous result.

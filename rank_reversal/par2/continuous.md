@@ -1,6 +1,6 @@
 ## Joint optimum with individually cheapest budgets
 
-Run `python -B par2/continuous.py --workers 4` from `rank_reversal/`, after
+Run `python -B par2/continuous.py --workers 4` from the supplement root, after
 `par2/results/pairs.csv` is available. The command writes
 `par2/results/continuous.jsonl` for the 280 pairs with neither direction
 initially guaranteed.
