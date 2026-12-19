@@ -11,7 +11,7 @@ test:
 verify:
 	$(PYTHON) run.py verify
 
-# verify, plus rebuild of every deterministic table (C++17 compiler; takes minutes).
+# Rebuild the fixed-archive tables with C++17 and run the PAR-2 demo.
 full:
 	$(PYTHON) run.py full
 
@@ -29,11 +29,11 @@ live-verify-native:
 live-smoke:
 	$(PYTHON) replicate.py smoke --host $(HOST)
 
-# Redraw the nine figures from the shipped results.
+# Redraw the fixed-archive figures. For PAR-2 see rank_reversal/FIGURES.md.
 figures:
 	$(PYTHON) experiments/plots.py --out scratch/figs --formats pdf svg png --dpi 300
 
-# Requires a full TeX Live installation (Overleaf works without one).
+# Build the earlier fixed-archive manuscript with TeX Live.
 pdf:
 	cd sat2027 && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 

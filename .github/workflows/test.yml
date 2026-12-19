@@ -7,6 +7,23 @@ on:
   workflow_dispatch:
 
 jobs:
+  rank-reversal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install PAR-2 dependencies
+        run: python -m pip install -r rank_reversal/requirements.txt
+      - name: Check the archive, certificates and small optimisation cases
+        run: python -B rank_reversal/run.py --smoke --workers 2
+      - name: Check the offline explorer at score thresholds
+        run: node rank_reversal/docs/check_query.js
+
   verify:
     runs-on: ubuntu-latest
     steps:

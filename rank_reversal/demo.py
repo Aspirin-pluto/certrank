@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 SATSUMA = (2026, 9, 10)
 
 
-def one_second(fixed):
+def one_second(fixed, widths):
     joint = [r for r in rows("results/heldout_exact") if int(r["initial_signs"]) == 0]
     pairs = {(int(r["year"]), int(r["i"]), int(r["j"])) for r in joint}
     assert pairs == fixed and len(joint) == len(pairs)
@@ -21,8 +21,16 @@ def one_second(fixed):
     exact = sum(int(r["free"]) for r in joint)
     hits = sum(int(r["tails"]) == int(r["free"]) for r in joint)
     assert (restricted, tails, exact, hits) == (12001, 10731, 10724, 35)
+    restricted_hits = sum(min(int(r["peak"]), int(r["separate"])) == int(r["free"])
+                          for r in joint)
+    gaps = sorted(int(r["tails"]) - int(r["free"]) for r in joint
+                  if r["tails"] != r["free"])
+    all_leads = {key for key in fixed
+                 if widths[key]["Tails_optimal"] == widths[key]["domain"]}
+    assert restricted_hits == 8 and gaps == [1, 1, 5] and len(all_leads) == 12
     print(f"At a 1 s margin, Tails is optimal on {hits}/{len(pairs)} eligible pairs.")
-    print(f"Disclosed times | restricted limits {restricted:,} | Tails {tails:,} | "
+    print(f"Tails remains optimal across the whole margin range for {len(all_leads)} of those {hits} pairs.")
+    print(f"Disclosed times | better of Peak and Separate per pair {restricted:,} | Tails {tails:,} | "
           f"optimum {exact:,} ({tails - exact} fewer than Tails).")
 
 
@@ -88,7 +96,7 @@ if __name__ == "__main__":
     caps = thresholds()
     widths, _, fixed = measures(caps)
     print("SAT Competition 2025 and 2026 | 60 s checkpoint")
-    one_second(fixed)
+    one_second(fixed, widths)
     switch(caps[SATSUMA])
     all_margins(widths)
     print("\nPASS  Archived profiles, public certificates and the raw-score replay agree.")

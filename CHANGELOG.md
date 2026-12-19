@@ -6,18 +6,15 @@
 - Separate fixed-margin savings from the share of each pair’s margin range on which a minimum can be certified. Retain the [earlier fixed-archive study](FIXED_ARCHIVE.md) and all previous commands.
 - Restore the original CRLF bytes of 161 generated CNF inputs and protect them on checkout. All archived hash manifests and measured results are unchanged.
 - Run the rank-reversal demo as part of the existing verification command.
+- Check the PAR-2 archive, small optimisation cases and offline explorer in a separate CI job. The replay now stops if the manifest is missing or empty.
+- Allow the Satsuma boundary check to run from outside `rank_reversal/`.
 
 ## v1.6.0 — 2026-12-16
 
-Fifth revision round: submission-oriented prose pass for the SAT 2027 long
-paper, with the main body self-contained and the supplementary evidence kept
-separate.
-
-- `main.tex`, `sections/01`--`08`: rewrote the abstract, introduction, related
-  work, model, certification and minimum-re-verification sections, and the
-  experiments, discussion and conclusion for claim-first, non-defensive
-  prose; every theorem, table and reported number is retained. The compiled
-  manuscript has a 15-page body and 37 pages in total (38 references).
+- The fixed-archive manuscript now separates the main results from the
+  supplementary evidence. The revision preserves the theorems, tables and
+  numerical results. The compiled version has 15 pages of main text, 37
+  pages in total and 38 references.
 - `06_experiments.tex`: experiments reorganized into protocol, main-track
   identification, two-track audits, sharing, live pause/resume and repeated
   runs; the fixed-budget versus window distinction is stated once in the
@@ -38,10 +35,9 @@ separate.
 
 ## v1.5.0 — 2026-12-16
 
-Third review round: official SAT Competition protocol (PAR-2) is now the
-organizing reference, the 2021 and 2022 cloud--main archives are presented
-with ranked fields and HC sensitivity, and the score comparison uses the 45
-ranked 2021 main solvers.
+The score comparison uses the 45 ranked 2021 main solvers and reports
+PAR-2 alongside capped means. The 2021 and 2022 cloud--main comparisons
+distinguish ranked entries from the HC sensitivity analysis.
 
 - `main.tex`, `01_intro.tex`, `06_experiments.tex`, `07_discussion.tex`,
   `08_conclusion.tex`, `09_appendix.tex`: abstract, introduction and
@@ -80,10 +76,9 @@ ranked 2021 main solvers.
 
 ## v1.4.0 — 2026-12-16
 
-Second review round: the manuscript now states the fixed-archive scope in the
-title, reports the 2021 cloud--main audit and the 2021 extension of the score
-comparison, calibrates the online band, and records the six-pair coarsening
-audit by record rather than formula.
+The fixed-archive analysis now includes the 2021 cloud--main audit, the
+2021 score comparison, a calibrated online band and a six-pair coarsening
+audit with costs measured per record.
 
 - `sat2027/main.tex`, `01_intro.tex`, `03_model.tex`, `04_certification.tex`,
   `06_experiments.tex`, `07_discussion.tex`, `08_conclusion.tex`: title is

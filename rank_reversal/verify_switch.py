@@ -1,8 +1,8 @@
 """Reconstruct the 47-hidden Satsuma transition from 2026 scores alone.
 
-Run python -B verify_switch.py from the supplement root. No external
+Run python -B rank_reversal/verify_switch.py from the repository root. No external
 packages, saved profiles, solver calls, or cached witnesses are needed.
-Add --export examples/Satsuma_1.352.json to write the off-path list after
+Add --export replay.json to write the off-path list after
 matching the public checkpoint and independently checking its two wins.
 A site (t, True) is the left limit at t. All totals use microseconds.
 At each integer threshold theta the two guaranteed leads must be >= theta.
@@ -15,13 +15,14 @@ from decimal import Decimal
 from itertools import accumulate, combinations, product
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent
 S, H, LO = 10**6, 5000 * 10**6, 60 * 10**6 + 1
 PATH, EXACT, QUOTA = 540420000, 541420000, 541985023
 P, Q = (80740000, True), (3519110000, True)  # solver 10 first, 9 second
 
 
 def load():
-    with Path('data/raw/sc2026/scores.csv').open(newline='') as f:
+    with (ROOT / 'data/raw/sc2026/scores.csv').open(newline='') as f:
         rows = [r for r in csv.DictReader(f) if r['solverid'].endswith('[main]')]
     solvers = sorted({r['solverid'] for r in rows})[9:11]
     assert solvers == ['oertel_satsuma-lex-ae-kissat-mab[main]',
@@ -138,7 +139,7 @@ def export(filename, ids, solvers, times, late, free):
     n = len(ids)
     eta = Decimal(margin) * n * S
     assert PATH <= eta < EXACT <= QUOTA
-    public = json.loads(Path('examples/checkpoint.json').read_text())
+    public = json.loads((ROOT / 'examples/checkpoint.json').read_text())
     disclosures = []
     for side, name in enumerate(solvers):
         column = times[side::2]

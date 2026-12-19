@@ -12,7 +12,7 @@ See [INTERVALS.md](INTERVALS.md) for the count bound, interval test, sharpness e
 
 ## Reproduce
 
-From the directory containing this file, run the full study offline with
+From the repository root, enter `rank_reversal/` first. Run all commands on this page in that directory. The full offline replay uses
 
 ```sh
 python -B run.py --workers 4
@@ -39,7 +39,7 @@ Use [LP.md](LP.md) for the linear comparison, independent boundary check and exa
 
 ## Exchange paths
 
-For a reader-side check, copy only [examples/](examples/) and run python -B verify.py inside it. The checker sees the 60-second partial table and one list at a time. It checks the two strict wins. The first two lists correspond to Figure 4(b). The third uses a choice missed by the path. For a curator-side calculation, run python -B experiments/export_path.py 2026 9 10 1.220 from this supplement root. The exporter computes the path from the recorded times, gives physical budgets and identifies whether the quota bound proves minimum length. The corresponding 2025 keys are within-solver ranks. See [examples/README.md](examples/README.md).
+For a reader-side check, copy only [examples/](examples/) and run python -B verify.py inside it. The checker sees the 60-second partial table and one list at a time. It checks the two strict wins. The first two lists correspond to Figure 4(b). The third uses a choice missed by the path. For a curator-side calculation, run python -B experiments/export_path.py 2026 9 10 1.220 from `rank_reversal/`. The exporter computes the path from the recorded times, gives physical budgets and identifies whether the quota bound proves minimum length. The corresponding 2025 keys are within-solver ranks. See [examples/README.md](examples/README.md).
 
 Run `python -B run.py --path --workers 4` for the path calculations alone. The full and core runs include these checks. The smoke test checks indexing, the two three-row families and the summary using the archived thresholds.
 

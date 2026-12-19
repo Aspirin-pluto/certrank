@@ -2,7 +2,7 @@
 
 Demand is floor(eta) + 1 in total microseconds. To obtain the mean margin in seconds divide eta by 400,000,000. Costs count additional solve times. Solver indices are zero-based within each year. All comparisons use the same information, strict inequality and time window.
 
-Run `python -B run.py --bounds --workers 4` at the root. It checks the inventory, works in a temporary directory, regenerates both tables and the three CSV files under lp/, and compares them to the archived files. Assertions must be enabled.
+Run `python -B run.py --bounds --workers 4` from `rank_reversal/`. It checks the inventory, works in a temporary directory, regenerates both tables and the three CSV files under lp/, and compares them to the archived files. Assertions must be enabled.
 
 | File | Calculation |
 |---|---|

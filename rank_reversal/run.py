@@ -5,11 +5,16 @@ ROOT=Path(__file__).resolve().parent
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify():
     manifest=ROOT/'SHA256SUMS'
-    if manifest.is_file():
-        for line in manifest.read_text().splitlines():
-            h,p=line.split('  ',1)
-            assert digest(ROOT/p)==h, f'Archive mismatch in {p}'
-        print('Verified archive manifest')
+    if not manifest.is_file():
+        raise SystemExit('Missing rank_reversal/SHA256SUMS. Restore the archive before replay.')
+    entries = manifest.read_text(encoding='utf-8').splitlines()
+    if not entries:
+        raise SystemExit('Empty rank_reversal/SHA256SUMS. Restore the archive before replay.')
+    for line in entries:
+        expected, path = line.split('  ', 1)
+        if digest(ROOT / path) != expected:
+            raise SystemExit(f'Archive mismatch in {path}')
+    print(f'Verified {len(entries)} archive files')
 def run():
     if not __debug__:raise SystemExit('Please enable Python assertions.')
     ap=argparse.ArgumentParser(description=__doc__)

@@ -1,6 +1,6 @@
 # Figure sources
 
-The plots directory contains nine self-contained TikZ documents and their PDF and SVG exports. The article includes only the PDFs. To adjust an individual diagram, compile its TeX file with pdfLaTeX in a separate directory. To rebuild all figures from data, run the following commands at the root of this supplement with assertions enabled.
+The plots directory contains nine self-contained TikZ documents and their PDF and SVG exports. The article includes only the PDFs. To adjust an individual diagram, compile its TeX file with pdfLaTeX in a separate directory. To rebuild all figures from data, run the following commands from `rank_reversal/` with assertions enabled.
 
     python -B figures.py     # Figures 1–4
     python -B plot.py        # Figures 1–9

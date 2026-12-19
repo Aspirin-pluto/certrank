@@ -2,7 +2,7 @@
 
 ## Reproduction
 
-Run from the extracted supplement root with Python assertions enabled. The [environment notes](README.md) cover NumPy and the C++17 compiler. The full replay verifies every file in `SHA256SUMS`, runs in a temporary copy and checks regenerated outputs against the archive.
+Run from `rank_reversal/` with Python assertions enabled. The [environment notes](README.md) cover NumPy and the C++17 compiler. The full replay verifies every file in `SHA256SUMS`, runs in a temporary copy and checks regenerated outputs against the archive.
 
 ```sh
 sha256sum -c --quiet SHA256SUMS
@@ -31,7 +31,7 @@ The two small-instance checks compare the release calculation and the margin ban
 
 ## Published data
 
-All inputs are local. The manifest records SHA-256 digests for the source files and outputs. The links below identify the public sources. For 2021–24 see [README.md](README.md).
+All inputs are local. The manifest records SHA-256 digests for the source files and outputs. The links below identify the public sources. For 2021–24 see [development data](REPRODUCING.md#development-data-and-population).
 
 **2025.** The [organisers' slides](https://satcompetition.github.io/2025/satcomp25slides.pdf) report 400 instances. The 22 configurations plotted on the sequential track supply the timing profiles. Under `data/raw/sc2025/`, [main-ALL.tex](https://satcompetition.github.io/2025/slides/plots/main-ALL.tex), [main-SAT.tex](https://satcompetition.github.io/2025/slides/plots/main-SAT.tex) and [main-UNSAT.tex](https://satcompetition.github.io/2025/slides/plots/main-UNSAT.tex) give CPU times and cumulative solve ranks. The parser follows legend order, checks successive ranks, drops each terminal horizontal extension at 10,000 seconds and retains the 6,676 solves at published precision, including six zeros. It fills each column to 400 with failures. Each full curve agrees exactly with the sorted union of its SAT and UNSAT curves. The first three award scores and solve counts agree at the displayed precision.
 

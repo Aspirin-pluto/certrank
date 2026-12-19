@@ -1,42 +1,48 @@
-# Contributing
+# Contributing to CertRank
 
-This repository accompanies a manuscript, so the priorities for changes are:
+Run commands on this page from the repository root. The two studies use different scores and different assumptions about the recorded runs. Check which study produced a result before trying to reproduce it.
 
-1. **Correctness of the shipped numbers.** `results/` is the record of what
-   the manuscript reports. If a script changes its output, change the script
-   and the result file in the same commit, and say in the commit message
-   which table or check moved.
-2. **Reproducibility.** A change that needs a new dependency, a solver
-   binary, or network access will not be accepted for the deterministic
-   pipeline: it must run from `data/` alone. Fresh measurements write only
-   under `scratch/`.
-3. **Clarity.** One script per experiment, one file per result, and a row in
-   `results/README.md` when a file is added.
+## PAR-2 rank reversals
 
-## Running things
+The [demo](rank_reversal/demo.py) uses the Python standard library. It checks archived results and reconstructs one transition from raw scores.
 
-```bash
-python -m pip install numpy==2.3.5
-python run.py verify        # hashes, quick checks, 62 tests, static checks
-python run.py full          # rebuilds every deterministic table (C++17)
+```sh
+python -B rank_reversal/demo.py
 ```
 
-For the live evidence:
+To rebuild the tables, use Python 3.12 on Linux or WSL and a C++17 compiler with signed 128-bit integers. In a fresh virtual environment, run
 
-```bash
+```sh
+python -m pip install -r rank_reversal/requirements.txt
+python -B rank_reversal/run.py --smoke
+python -B rank_reversal/run.py --workers 4
+```
+
+The smoke test checks small cases, archived witnesses and a subset of the optimisation runs. The last command runs the full study in a temporary directory and compares its output with the archive. For changes to the offline explorer, also run `node rank_reversal/docs/check_query.js`.
+
+The [reproduction guide](rank_reversal/REPRODUCING.md#reading-the-evidence) maps each result to its inputs and code. If a result changes, include the command, the old and new values and the reason for the change. Keep the competition inputs byte-exact. Update the corresponding entries in [SHA256SUMS](rank_reversal/SHA256SUMS) for any files you change, including the documentation.
+
+## Earlier fixed-archive study
+
+[Fixed-archive experiments](FIXED_ARCHIVE.md) use the root-level `code/`, `data/` and `results/` directories. The [result index](results/README.md) lists the archived tables. Keep the original competition files in `data/raw/` byte-exact. Their hashes are recorded in `data/SHA256SUMS` and `data_sha256.json`.
+
+```sh
+python -m pip install numpy==2.3.5
+python run.py verify
+python run.py full
+```
+
+Both commands run the PAR-2 demo. The root `full` command rebuilds the fixed-archive tables. Use `make rank-replay` for the full PAR-2 calculation.
+
+To check the stored [pause and resume measurements](LIVE.md), run
+
+```sh
 python -m pip install -r requirements-long.txt
 python replicate.py verify
 ```
 
-## Reporting a problem
+Write fresh measurements to `scratch/`. Keep archived machine timings separate from new runs.
 
-Open an issue with the command you ran, the output you got, and the value the
-manuscript reports. For a numerical discrepancy, please say whether the CSV
-or JSON in `results/` differs or only the printed summary.
+## Reporting a discrepancy
 
-## Data
-
-`data/raw/` must stay byte-identical to the published competition tables. Do
-not reformat, reorder or re-encode them; the sentinel value for a timeout and
-the cap in force in each year are described in `data/README.md`, and
-`data/SHA256SUMS` and `data_sha256.json` pin the contents.
+Include the commit, command, working directory, expected value and actual output. For a pairwise result, give the competition year, solver identifiers, checkpoint and required lead. A link to the relevant CSV row or certificate helps locate the calculation.

@@ -12,7 +12,7 @@ Use the full command in README.md. The input panel is the 280 main-track pairs w
 
 ## Construction and lower bound
 
-The following commands run independently from the supplement root.
+The following commands run independently from `rank_reversal/`.
 
 ~~~sh
 python -B experiments/tails.py --csv results/tails.csv

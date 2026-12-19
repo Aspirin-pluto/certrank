@@ -1,6 +1,6 @@
 # Supplementary certificate checks
 
-Run these commands at the supplement root. The checks use Python 3.11+, NumPy and a C++17 compiler with 128-bit integers. The tested environment used Python 3.12.16, NumPy 2.3.5 and GCC 14.2 on x86-64 Linux. Set CXX to a compiler path if the command c++ is unavailable. The compiler runs in a temporary directory and the process loads the resulting library locally. On Windows, run within WSL. Python assertions must be enabled.
+Run these commands from `rank_reversal/`. The checks use Python 3.11+, NumPy and a C++17 compiler with 128-bit integers. The tested environment used Python 3.12.16, NumPy 2.3.5 and GCC 14.2 on x86-64 Linux. Set CXX to a compiler path if the command c++ is unavailable. The compiler runs in a temporary directory and the process loads the resulting library locally. On Windows, run within WSL. Python assertions must be enabled.
 
 ```sh
 python -B experiments/check_disclosure.py --smoke
