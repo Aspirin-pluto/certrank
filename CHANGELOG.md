@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Add a self-contained PAR-2 study with six SAT Competition editions, a standard-library demonstration, an interactive margin explorer and checks against the corrected 2026 scores.
+- Separate fixed-margin savings from the share of each pair’s margin range on which a minimum can be certified. Retain the [earlier fixed-archive study](FIXED_ARCHIVE.md) and all previous commands.
+- Restore the original CRLF bytes of 161 generated CNF inputs and protect them on checkout. All archived hash manifests and measured results are unchanged.
+- Run the rank-reversal demo as part of the existing verification command.
+
 ## v1.6.0 — 2026-12-16
 
 Fifth revision round: submission-oriented prose pass for the SAT 2027 long

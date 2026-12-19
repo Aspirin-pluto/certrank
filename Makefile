@@ -41,3 +41,11 @@ clean:
 	$(PYTHON) -c "import pathlib, shutil; [shutil.rmtree(p) for p in pathlib.Path('.').rglob('__pycache__') if p.is_dir()]"
 	$(PYTHON) -c "import pathlib, shutil; [shutil.rmtree(p) for p in (pathlib.Path('scratch'), pathlib.Path('build')) if p.exists()]"
 	$(PYTHON) -c "import pathlib; [p.unlink() for p in pathlib.Path('sat2027').glob('main.*') if p.suffix in {'.aux', '.log', '.out', '.toc', '.bbl', '.blg', '.fls', '.fdb_latexmk'}]"
+
+# Single-checkpoint PAR-2 experiments, independent of the fixed-archive pipeline.
+.PHONY: demo rank-replay
+demo:
+	$(PYTHON) -B rank_reversal/demo.py
+
+rank-replay:
+	$(PYTHON) -B rank_reversal/run.py --workers 4

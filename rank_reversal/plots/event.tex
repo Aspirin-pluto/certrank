@@ -1,0 +1,81 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{ink}{HTML}{202326}
+\definecolor{blue}{HTML}{225F92}
+\definecolor{rust}{HTML}{AD481F}
+\definecolor{grey}{HTML}{62686D}
+\definecolor{pale}{HTML}{C1C5C8}
+\definecolor{wash}{HTML}{EAF1F7}
+\tikzset{ax/.style={ink,line width=.36bp},ref/.style={grey,line width=.38bp,dash pattern=on 2bp off 1.7bp},
+ fine/.style={pale,line width=.35bp},main/.style={blue,line width=1.04bp},other/.style={rust,line width=.92bp,dash pattern=on 3.15bp off 1.55bp},
+ bound/.style={ink,line width=.97bp,dash pattern=on 1bp off 1.4bp},
+ cnt/.style={rust,line width=.89bp,dash pattern=on 3.35bp off 1.9bp},
+ curve/.style={ink,line width=.82bp},measureline/.style={ink,line width=.48bp}}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,outer sep=0pt,line join=round,text=ink]
+
+\path[use as bounding box] (0,0) rectangle (396,110);
+\draw[ax] (34,26) -- (186,26);
+\draw[ax] (34,26) -- (34,23.55);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.04}\selectfont] at (34,17.9) {40.8};
+\draw[ax] (69.76471,26) -- (69.76471,23.55);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.04}\selectfont] at (69.76471,17.9) {41.0};
+\draw[ax] (105.52941,26) -- (105.52941,23.55);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.04}\selectfont] at (105.52941,17.9) {41.2};
+\draw[ax] (141.29412,26) -- (141.29412,23.55);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.04}\selectfont] at (141.29412,17.9) {41.4};
+\draw[ax] (177.05882,26) -- (177.05882,23.55);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.04}\selectfont] at (177.05882,17.9) {41.6};
+\draw[ax] (34,26) -- (34,106);
+\draw[ax] (31.55,36.37037) -- (34,36.37037);
+\node[anchor=east,text=ink,font=\fontsize{8}{9.04}\selectfont] at (29.3,36.37037) {$-40$};
+\draw[ax] (31.55,66) -- (34,66);
+\node[anchor=east,text=ink,font=\fontsize{8}{9.04}\selectfont] at (29.3,66) {$-20$};
+\draw[ax] (31.55,95.62963) -- (34,95.62963);
+\node[anchor=east,text=ink,font=\fontsize{8}{9.04}\selectfont] at (29.3,95.62963) {$0$};
+\node[anchor=center,text=ink,font=\fontsize{8.65}{9.7745}\selectfont] at (110,5.9) {(a) Time limit $z$ (s)};
+\node[anchor=center,text=ink,font=\fontsize{8.6}{9.718}\selectfont,rotate=90] at (8,66) {Total gap $G(z)$ (s)};
+\draw[ref] (34,95.62963) -- (186,95.62963);
+\draw[curve] (34,31.86348) -- (82.06776,33.45637);
+\draw[main] (82.06776,94.29903) -- (140.99012,97.22792);
+\draw[curve] (140.99012,35.89711) -- (186,37.38866);
+\draw[ref] (82.06776,33.45637) -- (82.06776,94.29903);
+\path[fill=white,draw=ink,line width=0.7bp] (82.06776,33.45637) circle[radius=2.03bp];
+\path[fill=blue,draw=blue,line width=0.7bp] (82.06776,94.29903) circle[radius=1.85bp];
+\draw[ref] (140.99012,97.22792) -- (140.99012,35.89711);
+\path[fill=white,draw=blue,line width=0.7bp] (140.99012,97.22792) circle[radius=2.03bp];
+\path[fill=ink,draw=ink,line width=0.7bp] (140.99012,35.89711) circle[radius=1.85bp];
+\node[anchor=east,text=ink,font=\fontsize{8.25}{9.3225}\selectfont] at (78.06776,67.48148) {v1 solves};
+\node[anchor=west,text=ink,font=\fontsize{8.25}{9.3225}\selectfont] at (144.99012,67.48148) {v3 solves};
+\draw[ax] (233,26) -- (378,26);
+\draw[ax] (236.7554,26) -- (236.7554,23.55);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.04}\selectfont] at (236.7554,17.9) {41.0688};
+\draw[ax] (299.21688,26) -- (299.21688,23.55);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.04}\selectfont] at (299.21688,17.9) {41.2185};
+\draw[ax] (374.2446,26) -- (374.2446,23.55);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.04}\selectfont] at (374.2446,17.9) {41.3983};
+\draw[ax] (233,26) -- (233,106);
+\draw[ax] (230.55,33.72414) -- (233,33.72414);
+\node[anchor=east,text=ink,font=\fontsize{8}{9.04}\selectfont] at (228.3,33.72414) {$-1$};
+\draw[ax] (230.55,61.31034) -- (233,61.31034);
+\node[anchor=east,text=ink,font=\fontsize{8}{9.04}\selectfont] at (228.3,61.31034) {$0$};
+\draw[ax] (230.55,88.89655) -- (233,88.89655);
+\node[anchor=east,text=ink,font=\fontsize{8}{9.04}\selectfont] at (228.3,88.89655) {$1$};
+\node[anchor=center,text=ink,font=\fontsize{8.65}{9.7745}\selectfont] at (305.5,5.9) {(b) Time limit $z$ (s), enlarged};
+\node[anchor=center,text=ink,font=\fontsize{8.6}{9.718}\selectfont,rotate=90] at (210,66) {Total gap $G(z)$ (s)};
+\draw[ref] (233,61.31034) -- (378,61.31034);
+\draw[ref] (299.21688,26) -- (299.21688,61.31034);
+\draw[main] (236.7554,36.53371) -- (374.2446,91.07164);
+\path[fill=blue,draw=blue,line width=0.7bp] (236.7554,36.53371) circle[radius=1.85bp];
+\path[fill=white,draw=blue,line width=0.7bp] (374.2446,91.07164) circle[radius=2.03bp];
+\draw[fine] (299.21688,62.13793) -- (299.21688,100.75862);
+\draw[fine] (374.2446,93.86207) -- (374.2446,100.75862);
+\draw[measureline,{Stealth[length=3.2bp,width=3.0bp]}-{Stealth[length=3.2bp,width=3.0bp]}] (299.21688,98.55172) -- (374.2446,98.55172);
+\node[anchor=center,text=ink,font=\fontsize{8.2}{9.266}\selectfont,fill=white,inner sep=1.45bp] at (336.73074,98.55172) {179.8 ms};
+\path[fill=rust,draw=rust,line width=0.75bp] (331.36734,74.8013) -- (333.22734,76.6613) -- (335.08734,74.8013) -- (333.22734,72.9413) -- cycle;
+\draw[grey,line width=.42bp] (335.52734,72.5013) -- (343.22734,52.48276);
+\node[anchor=center,text=ink,font=\fontsize{8.2}{9.266}\selectfont] at (343.22734,46.41379) {$z=41.3$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+# The archive has mixed LF and CRLF files. A clone must retain the original bytes.
+* -text whitespace=cr-at-eol
+# External competition inputs are distributed verbatim.
+data/raw/** -whitespace linguist-vendored
+# Generated outputs have reviewable sources in experiments/ and docs/.
+results/** linguist-generated
+par2/results/** linguist-generated
+tables/*.tex linguist-generated
+plots/*.svg linguist-generated
+plots/*.pdf binary
+docs/transition.svg linguist-generated

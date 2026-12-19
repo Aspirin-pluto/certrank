@@ -1,0 +1,20 @@
+{
+  "2021": {
+    "Kissat_sc2021_default": 4.859
+  },
+  "2022": {
+    "CaDiCaL_DVDL_V1": 1.5852,
+    "CadicalReorder": 20.2586525,
+    "Cadical_ESA": 17.943616166666665,
+    "ekissat-mab-db-v1": 39.226,
+    "ekissat-mab-gb-db": 6.25,
+    "hKis-sat": 18.985,
+    "kissat-els-v3": 2.7117838333333335,
+    "kissat-mab-gb": 580.7209,
+    "kissat_inc": 241.13
+  },
+  "2023": {
+    "Kissat_MAB_prop": 17.339
+  },
+  "2024": {}
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title description">
+<title id="title">Satsuma 9 and 10 at a 60 s checkpoint</title>
+<desc id="description">At a mean PAR-2 margin of 1.352 s, 257 solve times suffice. At 1.35355 s the minimum rises to 258 and remains there at 1.354 s. The count, rounded LP and quota bounds are all 257. Tails and the exchange path both give 258.</desc>
+<rect width="960" height="300" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="28" y="32" font-size="22" fill="#172F43" text-anchor="start" font-weight="700">Disclosed solve times</text>
+<text x="924" y="32" font-size="18" fill="#4B6274" text-anchor="end" font-weight="400">SAT Competition 2026   ·   Satsuma 9 and 10 at a 60 s checkpoint</text>
+<path d="M28 48 L924 48" stroke="#D0DCE3" stroke-width="1"/>
+<path d="M224.0 103 L224.0 226" stroke="#D0DCE3" stroke-width="1.3"/>
+<text x="224.0" y="248" font-size="20" fill="#172F43" text-anchor="middle" font-weight="400">1.352</text>
+<path d="M504.0 103 L504.0 226" stroke="#D0DCE3" stroke-width="1.3"/>
+<text x="504.0" y="248" font-size="20" fill="#172F43" text-anchor="middle" font-weight="400">1.353</text>
+<path d="M784.0 103 L784.0 164" stroke="#D0DCE3" stroke-width="1.3"/>
+<path d="M784.0 197 L784.0 226" stroke="#D0DCE3" stroke-width="1.3"/>
+<text x="784.0" y="248" font-size="20" fill="#172F43" text-anchor="middle" font-weight="400">1.354</text>
+<text x="66" y="110" font-size="21" fill="#172F43" text-anchor="end" font-weight="700">258</text>
+<path d="M84 103 L924 103" stroke="#6C8190" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="66" y="213" font-size="21" fill="#172F43" text-anchor="end" font-weight="700">257</text>
+<path d="M84 206 L924 206" stroke="#6C8190" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="94" y="86" font-size="19" fill="#4B6274" text-anchor="start" font-weight="400">Tails and exchange path</text>
+<text x="918" y="189" font-size="19" fill="#4B6274" text-anchor="end" font-weight="400">All three lower bounds</text>
+<path d="M658.0 95 L658.0 217" stroke="#AB4313" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="658.0" y="82" font-size="20" fill="#AB4313" text-anchor="middle" font-weight="700">1.35355 s</text>
+<path d="M84 206 L658.0 206" stroke="#146398" stroke-width="5"/>
+<path d="M658.0 103 L924 103" stroke="#146398" stroke-width="5"/>
+<circle cx="658.0" cy="206" r="7" fill="#FFF" stroke="#146398" stroke-width="3"/>
+<circle cx="658.0" cy="103" r="7" fill="#146398" stroke="#146398" stroke-width="3"/>
+<circle cx="224.0" cy="206" r="7" fill="#146398" stroke="#FFF" stroke-width="3"/>
+<circle cx="784.0" cy="103" r="7" fill="#146398" stroke="#FFF" stroke-width="3"/>
+<text x="254" y="188" font-size="20" fill="#146398" text-anchor="start" font-weight="700">Minimum</text>
+<text x="504" y="282" font-size="20" fill="#172F43" text-anchor="middle" font-weight="400">Required mean PAR-2 lead (seconds per instance)</text>
+</g></svg>

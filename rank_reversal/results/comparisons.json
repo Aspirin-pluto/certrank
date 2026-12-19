@@ -1,0 +1,84 @@
+{
+  "excess": {
+    "peak": {
+      "total": 14385,
+      "matched": 21,
+      "extra": 155,
+      "median": 45.5
+    },
+    "individual": {
+      "total": 19669,
+      "matched": 35,
+      "extra": 205,
+      "median": 69.5
+    },
+    "independent": {
+      "total": 21682,
+      "matched": 7,
+      "extra": 207,
+      "median": 77.0
+    },
+    "reuse": {
+      "total": 804,
+      "matched": 94,
+      "extra": 26,
+      "median": 1.0
+    },
+    "rounded": {
+      "total": 96,
+      "matched": 184,
+      "extra": 1,
+      "median": 0.0
+    }
+  },
+  "rounding_improves_reuse": 149,
+  "by_missing_signs": {
+    "0": [
+      4,
+      625,
+      0,
+      3
+    ],
+    "1": [
+      889,
+      305829,
+      221479,
+      873
+    ],
+    "2": [
+      280,
+      102634,
+      88249,
+      259
+    ]
+  },
+  "intersection": {
+    "missed_grid": 149,
+    "missed_grid_neither": 22
+  },
+  "panel_early_late_failed": {
+    "2021": [
+      1270,
+      10418,
+      6312
+    ],
+    "2022": [
+      2082,
+      11346,
+      6572
+    ],
+    "2023": [
+      2981,
+      6873,
+      6946
+    ],
+    "2024": [
+      639,
+      3134,
+      1827
+    ]
+  },
+  "withheld_joint": 125020,
+  "cheaper_restricted_total": 96749,
+  "better_than_both": 228
+}

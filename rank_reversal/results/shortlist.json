@@ -1,0 +1,333 @@
+{
+  "window_seconds": [
+    30,
+    5000
+  ],
+  "grid_seconds": [
+    30,
+    60,
+    100,
+    300,
+    1000,
+    5000
+  ],
+  "data_scope": "existing metric_alignment.load_year main-track columns (2021 ranked-only 45 columns, excluding the unranked stability entry; 2022/2023/2024 all 50/42/14 published solver columns), matching leader_span",
+  "loss_definition": "min shortlisted mean PAR-2 minus min all published mean PAR-2, seconds",
+  "shortlist_definition": "union of every champion at the six budgets, including all exact ties",
+  "method": "integer-microsecond PAR-2 totals; right value at each runtime event and left limit at the next; exact rational lower-envelope crossings and strict threshold roots",
+  "measure": "Lebesgue budget length in seconds; isolated ties and jump endpoints have zero length",
+  "exact_seconds_format": "integer or numerator/denominator, reduced by fractions.Fraction",
+  "years": [
+    {
+      "year": 2021,
+      "instances": 400,
+      "published_columns": 45,
+      "shortlist": [
+        "Kissat_MAB",
+        "kissat_crvr_gb"
+      ],
+      "shortlist_size": 2,
+      "grid_champions": {
+        "30": [
+          "Kissat_MAB"
+        ],
+        "60": [
+          "kissat_crvr_gb"
+        ],
+        "100": [
+          "kissat_crvr_gb"
+        ],
+        "300": [
+          "kissat_crvr_gb"
+        ],
+        "1000": [
+          "Kissat_MAB"
+        ],
+        "5000": [
+          "Kissat_MAB"
+        ]
+      },
+      "strict_loss_budget_length": {
+        "0": {
+          "seconds": 4.859,
+          "exact_seconds": "4859/1000"
+        },
+        "1": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        },
+        "5": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        },
+        "10": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        }
+      },
+      "unique_missed_leader_length": {
+        "seconds": 4.859,
+        "exact_seconds": "4859/1000"
+      },
+      "unique_missed_leaders": {
+        "Kissat_sc2021_default": {
+          "seconds": 4.859,
+          "exact_seconds": "4859/1000"
+        }
+      },
+      "persistent_tied_missed_leader_length": {
+        "seconds": 0.0,
+        "exact_seconds": "0"
+      },
+      "persistent_tied_missed_leaders": [],
+      "leader_span_verified": true,
+      "runtime_intervals": 10891,
+      "envelope_cells": 10892
+    },
+    {
+      "year": 2022,
+      "instances": 400,
+      "published_columns": 50,
+      "shortlist": [
+        "Kissat_MAB-HyWalk",
+        "Kissat_MAB_ESA",
+        "kissat-els-v4",
+        "kissat-sc2022-hyper",
+        "kissat_pre"
+      ],
+      "shortlist_size": 5,
+      "grid_champions": {
+        "30": [
+          "Kissat_MAB_ESA"
+        ],
+        "60": [
+          "kissat-els-v4"
+        ],
+        "100": [
+          "kissat-sc2022-hyper"
+        ],
+        "300": [
+          "kissat_pre"
+        ],
+        "1000": [
+          "Kissat_MAB-HyWalk"
+        ],
+        "5000": [
+          "Kissat_MAB-HyWalk"
+        ]
+      },
+      "strict_loss_budget_length": {
+        "0": {
+          "seconds": 928.8111525,
+          "exact_seconds": "371524461/400000"
+        },
+        "1": {
+          "seconds": 826.85,
+          "exact_seconds": "16537/20"
+        },
+        "5": {
+          "seconds": 262.19,
+          "exact_seconds": "26219/100"
+        },
+        "10": {
+          "seconds": 50.07,
+          "exact_seconds": "5007/100"
+        }
+      },
+      "unique_missed_leader_length": {
+        "seconds": 928.8111525,
+        "exact_seconds": "371524461/400000"
+      },
+      "unique_missed_leaders": {
+        "CaDiCaL_DVDL_V1": {
+          "seconds": 1.5852,
+          "exact_seconds": "3963/2500"
+        },
+        "CadicalReorder": {
+          "seconds": 20.2586525,
+          "exact_seconds": "8103461/400000"
+        },
+        "Cadical_ESA": {
+          "seconds": 17.943616166666665,
+          "exact_seconds": "107661697/6000000"
+        },
+        "ekissat-mab-db-v1": {
+          "seconds": 39.226,
+          "exact_seconds": "19613/500"
+        },
+        "ekissat-mab-gb-db": {
+          "seconds": 6.25,
+          "exact_seconds": "25/4"
+        },
+        "hKis-sat": {
+          "seconds": 18.985,
+          "exact_seconds": "3797/200"
+        },
+        "kissat-els-v3": {
+          "seconds": 2.7117838333333335,
+          "exact_seconds": "16270703/6000000"
+        },
+        "kissat-mab-gb": {
+          "seconds": 580.7209,
+          "exact_seconds": "5807209/10000"
+        },
+        "kissat_inc": {
+          "seconds": 241.13,
+          "exact_seconds": "24113/100"
+        }
+      },
+      "persistent_tied_missed_leader_length": {
+        "seconds": 0.0,
+        "exact_seconds": "0"
+      },
+      "persistent_tied_missed_leaders": [],
+      "leader_span_verified": true,
+      "runtime_intervals": 12293,
+      "envelope_cells": 12295
+    },
+    {
+      "year": 2023,
+      "instances": 400,
+      "published_columns": 42,
+      "shortlist": [
+        "Kissat_MAB_prop-no_sym",
+        "SBVA-sbva_cadical"
+      ],
+      "shortlist_size": 2,
+      "grid_champions": {
+        "30": [
+          "Kissat_MAB_prop-no_sym"
+        ],
+        "60": [
+          "Kissat_MAB_prop-no_sym"
+        ],
+        "100": [
+          "Kissat_MAB_prop-no_sym"
+        ],
+        "300": [
+          "Kissat_MAB_prop-no_sym"
+        ],
+        "1000": [
+          "SBVA-sbva_cadical"
+        ],
+        "5000": [
+          "SBVA-sbva_cadical"
+        ]
+      },
+      "strict_loss_budget_length": {
+        "0": {
+          "seconds": 17.339,
+          "exact_seconds": "17339/1000"
+        },
+        "1": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        },
+        "5": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        },
+        "10": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        }
+      },
+      "unique_missed_leader_length": {
+        "seconds": 17.339,
+        "exact_seconds": "17339/1000"
+      },
+      "unique_missed_leaders": {
+        "Kissat_MAB_prop": {
+          "seconds": 17.339,
+          "exact_seconds": "17339/1000"
+        }
+      },
+      "persistent_tied_missed_leader_length": {
+        "seconds": 0.0,
+        "exact_seconds": "0"
+      },
+      "persistent_tied_missed_leaders": [],
+      "leader_span_verified": true,
+      "runtime_intervals": 7502,
+      "envelope_cells": 7502
+    },
+    {
+      "year": 2024,
+      "instances": 400,
+      "published_columns": 14,
+      "shortlist": [
+        "kissat-sc2024"
+      ],
+      "shortlist_size": 1,
+      "grid_champions": {
+        "30": [
+          "kissat-sc2024"
+        ],
+        "60": [
+          "kissat-sc2024"
+        ],
+        "100": [
+          "kissat-sc2024"
+        ],
+        "300": [
+          "kissat-sc2024"
+        ],
+        "1000": [
+          "kissat-sc2024"
+        ],
+        "5000": [
+          "kissat-sc2024"
+        ]
+      },
+      "strict_loss_budget_length": {
+        "0": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        },
+        "1": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        },
+        "5": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        },
+        "10": {
+          "seconds": 0.0,
+          "exact_seconds": "0"
+        }
+      },
+      "unique_missed_leader_length": {
+        "seconds": 0.0,
+        "exact_seconds": "0"
+      },
+      "unique_missed_leaders": {},
+      "persistent_tied_missed_leader_length": {
+        "seconds": 0.0,
+        "exact_seconds": "0"
+      },
+      "persistent_tied_missed_leaders": [],
+      "leader_span_verified": true,
+      "runtime_intervals": 3348,
+      "envelope_cells": 3348
+    }
+  ],
+  "totals_strict_loss_budget_length": {
+    "0": {
+      "seconds": 951.0091525,
+      "exact_seconds": "380403661/400000"
+    },
+    "1": {
+      "seconds": 826.85,
+      "exact_seconds": "16537/20"
+    },
+    "5": {
+      "seconds": 262.19,
+      "exact_seconds": "26219/100"
+    },
+    "10": {
+      "seconds": 50.07,
+      "exact_seconds": "5007/100"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "capped_mixed": {
+    "masked_pool": 29494,
+    "matched": {
+      "exact": 909,
+      "independent": 22,
+      "reuse": 307,
+      "rounded": 549
+    },
+    "max_extra": {
+      "exact": 0,
+      "independent": 30,
+      "reuse": 17,
+      "rounded": 1
+    },
+    "pairs": 909,
+    "search": {
+      "improved": 416,
+      "rectangle_tests": 163203,
+      "retained_pairs": 13664367
+    },
+    "shared_size": 22595,
+    "totals": {
+      "exact": 229485,
+      "independent": 235546,
+      "reuse": 230843,
+      "rounded": 229845
+    },
+    "union_sizes": {
+      "exact": 22634,
+      "independent": 22703,
+      "reuse": 22663,
+      "rounded": 22615
+    }
+  },
+  "integer_tests": {
+    "feasible": 3026,
+    "infeasible": 1974
+  },
+  "par2_fixed": {
+    "matched": {
+      "exact": 643,
+      "independent": 11,
+      "reuse": 141,
+      "rounded": 354
+    },
+    "max_extra": {
+      "exact": 0,
+      "independent": 37,
+      "reuse": 14,
+      "rounded": 1
+    },
+    "overlap": 59954,
+    "pairs": 643,
+    "totals": {
+      "exact": 140248,
+      "independent": 148114,
+      "reuse": 142111,
+      "rounded": 140537
+    }
+  },
+  "solved": {
+    "binary_checks": 2000,
+    "extra": 50,
+    "forced": 1664,
+    "pairs": 1669
+  }
+}

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this code or data, please cite the manuscript below."
-title: "Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped SAT Runtime"
+message: "Please cite this software with the commit you used. For the earlier fixed-archive study, see FIXED_ARCHIVE.md. Cite the SAT Competition data separately."
+title: "CertRank: Certifying rank reversals between SAT solvers"
 type: software
 authors:
   - family-names: "Li"
@@ -10,19 +10,9 @@ authors:
 repository-code: "https://github.com/Aspirin-pluto/certrank"
 url: "https://github.com/Aspirin-pluto/certrank"
 license: MIT
-version: "2026-12-16"
-date-released: "2026-12-16"
 keywords:
   - certified comparison
   - censored runtime
   - algorithm benchmarking
   - SAT competition
   - minimum re-verification
-preferred-citation:
-  type: article
-  title: "Fixed-Archive Certification of Pairwise Order Reversals in Mean-Capped SAT Runtime"
-  authors:
-    - family-names: "Li"
-      given-names: "Ruilin"
-      affiliation: "Xinjiang University"
-  year: 2026

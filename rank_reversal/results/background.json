@@ -1,0 +1,165 @@
+{
+  "example": {
+    "solvers": [
+      "kissat-els-v1",
+      "kissat-els-v3"
+    ],
+    "units": "microseconds, total PAR-2 cost B minus A",
+    "start_gap": -244373853,
+    "best_event": 41068800,
+    "best_event_gap": -898153,
+    "jump": 41398300,
+    "left_limit_gap": 1078847,
+    "jump_gap": -40319453,
+    "positive_budget": 41300000,
+    "positive_gap": 489047
+  },
+  "grid": {
+    "totals": {
+      "pairs": 3167,
+      "reversals": {
+        "mean": 1133,
+        "par2": 1157,
+        "solved": 1243
+      },
+      "continuous": {
+        "mean": 1187,
+        "par2": 1397,
+        "solved": 1669
+      }
+    },
+    "fixed_grid_s": [
+      30,
+      60,
+      100,
+      300,
+      1000,
+      5000
+    ],
+    "log_grid_sizes": [
+      6,
+      12,
+      24,
+      48,
+      96
+    ],
+    "log_grid_misses": [
+      205,
+      129,
+      80,
+      58,
+      36
+    ],
+    "thresholds_s": [
+      0,
+      1,
+      5,
+      10
+    ],
+    "above_margin": {
+      "missed": [
+        240,
+        149,
+        102,
+        71
+      ],
+      "detected": [
+        1157,
+        1024,
+        759,
+        623
+      ]
+    }
+  },
+  "shortlist": {
+    "2021": {
+      "size": 2,
+      "omitted_unique_winners": 1,
+      "longest_unique_lead_s": 4.859,
+      "budget_length_above_loss_s": {
+        "0": 4.859,
+        "1": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      }
+    },
+    "2022": {
+      "size": 5,
+      "omitted_unique_winners": 9,
+      "longest_unique_lead_s": 580.7209,
+      "budget_length_above_loss_s": {
+        "0": 928.8111525,
+        "1": 826.85,
+        "5": 262.19,
+        "10": 50.07
+      }
+    },
+    "2023": {
+      "size": 2,
+      "omitted_unique_winners": 1,
+      "longest_unique_lead_s": 17.339,
+      "budget_length_above_loss_s": {
+        "0": 17.339,
+        "1": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      }
+    },
+    "2024": {
+      "size": 1,
+      "omitted_unique_winners": 0,
+      "longest_unique_lead_s": 0,
+      "budget_length_above_loss_s": {
+        "0": 0.0,
+        "1": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      }
+    }
+  },
+  "release": {
+    "certified": {
+      "mean": {
+        "60": 312,
+        "300": 803,
+        "600": 943,
+        "1000": 1026,
+        "3600": 1170
+      },
+      "par2": {
+        "60": 578,
+        "300": 1053,
+        "600": 1223,
+        "1000": 1281,
+        "3600": 1388
+      }
+    },
+    "full_reversals": {
+      "mean": 1187,
+      "par2": 1397
+    }
+  },
+  "timing": {
+    "radius_percent": [
+      0,
+      1,
+      2,
+      5,
+      10
+    ],
+    "missed": [
+      240,
+      187,
+      141,
+      29,
+      0
+    ],
+    "detected": [
+      1157,
+      1148,
+      1127,
+      959,
+      550
+    ]
+  }
+}

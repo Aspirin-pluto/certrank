@@ -1,0 +1,75 @@
+{
+  "2021": {
+    "pairs": 990,
+    "solvers": 45,
+    "reversals": {
+      "mean": 265,
+      "par2": 285,
+      "solved": 317
+    },
+    "continuous": {
+      "mean": 278,
+      "par2": 360,
+      "solved": 474
+    },
+    "continuous_budgets": 10892
+  },
+  "2022": {
+    "pairs": 1225,
+    "solvers": 50,
+    "reversals": {
+      "mean": 513,
+      "par2": 532,
+      "solved": 576
+    },
+    "continuous": {
+      "mean": 542,
+      "par2": 643,
+      "solved": 736
+    },
+    "continuous_budgets": 12294
+  },
+  "2023": {
+    "pairs": 861,
+    "solvers": 42,
+    "reversals": {
+      "mean": 322,
+      "par2": 300,
+      "solved": 308
+    },
+    "continuous": {
+      "mean": 331,
+      "par2": 351,
+      "solved": 410
+    },
+    "continuous_budgets": 7503
+  },
+  "2024": {
+    "pairs": 91,
+    "solvers": 14,
+    "reversals": {
+      "mean": 33,
+      "par2": 40,
+      "solved": 42
+    },
+    "continuous": {
+      "mean": 36,
+      "par2": 43,
+      "solved": 49
+    },
+    "continuous_budgets": 3349
+  },
+  "totals": {
+    "pairs": 3167,
+    "reversals": {
+      "mean": 1133,
+      "par2": 1157,
+      "solved": 1243
+    },
+    "continuous": {
+      "mean": 1187,
+      "par2": 1397,
+      "solved": 1669
+    }
+  }
+}

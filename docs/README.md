@@ -1,5 +1,9 @@
 # Documentation
 
+For the PAR-2 experiments, see the [rank reversal guide](../rank_reversal/) and [reproduction commands](../rank_reversal/REPRODUCING.md).
+
+## Earlier fixed-archive study
+
 `derivations.md` is a short account of the reasoning behind the decision rule,
 the sharp thresholds, the shared-record corollary, the offline union bound,
 the hardness proof, the integer dynamic programme and the blind-search lower

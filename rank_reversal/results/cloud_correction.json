@@ -1,0 +1,139 @@
+{
+  "sha256": "49669cc03f4feda46cf4a13b610154d3bab6835ca72464c5ff605dee381612e9",
+  "scores": {
+    "60": {
+      "slime": {
+        "solved": 63,
+        "meanPAR2_s": "105.5599",
+        "total_cs": 4222396
+      },
+      "pmcompspsmpi": {
+        "solved": 72,
+        "meanPAR2_s": "103.478775",
+        "total_cs": 4139151
+      }
+    },
+    "1000": {
+      "slime": {
+        "solved": 245,
+        "meanPAR2_s": "914.114425",
+        "total_cs": 36564577
+      },
+      "pmcompspsmpi": {
+        "solved": 230,
+        "meanPAR2_s": "973.10665",
+        "total_cs": 38924266
+      }
+    },
+    "5000": {
+      "slime": {
+        "solved": 250,
+        "meanPAR2_s": "3903.417425",
+        "total_cs": 156136697
+      },
+      "pmcompspsmpi": {
+        "solved": 254,
+        "meanPAR2_s": "3900.8883",
+        "total_cs": 156035532
+      }
+    }
+  },
+  "order": {
+    "1000": [
+      "mallob",
+      "mergehordesat",
+      "slime",
+      "pmcompspsmpi",
+      "pmcomspscommpi",
+      "paracooba"
+    ],
+    "5000": [
+      "mallob",
+      "mergehordesat",
+      "pmcompspsmpi",
+      "slime",
+      "pmcomspscommpi",
+      "paracooba"
+    ]
+  },
+  "late_count": 29,
+  "by_mean_margin": {
+    "0": {
+      "fixed_records": 24,
+      "fixed_ids": [
+        23,
+        37,
+        41,
+        75,
+        121,
+        239,
+        241,
+        259,
+        343,
+        359,
+        377,
+        403,
+        439,
+        441,
+        447,
+        449,
+        533,
+        535,
+        575,
+        625,
+        659,
+        729,
+        753,
+        755
+      ],
+      "total_slack_cs": 101165,
+      "smallest_k_losses_cs": 72115,
+      "smallest_k_plus_one_losses_cs": 137258,
+      "hidden_k": 5,
+      "free_records": 0,
+      "free_witnesses_s": [
+        1000,
+        60
+      ]
+    },
+    "1": {
+      "fixed_records": 25,
+      "fixed_ids": [
+        23,
+        37,
+        41,
+        44,
+        75,
+        121,
+        239,
+        241,
+        259,
+        343,
+        359,
+        377,
+        403,
+        439,
+        441,
+        447,
+        449,
+        533,
+        535,
+        575,
+        625,
+        659,
+        729,
+        753,
+        755
+      ],
+      "total_slack_cs": 61165,
+      "smallest_k_losses_cs": 44118,
+      "smallest_k_plus_one_losses_cs": 72115,
+      "hidden_k": 4,
+      "free_records": 0,
+      "free_witnesses_s": [
+        1000,
+        60
+      ]
+    }
+  }
+}
