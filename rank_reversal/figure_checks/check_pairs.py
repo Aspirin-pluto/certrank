@@ -6,7 +6,7 @@ from pathlib import Path
 
 if not __debug__:
     raise SystemExit("Run without -O.")
-d = json.loads((Path(__file__).resolve().parents[1] / "framework_src" / "data.json").read_text(), parse_float=Decimal)
+d = json.loads((Path(__file__).resolve().parents[1] / "satsuma_src" / "data.json").read_text(), parse_float=Decimal)
 S = 1_000_000
 n = sum(d["counts"][0])
 m = sum(row[1] for row in d["counts"])

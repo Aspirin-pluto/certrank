@@ -1,6 +1,6 @@
 # How Many Solve Times Certify a Rank Reversal Between Two SAT Solvers?
 
-[F4 manuscript](../sat2027/manuscript.pdf) · [Quick start](README.md) · [中文导读](GUIDE.zh-CN.md)
+[F5 manuscript](../sat2027/manuscript.pdf) · [Quick start](README.md) · [中文导读](GUIDE.zh-CN.md)
 
 We measure certificate size by counting the exact runtimes needed to force two opposite strict PAR-2 orders. On six main-track releases we construct partial releases retrospectively, taking the recorded statuses and the exact values supplied in a certificate as given. A separate replay of the [2021 Cloud correction](CLOUD.md) distinguishes specified from free time limits. The Cloud pair is excluded from all main-track totals.
 
@@ -21,11 +21,11 @@ Start with [MARGINS.md](MARGINS.md) for the exact cost profiles, matched 280 com
 
 See [INTERVALS.md](INTERVALS.md) for the count bound, interval test, sharpness examples and independent census. See [REUSE.md](REUSE.md) for the main matched comparisons, lower bounds, programs and file formats.
 
-To reproduce the Free mean excess over the optimum in Section 6.2, run `python -B excess.py`. It integrates each pair's excess over its joint domain before averaging over pairs. The input is results/tails_costs.csv. The independent summary in results/tails_summary.csv is used for cross-checking.
+To reproduce the supplementary mean excess under Free, run `python -B excess.py`. It integrates each pair's excess over its joint domain before averaging over pairs. The input is results/tails_costs.csv. The independent summary in results/tails_summary.csv is used for cross-checking.
 
-The [middle-solves test](ANCHORED.md#when-tails-is-shortest) in Section 6.1 uses `python -B experiments/horizon_middle.py`. The comparison uses all 108 joint domains and labels the 60 that include one second. See [per-pair widths and labels](results/horizon_middle.csv).
+The [middle-solves test](ANCHORED.md#when-tails-is-shortest) in Section 6.2 uses `python -B experiments/horizon_middle.py`. The comparison uses all 108 joint domains and labels the 60 that include one second. See [per-pair widths and labels](results/horizon_middle.csv).
 
-The [equal-length comparison](ANCHORED.md#equal-length-comparisons) in Section 6.2 uses `experiments/horizon_budget.py`. The [reader's check](examples/check_horizon.py) and [independent example](experiments/check_equal_length.py) use only the Python standard library.
+The supplementary [equal-length comparison](ANCHORED.md#equal-length-comparisons) uses `experiments/horizon_budget.py`. The [reader's check](examples/check_horizon.py) and [independent example](experiments/check_equal_length.py) use only the Python standard library.
 
 ## Reproduce
 
@@ -49,8 +49,8 @@ The tested environment was x86-64 Linux, Python 3.12.16, NumPy 2.3.5 and GCC 14.
 | `python -B run.py --path --workers 4` | Rebuild the exchange paths from the two later competition releases, verify their witnesses and regenerate the path comparison. |
 | `python -B run.py --core --workers 4` | Recompute the Free results including optimality exclusions, the individually cheapest budget comparator, the heuristic comparisons and rounding. |
 | `python -B run.py --workers 4` | Also run the distinct supplementary panels in DISCLOSURE.md. |
-| `python -B run_fold.py` | Check reduced quotas and exchange layers, regenerate [exact thresholds](results/fold.csv) and [matched comparisons](results/exchange_layers.csv), and reproduce Table 4. |
-| `python -B plot.py` | Regenerate the nine TikZ plots from raw data and archived tables using TikZ and pdfLaTeX. |
+| `python -B run_fold.py` | Check reduced quotas and exchange layers, regenerate [exact thresholds](results/fold.csv) and [matched comparisons](results/exchange_layers.csv), and regenerate the [supplementary search breakdown](tables/search.tex). |
+| `python -B plot.py` | Regenerate Figures 3–10 and the separate Satsuma witness plot. See [Figure 1](FIGURES.md) for the fixed-timeout builder. |
 
 The elapsed times in `par2/results/timing.json` describe a particular exact-search run. Timing is excluded from equality comparisons. The replay checks the archived results. The plotting scripts also check the new event and exchange examples before drawing them. PDF rendering depends on the font and plotting environment.
 
@@ -79,8 +79,8 @@ The path and full commands above include all three checks below. They use the sa
 
 ## Main results and checks
 
-* Figure 1 uses the 2026 score table and audit/trace291.json. See [fixed-timeout replication](FIXED.md). Figure 2 follows both losses through the 36 candidate pairs for Satsuma using verify_switch.py. Figure 3 rescans both 2022 solver columns, including the left limits at their solve times. Figure 4 instantiates Theorem 4 with weight 2 and target 1, checks all 84 choices of six hidden variables and evaluates the five-run intersection directly. Figure 5 uses exact step endpoints in results/tails_costs.csv.
-* Run python -B figures.py to regenerate Figures 1 and 3–5. Run python -B plot.py to include Figures 6–10. Both commands write self-contained TeX and PDF versions to plots/. PyMuPDF adds SVG exports. See FIGURES.md for the data and file names.
+* Figure 1 uses the 2026 score table and audit/trace291.json. See [fixed-timeout replication](FIXED.md). Figure 2 illustrates both constructions with a synthetic log and compares the two criteria on the 72 later Fixed tasks. The separate Satsuma diagram follows both losses through the 36 candidate pairs for Satsuma using verify_switch.py. Figure 3 rescans both 2022 solver columns, including the left limits at their solve times. Figure 4 instantiates Theorem 4 with weight 2 and target 1, checks all 84 choices of six hidden variables and evaluates the five-run intersection directly. Figure 5 uses exact step endpoints in results/tails_costs.csv.
+* Run `python -B figures.py` for Figures 3–5 and `python -B plot.py` to include Figures 6–10. Figures 1 and 2 have separate builders. See [the figure index](FIGURES.md) for inputs and commands.
 * `python -B verify_inset.py` verifies the two thresholds for 48 hidden records directly from raw scores. `python -B numbers9.py` also checks the 6 s and 7.75 s cases, the fixed sample, the full sample, and the sites used after selecting the Reuse lists.
 * `python -B decision_table.py` regenerates the separate Tails decision breakdown by exact rational averaging over pair-specific domains, including all three values or ranges of d. `tables/tails.tex` supplies an additional breakdown by edition for the later pairs.
 * `python -B experiments/test_tails_gap.py` checks the Tails separation on 2,333 small or structured inputs. `python -B experiments/check_list.py` checks two additional eight-record examples and the two sites at the horizon. These finite checks complement the general proofs.

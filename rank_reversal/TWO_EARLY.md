@@ -1,6 +1,6 @@
 # When do two early omissions settle the last record?
 
-[Study index](README.md) · [Raw bounds](results/two_early.csv) · [Decision intervals](results/two_windows.csv) · [Comparison after enumerating quotas](results/after_split.csv) · [Test breakdown](tables/two.tex) · [Table 4 and the exact search](FOLD.md)
+[Study index](README.md) · [Raw bounds](results/two_early.csv) · [Decision intervals](results/two_windows.csv) · [Comparison after enumerating quotas](results/after_split.csv) · [Test breakdown](tables/two.tex) · [Supplementary search breakdown](FOLD.md)
 
 At a proposed pair of time limits, a recorded solve after the checkpoint is **early** if it has finished by the first limit. We may omit h recorded times in total. The restriction in Theorem 11 is on the number of early omissions among these h. The earlier winner is A. A solve at an event is still unfinished at its left limit.
 
@@ -41,7 +41,7 @@ The share of the whole domain is the mean over pairs of interval length divided 
 | Horizon | 616 | 9 | 343 | 127 | 371 | 74.807% |
 | Free | 712 | 13 | 414 | 147 | 426 | 75.575% |
 
-The intervals occupy 0.214% and 0.142% of the respective joint domains on average. No interval contains the one-second margin. Multiple intervals come from the same pair. These are measurements on the same 2025–2026 logs as Table 3.
+The intervals occupy 0.214% and 0.142% of the respective joint domains on average. No interval contains the one-second margin. Multiple intervals come from the same pair. These are measurements on the same 2025–2026 logs as Section 6.2.
 
 ## Three checks on the 2026 data
 

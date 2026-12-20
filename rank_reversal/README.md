@@ -1,10 +1,14 @@
 # Minimum disclosure for SAT solver rank reversals
 
-[F4 paper](../sat2027/manuscript.pdf) · [CertRank](../README.md) · [中文导读](GUIDE.zh-CN.md) · [Methods and sources](REPRODUCING.md) · [Figures](FIGURES.md)
+[F5 paper](../sat2027/manuscript.pdf) · [CertRank](../README.md) · [中文导读](GUIDE.zh-CN.md) · [Methods and sources](REPRODUCING.md) · [Figures](FIGURES.md)
 
 The public table gives every final outcome and the solve times through a checkpoint. For the main comparison, each later success can occur independently between 60.000001 and 5,000 seconds. Both scores include every instance. A certificate discloses some of those times and specifies two budgets. At one budget solver A must win, at the other B must win, whatever values the undisclosed times take.
 
 Under PAR-2 a run costs its solve time if it finishes by the budget and twice the budget otherwise. A lower mean wins. The margin is a **strict** difference in mean score, in seconds per instance. The cost of a certificate is the number of additional times disclosed, counting a record used twice only once.
+
+[![The four hidden counts, guaranteed leads and two constructions for a PAR-2 reversal.](framework_src/framework_paths.svg)](../sat2027/framework.pdf)
+
+*Figure 2.* The exchange path moves one omission at a time. Window moves an entire block. [Check the illustrative log](framework_src/check_example.py) · [See the 72 fixed comparisons](results/fixed_72.csv)
 
 ## Fixed timeouts
 
@@ -14,6 +18,7 @@ The reader can check Figure 1 using only the public table and the 291 disclosed 
 
 ~~~sh
 python -B example_291/read.py
+python -B experiments/fixed_summary.py
 python -B experiments/check_paper.py
 ~~~
 
@@ -43,7 +48,7 @@ In 2026, configurations 6 and 14 need at least 274 records at a strict one-secon
 
 Theorem 11 looks for a shorter list by testing up to two omissions among the runs already solved at the earlier limit. It decides Tails optimality over 93.54% of the Horizon joint domain on average. In the small region where three matching bounds still leave a one-record gap to both Tails and the exchange path, the test settles 343 of 616 intervals. [Derivation, results and counterexample](TWO_EARLY.md)
 
-Theorems 11 and 12 handle the remaining 273 Horizon intervals and their 298 Free counterparts. The reduction discards a quota choice only when retained choices can match or improve both guaranteed leads. On 241 and 284 intervals, respectively, every count choice still in contention leaves at most one list to search. The exact thresholds agree with the bitset calculation. [Reduction, search depth and timings](FOLD.md)
+Theorems 12 and 13 handle the remaining 273 Horizon intervals and their 298 Free counterparts. The reduction discards a quota choice only when retained choices can match or improve both guaranteed leads. On 241 and 284 intervals, respectively, every count choice still in contention leaves at most one list to search. The exact thresholds agree with the bitset calculation. [Reduction, search depth and timings](FOLD.md)
 
 ## Verification commands
 
@@ -58,16 +63,16 @@ Run the commands below from this directory. From the package root, first run `cd
 | Check both cohorts and both optima | `python -B experiments/horizon_audit.py` | Python standard library and the stored profiles |
 | Verify both wins as a reader | `python -B examples/verify.py` | [Public checkpoint and three separate lists](examples/) |
 | Determine whether 257 entries suffice | `python -B verify_switch.py` | [Corrected 2026 scores](data/raw/sc2026/scores.csv) |
-| Recompute the mean Tails excess in §6.2 | `python -B excess.py` | [Interval costs](results/tails_costs.csv) and [per-pair summaries](results/tails_summary.csv) |
+| Recompute the supplementary mean Tails excess | `python -B excess.py` | [Interval costs](results/tails_costs.csv) and [per-pair summaries](results/tails_summary.csv) |
 | Check all ten figures | `bash check_figures.sh` | Bash, Python, NumPy and the [drawing inputs](FIGURES.md) |
 | Check the parametric separation on 100 small tables | `python -B experiments/check_combined.py` | Python standard library |
-| Redraw the introductory chart | `python -B docs/render_transition.py` | [Decision windows](results/decision_windows.csv) and [path thresholds](results/path_caps.csv) |
+| Redraw the Satsuma transition | `python -B docs/render_transition.py` | [Decision windows](results/decision_windows.csv) and [path thresholds](results/path_caps.csv) |
 
 A reader checks a win by setting the winner's remaining times as late as possible and the opponent's as early as possible. Establishing minimality uses the full table. Each certificate is checked on its own.
 
 ## A one-second lead on the 2026 Satsuma runs
 
-For Satsuma 9 and 10 the largest leads require **289** disclosures at a one-second margin. Horizon also requires **289**, with Tails using 293. Under Free, moving one time limit to just before 72.88 s brings the cost down to **254**. That shorter list no longer needs to prove the order at 5,000 s. Separate and Tails both attain 254 here. In the recorded table, the 50 undisclosed solves all belong to configuration 10 and fall between the two limits. Moving them earlier can only help 10 at the short limit. Even at their earliest allowed time, configuration 9 still wins at the long limit.
+For Satsuma 9 and 10, fixing both sites at their full-log peak leads requires **289** disclosures at a one-second margin. Horizon also requires **289**, with Tails using 293. Under Free, moving one time limit to just before 72.88 s brings the cost down to **254**. That shorter list no longer needs to prove the order at 5,000 s. Separate and Tails both attain 254 here. In the recorded table, the 50 undisclosed solves all belong to configuration 10 and fall between the two limits. Moving them earlier can only help 10 at the short limit. Even at their earliest allowed time, configuration 9 still wins at the long limit.
 
 ![Late solve times ordered on a log scale. Satsuma 10 has 50 hidden runs between the two chosen budgets.](plots/witnesses.svg)
 
@@ -82,7 +87,7 @@ The remaining Satsuma examples use Free. Peak fixes the largest leads. Separate 
 | 5.900 | 288 | 288 | 288 | 288 |
 | 7.750 | 293 | 291 | 291 | 291 |
 
-At 1.352 s the path skips a feasible choice of two runs. The [raw-score replay](verify_switch.py) narrows 5,540 candidate site pairs to one and checks 45 choices across two quota allocations. The minimum changes at exactly 1.35355 s. [Figure 2](plots/framework.pdf) shows which pair is missed on the path. To try these margins, open the [offline explorer](docs/margins.html) in a browser.
+At 1.352 s the path skips a feasible choice of two runs. The [raw-score replay](verify_switch.py) narrows 5,540 candidate site pairs to one and checks 45 choices across two quota allocations. The minimum changes at exactly 1.35355 s. [The Satsuma example](plots/satsuma_detail.pdf) shows which pair is missed on the path. To try these margins, open the [offline explorer](docs/margins.html) in a browser.
 
 ## Rebuild the results
 

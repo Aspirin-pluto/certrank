@@ -12,9 +12,6 @@
 *.log -text
 *.out -text
 *.toc -text
-
-# Preserve the bytes recorded by data_sha256.json and by the timing hosts.
-# These three collections were generated with CRLF. Other CNFs keep their own policy.
-data/r3sat/*.cnf -text whitespace=cr-at-eol linguist-generated
-data/r3sat120/*.cnf -text whitespace=cr-at-eol linguist-generated
-data/raw/r3sat/*.cnf -text whitespace=cr-at-eol linguist-generated
+*.svg linguist-generated
+sat2027/*.tex -text
+sat2027/tables/*.tex -text

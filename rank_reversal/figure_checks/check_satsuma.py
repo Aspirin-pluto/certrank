@@ -1,4 +1,4 @@
-"""Independent arithmetic check of the Satsuma example in Figure 2.
+"""Independent arithmetic check of the Satsuma example in Section 6.2.
 
 Run with Python 3.10+ and one argument: the path to the 2026 scores.csv
 in the supplement. No other data or third-party packages are used.

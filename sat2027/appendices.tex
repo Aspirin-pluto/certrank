@@ -1,6 +1,6 @@
 \section{Reading the loss intervals}\label{app:examples}
 Figure~\ref{fig:extra} gives absolute sizes for the Satsuma comparison in Figure~\ref{fig:bands}
-and a second pair where the difference between two thresholds is only two ticks.
+and shows a second pair whose two thresholds differ by just two ticks.
 
 \begin{figure}[!htb]
 \centering
@@ -10,7 +10,7 @@ bound to the minimum. (b) For eight omissions, each test is shown only on the co
 $[C_9,C_8)$, converted to mean seconds. Open endpoints are excluded. Labels are rounded.}\label{fig:extra}
 \end{figure}
 
-For $(9,10)$ at 5.9 and 6\,s, $k_c=281$ and $k_I=k_T=288$. The LP ceiling rises from 287
+For $(9,10)$ at 5.9 and 6\,s, $k_c=281$ and $k_I=k_T=288$. The rounded LP bound rises from 287
 to 288 at 5.944779565\,s. For $(0,1)$, eight omissions allow a total demand of at most
 $16\,647\,920\,002\,\mu\mathrm{s}$. Overlap allows $16\,647\,920\,004\,\mu\mathrm{s}$. The two endpoints coincide
 at plot scale, so Figure~\ref{fig:extra}(b) shows only the first. The spacing test stops at 41.35171251\,s.
@@ -31,7 +31,7 @@ largest adjacent gap, 9.552\,s. Exchanges 574--578 hit the target, starting at $
 In panel (b), hold the second site at $4982.12^-$ seconds and hide 182 runs.
 At $72.4669^-$ the only overlapping split requires five of ten early solves.
 At the event it requires six of eleven. The span $W_+-W_-$ stays at $0.386380$\,s and
-$\Delta=2.2198$\,s in both cases. The first target contains no sum, the second three.
+$\Delta=2.2198$\,s in both cases. The first target contains no attainable sum. The second contains three.
 
 \clearpage
 \section{How a change of limit shortens the list}\label{app:limits}
@@ -70,8 +70,7 @@ penalty. Hiding them costs $A$ nothing there and 307 records suffice for both wi
 \clearpage
 \section{Certificate sizes by edition}\label{app:edition}
 Table~\ref{tab:joint} compares two restrictions on the choice of time limits.
-Peak fixes both limits at maximum leads. Each solver pair contributes once. A time used in two different comparisons
-counts once in each. The two wins within a comparison share a single list.
+Peak takes maximum full-log leads, including left limits. Each solver pair contributes once. Each cited time counts once per comparison, even if both wins use it.
 
 \begin{table}[!htb]
 \centering\small

@@ -1,7 +1,7 @@
 # Results
 
 This directory is the record of the numbers reported in
-[the earlier fixed-archive paper](../archive/fixed_archive/manuscript.pdf). It has three parts:
+[the earlier fixed-archive paper](../manuscript.pdf). It has three parts:
 
 - the top-level tables and JSON files: fixed-panel audit, two-track
   sensitivity, minimum-certificate oracles, selected-pair query order
@@ -26,7 +26,7 @@ conventions below follow Appendix B of the manuscript.
 
 | Manuscript item | Files | Reading |
 |---|---|---|
-| Table 1 | [Section 2](../archive/fixed_archive/sections/02_related.tex) | Conceptual comparison of allocation targets; no data file is involved. |
+| Table 1 | [Section 2](../sections/02_related.tex) | Conceptual comparison of allocation targets; no data file is involved. |
 | Figure 1 | `experiments/plots.py` | Three-row worked example, checked with the integer decision rule. |
 | Figure 2 | `experiments/plots.py` | Analytic search family; no data file is involved. |
 | Figures 3–4 | `main_pairs.csv`, `cross_pairs.csv` | Envelope examples and the best-case thresholds for the 38 open pairs (`best_A`, `best_R`). |
@@ -63,6 +63,6 @@ conventions below follow Appendix B of the manuscript.
   are from host `m1`. All clocks are nanoseconds unless a column name says
   otherwise. Columns `limited`, `beyond_cap` and `finished_later` in
   `engines.csv` separate horizon hits from runs that crossed their cap.
-- `data_sha256.json` and `live_sha256.json` at the repository root pin the
+- `data_sha256.json` and `live_sha256.json` at the fixed-archive directory pin the
   inputs and the live evidence; `data/SHA256SUMS` covers the files under
   `data/`.

@@ -79,7 +79,7 @@ def block_caps(v,h):
         candidate = (int(worst[k]),x,k,int(z[p]),int(z[p]-cut[p]),int(early[k]),int(final[k]))
         if block is None or candidate[0] > block[0]:
             block = candidate
-        # Separately reproduce the Tails prefix condition (Theorem 8):
+        # Separately reproduce the Tails prefix condition (Theorem 9):
         # for the win of x, hide the *entire* suffix from r onward.
         own_win = (leads[own,None]-ps[own,-1:]+ps[own,:starts]).max(axis=0)
         opponent = early if x else final

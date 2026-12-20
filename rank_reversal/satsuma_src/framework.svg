@@ -1,0 +1,693 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="177mm" height="140.66842105263157mm" viewBox="0 0 1520 1208" role="img" aria-labelledby="title desc"><title id="title">A shared list for two strict PAR-2 wins</title><desc id="desc">PAR-2 rank reversal for two Satsuma configurations in 2026. The path visits 15 pairs. Of the 21 it misses, only (7,8) wins at both sites for a margin of 1.352 seconds. None wins at 1.354 seconds. The minimum rises from 257 to 258.</desc><rect x="0" y="0" width="1520" height="1208" fill="#ffffff" />
+<rect x="4" y="4" width="395" height="1084" fill="#f1f8ef" stroke="#374452" stroke-width="2.2" rx="4"/>
+<rect x="413" y="4" width="1103" height="265" fill="#fff8e9" stroke="#374452" stroke-width="2.2" rx="4"/>
+<rect x="413" y="301" width="1103" height="458" fill="#f8f8fc" stroke="#374452" stroke-width="2.2" rx="4"/>
+<rect x="413" y="773" width="1103" height="315" fill="#eff6fa" stroke="#374452" stroke-width="2.2" rx="4"/>
+<g id="full-run-table">
+<text font-family="Lora, DejaVu Serif, serif" font-size="39" font-weight="700" font-style="italic" fill="#23313e" x="192" y="52.26" text-anchor="middle">Satsuma 2026</text>
+<text x="200" y="99.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >Full log · 400 instances</text>
+<text x="63" y="146.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >ID</text>
+<text x="170" y="146.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >≤ 60 s</text>
+<text x="264" y="146.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >Late</text>
+<text x="352" y="146.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >Fail</text>
+<g transform="translate(12 162) scale(1)" stroke-linecap="round">
+<rect x="2" y="6" width="47" height="36" fill="#ffffff" rx="4" stroke="#23313e" stroke-width="2.4"/>
+<rect x="2" y="6" width="47" height="9" fill="#205787" rx="3"/>
+<circle cx="8" cy="10" r="1.4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<circle cx="13" cy="10" r="1.4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<circle cx="18" cy="10" r="1.4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M9 21L15 26L9 31M19 32H26" fill="none" stroke="#23313e" stroke-width="2.7" stroke-linejoin="miter" />
+<g transform="translate(24 20) scale(0.6)" stroke-linecap="round">
+<rect x="19" y="0" width="12" height="6" fill="#205787" rx="1.8"/>
+<path d="M25,6L25,10" fill="none" stroke="#205787" stroke-width="3" stroke-linejoin="miter" />
+<path d="M39,14L43,10" fill="none" stroke="#205787" stroke-width="4.5" stroke-linejoin="miter" />
+<circle cx="25" cy="28" r="18.5" fill="#ffffff" stroke="#205787" stroke-width="3.6"/>
+<path d="M25,14L25,16.2" fill="none" stroke="#205787" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M11,28L13.4,28" fill="none" stroke="#205787" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M39,28L36.6,28" fill="none" stroke="#205787" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M25,42L25,39.5" fill="none" stroke="#205787" stroke-width="2.3" stroke-linejoin="miter" />
+<circle cx="25" cy="28" r="2.7" fill="#205787" stroke="none" stroke-width="0"/>
+<path d="M25,28L32,21" fill="none" stroke="#205787" stroke-width="3.9" stroke-linejoin="miter" />
+<path d="M25,28L19,24" fill="none" stroke="#205787" stroke-width="2.8" stroke-linejoin="miter" />
+</g>
+</g>
+<text x="91" y="199.385" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" >10</text>
+<rect x="129.5" y="164" width="81" height="48" fill="#e4f1f6" stroke="#8bb2c8" stroke-width="2" rx="6"/>
+<text x="170" y="199.04" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >92</text>
+<rect x="223.5" y="164" width="81" height="48" fill="#ffedcf" stroke="#ac7327" stroke-width="2" rx="6"/>
+<text x="264" y="199.04" fill="#6a411a" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >157</text>
+<rect x="313.5" y="164" width="77" height="48" fill="#e4f1f6" stroke="#8bb2c8" stroke-width="2" rx="6"/>
+<text x="352" y="199.04" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >151</text>
+<g transform="translate(12 221) scale(1)" stroke-linecap="round">
+<rect x="2" y="6" width="47" height="36" fill="#ffffff" rx="4" stroke="#23313e" stroke-width="2.4"/>
+<rect x="2" y="6" width="47" height="9" fill="#aa451f" rx="3"/>
+<circle cx="8" cy="10" r="1.4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<circle cx="13" cy="10" r="1.4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<circle cx="18" cy="10" r="1.4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M9 21L15 26L9 31M19 32H26" fill="none" stroke="#23313e" stroke-width="2.7" stroke-linejoin="miter" />
+<g transform="translate(24 20) scale(0.6)" stroke-linecap="round">
+<rect x="19" y="0" width="12" height="6" fill="#aa451f" rx="1.8"/>
+<path d="M25,6L25,10" fill="none" stroke="#aa451f" stroke-width="3" stroke-linejoin="miter" />
+<path d="M39,14L43,10" fill="none" stroke="#aa451f" stroke-width="4.5" stroke-linejoin="miter" />
+<circle cx="25" cy="28" r="18.5" fill="#ffffff" stroke="#aa451f" stroke-width="3.6"/>
+<path d="M25,14L25,16.2" fill="none" stroke="#aa451f" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M11,28L13.4,28" fill="none" stroke="#aa451f" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M39,28L36.6,28" fill="none" stroke="#aa451f" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M25,42L25,39.5" fill="none" stroke="#aa451f" stroke-width="2.3" stroke-linejoin="miter" />
+<circle cx="25" cy="28" r="2.7" fill="#aa451f" stroke="none" stroke-width="0"/>
+<path d="M25,28L32,21" fill="none" stroke="#aa451f" stroke-width="3.9" stroke-linejoin="miter" />
+<path d="M25,28L19,24" fill="none" stroke="#aa451f" stroke-width="2.8" stroke-linejoin="miter" />
+</g>
+</g>
+<text x="91" y="258.385" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" >9</text>
+<rect x="129.5" y="223" width="81" height="48" fill="#fff0df" stroke="#dfa76e" stroke-width="2" rx="6"/>
+<text x="170" y="258.04" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >92</text>
+<rect x="223.5" y="223" width="81" height="48" fill="#ffedcf" stroke="#ac7327" stroke-width="2" rx="6"/>
+<text x="264" y="258.04" fill="#6a411a" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >147</text>
+<rect x="313.5" y="223" width="77" height="48" fill="#fff0df" stroke="#dfa76e" stroke-width="2" rx="6"/>
+<text x="352" y="258.04" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >161</text>
+<rect x="17" y="285" width="368" height="50" fill="#fff1c4" stroke="#b68239" stroke-width="2" rx="7"/>
+<text x="201" y="321.04" fill="#684116" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >157 + 147 = 304 late</text>
+<g transform="translate(382 40) rotate(0) scale(1.19)">
+<path d="M0 -3H37.420168067226896V-9L50.420168067226896 0L37.420168067226896 9V3H0Z" fill="#ffcf61" stroke="#374452" stroke-width="2.25" stroke-linejoin="miter" data-join="round"/>
+</g>
+</g>
+<g id="PAR2-reversal-at-two-left-limits">
+<text font-family="Lora, DejaVu Serif, serif" font-size="34" font-weight="700" font-style="italic" fill="#23313e" x="568" y="50.56" text-anchor="middle">PAR-2 reversal</text>
+<text x="894" y="50.385" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" >One list <tspan font-family="DejaVu Serif, serif" font-style="italic">S</tspan></text>
+<text x="524" y="96.385" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan></text>
+<text x="606" y="96.385" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">q</tspan></text>
+<text x="453" y="142.523" fill="#495663" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >1st</text>
+<text x="453" y="201.523" fill="#495663" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >2nd</text>
+<path d="M546.4 191L583.6 132" fill="none" stroke="#aa451f" stroke-width="4.8" stroke-linejoin="miter" stroke-dasharray="10 5"/>
+<path d="M546.4,132L583.6,191" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="miter" />
+<path d="M546.4,132L583.6,191" fill="none" stroke="#205787" stroke-width="5" stroke-linejoin="miter" />
+<rect x="496" y="113" width="56" height="38" fill="#205787" rx="19"/>
+<text x="524" y="142.123" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >10</text>
+<rect x="578" y="113" width="56" height="38" fill="#aa451f" rx="2"/>
+<text x="606" y="142.123" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >9</text>
+<rect x="496" y="172" width="56" height="38" fill="#aa451f" rx="2"/>
+<text x="524" y="201.123" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >9</text>
+<rect x="578" y="172" width="56" height="38" fill="#205787" rx="19"/>
+<text x="606" y="201.123" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >10</text>
+<path d="M649 65L649 212" fill="none" stroke="#a3afb6" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6 5"/>
+<rect x="663" y="75" width="408" height="62" fill="#e0eff7" stroke="#759cba" stroke-width="2" rx="7"/>
+<g transform="translate(666 88) scale(0.72)" stroke-linecap="round">
+<rect x="19" y="0" width="12" height="6" fill="#205787" rx="1.8"/>
+<path d="M25,6L25,10" fill="none" stroke="#205787" stroke-width="3" stroke-linejoin="miter" />
+<path d="M39,14L43,10" fill="none" stroke="#205787" stroke-width="4.5" stroke-linejoin="miter" />
+<circle cx="25" cy="28" r="18.5" fill="#ffffff" stroke="#205787" stroke-width="3.6"/>
+<path d="M25,14L25,16.2" fill="none" stroke="#205787" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M11,28L13.4,28" fill="none" stroke="#205787" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M39,28L36.6,28" fill="none" stroke="#205787" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M25,42L25,39.5" fill="none" stroke="#205787" stroke-width="2.3" stroke-linejoin="miter" />
+<circle cx="25" cy="28" r="2.7" fill="#205787" stroke="none" stroke-width="0"/>
+<path d="M25,28L32,21" fill="none" stroke="#205787" stroke-width="3.9" stroke-linejoin="miter" />
+<path d="M25,28L19,24" fill="none" stroke="#205787" stroke-width="2.8" stroke-linejoin="miter" />
+</g>
+<text x="709" y="116.35" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="start" ><tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan>&#8201;=&#8201;80.74<tspan dy="-10" font-size="76%">−</tspan><tspan dy="10"> s</tspan></text>
+<path d="M910,85L910,127" fill="none" stroke="#6b96ba" stroke-width="2" stroke-linejoin="miter" />
+<text x="988" y="116.522" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">L</tspan><tspan dy="5" font-size="70%">S</tspan><tspan dy="-5">&#8203;</tspan>(<tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan>)&#8201;&gt;&#8201;<tspan font-family="DejaVu Serif, serif" font-style="italic">ε</tspan></text>
+<rect x="663" y="149" width="408" height="62" fill="#ffebd7" stroke="#cb895f" stroke-width="2" rx="7"/>
+<g transform="translate(666 162) scale(0.72)" stroke-linecap="round">
+<rect x="19" y="0" width="12" height="6" fill="#aa451f" rx="1.8"/>
+<path d="M25,6L25,10" fill="none" stroke="#aa451f" stroke-width="3" stroke-linejoin="miter" />
+<path d="M39,14L43,10" fill="none" stroke="#aa451f" stroke-width="4.5" stroke-linejoin="miter" />
+<circle cx="25" cy="28" r="18.5" fill="#ffffff" stroke="#aa451f" stroke-width="3.6"/>
+<path d="M25,14L25,16.2" fill="none" stroke="#aa451f" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M11,28L13.4,28" fill="none" stroke="#aa451f" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M39,28L36.6,28" fill="none" stroke="#aa451f" stroke-width="2.3" stroke-linejoin="miter" />
+<path d="M25,42L25,39.5" fill="none" stroke="#aa451f" stroke-width="2.3" stroke-linejoin="miter" />
+<circle cx="25" cy="28" r="2.7" fill="#aa451f" stroke="none" stroke-width="0"/>
+<path d="M25,28L32,21" fill="none" stroke="#aa451f" stroke-width="3.9" stroke-linejoin="miter" />
+<path d="M25,28L19,24" fill="none" stroke="#aa451f" stroke-width="2.8" stroke-linejoin="miter" />
+</g>
+<text x="709" y="190.35" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="start" ><tspan font-family="DejaVu Serif, serif" font-style="italic">q</tspan>&#8201;=&#8201;3519.11<tspan dy="-10" font-size="76%">−</tspan><tspan dy="10"> s</tspan></text>
+<path d="M910,159L910,201" fill="none" stroke="#c48855" stroke-width="2" stroke-linejoin="miter" />
+<text x="988" y="190.523" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">U</tspan><tspan dy="5" font-size="70%">S</tspan><tspan dy="-5">&#8203;</tspan>(<tspan font-family="DejaVu Serif, serif" font-style="italic">q</tspan>)&#8201;&lt;&#8201;−<tspan font-family="DejaVu Serif, serif" font-style="italic">ε</tspan></text>
+<text x="744" y="249.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">ε</tspan> = 1.352 s   ·   both total leads &gt; 540.8 s</text>
+<path d="M1085 20L1085 252" fill="none" stroke="#a3afb6" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6 5"/>
+</g>
+<g id="the-nine-early-times">
+<text font-family="Lora, DejaVu Serif, serif" font-size="36" font-weight="700" font-style="italic" fill="#23313e" x="185" y="385.24" text-anchor="middle">9 ranked runs</text>
+<text x="53" y="434.695" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >ID</text>
+<text x="156" y="434.695" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">t</tspan> (s)</text>
+<text x="301" y="434.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >2<tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan> − <tspan font-family="DejaVu Serif, serif" font-style="italic">t</tspan> (s)</text>
+<rect x="15" y="449.5" width="365" height="43" fill="#fff" stroke="#c1cfc5" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="471" r="18.7" fill="#456354" stroke="none" stroke-width="0"/>
+<text x="51" y="481.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >1</text>
+<text x="152" y="481.868" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >80.36</text>
+<text x="292" y="481.868" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >81.12</text>
+<rect x="15" y="496.5" width="365" height="43" fill="#fff" stroke="#c1cfc5" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="518" r="18.7" fill="#456354" stroke="none" stroke-width="0"/>
+<text x="51" y="528.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >2</text>
+<text x="152" y="528.867" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >79.94</text>
+<text x="292" y="528.867" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >81.54</text>
+<rect x="15" y="543.5" width="365" height="43" fill="#fff" stroke="#c1cfc5" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="565" r="18.7" fill="#456354" stroke="none" stroke-width="0"/>
+<text x="51" y="575.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >3</text>
+<text x="152" y="575.867" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >78.73</text>
+<text x="292" y="575.867" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >82.75</text>
+<rect x="15" y="590.5" width="365" height="43" fill="#fff" stroke="#c1cfc5" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="612" r="18.7" fill="#456354" stroke="none" stroke-width="0"/>
+<text x="51" y="622.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >4</text>
+<text x="152" y="622.867" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >77.90</text>
+<text x="292" y="622.867" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >83.58</text>
+<rect x="15" y="637.5" width="365" height="43" fill="#fff" stroke="#c1cfc5" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="659" r="18.7" fill="#456354" stroke="none" stroke-width="0"/>
+<text x="51" y="669.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >5</text>
+<text x="152" y="669.867" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >75.96</text>
+<text x="292" y="669.867" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >85.52</text>
+<rect x="15" y="684.5" width="365" height="43" fill="#dfedfa" stroke="#79aac6" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="706" r="18.7" fill="#205787" stroke="none" stroke-width="0"/>
+<text x="51" y="716.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >6</text>
+<text x="152" y="716.867" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >66.51</text>
+<text x="292" y="716.867" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >94.97</text>
+<rect x="354" y="698" width="16" height="16" fill="#205787" />
+<rect x="15" y="731.5" width="365" height="43" fill="#d5f1e6" stroke="#61a48e" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="753" r="18.7" fill="#126550" stroke="none" stroke-width="0"/>
+<text x="51" y="763.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >7</text>
+<text x="152" y="763.867" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >62.56</text>
+<text x="292" y="763.867" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >98.92</text>
+<path d="M362 743L372 753L362 763L352 753Z" fill="#ffc94c" stroke="#23313e" stroke-width="2.5" stroke-linejoin="miter" />
+<path d="M358,753L362,749" fill="none" stroke="#fff7d4" stroke-width="2.1" stroke-linejoin="miter" />
+<rect x="15" y="778.5" width="365" height="43" fill="#d5f1e6" stroke="#61a48e" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="800" r="18.7" fill="#126550" stroke="none" stroke-width="0"/>
+<text x="51" y="810.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >8</text>
+<text x="152" y="810.867" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >61.80</text>
+<text x="292" y="810.867" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >99.68</text>
+<path d="M362 790L372 800L362 810L352 800Z" fill="#ffc94c" stroke="#23313e" stroke-width="2.5" stroke-linejoin="miter" />
+<path d="M358,800L362,796" fill="none" stroke="#fff7d4" stroke-width="2.1" stroke-linejoin="miter" />
+<rect x="15" y="825.5" width="365" height="43" fill="#dfedfa" stroke="#79aac6" stroke-width="1.6" rx="6"/>
+<circle cx="51" cy="847" r="18.7" fill="#205787" stroke="none" stroke-width="0"/>
+<text x="51" y="857.35" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >9</text>
+<text x="152" y="857.867" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31.5" text-anchor="middle" >60.80</text>
+<text x="292" y="857.867" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.5" text-anchor="middle" >100.68</text>
+<rect x="354" y="839" width="16" height="16" fill="#205787" />
+<path d="M381 450H388V866H381" fill="none" stroke="#374452" stroke-width="2" stroke-linejoin="miter" stroke-linecap="round"/>
+<g transform="translate(388 619) rotate(0) scale(1.04)">
+<path d="M0 -3H19.692307692307693V-9L32.69230769230769 0L19.692307692307693 9V3H0Z" fill="#efd78b" stroke="#374452" stroke-width="2.25" stroke-linejoin="miter" data-join="round"/>
+</g>
+</g>
+<g id="selected-quota-split">
+<text font-family="Lora, DejaVu Serif, serif" font-size="37" font-weight="700" font-style="italic" fill="#23313e" x="1299" y="51.58" text-anchor="middle">Omit 47 times</text>
+<text x="1133" y="105.695" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >ID</text>
+<text x="1239" y="105.695" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >By <tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan></text>
+<text x="1419" y="105.695" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >After <tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan></text>
+<text x="1131" y="155.385" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" >10</text>
+<rect x="1167.5" y="122" width="143" height="44" fill="#ffedcf" stroke="#b4742b" stroke-width="2.5" rx="6"/>
+<text x="1239" y="154.523" fill="#7a4515" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >2 of 9</text>
+<rect x="1335.5" y="122" width="167" height="44" fill="#d5f1e6" stroke="#126550" stroke-width="2.5" rx="6"/>
+<text x="1419" y="154.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >45 of 148</text>
+<text x="1131" y="208.385" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" >9</text>
+<rect x="1167.5" y="175" width="143" height="44" fill="#fffcf5" stroke="#baa78f" stroke-width="1.6" rx="6"/>
+<text x="1239" y="207.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >0 of 2</text>
+<rect x="1335.5" y="175" width="167" height="44" fill="#fffcf5" stroke="#baa78f" stroke-width="1.6" rx="6"/>
+<text x="1419" y="207.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >0 of 145</text>
+<text x="1330" y="253.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >(<tspan font-family="DejaVu Serif, serif" font-style="italic">i, j, α, β</tspan>) = (2, 0, 45, 0)</text>
+<path d="M1168 144H1157V285H400V374H368" fill="none" stroke="#a05e26" stroke-width="4" stroke-linejoin="miter" stroke-linecap="round"/>
+<g transform="translate(978 285) rotate(180) scale(1.04)">
+<path d="M0 -3H42.76923076923077V-9L55.76923076923077 0L42.76923076923077 9V3H0Z" fill="#ffc76a" stroke="#a05e26" stroke-width="2.25" stroke-linejoin="miter" data-join="round"/>
+</g>
+<g transform="translate(397 374) rotate(180) scale(1.08)">
+<path d="M0 -3H33.29629629629629V-9L46.29629629629629 0L33.29629629629629 9V3H0Z" fill="#ffd176" stroke="#a05e26" stroke-width="2.25" stroke-linejoin="miter" data-join="round"/>
+</g>
+</g>
+<g id="all-36-pairs">
+<text font-family="Lora, DejaVu Serif, serif" font-size="36" font-weight="700" font-style="italic" fill="#614571" x="606" y="354.24" text-anchor="middle">36 index pairs</text>
+<text x="479" y="401.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >2</text>
+<text x="516" y="401.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >3</text>
+<text x="553" y="401.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >4</text>
+<text x="590" y="401.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >5</text>
+<text x="627" y="401.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >6</text>
+<text x="664" y="401.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >7</text>
+<text x="701" y="401.522" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >8</text>
+<text x="738" y="401.522" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >9</text>
+<text x="440" y="442.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >1</text>
+<text x="440" y="479.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >2</text>
+<text x="440" y="516.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >3</text>
+<text x="440" y="553.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >4</text>
+<text x="440" y="590.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >5</text>
+<text x="440" y="627.523" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >6</text>
+<text x="440" y="664.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >7</text>
+<text x="440" y="701.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >8</text>
+<rect x="463.5" y="416.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M469,432L481.72,432" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M489 432L479.12 437.2L479.12 426.8Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="500.5" y="416.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M506,432L518.72,432" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M526 432L516.12 437.2L516.12 426.8Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="537.5" y="416.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M543,432L555.72,432" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M563 432L553.12 437.2L553.12 426.8Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="574.5" y="416.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M580,432L592.72,432" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M600 432L590.12 437.2L590.12 426.8Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="611.5" y="416.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M617,432L629.72,432" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M637 432L627.12 437.2L627.12 426.8Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="648.5" y="416.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M654,432L666.72,432" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M674 432L664.12 437.2L664.12 426.8Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="685.5" y="416.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M691,432L703.72,432" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M711 432L701.12 437.2L701.12 426.8Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="722.5" y="416.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M738,422L738,434.72" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M738 442L732.8 432.12L743.2 432.12Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="500.5" y="453.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="516" cy="469" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="537.5" y="453.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="553" cy="469" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="574.5" y="453.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="590" cy="469" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="611.5" y="453.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="627" cy="469" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="648.5" y="453.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="664" cy="469" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="685.5" y="453.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="701" cy="469" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="722.5" y="453.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M738,459L738,471.72" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M738 479L732.8 469.12L743.2 469.12Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="537.5" y="490.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="553" cy="506" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="574.5" y="490.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="590" cy="506" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="611.5" y="490.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="627" cy="506" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="648.5" y="490.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="664" cy="506" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="685.5" y="490.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="701" cy="506" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="722.5" y="490.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M738,496L738,508.72" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M738 516L732.8 506.12L743.2 506.12Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="574.5" y="527.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="590" cy="543" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="611.5" y="527.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="627" cy="543" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="648.5" y="527.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="664" cy="543" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="685.5" y="527.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="701" cy="543" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="722.5" y="527.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M738,533L738,545.72" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M738 553L732.8 543.12L743.2 543.12Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="611.5" y="564.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="627" cy="580" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="648.5" y="564.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="664" cy="580" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="685.5" y="564.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="701" cy="580" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="722.5" y="564.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M738,570L738,582.72" fill="none" stroke="#205787" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M738 590L732.8 580.12L743.2 580.12Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="648.5" y="601.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="664" cy="617" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="685.5" y="601.5" width="31" height="31" fill="#fffefa" stroke="#91839e" stroke-width="1.6" rx="5"/>
+<circle cx="701" cy="617" r="3.1" fill="#aa99b8" stroke="none" stroke-width="0"/>
+<rect x="722.5" y="601.5" width="31" height="31" fill="#205787" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M738,607L738,619.72" fill="none" stroke="#ffffff" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M738 627L732.8 617.12L743.2 617.12Z" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="685.5" y="638.5" width="31" height="31" fill="#126550" stroke="#126550" stroke-width="2.1" rx="5"/>
+<path d="M701 641.8L713.2 654L701 666.2L688.8 654Z" fill="#ffc94c" stroke="#23313e" stroke-width="2.5" stroke-linejoin="miter" />
+<path d="M697,654L701,650" fill="none" stroke="#fff7d4" stroke-width="2.1" stroke-linejoin="miter" />
+<rect x="722.5" y="638.5" width="31" height="31" fill="#205787" stroke="#205787" stroke-width="2.1" rx="5"/>
+<path d="M738,644L738,656.72" fill="none" stroke="#ffffff" stroke-width="3.224" stroke-linejoin="miter" />
+<path d="M738 664L732.8 654.12L743.2 654.12Z" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="722.5" y="675.5" width="31" height="31" fill="#b4d9f1" stroke="#205787" stroke-width="2.1" rx="5"/>
+<circle cx="738" cy="691" r="5" fill="#205787" stroke="none" stroke-width="0"/>
+<g transform="translate(466 506) scale(0.55)" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="50" cy="94" rx="44" ry="2.9" stroke="none" fill="#DAE2DF"/>
+<path d="M37 39 Q35 56 30 66 L14 89 L8 89 M30 66 L44 72 L43 90 L50 90" fill="none" stroke="#26323E" stroke-width="5"/>
+<path d="M36 46 Q25 49 19 65 M36 46 Q39 63 55 63" fill="none" stroke="#26323E" stroke-width="4.7"/>
+<g transform="translate(35 23) rotate(15) scale(1.04)">
+<path d="M-18 1 C-19 -11 -11 -18 0 -18 C10 -18 18 -11 18 -1 C18 10 11 18 0 18 C-10 18 -17 12 -18 1Z" fill="#FFFEF9" stroke="#26323E" stroke-width="3.5"/>
+<path d="M-16 -1 Q-13 12 4 15.7 Q-15 17 -16 -1" fill="#DBE9EF" stroke="#26323E" stroke-width="0"/>
+<ellipse cx="-2" cy="-1" rx="1.8" ry="2.7" stroke="none" fill="#26323E"/>
+<ellipse cx="9" cy="-1" rx="1.8" ry="2.7" stroke="none" fill="#26323E"/>
+<path d="M2 6 L6 6" fill="none" stroke="#26323E" stroke-width="2.2"/>
+<ellipse cx="-8" cy="3" rx="2.9" ry="1.65" stroke="none" fill="#F8B19E"/>
+<ellipse cx="13" cy="3" rx="2.25" ry="1.65" stroke="none" fill="#F8B19E"/>
+</g>
+<g transform="translate(34 42) rotate(2)">
+<path d="M0 0 C-16 -5 -16 6 -30 4 L-24 10 L-27 14 Q-13 16 0 3Z" fill="#197455" stroke="#26323E" stroke-width="2.5"/>
+<path d="M-9 -3 Q-1 0 8 -3 L10 3 Q0 8 -10 4Z" fill="#79C5A2" stroke="#26323E" stroke-width="2.3"/>
+</g>
+<g transform="rotate(7 74 73)">
+<path d="M58 53 H84 L92 61 V89 H58Z" fill="#FFF2CD" stroke="#26323E" stroke-width="3"/>
+<path d="M84 54 V62 H91 M65 70 H85 M65 76 H85 M65 82 H76" fill="none" stroke="#26323E" stroke-width="2.4"/>
+</g>
+<path d="M51 70 L66 54" fill="none" stroke="#26323E" stroke-width="7"/>
+<path d="M51 70 L66 54" fill="none" stroke="#FDB263" stroke-width="2.8"/>
+<path d="M57 40 C57 17 91 14 93 38 C95 64 57 65 57 40Z" fill="#C6E7F2" stroke="#26323E" stroke-width="4"/>
+<path d="M63 37 Q64 30 72 28" fill="none" stroke="#FFFEF9" stroke-width="3.5"/>
+<path d="M70 40 L75 45 L84 33" fill="none" stroke="#197455" stroke-width="4.5"/>
+<circle cx="55" cy="64" r="3.7" stroke="none" fill="#26323E"/>
+</g>
+<rect x="467" y="570" width="24" height="24" fill="#b7daee" stroke="#205787" stroke-width="2" rx="4"/>
+<path d="M469,582L482.28,582" fill="none" stroke="#205787" stroke-width="2.976" stroke-linejoin="miter" />
+<path d="M489 582L479.88 586.8L479.88 577.2Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<text x="498" y="592.35" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="start" >15 on</text>
+<rect x="467" y="612" width="24" height="24" fill="#ffffff" stroke="#9788a2" stroke-width="2" rx="4"/>
+<circle cx="479" cy="624" r="3" fill="#ab98b1" stroke="none" stroke-width="0"/>
+<text x="499" y="634.35" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="start" >21 off</text>
+<path d="M479 654L491 666L479 678L467 666Z" fill="#ffc94c" stroke="#23313e" stroke-width="2.5" stroke-linejoin="miter" />
+<path d="M475,666L479,662" fill="none" stroke="#fff7d4" stroke-width="2.1" stroke-linejoin="miter" />
+<text x="499" y="676.35" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="start" >(7, 8)</text>
+<text font-family="Lora, DejaVu Serif, serif" font-size="32" font-weight="700" font-style="italic" fill="#126550" x="595" y="740.88" text-anchor="middle">Path misses both</text>
+<path d="M773 318L773 746" fill="none" stroke="#ada0b5" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5 5"/>
+<g transform="translate(755 655) rotate(0) scale(1.08)">
+<path d="M0 -3H24.037037037037038V-9L37.03703703703704 0L24.037037037037038 9V3H0Z" fill="#e0c1df" stroke="#614571" stroke-width="2.25" stroke-linejoin="miter" data-join="round"/>
+</g>
+</g>
+<g id="which-pair-certifies-both-wins">
+<text font-family="Lora, DejaVu Serif, serif" font-size="36" font-weight="700" font-style="italic" fill="#614571" x="950" y="354.24" text-anchor="middle">One exchange</text>
+<text x="1308" y="352.522" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">W</tspan> = pair loss at <tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan> (s)</text>
+<rect x="884.32" y="395.88" width="51.04" height="42.24" fill="#dfedfa" stroke="#205787" stroke-width="1.9" rx="7"/>
+<text x="909.84" y="428.537" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33.44" text-anchor="middle" >6</text>
+<text x="949" y="433.21" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.68" text-anchor="middle" >,</text>
+<rect x="962.64" y="395.88" width="51.04" height="42.24" fill="#dfedfa" stroke="#205787" stroke-width="1.9" rx="7"/>
+<text x="988.16" y="428.537" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33.44" text-anchor="middle" >9</text>
+<rect x="1364.32" y="395.88" width="51.04" height="42.24" fill="#d5f1e6" stroke="#126550" stroke-width="1.9" rx="7"/>
+<text x="1389.84" y="428.537" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33.44" text-anchor="middle" >7</text>
+<text x="1429" y="433.21" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.68" text-anchor="middle" >,</text>
+<rect x="1442.64" y="395.88" width="51.04" height="42.24" fill="#dfedfa" stroke="#205787" stroke-width="1.9" rx="7"/>
+<text x="1468.16" y="428.537" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33.44" text-anchor="middle" >9</text>
+<path d="M1020,417L1104,417" fill="none" stroke="#205787" stroke-width="4" stroke-linejoin="miter" />
+<path d="M1276,417L1341.8,417" fill="none" stroke="#205787" stroke-width="4.96" stroke-linejoin="miter" />
+<path d="M1353 417L1337.8 425L1337.8 409Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<g transform="translate(1110 370) scale(1.0753424657534247)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M73,36L73,56" fill="none" stroke="#24394a" stroke-width="4" stroke-linejoin="miter" />
+<path d="M60 66L73 54L84 65" fill="none" stroke="#24394a" stroke-width="4" stroke-linejoin="miter" />
+<path d="M40 36Q54 51 72 40Q87 50 104 25" fill="none" stroke="#24394a" stroke-width="4" stroke-linejoin="miter" />
+<circle cx="72" cy="20" r="15.5" fill="#ffffff" stroke="#24394a" stroke-width="3.4"/>
+<circle cx="73" cy="20" r="1.9" fill="#24394a" stroke="none" stroke-width="0"/>
+<circle cx="81" cy="18" r="1.9" fill="#24394a" stroke="none" stroke-width="0"/>
+<path d="M74 26Q78 29 82 23" fill="none" stroke="#24394a" stroke-width="2.2" stroke-linejoin="miter" />
+<path d="M65 36Q73 40 79 34L78 42Q72 46 68 42L54 43Z" fill="#7fbad9" stroke="#24394a" stroke-width="1.7" stroke-linejoin="miter" />
+<rect x="0.96" y="19.76" width="44.08" height="36.48" fill="#dfedfa" stroke="#205787" stroke-width="1.9" rx="7"/>
+<text x="23" y="47.964" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="28.88" text-anchor="middle" >6</text>
+<rect x="98.96" y="4.76" width="44.08" height="36.48" fill="#d5f1e6" stroke="#126550" stroke-width="1.9" rx="7"/>
+<text x="121" y="32.964" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="28.88" text-anchor="middle" >7</text>
+<circle cx="42" cy="38" r="3.4" fill="#24394a" stroke="none" stroke-width="0"/>
+<circle cx="102" cy="27" r="3.4" fill="#24394a" stroke="none" stroke-width="0"/>
+</g>
+<text x="1189" y="471.35" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >Swap 6 for 7</text>
+<text x="839" y="427.695" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >Path</text>
+<text x="946" y="484.695" fill="#a53633" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >195.65</text>
+<g transform="translate(1012 474) scale(0.8809523809523809)">
+<path d="M-7 -7L8 8M-7 7L8 -8" fill="none" stroke="#a53633" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="round"/>
+</g>
+<path d="M949 496L949 639" fill="none" stroke="#925745" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="1426" y="484.695" fill="#a53633" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >199.60</text>
+<g transform="translate(1492 474) scale(0.8809523809523809)">
+<path d="M-7 -7L8 8M-7 7L8 -8" fill="none" stroke="#a53633" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="round"/>
+</g>
+<path d="M1429 496L1429 639" fill="none" stroke="#925745" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="5 4"/>
+<text x="835" y="486.35" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">ε</tspan> (s)</text>
+<rect x="793" y="512" width="126" height="50" fill="#dfedfa" stroke="#76a8c6" stroke-width="1.7" rx="7"/>
+<text x="856" y="548.04" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >1.352</text>
+<rect x="939" y="523" width="500" height="28" fill="#eee8de" stroke="#9f9186" stroke-width="1.8" rx="5"/>
+<rect x="1094.817" y="515" width="288.005" height="44" fill="#b7e5cd" stroke="#126550" stroke-width="2.3" rx="3"/>
+<rect x="1098.817" y="518" width="280.005" height="4.8" fill="#d1f3de" />
+<circle cx="949" cy="537" r="8.4" fill="#ffffff" stroke="#a53633" stroke-width="3"/>
+<circle cx="949" cy="537" r="3.8" fill="#a53633" stroke="none" stroke-width="0"/>
+<circle cx="1429" cy="537" r="8.4" fill="#ffffff" stroke="#a53633" stroke-width="3"/>
+<circle cx="1429" cy="537" r="3.8" fill="#a53633" stroke="none" stroke-width="0"/>
+<text x="1201.1491037974683" y="547.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >Target</text>
+<g transform="translate(1481 537) scale(1.2857142857142858)">
+<path d="M-9 0Q-5 3 -3 8Q1 0 10 -9" fill="none" stroke="#126550" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="round"/>
+</g>
+<rect x="793" y="586" width="126" height="50" fill="#ffe3d9" stroke="#c78363" stroke-width="1.7" rx="7"/>
+<text x="856" y="622.04" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >1.354</text>
+<rect x="939" y="597" width="500" height="28" fill="#eee8de" stroke="#9f9186" stroke-width="1.8" rx="5"/>
+<rect x="1192.032" y="589" width="93.575" height="44" fill="#b7e5cd" stroke="#126550" stroke-width="2.3" rx="3"/>
+<rect x="1196.032" y="592" width="85.575" height="4.8" fill="#d1f3de" />
+<circle cx="949" cy="611" r="8.4" fill="#ffffff" stroke="#a53633" stroke-width="3"/>
+<circle cx="949" cy="611" r="3.8" fill="#a53633" stroke="none" stroke-width="0"/>
+<circle cx="1429" cy="611" r="8.4" fill="#ffffff" stroke="#a53633" stroke-width="3"/>
+<circle cx="1429" cy="611" r="3.8" fill="#a53633" stroke="none" stroke-width="0"/>
+<text x="1172.0323848101266" y="621.35" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="end" >Target</text>
+<path d="M1175.0323848101266,611L1191.6323848101265,611" fill="none" stroke="#126550" stroke-width="3.72" stroke-linejoin="miter" />
+<path d="M1200.0323848101266 611L1188.6323848101265 617L1188.6323848101265 605Z" fill="#126550" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<g transform="translate(1481 611) scale(1.2857142857142858)">
+<path d="M-7 -7L8 8M-7 7L8 -8" fill="none" stroke="#a53633" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="round"/>
+</g>
+<path d="M1307.4810126582279 492L1307.4810126582279 673" fill="none" stroke="#23313e" stroke-width="2.5" stroke-linejoin="miter" stroke-dasharray="5 5"/>
+<path d="M1307.4810126582279 523L1321.4810126582279 537L1307.4810126582279 551L1293.4810126582279 537Z" fill="#ffc94c" stroke="#23313e" stroke-width="2.5" stroke-linejoin="miter" />
+<path d="M1303.4810126582279,537L1307.4810126582279,533" fill="none" stroke="#fff7d4" stroke-width="2.1" stroke-linejoin="miter" />
+<path d="M1307.4810126582279 597L1321.4810126582279 611L1307.4810126582279 625L1293.4810126582279 611Z" fill="#ffc94c" stroke="#23313e" stroke-width="2.5" stroke-linejoin="miter" />
+<path d="M1303.4810126582279,611L1307.4810126582279,607" fill="none" stroke="#fff7d4" stroke-width="2.1" stroke-linejoin="miter" />
+<path d="M1307.4810126582279,667L1307.4810126582279,646.4" fill="none" stroke="#126550" stroke-width="3.72" stroke-linejoin="miter" />
+<path d="M1307.4810126582279 638L1313.4810126582279 649.4L1301.4810126582279 649.4Z" fill="#126550" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<rect x="795" y="661" width="702" height="78" fill="#d5f1e6" stroke="#126550" stroke-width="2.5" rx="9"/>
+<text font-family="Lora, DejaVu Serif, serif" font-size="30.5" font-weight="700" font-style="italic" fill="#126550" x="870" y="709.37" text-anchor="middle">Off path</text>
+<rect x="951.73" y="679.32" width="47.56" height="39.36" fill="#d5f1e6" stroke="#126550" stroke-width="1.9" rx="7"/>
+<text x="975.51" y="709.75" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.16" text-anchor="middle" >7</text>
+<text x="1012" y="714.104" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="29.52" text-anchor="middle" >,</text>
+<rect x="1024.71" y="679.32" width="47.56" height="39.36" fill="#d5f1e6" stroke="#126550" stroke-width="1.9" rx="7"/>
+<text x="1048.49" y="709.75" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31.16" text-anchor="middle" >8</text>
+<text x="1265" y="709.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >98.92&#8201;+&#8201;99.68 = 198.60 s</text>
+<path d="M1470 684L1485 699L1470 714L1455 699Z" fill="#ffc94c" stroke="#23313e" stroke-width="2.5" stroke-linejoin="miter" />
+<path d="M1466,699L1470,695" fill="none" stroke="#fff7d4" stroke-width="2.1" stroke-linejoin="miter" />
+</g>
+<g id="fixed-omissions">
+<path d="M17,885L384,885" fill="none" stroke="#a3afb6" stroke-width="2" stroke-linejoin="miter" />
+<text x="201" y="920.695" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >45 omitted times (s)</text>
+<rect x="27.9" y="1018.038" width="6.2" height="20.962" fill="#126550" />
+<rect x="27.9" y="1018.038" width="6.2" height="3.7" fill="#126550" />
+<rect x="35.64" y="1017.692" width="6.2" height="21.308" fill="#55a391" />
+<rect x="35.64" y="1017.692" width="6.2" height="3.7" fill="#126550" />
+<rect x="43.38" y="1017.487" width="6.2" height="21.513" fill="#55a391" />
+<rect x="43.38" y="1017.487" width="6.2" height="3.7" fill="#126550" />
+<rect x="51.12" y="1014.914" width="6.2" height="24.086" fill="#55a391" />
+<rect x="51.12" y="1014.914" width="6.2" height="3.7" fill="#126550" />
+<rect x="58.86" y="1014.208" width="6.2" height="24.792" fill="#55a391" />
+<rect x="58.86" y="1014.208" width="6.2" height="3.7" fill="#126550" />
+<rect x="66.6" y="1013.765" width="6.2" height="25.235" fill="#55a391" />
+<rect x="66.6" y="1013.765" width="6.2" height="3.7" fill="#126550" />
+<rect x="74.34" y="1013.616" width="6.2" height="25.384" fill="#55a391" />
+<rect x="74.34" y="1013.616" width="6.2" height="3.7" fill="#126550" />
+<rect x="82.08" y="1012.53" width="6.2" height="26.47" fill="#55a391" />
+<rect x="82.08" y="1012.53" width="6.2" height="3.7" fill="#126550" />
+<rect x="89.82" y="1010.864" width="6.2" height="28.136" fill="#55a391" />
+<rect x="89.82" y="1010.864" width="6.2" height="3.7" fill="#126550" />
+<rect x="97.56" y="1010.296" width="6.2" height="28.704" fill="#55a391" />
+<rect x="97.56" y="1010.296" width="6.2" height="3.7" fill="#126550" />
+<rect x="105.3" y="1005.597" width="6.2" height="33.403" fill="#55a391" />
+<rect x="105.3" y="1005.597" width="6.2" height="3.7" fill="#126550" />
+<rect x="113.04" y="1005.584" width="6.2" height="33.416" fill="#55a391" />
+<rect x="113.04" y="1005.584" width="6.2" height="3.7" fill="#126550" />
+<rect x="120.78" y="1005.055" width="6.2" height="33.945" fill="#55a391" />
+<rect x="120.78" y="1005.055" width="6.2" height="3.7" fill="#126550" />
+<rect x="128.52" y="1004.195" width="6.2" height="34.805" fill="#55a391" />
+<rect x="128.52" y="1004.195" width="6.2" height="3.7" fill="#126550" />
+<rect x="136.26" y="1002.961" width="6.2" height="36.039" fill="#55a391" />
+<rect x="136.26" y="1002.961" width="6.2" height="3.7" fill="#126550" />
+<rect x="144" y="1001.515" width="6.2" height="37.485" fill="#55a391" />
+<rect x="144" y="1001.515" width="6.2" height="3.7" fill="#126550" />
+<rect x="151.74" y="1001.468" width="6.2" height="37.532" fill="#55a391" />
+<rect x="151.74" y="1001.468" width="6.2" height="3.7" fill="#126550" />
+<rect x="159.48" y="1001.072" width="6.2" height="37.928" fill="#55a391" />
+<rect x="159.48" y="1001.072" width="6.2" height="3.7" fill="#126550" />
+<rect x="167.22" y="999.609" width="6.2" height="39.391" fill="#55a391" />
+<rect x="167.22" y="999.609" width="6.2" height="3.7" fill="#126550" />
+<rect x="174.96" y="999.303" width="6.2" height="39.697" fill="#55a391" />
+<rect x="174.96" y="999.303" width="6.2" height="3.7" fill="#126550" />
+<rect x="182.7" y="998.974" width="6.2" height="40.026" fill="#55a391" />
+<rect x="182.7" y="998.974" width="6.2" height="3.7" fill="#126550" />
+<rect x="190.44" y="998.078" width="6.2" height="40.922" fill="#55a391" />
+<rect x="190.44" y="998.078" width="6.2" height="3.7" fill="#126550" />
+<rect x="198.18" y="997.813" width="6.2" height="41.187" fill="#55a391" />
+<rect x="198.18" y="997.813" width="6.2" height="3.7" fill="#126550" />
+<rect x="205.92" y="994.261" width="6.2" height="44.739" fill="#55a391" />
+<rect x="205.92" y="994.261" width="6.2" height="3.7" fill="#126550" />
+<rect x="213.66" y="993.849" width="6.2" height="45.151" fill="#55a391" />
+<rect x="213.66" y="993.849" width="6.2" height="3.7" fill="#126550" />
+<rect x="221.4" y="993.038" width="6.2" height="45.962" fill="#55a391" />
+<rect x="221.4" y="993.038" width="6.2" height="3.7" fill="#126550" />
+<rect x="229.14" y="989.194" width="6.2" height="49.806" fill="#55a391" />
+<rect x="229.14" y="989.194" width="6.2" height="3.7" fill="#126550" />
+<rect x="236.88" y="984.608" width="6.2" height="54.392" fill="#55a391" />
+<rect x="236.88" y="984.608" width="6.2" height="3.7" fill="#126550" />
+<rect x="244.62" y="984.022" width="6.2" height="54.978" fill="#55a391" />
+<rect x="244.62" y="984.022" width="6.2" height="3.7" fill="#126550" />
+<rect x="252.36" y="983.471" width="6.2" height="55.529" fill="#55a391" />
+<rect x="252.36" y="983.471" width="6.2" height="3.7" fill="#126550" />
+<rect x="260.1" y="982.912" width="6.2" height="56.088" fill="#55a391" />
+<rect x="260.1" y="982.912" width="6.2" height="3.7" fill="#126550" />
+<rect x="267.84" y="982.329" width="6.2" height="56.671" fill="#55a391" />
+<rect x="267.84" y="982.329" width="6.2" height="3.7" fill="#126550" />
+<rect x="275.58" y="982.199" width="6.2" height="56.801" fill="#55a391" />
+<rect x="275.58" y="982.199" width="6.2" height="3.7" fill="#126550" />
+<rect x="283.32" y="981.866" width="6.2" height="57.134" fill="#55a391" />
+<rect x="283.32" y="981.866" width="6.2" height="3.7" fill="#126550" />
+<rect x="291.06" y="980.509" width="6.2" height="58.491" fill="#55a391" />
+<rect x="291.06" y="980.509" width="6.2" height="3.7" fill="#126550" />
+<rect x="298.8" y="979.34" width="6.2" height="59.66" fill="#55a391" />
+<rect x="298.8" y="979.34" width="6.2" height="3.7" fill="#126550" />
+<rect x="306.54" y="977.405" width="6.2" height="61.595" fill="#55a391" />
+<rect x="306.54" y="977.405" width="6.2" height="3.7" fill="#126550" />
+<rect x="314.28" y="972.465" width="6.2" height="66.535" fill="#55a391" />
+<rect x="314.28" y="972.465" width="6.2" height="3.7" fill="#126550" />
+<rect x="322.02" y="969.998" width="6.2" height="69.002" fill="#55a391" />
+<rect x="322.02" y="969.998" width="6.2" height="3.7" fill="#126550" />
+<rect x="329.76" y="968.286" width="6.2" height="70.714" fill="#55a391" />
+<rect x="329.76" y="968.286" width="6.2" height="3.7" fill="#126550" />
+<rect x="337.5" y="967.58" width="6.2" height="71.42" fill="#55a391" />
+<rect x="337.5" y="967.58" width="6.2" height="3.7" fill="#126550" />
+<rect x="345.24" y="966.906" width="6.2" height="72.094" fill="#55a391" />
+<rect x="345.24" y="966.906" width="6.2" height="3.7" fill="#126550" />
+<rect x="352.98" y="966.86" width="6.2" height="72.14" fill="#55a391" />
+<rect x="352.98" y="966.86" width="6.2" height="3.7" fill="#126550" />
+<rect x="360.72" y="965.422" width="6.2" height="73.578" fill="#55a391" />
+<rect x="360.72" y="965.422" width="6.2" height="3.7" fill="#126550" />
+<rect x="368.46" y="959.444" width="6.2" height="79.556" fill="#126550" />
+<rect x="368.46" y="959.444" width="6.2" height="3.7" fill="#126550" />
+<path d="M21,1039L384,1039" fill="none" stroke="#495663" stroke-width="2" stroke-linejoin="miter" />
+<path d="M21,1039L21,958.395" fill="none" stroke="#495663" stroke-width="2" stroke-linejoin="miter" />
+<path d="M15,1039L21,1039" fill="none" stroke="#495663" stroke-width="2" stroke-linejoin="miter" />
+<path d="M15,1014.5L21,1014.5" fill="none" stroke="#495663" stroke-width="2" stroke-linejoin="miter" />
+<path d="M15,990L21,990" fill="none" stroke="#495663" stroke-width="2" stroke-linejoin="miter" />
+<path d="M15,965.5L21,965.5" fill="none" stroke="#495663" stroke-width="2" stroke-linejoin="miter" />
+<circle cx="31" cy="1018.038" r="4" fill="#126550" stroke="none" stroke-width="0"/>
+<circle cx="371.56" cy="959.444" r="4" fill="#126550" stroke="none" stroke-width="0"/>
+<path d="M31 1015V975H43" fill="none" stroke="#126550" stroke-width="2" stroke-linejoin="miter" stroke-linecap="round"/>
+<path d="M371.56 958V943H357" fill="none" stroke="#126550" stroke-width="2" stroke-linejoin="miter" stroke-linecap="round"/>
+<text x="48" y="986.35" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="start" >85.56 s</text>
+<text x="345" y="955.35" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="end" >324.72 s</text>
+<text x="201" y="1073.523" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >10 · first 45 after <tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan></text>
+<g transform="translate(380 1005) rotate(0) scale(1.16)">
+<path d="M0 -3H30.965517241379317V-9L43.96551724137932 0L30.965517241379317 9V3H0Z" fill="#b9df88" stroke="#126550" stroke-width="2.25" stroke-linejoin="miter" data-join="round"/>
+</g>
+</g>
+<g id="one-list-verification-and-minimum">
+<g transform="translate(845 739) rotate(90) scale(1.17)">
+<path d="M0 -3H31.44444444444445V-9L44.44444444444445 0L31.44444444444445 9V3H0Z" fill="#b9df88" stroke="#126550" stroke-width="2.25" stroke-linejoin="miter" data-join="round"/>
+</g>
+<text font-family="Lora, DejaVu Serif, serif" font-size="37" font-weight="700" font-style="italic" fill="#126550" x="566" y="830.58" text-anchor="middle">Shared list</text>
+<text x="813" y="828.04" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">ε</tspan> = 1.352 s</text>
+<g transform="translate(428 842) scale(1)" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="44" cy="94" rx="34" ry="2.9" stroke="none" fill="#DAE2DF"/>
+<path d="M30 40 L33 66 L22 90 H16 M33 66 L47 90 H54" fill="none" stroke="#26323E" stroke-width="5"/>
+<path d="M31 50 Q13 53 7 32 M31 45 L54 38" fill="none" stroke="#26323E" stroke-width="4.7"/>
+<circle cx="7" cy="32" r="3.2" stroke="none" fill="#26323E"/>
+<g transform="translate(30 22) rotate(-8) scale(1.01)">
+<path d="M-18 1 C-19 -11 -11 -18 0 -18 C10 -18 18 -11 18 -1 C18 10 11 18 0 18 C-10 18 -17 12 -18 1Z" fill="#FFFEF9" stroke="#26323E" stroke-width="3.5"/>
+<path d="M-16 -1 Q-13 12 4 15.7 Q-15 17 -16 -1" fill="#DBE9EF" stroke="#26323E" stroke-width="0"/>
+<path d="M-5 -1 Q-3 -5 -1 -1 M6 -1 Q8 -5 10 -1" fill="none" stroke="#26323E" stroke-width="2.5"/>
+<path d="M-1 5 Q3 10 8 5" fill="none" stroke="#26323E" stroke-width="2.5"/>
+<ellipse cx="-8" cy="3" rx="2.9" ry="1.65" stroke="none" fill="#F8B19E"/>
+<ellipse cx="13" cy="3" rx="2.25" ry="1.65" stroke="none" fill="#F8B19E"/>
+</g>
+<g transform="translate(29 42) rotate(-7)">
+<path d="M0 0 C-16 -5 -16 6 -30 4 L-24 10 L-27 14 Q-13 16 0 3Z" fill="#197455" stroke="#26323E" stroke-width="2.5"/>
+<path d="M-9 -3 Q-1 0 8 -3 L10 3 Q0 8 -10 4Z" fill="#78CCAA" stroke="#26323E" stroke-width="2.3"/>
+</g>
+<g transform="translate(70 41) rotate(6)">
+<path d="M-21 -29 H10 L21 -18 V28 H-21Z" fill="#F0FFF4" stroke="#26323E" stroke-width="3.5"/>
+<path d="M10 -29 V-18 H21Z" fill="#78CCAA" stroke="#26323E" stroke-width="2.5"/>
+<path d="M-13 -19 H2 M-12 19 H11" fill="none" stroke="#26323E" stroke-width="2.6"/>
+<path d="M-12 1 L-4 9 L13 -9" fill="none" stroke="#197455" stroke-width="6"/>
+<circle cx="-21" cy="0" r="4" stroke="none" fill="#26323E"/>
+</g>
+<path d="M54 9 L50 4 M63 6 L64 2 M85 12 L91 6" fill="none" stroke="#197455" stroke-width="2.6"/>
+</g>
+<rect x="553" y="848" width="142.101" height="42" fill="#205787" />
+<rect x="695.101" y="848" width="189.899" height="42" fill="#aa451f" />
+<rect x="694.101" y="848" width="2" height="42" fill="#ffffff" />
+<rect x="565.525" y="852" width="46" height="34" fill="#ffffff" rx="16"/>
+<text x="588.5252918287938" y="878.35" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >10</text>
+<text x="652.755019455253" y="879.04" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >110</text>
+<rect x="719.576" y="852" width="46" height="34" fill="#ffffff" rx="1"/>
+<text x="742.5758754863813" y="878.35" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >9</text>
+<text x="828.4101478599222" y="879.04" fill="#ffffff" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >147</text>
+<text x="726" y="932.04" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >|<tspan font-family="DejaVu Serif, serif" font-style="italic">S</tspan>| = 304 − (45 + 2) = 257</text>
+<rect x="437" y="950" width="517" height="56" fill="#e0eff7" stroke="#96bbcf" stroke-width="1.9" rx="6"/>
+<text x="528" y="988.35" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >400<tspan font-family="DejaVu Serif, serif" font-style="italic">L</tspan><tspan dy="5" font-size="70%">S</tspan><tspan dy="-5">&#8203;</tspan>(<tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan>)</text>
+<path d="M609,961L609,995" fill="none" stroke="#8daabf" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="768" y="988.35" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >541.42 &gt; 540.8 s</text>
+<g transform="translate(935 978) scale(1)">
+<path d="M-9 0Q-5 3 -3 8Q1 0 10 -9" fill="none" stroke="#126550" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="round"/>
+</g>
+<rect x="437" y="1014" width="517" height="56" fill="#ffecda" stroke="#d7a578" stroke-width="1.9" rx="6"/>
+<text x="528" y="1052.35" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >−400<tspan font-family="DejaVu Serif, serif" font-style="italic">U</tspan><tspan dy="5" font-size="70%">S</tspan><tspan dy="-5">&#8203;</tspan>(<tspan font-family="DejaVu Serif, serif" font-style="italic">q</tspan>)</text>
+<path d="M609,1025L609,1059" fill="none" stroke="#d79c68" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="768" y="1052.35" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >542.550047&#8201;&gt;&#8201;540.8&#8201;s</text>
+<g transform="translate(935 1042) scale(1)">
+<path d="M-9 0Q-5 3 -3 8Q1 0 10 -9" fill="none" stroke="#126550" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="round"/>
+</g>
+<path d="M969 789L969 1073" fill="none" stroke="#a3afb6" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6 5"/>
+<text x="1236" y="822.73" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="34" text-anchor="middle" >Bounds   <tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="5" font-size="70%">I</tspan><tspan dy="-5">&#8203;</tspan> ≤ <tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="-7" font-size="71%">∗</tspan><tspan dy="7">&#8203;</tspan> ≤ <tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="5" font-size="70%">P</tspan><tspan dy="-5">&#8203;</tspan> ≤ <tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="5" font-size="70%">I</tspan><tspan dy="-5">&#8203;</tspan> + 1</text>
+<text x="1040" y="868.04" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">ε</tspan> (s)</text>
+<text x="1140" y="868.04" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" >Tails</text>
+<text x="1242" y="868.04" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="5" font-size="70%">I</tspan><tspan dy="-5">&#8203;</tspan></text>
+<text x="1345" y="868.04" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="5" font-size="70%">P</tspan><tspan dy="-5">&#8203;</tspan></text>
+<text x="1454" y="868.04" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="32" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="-7" font-size="71%">∗</tspan><tspan dy="7">&#8203;</tspan></text>
+<path d="M984,881L1502,881" fill="none" stroke="#a3afb6" stroke-width="1.8" stroke-linejoin="miter" />
+<text x="1040" y="911.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >1.220</text>
+<text x="1140" y="911.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >257</text>
+<text x="1242" y="911.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >256</text>
+<text x="1345" y="911.523" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >256</text>
+<text x="1454" y="911.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >256</text>
+<text x="1040" y="944.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >1.227</text>
+<text x="1140" y="944.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >257</text>
+<text x="1242" y="944.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >256</text>
+<text x="1345" y="944.523" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >257</text>
+<text x="1454" y="944.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >257</text>
+<rect x="984" y="950.5" width="515" height="33" fill="#dfedfa" />
+<rect x="984" y="950.5" width="6" height="33" fill="#205787" />
+<text x="1040" y="977.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >1.352</text>
+<text x="1140" y="977.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >258</text>
+<text x="1242" y="977.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >257</text>
+<text x="1345" y="977.523" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >258</text>
+<text x="1454" y="977.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >257</text>
+<rect x="984" y="983.5" width="515" height="33" fill="#ffe3d9" />
+<rect x="984" y="983.5" width="6" height="33" fill="#aa451f" />
+<text x="1040" y="1010.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >1.354</text>
+<text x="1140" y="1010.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >258</text>
+<text x="1242" y="1010.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >257</text>
+<text x="1345" y="1010.523" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >258</text>
+<text x="1454" y="1010.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >258</text>
+<text x="1040" y="1043.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >5.900</text>
+<text x="1140" y="1043.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >288</text>
+<text x="1242" y="1043.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >288</text>
+<text x="1345" y="1043.523" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >288</text>
+<text x="1454" y="1043.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >288</text>
+<text x="1040" y="1076.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >7.750</text>
+<text x="1140" y="1076.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >293</text>
+<text x="1242" y="1076.523" fill="#126550" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >291</text>
+<text x="1345" y="1076.523" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30.5" text-anchor="middle" >291</text>
+<text x="1454" y="1076.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >291</text>
+<path d="M1396,839L1396,1079" fill="none" stroke="#a3afb6" stroke-width="2" stroke-linejoin="miter" />
+</g>
+<g id="global-optimality-at-the-two-margins">
+<rect x="4" y="1101" width="1512" height="103" fill="#f4faf9" stroke="#374452" stroke-width="2.2" rx="4"/>
+<text x="143" y="1141.35" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >5,540 site pairs</text>
+<text x="148" y="1182.35" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30" text-anchor="middle" >per margin</text>
+<g transform="translate(269 1151) rotate(0) scale(1.13)">
+<path d="M0 -3H21.51327433628319V-9L34.51327433628319 0L21.51327433628319 9V3H0Z" fill="#f6ce78" stroke="#374452" stroke-width="2.25" stroke-linejoin="miter" data-join="round"/>
+</g>
+<text x="518" y="1141.523" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30.5" text-anchor="middle" >48 ruled out, 46 feasible</text>
+<text x="518" y="1182.695" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="31" text-anchor="middle" >47 only at (<tspan font-family="DejaVu Serif, serif" font-style="italic">p</tspan>, <tspan font-family="DejaVu Serif, serif" font-style="italic">q</tspan>)</text>
+<path d="M716 1112L716 1193" fill="none" stroke="#a3afb6" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="6 5"/>
+<text x="851" y="1141.35" fill="#364958" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="400" font-size="30" text-anchor="middle" >(1, 0, 45, 1) fails</text>
+<text x="850" y="1182.35" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="30" text-anchor="middle" >Try (2, 0, 45, 0)</text>
+<path d="M970 1172H991V1131H993" fill="none" stroke="#374452" stroke-width="3" stroke-linejoin="miter" stroke-linecap="round"/>
+<path d="M991,1131L1011.6,1131" fill="none" stroke="#205787" stroke-width="3.72" stroke-linejoin="miter" />
+<path d="M1020 1131L1008.6 1137L1008.6 1125Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<text x="1089" y="1141.695" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >1.352 s</text>
+<text x="1214" y="1141.695" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >1 / 36</text>
+<path d="M1283,1131L1319.2,1131" fill="none" stroke="#205787" stroke-width="4.34" stroke-linejoin="miter" />
+<path d="M1329 1131L1315.7 1138L1315.7 1124Z" fill="#205787" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<text x="1424" y="1142.385" fill="#205787" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="-7" font-size="71%">∗</tspan><tspan dy="7">&#8203;</tspan> = 257</text>
+<path d="M991,1172L1011.6,1172" fill="none" stroke="#aa451f" stroke-width="3.72" stroke-linejoin="miter" />
+<path d="M1020 1172L1008.6 1178L1008.6 1166Z" fill="#aa451f" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<text x="1089" y="1182.695" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >1.354 s</text>
+<text x="1214" y="1182.695" fill="#23313e" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="31" text-anchor="middle" >0 / 36</text>
+<path d="M1283,1172L1319.2,1172" fill="none" stroke="#aa451f" stroke-width="4.34" stroke-linejoin="miter" />
+<path d="M1329 1172L1315.7 1179L1315.7 1165Z" fill="#aa451f" stroke="none" stroke-width="1" stroke-linejoin="miter" />
+<text x="1424" y="1183.385" fill="#aa451f" font-family="IBM Plex Sans, DejaVu Sans, sans-serif" font-weight="700" font-size="33" text-anchor="middle" ><tspan font-family="DejaVu Serif, serif" font-style="italic">k</tspan><tspan dy="-7" font-size="71%">∗</tspan><tspan dy="7">&#8203;</tspan> = 258</text>
+</g></svg>

@@ -48,7 +48,7 @@ Use `python -B run_horizon.py` from this directory for the complete comparison. 
 | 2026 | 26 | 6,729 | 5,449 | 25 | 23 | 18 | 15 |
 | Both | 102 | 27,859 | 24,607 | 72 | 60 | 52 | 41 |
 
-[The join check](experiments/horizon_audit.py) rechecks all 402 classification keys and all 102 minima. Two extra Free reversals in 2026, (13,15) and (16,17), lack a strict one-second win at H. Of the 60 joint Horizon pairs, 24 become one-public-win cases under Free. The 102 Free domains in Table 3 are selected over all margins and intersect the 102 Horizon reversals at one second in 100 keys.
+[The join check](experiments/horizon_audit.py) rechecks all 402 classification keys and all 102 minima. Two extra Free reversals in 2026, (13,15) and (16,17), lack a strict one-second win at H. Of the 60 joint Horizon pairs, 24 become one-public-win cases under Free. The 102 Free domains in Section 6.2 are selected over all margins and intersect the 102 Horizon reversals at one second in 100 keys.
 
 [The miss analysis](experiments/horizon_misses.py) tries unrestricted omissions on each solver separately, then every contiguous block of optimal length. In [eight misses](results/horizon_misses.csv), four optima require omissions on both solvers, three allow just one solver but need a noncontiguous set, and one permits a shifted block. Columns only_A and only_B give list lengths when omissions are confined to that solver. The excess columns are the minimum, over eligible earlier sites, of the sum of the requested number of smallest combined losses less the joint allowance, in total microseconds. Strict positivity excludes the omission count. A nonpositive value alone cannot certify feasibility.
 

@@ -98,4 +98,4 @@ for name in ("verify_switch.py", "examples/verify.py"):
     out = subprocess.check_output([sys.executable, "-B", name], cwd=root, text=True)
     assert "PASS" in out
     print(name, "PASS")
-print("PASS Figure 2 data")
+print("PASS Satsuma example data")

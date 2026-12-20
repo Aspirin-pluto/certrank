@@ -1,4 +1,4 @@
-"""Reproduce the Tails excess in Section 6.2 from the per-pair cost profiles."""
+"""Reproduce the Tails excess under Free from the per-pair cost profiles."""
 import csv
 from collections import defaultdict
 from fractions import Fraction

@@ -13,7 +13,7 @@ if not __debug__:
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--supplement", type=Path, help="Path to rank_reversal/")
 root = parser.parse_args().supplement
-d = json.loads((Path(__file__).resolve().parents[1] / "framework_src" / "data.json").read_text(), parse_float=Decimal)
+d = json.loads((Path(__file__).resolve().parents[1] / "satsuma_src" / "data.json").read_text(), parse_float=Decimal)
 S, n = 1_000_000, 400
 p, q, first_tick, horizon = 80_740_000, 3_519_110_000, 60_000_001, 5_000_000_000
 assert all(sum(row) == n for row in d["counts"])

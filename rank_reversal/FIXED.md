@@ -6,6 +6,12 @@ A task is keyed by edition, solver indices i and j, and the earlier timeout p in
 
 The public table supplies final outcomes and times through 60 seconds. Later solves initially lie in [60.000001, 5000] seconds. Task-level costs count late times. Sort them separately on each solver, then by row for ties. A hidden block is a contiguous subsequence. The cost K is the smallest number disclosed at the one-second margin. With exactly K disclosures the ceiling is the largest attainable smaller adverse lead. A threshold equal to this ceiling fails the strict test.
 
+## One row per task
+
+[fixed_72.csv](results/fixed_72.csv) joins five tables for the 2025–26 comparisons. The first two configuration columns identify the winner at p and at 5,000 s, respectively, using the zero-based indices in the paper. K is the minimum number disclosed for a strict one-second margin. The block counts measure the fewest hidden blocks at K for that margin and for the ceiling. The last six columns give the smaller of the two guaranteed leads in seconds per instance. A negative value means the list fails to guarantee the intended order.
+
+Run `python -B experiments/fixed_summary.py` to verify the CSV in memory and print the comparison on the repository front page. In a working copy, `--write` regenerates only this CSV. All threshold comparisons use integer total microseconds.
+
 ## Trace a number to its inputs
 
 | Question | Files | Check |

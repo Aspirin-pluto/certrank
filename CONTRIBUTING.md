@@ -1,56 +1,36 @@
-# Contributing to CertRank
+# Reproducing a result
 
-Run commands on this page from the repository root. The two studies use different scores and different assumptions about the recorded runs. Check which study produced a result before trying to reproduce it.
+Run the following commands from the repository root with Python 3.12. The [paper](sat2027/manuscript.pdf) uses PAR-2. The [earlier study](archive/fixed_archive/) uses mean-capped time and has its own input tables.
 
-## Paper and figures
+## Check the current paper
 
-The current [paper](sat2027/) uses the plots and table bodies in `rank_reversal/`.
-Run `make paper-check` to compare the two copies and `make pdf` to compile the paper.
-For changes to the data or drawings, run `make rank-figures` after installing the PAR-2 dependencies.
-Regenerate plots in a working copy. Keep the paper PDF, Overleaf package and checksums in
-`sat2027/SHA256SUMS` together when publishing a revision.
+~~~sh
+python -B rank_reversal/example_291/read.py
+python -B rank_reversal/experiments/fixed_summary.py
+python -B sat2027/check.py
+~~~
 
-## PAR-2 rank reversals
+These checks use the Python standard library. The reader checks both wins without seeing the 24 omitted times. The summary joins five archived tables at the minimum length for each task. The paper check also compares the TeX inputs with the Overleaf archive and runs the checks for the two constructions.
 
-The [demo](rank_reversal/demo.py) uses the Python standard library. It checks archived results and reconstructs one transition from raw scores.
+Use `make pdf` to compile the article with latexmk. `sat2027/main.pdf` is a local build. The checked-in PDF and the Overleaf archive are listed in [SHA256SUMS](sat2027/SHA256SUMS). Keep the two in sync when publishing a revision.
 
-```sh
-python -B rank_reversal/demo.py
-```
+## Recompute PAR-2 results
 
-To rebuild the tables, use Python 3.12 on Linux or WSL and a C++17 compiler with signed 128-bit integers. In a fresh virtual environment, run
+For the two main tables start with [Fixed](rank_reversal/FIXED.md). The commands below require Linux or WSL, Python 3.12 and a C++17 compiler with signed 128-bit integers. The explorer uses Node.js.
 
-```sh
+~~~sh
 python -m pip install -r rank_reversal/requirements.txt
-python -B rank_reversal/run.py --smoke
-python -B rank_reversal/run.py --workers 4
-```
+make rank-smoke
+make rank-figures
+node rank_reversal/docs/check_query.js
+~~~
 
-The smoke test checks small cases, archived witnesses and a subset of the optimisation runs. The last command runs the full study in a temporary directory and compares its output with the archive. For changes to the offline explorer, also run `node rank_reversal/docs/check_query.js`.
+[Reproduction guide](rank_reversal/REPRODUCING.md) lists each protocol and the corresponding script. [Figure sources](rank_reversal/FIGURES.md) explains how to edit the illustrations. Work on a copy when regenerating plots and tables. Keep competition inputs and recorded timings byte-exact. If derived files change, update [the study manifest](rank_reversal/SHA256SUMS) and run the checks again.
 
-The [reproduction guide](rank_reversal/REPRODUCING.md#reading-the-evidence) maps each result to its inputs and code. If a result changes, include the command, the old and new values and the reason for the change. Keep the competition inputs byte-exact. Update the corresponding entries in [SHA256SUMS](rank_reversal/SHA256SUMS) for any files you change, including the documentation.
+## Earlier study
 
-## Earlier fixed-archive study
-
-[Fixed-archive experiments](FIXED_ARCHIVE.md) use the root-level `code/`, `data/` and `results/` directories. The [result index](results/README.md) lists the archived tables. Keep the original competition files in `data/raw/` byte-exact. Their hashes are recorded in `data/SHA256SUMS` and `data_sha256.json`.
-
-```sh
-python -m pip install numpy==2.3.5
-python run.py verify
-python run.py full
-```
-
-Both commands run the PAR-2 demo. The root `full` command rebuilds the fixed-archive tables. Use `make rank-replay` for the full PAR-2 calculation.
-
-To check the stored [pause and resume measurements](LIVE.md), run
-
-```sh
-python -m pip install -r requirements-long.txt
-python replicate.py verify
-```
-
-Write fresh measurements to `scratch/`. Keep archived machine timings separate from new runs.
+The original code, input hashes, host measurements and results now travel together under [archive/fixed_archive](archive/fixed_archive/). The root commands `python run.py verify`, `python run.py full` and `python replicate.py verify` still work. The first two also run the paper check and the PAR-2 demo. Use the archived [timing instructions](archive/fixed_archive/LIVE.md) for fresh measurements.
 
 ## Reporting a discrepancy
 
-Include the commit, command, working directory, expected value and actual output. For a pairwise result, give the competition year, solver identifiers, checkpoint and required lead. A link to the relevant CSV row or certificate helps locate the calculation.
+Include the commit, command, working directory, expected and observed results. For a solver comparison include the competition year, configuration indices, timeouts and margin. For a rounding issue give the integer total before conversion to mean seconds.

@@ -1,0 +1,20 @@
+* -text
+
+# Data files are byte-exact copies of the converted competition tables.
+*.csv -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+
+# Build products.
+*.aux -text
+*.log -text
+*.out -text
+*.toc -text
+
+# Preserve the bytes recorded by data_sha256.json and by the timing hosts.
+# These three collections were generated with CRLF. Other CNFs keep their own policy.
+data/r3sat/*.cnf -text whitespace=cr-at-eol linguist-generated
+data/r3sat120/*.cnf -text whitespace=cr-at-eol linguist-generated
+data/raw/r3sat/*.cnf -text whitespace=cr-at-eol linguist-generated

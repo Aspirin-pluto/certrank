@@ -1,8 +1,15 @@
 # Changelog
 
+## F5 — 2026-12-21
+
+- [Paper](sat2027/manuscript.pdf) and [sources](sat2027/SAT2027_F5_Overleaf.zip). The proof of Theorem 8 gives equality cases for the three-block bounds. Section 6 separates the two cohorts in the test of minimum total loss.
+- [Figure 2](sat2027/framework.pdf) follows the same omissions through Path and Window. The [Satsuma diagram](rank_reversal/plots/satsuma_detail.pdf) accompanies the transition in Section 6.2.
+- The [72-task comparison](rank_reversal/results/fixed_72.csv) groups the six selection rules by the number of disclosed times. The original competition tables and measurement files are unchanged.
+- The mean-capped study now lives under [archive/fixed_archive/](archive/fixed_archive/). Its data and timing records moved together. The root verification commands still work.
+
 ## F4 — 2026-12-21
 
-- Add the [manuscript](sat2027/manuscript.pdf) and [Overleaf sources](sat2027/SAT2027_F4_Overleaf.zip) on hidden blocks and the strongest lead a shared list can guarantee.
+- Add the [manuscript](archive/sat2027_f4/manuscript.pdf) and [Overleaf sources](archive/sat2027_f4/SAT2027_F4_Overleaf.zip) on hidden blocks and the strongest lead a shared list can guarantee.
 - Check 601 prescribed comparisons across six editions, with a separate raw-input audit of 72 later tasks. Compare two blocks on either solver with one per solver.
 - Reproduce Figure 1 from five lists and verify the 291-record certificate without the omitted times. Include all 1,768 later task–budget combinations and the centisecond sensitivity test.
 
@@ -16,7 +23,7 @@
 ## PAR-2 experiment archive
 
 - Add a self-contained PAR-2 study with six SAT Competition editions, a standard-library demonstration, an interactive margin explorer and checks against the corrected 2026 scores.
-- Separate fixed-margin savings from the share of each pair’s margin range on which a minimum can be certified. Retain the [earlier fixed-archive study](FIXED_ARCHIVE.md) and all previous commands.
+- Separate fixed-margin savings from the share of each pair’s margin range on which a minimum can be certified. Retain the [earlier fixed-archive study](archive/fixed_archive/) and all previous commands.
 - Restore the original CRLF bytes of 161 generated CNF inputs and protect them on checkout. All archived hash manifests and measured results are unchanged.
 - Run the rank-reversal demo as part of the existing verification command.
 - Check the PAR-2 archive, small optimisation cases and offline explorer in a separate CI job. The replay now stops if the manifest is missing or empty.

@@ -1,4 +1,4 @@
-"""Build the Horizon row of Table 3 from exact interval widths and LP results."""
+"""Build the supplementary Horizon and protocol rows from exact interval widths and LP results."""
 from csv import DictReader
 from fractions import Fraction
 from pathlib import Path

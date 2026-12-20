@@ -21,3 +21,6 @@ build/
 *.vtc
 sat2027/main.pdf
 archive/fixed_archive/main.pdf
+
+.venv/
+.venv-win/

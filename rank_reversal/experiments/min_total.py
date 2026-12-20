@@ -1,4 +1,4 @@
-"""Test minimising total loss before balancing the two leads (Theorem 11).
+"""Test minimising total loss before balancing the two leads (Theorem 12).
 
 Run python -B experiments/min_total.py in the study root. The reference
 tables for each protocol are opened only after its entire scan. Optional

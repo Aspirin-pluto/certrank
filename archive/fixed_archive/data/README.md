@@ -50,8 +50,8 @@ own formulas and write only to the path given on the command line.
 ## Checksums
 
 `SHA256SUMS` lists every file under `data/` except this README and the checksum
-file itself, with paths relative to the repository root (`sha256sum -c
-data/SHA256SUMS` from the root). `data_sha256.json` at the repository root
+file itself, with paths relative to the fixed-archive directory (`sha256sum -c
+data/SHA256SUMS` from archive/fixed_archive). `data_sha256.json` at the fixed-archive directory
 records the SHA-256 of all 198 inputs and is checked by
 `experiments/reproduce.py`.
 

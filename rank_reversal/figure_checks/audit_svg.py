@@ -1,6 +1,6 @@
-"""Verify vector marks in Figure 2 using its native SVG.
+"""Verify vector marks in the Satsuma supplement using its native SVG.
 
-Usage: python3 figure_checks/audit_svg.py plots/framework.svg framework_src/data.json
+Usage: python3 figure_checks/audit_svg.py plots/satsuma_detail.svg satsuma_src/data.json
 Input numbers must first be validated by verify.py and check_satsuma.py.
 Expects the native (editable) SVG, not the outlined SVG.
 """

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite this software with the commit you used. For the earlier fixed-archive study, see FIXED_ARCHIVE.md. Cite the SAT Competition data separately."
-title: "CertRank: Certifying rank reversals between SAT solvers"
+message: "Please cite this software with the commit you used. For the earlier fixed-archive study, see archive/fixed_archive/README.md. Cite the SAT Competition data separately."
+title: "CertRank: How Many Solve Times Certify a Rank Reversal Between Two SAT Solvers?"
 type: software
-version: "F4"
+version: "F5"
 authors:
   - family-names: "Li"
     given-names: "Ruilin"

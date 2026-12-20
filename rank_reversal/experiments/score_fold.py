@@ -1,4 +1,4 @@
-"""Compare raw-log results with the original exact profiles and write Table 4."""
+"""Compare raw-log results with the original exact profiles and write the supplementary search table."""
 import csv
 from collections import Counter
 from path_summary import ROOT, selected

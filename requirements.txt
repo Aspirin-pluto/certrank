@@ -1,3 +1,2 @@
-numpy==2.3.5
-matplotlib==3.11.2
-pycosat==0.6.6
+# Legacy dependencies. For the PAR-2 study install rank_reversal/requirements.txt.
+-r archive/fixed_archive/requirements.txt

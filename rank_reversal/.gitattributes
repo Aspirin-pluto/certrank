@@ -10,3 +10,8 @@ plots/*.svg linguist-generated
 framework_src/framework.svg linguist-generated
 plots/*.pdf binary
 docs/transition.svg linguist-generated
+framework_src/fonts/** linguist-vendored
+framework_src/framework_paths.svg linguist-generated
+satsuma_src/framework.svg linguist-generated
+docs/selection.svg linguist-generated
+*.ttf binary
