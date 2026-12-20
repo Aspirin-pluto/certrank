@@ -1,0 +1,21 @@
+2025 60 all 76 changed 38 cost H versus prev 21130 21472 max 38 tails misses H prev 39 12
+2025 60 joint 37 changed 2 cost H versus prev 12222 12226 max 3 tails misses H prev 3 2
+2026 60 all 26 changed 4 cost H versus prev 6729 6743 max 7 tails misses H prev 7 5
+2026 60 joint 23 changed 2 cost H versus prev 6065 6069 max 2 tails misses H prev 5 5
+20260 60 all 34 changed 5 cost H versus prev 7002 7014 max 5 tails misses H prev 7 5
+20260 60 joint 32 changed 4 cost H versus prev 6553 6563 max 5 tails misses H prev 6 5
+2021 60 all 307 changed 122 cost H versus prev 112301 113025 max 97 tails misses H prev 147 28
+2021 60 joint 175 changed 3 cost H versus prev 68938 68942 max 2 tails misses H prev 28 27
+2022 60 all 534 changed 216 cost H versus prev 175517 176975 max 94 tails misses H prev 235 32
+2022 60 joint 307 changed 8 cost H versus prev 107097 107109 max 2 tails misses H prev 27 25
+2023 60 all 292 changed 191 cost H versus prev 59323 63916 max 122 tails misses H prev 203 119
+2023 60 joint 86 changed 1 cost H versus prev 22793 22794 max 1 tails misses H prev 13 12
+2024 60 all 35 changed 16 cost H versus prev 12986 13038 max 8 tails misses H prev 20 5
+2024 60 joint 18 changed 1 cost H versus prev 7284 7285 max 1 tails misses H prev 5 5
+2025 300 all 76 changed 51 cost H versus prev 11944 12433 max 42 tails misses H prev 51 12
+2025 300 joint 15 changed 1 cost H versus prev 3017 3018 max 1 tails misses H prev 1 1
+2026 300 all 26 changed 16 cost H versus prev 4141 4274 max 22 tails misses H prev 18 4
+2026 300 joint 11 changed 3 cost H versus prev 1980 1985 max 2 tails misses H prev 5 4
+20260 300 all 34 changed 25 cost H versus prev 4225 4456 max 23 tails misses H prev 27 6
+20260 300 joint 12 changed 4 cost H versus prev 1756 1772 max 6 tails misses H prev 6 6
+PASS all endpoints, returned lists and Tails directly replayed

@@ -5,35 +5,32 @@ and a second pair where the difference between two thresholds is only two ticks.
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{bands.pdf}
-\caption{Two comparisons from 2026. (a) The vertical segment at 7.75\,s spans the gap
-from the count bound to the minimum. (b) Margins passing each test for eight omissions.
-Open endpoints are excluded. Labels are rounded.}\label{fig:extra}
+\caption{Two comparisons from 2026. (a) The segment at 7.75\,s spans the gap from the count
+bound to the minimum. (b) For eight omissions, each test is shown only on the count interval
+$[C_9,C_8)$, converted to mean seconds. Open endpoints are excluded. Labels are rounded.}\label{fig:extra}
 \end{figure}
 
-For $(9,10)$ at both 5.9 and 6\,s, $k_c=281$ and $k_I=k_T=288$. The LP ceiling
-rises from 287 to 288 at 5.944779565\,s. For $(0,1)$, the largest integer demand that
-admits eight omissions is $16\,647\,920\,002$ total microseconds. Overlap admits
-$16\,647\,920\,004$. At the scale in Figure~\ref{fig:extra}(b) the endpoints coincide.
-The spacing test stops earlier, at a mean margin of 41.35171251\,s.
+For $(9,10)$ at 5.9 and 6\,s, $k_c=281$ and $k_I=k_T=288$. The LP ceiling rises from 287
+to 288 at 5.944779565\,s. For $(0,1)$, eight omissions allow a total demand of at most
+$16\,647\,920\,002\,\mu\mathrm{s}$. Overlap allows $16\,647\,920\,004\,\mu\mathrm{s}$. The two endpoints coincide
+at plot scale, so Figure~\ref{fig:extra}(b) shows only the first. The spacing test stops at 41.35171251\,s.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{intervals.pdf}
-\caption{Two comparisons from 2022 at one second. Shading marks the target after
-subtracting $W_-$ separately for each split. Diamonds mark sums in the target.
-(a) Consecutive path states. (b) Attainable sums near the target on opposite sides
-of a solve event.}\label{fig:intervals}
+\caption{Two comparisons from 2022 at one second. Shading shows the target relative to
+each split's $W_-$. (a) The diamond marks the first hit on the exchange path.
+(b) Diamonds mark all attainable sums in the target on either side of a solve event.}\label{fig:intervals}
 \end{figure}
 
-In Figure~\ref{fig:intervals}(a), the sites are $210.845^-$ and $2725.46^-$ seconds. Hide five
-late solves of the earlier winner after the first site and twelve of its 62 by that site.
-The target $[4178.092684,4188.443699]$ lies strictly between the extreme sums
-$2685.617$ and $4254.4934$. Its width exceeds the largest adjacent gap, 9.552\,s.
-Exchange 574 reaches $4181.2585$\,s.
+In Figure~\ref{fig:intervals}(a), $p=210.845^-$ and $q=2725.46^-$ seconds. For the earlier winner,
+hide 12 of 62 late solves by $p$ and five after $p$. The target $[4178.092684,4188.443699]$
+lies strictly between the extreme sums $2685.617$ and $4254.4934$. Its span exceeds the
+largest adjacent gap, 9.552\,s. Exchanges 574--578 hit the target, starting at $4181.2585$\,s.
 
 In panel (b), hold the second site at $4982.12^-$ seconds and hide 182 runs.
 At $72.4669^-$ the only overlapping split requires five of ten early solves.
-At the event it requires six of eleven. The width stays at $0.386380$\,s and
+At the event it requires six of eleven. The span $W_+-W_-$ stays at $0.386380$\,s and
 $\Delta=2.2198$\,s in both cases. The first target contains no sum, the second three.
 
 \clearpage
@@ -72,8 +69,8 @@ penalty. Hiding them costs $A$ nothing there and 307 records suffice for both wi
 
 \clearpage
 \section{Certificate sizes by edition}\label{app:edition}
-Table~\ref{tab:joint} separates the two restrictions combined in Table~\ref{tab:choices}.
-Here each solver pair contributes once. A time used in two different comparisons
+Table~\ref{tab:joint} compares two restrictions on the choice of time limits.
+Peak fixes both limits at maximum leads. Each solver pair contributes once. A time used in two different comparisons
 counts once in each. The two wins within a comparison share a single list.
 
 \begin{table}[!htb]

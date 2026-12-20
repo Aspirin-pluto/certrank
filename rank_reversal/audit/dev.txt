@@ -1,0 +1,31 @@
+PASS direct enumeration 284 small logs, 1532 omission counts, 0 strict losses
+PASS bounded sums against enumeration on 12827 small queries
+2021 original {'pairs': 990, 'joint': 314, 'rows': 37132, 'searches': 2333}
+2022 original {'pairs': 1225, 'joint': 562, 'rows': 73502, 'searches': 2748}
+2023 original {'pairs': 861, 'joint': 289, 'rows': 34934, 'searches': 2163}
+2024 original {'pairs': 91, 'joint': 35, 'rows': 3137, 'searches': 424}
+2021 restricted {'pairs': 990, 'joint': 314, 'rows': 37132, 'searches': 2306}
+2022 restricted {'pairs': 1225, 'joint': 562, 'rows': 73502, 'searches': 2719}
+2023 restricted {'pairs': 861, 'joint': 289, 'rows': 34934, 'searches': 2156}
+2024 restricted {'pairs': 91, 'joint': 35, 'rows': 3137, 'searches': 420}
+2021 strict losses 131 of 37132 rows on 33 of 314 pairs
+  1 s joint 175 larger minima 2 extra records 2
+  max gap (2021, 27, 31) h 4 from 25.3887852275 to 17.94454229 mean seconds, gap 7.4442429375
+2022 strict losses 83 of 73502 rows on 35 of 562 pairs
+  1 s joint 307 larger minima 1 extra records 1
+  max gap (2022, 2, 39) h 3 from 16.262130185 to 10.46896982 mean seconds, gap 5.793160365
+2023 strict losses 26 of 34934 rows on 11 of 289 pairs
+  1 s joint 86 larger minima 0 extra records 0
+  max gap (2023, 18, 28) h 4 from 8.8993274675 to 6.32417747 mean seconds, gap 2.5751499975
+2024 strict losses 8 of 3137 rows on 4 of 35 pairs
+  1 s joint 18 larger minima 0 extra records 0
+  max gap (2024, 4, 9) h 15 from 34.154077075 to 31.646697965 mean seconds, gap 2.50737911
+all strict losses 248 of 148705 rows on 83 of 1200 pairs
+  1 s joint 586 larger minima 3 extra records 3
+  max gap (2021, 27, 31) h 4 from 25.3887852275 to 17.94454229 mean seconds, gap 7.4442429375
+2025 original {'pairs': 231, 'joint': 77, 'rows': 8836, 'searches': 589}
+2026 original {'pairs': 171, 'joint': 31, 'rows': 1953, 'searches': 193}
+2025 restricted {'pairs': 231, 'joint': 77, 'rows': 8836, 'searches': 588}
+2026 restricted {'pairs': 171, 'joint': 31, 'rows': 1953, 'searches': 184}
+PASS 10789 Horizon rows against both 2025–26 archives
+PASS 148705 development rows, all bounds and matching domains

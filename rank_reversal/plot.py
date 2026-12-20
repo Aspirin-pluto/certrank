@@ -1,4 +1,4 @@
-"""Appendix figures 5--9. Run this file to typeset all nine figures."""
+"""Draw appendix Figures 6-10. Running this file typesets all nine TikZ plots (1 and 3-10)."""
 import csv
 import json
 from collections import Counter

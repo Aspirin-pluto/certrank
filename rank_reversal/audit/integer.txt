@@ -1,0 +1,4 @@
+continuous matched, strict savings, Horizon total, Free total 102 72 27859 24607
+whole seconds matched, strict savings, Horizon total, Free total 102 72 27879 24787
+More disclosures on the integer grid {'Free': 22, 'Horizon': 8}
+PASS integer.csv 402 rows

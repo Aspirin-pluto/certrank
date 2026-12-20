@@ -1,0 +1,4 @@
+PASS off-grid counterexample and corrected rational comparison.
+Endpoints and all intermediate values, exclusions via overlap: 72 of 72
+Ceiling changes and block changes 56 11
+Centisecond block histogram [(1, 10), (2, 23), (3, 13), (4, 23), (5, 3)]

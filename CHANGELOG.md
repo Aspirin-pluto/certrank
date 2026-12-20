@@ -1,8 +1,14 @@
 # Changelog
 
+## F4 — 2026-12-21
+
+- Add the [manuscript](sat2027/manuscript.pdf) and [Overleaf sources](sat2027/SAT2027_F4_Overleaf.zip) on hidden blocks and the strongest lead a shared list can guarantee.
+- Check 601 prescribed comparisons across six editions, with a separate raw-input audit of 72 later tasks. Compare two blocks on either solver with one per solver.
+- Reproduce Figure 1 from five lists and verify the 291-record certificate without the omitted times. Include all 1,768 later task–budget combinations and the centisecond sensitivity test.
+
 ## F1 — 2026-12-19
 
-- Publish the [PAR-2 manuscript](sat2027/manuscript.pdf) and its [Overleaf project](sat2027/SAT2027_F1_Overleaf.zip).
+- Publish the [PAR-2 manuscript](https://github.com/Aspirin-pluto/certrank/blob/489ada1829162069efd943df88717a0618b3b9d1/sat2027/manuscript.pdf) and its [Overleaf project](https://github.com/Aspirin-pluto/certrank/blob/489ada1829162069efd943df88717a0618b3b9d1/sat2027/SAT2027_F1_Overleaf.zip).
 - Recompute the mean Tails excess from per-pair cost profiles. Check Figure 2 against the 2026 scores, the disclosed list and the SVG coordinates.
 - Compare ten figures and four table bodies with the paper in CI.
 - Move the earlier manuscript to [archive/fixed_archive/](archive/fixed_archive/). Historical references to `sat2027/` below refer to that study. Use `make archive-pdf` to rebuild it.

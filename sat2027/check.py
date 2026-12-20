@@ -1,5 +1,5 @@
 """Cross-check the paper, its Overleaf inputs and the PAR-2 experiment archive."""
-import re
+import re, subprocess, sys
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile
@@ -31,7 +31,7 @@ def main():
     figures = re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", source)
     tables = re.findall(r"\\tablerows\{([^}]+)\}", source)
     require(len(set(figures)) == len(figures) == 10, "Expected ten figures")
-    require(len(set(tables)) == len(tables) == 4, "Expected four tables")
+    require(len(set(tables)) == len(tables) == 1, "Expected appendix table")
 
     for name in figures:
         require((HERE / name).read_bytes() == (STUDY / "plots" / name).read_bytes(),
@@ -44,14 +44,16 @@ def main():
     inputs = {"main.tex", "appendices.tex", "refs.bib", "lipics-v2021.cls",
               "cc-by.pdf", "lipics-logo-bw.pdf", "LICENSE.md", *figures}
     inputs.update(f"tables/{stem}.tex" for stem in tables)
-    with ZipFile(HERE / "SAT2027_F1_Overleaf.zip") as archive:
+    with ZipFile(HERE / "SAT2027_F4_Overleaf.zip") as archive:
         require(set(archive.namelist()) == inputs | {"README.md"},
                 "Overleaf file list differs from the paper source list")
-        for name in sorted(inputs):
+        for name in sorted(inputs | {"README.md"}):
             require(archive.read(name) == (HERE / name).read_bytes(),
                     f"{name} differs from the Overleaf copy")
-    print(f"PASS  F1 PDF and source archive checksums, {len(inputs)} source files, "
-          f"{len(figures)} figures and {len(tables)} tables.")
+    subprocess.run([sys.executable, "-B", str(STUDY / "experiments/check_paper.py")], check=True)
+    subprocess.run([sys.executable, "-B", str(STUDY / "example_291/read.py")], check=True)
+    print(f"PASS  F4 PDF and source archive checksums, {len(inputs)+1} source files, "
+          f"{len(figures)} figures and three tables.")
 
 
 if __name__ == "__main__":

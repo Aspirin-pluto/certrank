@@ -1,0 +1,67 @@
+(2025, 2026) K1 72
+blocks shortfalls 59 max 13.496700005 mean 1.90071389 median 0.684737486 pass 43 25
+swap shortfalls 47 max 12.1311001 mean 1.04158855 median 0.002825007 pass 56 35
+two shortfalls 39 max 0.590850057 mean 0.01915625 median 0.001437515 pass 70 50
+local shortfalls 38 max 0.023450017 mean 0.00216494 median 0.000162561 pass 71 50
+window shortfalls 40 max 0.4977 mean 0.02575451 median 0.003350001 pass 71 48
+path shortfalls 37 max 0.070325 mean 0.00801077 median 0.000287513 pass 72 50
+exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 72 50
+upper shortfalls 0 max 0.0 mean -0.00084757 median -4.5e-08 pass 72 50
+segments [(1, 10), (2, 23), (3, 10), (4, 25), (5, 4)]
+over three,over four (unique pairs) 23 4
+over three,over four (tasks) 29 4
+(2025, 2026) ALL 1768
+blocks shortfalls 524 max 14.587100005 mean 0.81421243 median 0.0 pass 1720 1637
+swap shortfalls 436 max 13.61585 mean 0.53136915 median 0.0 pass 1738 1655
+two shortfalls 370 max 0.590850057 mean 0.00345011 median 0.0 pass 1766 1687
+local shortfalls 361 max 0.0605 mean 0.00092813 median 0.0 pass 1767 1687
+window shortfalls 381 max 0.4977 mean 0.00844716 median 0.0 pass 1767 1685
+path shortfalls 373 max 0.155 mean 0.00325785 median 0.0 pass 1768 1687
+exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 1768 1687
+upper shortfalls 0 max 0.0 mean -0.00100529 median 0.0 pass 1768 1687
+segments [(0, 72), (1, 1051), (2, 275), (3, 121), (4, 224), (5, 21), (6, 4)]
+over three,over four (unique pairs) 32 10
+over three,over four (tasks) 43 12
+blocks 1 [(1, 25), (2, 45), (3, 2)]
+blocks 2 [(1, 28), (2, 42)]
+range(2021, 2025) K1 529
+blocks shortfalls 397 max 17.246420333 mean 1.68699162 median 0.642072497 pass 325 185
+swap shortfalls 309 max 17.001597 mean 0.88436862 median 0.00040025 pass 427 253
+two shortfalls 275 max 0.23295956 mean 0.00840403 median 0.0002125 pass 525 306
+local shortfalls 272 max 0.081726005 mean 0.00171683 median 3e-05 pass 528 308
+window shortfalls 280 max 0.46988291 mean 0.01902421 median 0.00163575 pass 525 303
+path shortfalls 274 max 0.136997 mean 0.00635993 median 0.0002245 pass 527 308
+exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 529 308
+upper shortfalls 0 max 0.0 mean -0.00257805 median -7e-08 pass 529 308
+range(2021, 2025) ALL 13713
+blocks shortfalls 3820 max 17.246420333 mean 0.54455361 median 0.0 pass 13358 12856
+swap shortfalls 3166 max 17.001597 mean 0.29703947 median 0.0 pass 13505 12994
+two shortfalls 2848 max 1.872287258 mean 0.00425809 median 0.0 pass 13709 13188
+local shortfalls 2796 max 0.580550002 mean 0.00076209 median 0.0 pass 13712 13190
+window shortfalls 2878 max 0.887297922 mean 0.01132918 median 0.0 pass 13709 13185
+path shortfalls 2846 max 0.3391535 mean 0.00276735 median 0.0 pass 13711 13190
+exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 13713 13190
+upper shortfalls 0 max 0.0 mean -0.00068222 median 0.0 pass 13713 13190
+blocks 1 [(0, 5), (1, 187), (2, 333), (3, 4)]
+blocks 2 [(0, 2), (1, 190), (2, 313), (3, 2)]
+(20260,) K1 29
+blocks shortfalls 19 max 7.093088265 mean 1.27177789 median 0.630617547 pass 22 12
+swap shortfalls 16 max 2.190647059 mean 0.21749595 median 5.8829e-05 pass 28 16
+two shortfalls 14 max 0.068558824 mean 0.00826471 median 0.0 pass 29 18
+local shortfalls 14 max 0.063147062 mean 0.0046278 median 0.0 pass 29 18
+window shortfalls 14 max 0.168176471 mean 0.02069879 median 0.0 pass 29 18
+path shortfalls 14 max 0.219676471 mean 0.01651217 median 0.0 pass 29 18
+exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 29 18
+upper shortfalls 0 max 0.0 mean -0.00619878 median -2.6e-08 pass 29 18
+(20260,) ALL 625
+blocks shortfalls 128 max 7.093088265 mean 0.27491045 median 0.0 pass 616 604
+swap shortfalls 96 max 2.639999974 mean 0.0392088 median 0.0 pass 624 611
+two shortfalls 89 max 0.116764706 mean 0.00314475 median 0.0 pass 625 614
+local shortfalls 88 max 0.070235297 mean 0.00140471 median 0.0 pass 625 614
+window shortfalls 92 max 0.333088329 mean 0.00969445 median 0.0 pass 625 614
+path shortfalls 89 max 0.219676471 mean 0.00448409 median 0.0 pass 625 614
+exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 625 614
+upper shortfalls 0 max 0.0 mean -0.00142673 median 0.0 pass 625 614
+blocks 1 []
+blocks 2 []
+PASS direct minima, block counts, score ranges and score inequalities.

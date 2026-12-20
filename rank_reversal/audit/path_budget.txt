@@ -1,0 +1,9 @@
+fixed 0 Tails optimal only 0 n 60 Path beats blocks 13 exact beats Path 8 exact beats both 8 max over both (s) 0.022974975 2s flips via Path 1 of 1
+fixed 0 Tails optimal only 1 n 52 Path beats blocks 9 exact beats Path 6 exact beats both 6 max over both (s) 0.0091 2s flips via Path 1 of 1
+fixed 1 Tails optimal only 0 n 72 Path beats blocks 52 exact beats Path 35 exact beats both 35 max over both (s) 0.11179998 2s flips via Path 5 of 5
+fixed 1 Tails optimal only 1 n 25 Path beats blocks 15 exact beats Path 9 exact beats both 9 max over both (s) 0.0615499225 2s flips via Path 3 of 3
+(2025, 1, 5, 1000) [1.246700065, 6.282825065, 6.294775065]
+(2025, 3, 6, 1000) [1.6717500475, 4.1574250475, 4.16045]
+(2025, 3, 7, 1000) [1.038525, 2.8421500675, 2.8421500675]
+(2025, 10, 17, 1000) [1.6435001475, 2.137875, 2.1412001475]
+(2026, 6, 12, 2500) [1.2199500575, 3.43930006, 3.4772250025]

@@ -1,0 +1,35 @@
+endpoints 2021 1168 changed 545 records 6827 cost at H 360127
+endpoints 2021 586 changed 13 records 18 cost at H 206112
+domain 2021 1200 83 rows 148705 248 width % 0.9602321822004092 joint/miss 586 3
+endpoints 2025 102 changed 42 records 356 cost at H 27859
+endpoints 2025 60 changed 4 records 8 cost at H 18287
+domain 2025 108 11 rows 10789 23 width % 0.8264880793700695 joint/miss 60 0
+preset 2021 60000001 N affected excess max median (529, 204, 355, 8, 0) exact 212052 least excess 1
+  1000 (332, 149, 298, 8, 0.0) 128152
+  2500 (197, 55, 57, 2, 0) 83900
+preset 2025 60000001 N affected excess max median (72, 29, 48, 8, 0.0) exact 24833 least excess 0
+  1000 (39, 15, 34, 8, 0) 13063
+  2500 (33, 14, 14, 1, 0) 11770
+preset 2025 60010000 N affected excess max median (72, 29, 48, 8, 0.0) exact 24833 least excess 0
+preset 2025 300000001 N affected excess max median (72, 32, 45, 4, 0.0) exact 14912 least excess 0
+preset 20260 60000001 N affected excess max median (29, 7, 9, 2, 0) exact 6961 least excess 1
+  1000 (15, 4, 6, 2, 0) 3478
+  2500 (14, 3, 3, 1, 0.0) 3483
+preset 20260 60010000 N affected excess max median (29, 7, 9, 2, 0) exact 6961 least excess 1
+preset 20260 300000001 N affected excess max median (29, 8, 10, 2, 0) exact 4517 least excess 1
+fixed 72 [('tails', (72, 47, 189, 30, 1.0)), ('best_simple', (72, 45, 82, 8, 1.0)), ('dual', (72, 29, 48, 8, 0.0)), ('portfolio', (72, 29, 48, 8, 0.0))]
+joint-matched p 1000 23 tails misses fixed, H 13 1 portfolio (23, 8, 14, 3, 0)
+median extra exact over H 71
+joint-matched p 2500 26 tails misses fixed, H 19 3 portfolio (26, 10, 10, 1, 0.0)
+median extra exact over H 63
+equal budget 60 13 over 1s gain 2 2s flips 1 median gain 0.0
+equal budget 52 9 over 1s gain 0 2s flips 1 median gain 0.0
+equal budget 72 53 over 1s gain 29 2s flips 5 median gain 0.6324375275
+equal budget 25 15 over 1s gain 3 2s flips 3 median gain 0.20549992
+centisecond 3689 0.0037746225 s max, max depth 5
+horizon whole seconds 102 8
+horizon rounding 102 15 102 102
+free whole seconds 104 22
+free rounding 104 10 100 101
+PASS Path above blocks 52/72, including all 5 two-second flips. Further improvements 35 max in s 0.11179998
+PASS numerical joins, reference lengths, interval unions and cohort checks

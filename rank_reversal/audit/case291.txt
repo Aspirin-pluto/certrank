@@ -1,0 +1,3 @@
+Quotas, W interval and solved extremes: [((4, 1, 19, 0), 21471849977, 21471849999, 10815779999, 22158079999), ((5, 0, 19, 0), 21471849977, 21471849999, 13665050000, 24642980000)]
+A placements 49281 A/B combinations 6012282 hits 0
+Five-block witness, total adverse leads in microseconds (1390890001, 1390890023)

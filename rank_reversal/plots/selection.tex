@@ -1,0 +1,197 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{ink}{HTML}{202326}
+\definecolor{blue}{HTML}{225F92}
+\definecolor{rust}{HTML}{AD481F}
+\definecolor{grey}{HTML}{62686D}
+\definecolor{pale}{HTML}{C1C5C8}
+\definecolor{wash}{HTML}{EAF1F7}
+\tikzset{ax/.style={ink,line width=.36bp},ref/.style={grey,line width=.38bp,dash pattern=on 2bp off 1.7bp},
+ fine/.style={pale,line width=.35bp},main/.style={blue,line width=1.04bp},other/.style={rust,line width=.92bp,dash pattern=on 3.15bp off 1.55bp},
+ bound/.style={ink,line width=.97bp,dash pattern=on 1bp off 1.4bp},
+ cnt/.style={rust,line width=.89bp,dash pattern=on 3.35bp off 1.9bp},
+ curve/.style={ink,line width=.82bp},measureline/.style={ink,line width=.48bp}}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,outer sep=0pt,line join=round,text=ink]
+
+\path[use as bounding box] (0,0) rectangle (396,93);
+\node[anchor=west,text=ink,font=\fontsize{8}{9.5}\selectfont] at (0.000,87.00) {\textbf{List}};
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (124.000,87.00) {Hidden ranks on $A$ (154 late solves)};
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (237.000,87.00) {On $B$};
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (336.000,87.00) {Guaranteed lead (s)};
+\fill[wash] (185.560,16.00) rectangle (209.320,80.00);
+\draw[ref] (185.560,15.00) -- (185.560,81.00);
+\draw[ax] (43.540,16.00) -- (43.540,13.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (43.540,7.00) {1};
+\draw[ax] (85.660,16.00) -- (85.660,13.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (85.660,7.00) {40};
+\draw[ax] (128.860,16.00) -- (128.860,13.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (128.860,7.00) {80};
+\draw[ax] (172.060,16.00) -- (172.060,13.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (172.060,7.00) {120};
+\draw[ax] (208.780,16.00) -- (208.780,13.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (208.780,7.00) {154};
+\draw[fine] (268.000,16.00) -- (268.000,80.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (268.000,7.00) {0};
+\draw[fine] (292.000,16.00) -- (292.000,80.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (292.000,7.00) {1};
+\draw[ref] (316.000,16.00) -- (316.000,80.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (316.000,7.00) {2};
+\draw[fine] (340.000,16.00) -- (340.000,80.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (340.000,7.00) {3};
+\draw[fine] (364.000,16.00) -- (364.000,80.00);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (364.000,7.00) {4};
+\node[anchor=west,text=ink,font=\fontsize{8}{9.5}\selectfont] at (0.000,73.00) {Split};
+\draw[fine] (43.000,73.00) -- (209.320,73.00);
+\fill[blue] (178.000,69.55) rectangle (179.080,76.45);
+\fill[blue] (179.080,69.55) rectangle (180.160,76.45);
+\fill[blue] (180.160,69.55) rectangle (181.240,76.45);
+\fill[blue] (181.240,69.55) rectangle (182.320,76.45);
+\fill[blue] (182.320,69.55) rectangle (183.400,76.45);
+\fill[blue] (183.400,69.55) rectangle (184.480,76.45);
+\fill[blue] (184.480,69.55) rectangle (185.560,76.45);
+\fill[blue] (185.560,69.55) rectangle (186.640,76.45);
+\fill[blue] (186.640,69.55) rectangle (187.720,76.45);
+\fill[blue] (187.720,69.55) rectangle (188.800,76.45);
+\fill[blue] (188.800,69.55) rectangle (189.880,76.45);
+\fill[blue] (189.880,69.55) rectangle (190.960,76.45);
+\fill[blue] (190.960,69.55) rectangle (192.040,76.45);
+\fill[blue] (192.040,69.55) rectangle (193.120,76.45);
+\fill[blue] (193.120,69.55) rectangle (194.200,76.45);
+\fill[blue] (194.200,69.55) rectangle (195.280,76.45);
+\fill[blue] (195.280,69.55) rectangle (196.360,76.45);
+\fill[blue] (196.360,69.55) rectangle (197.440,76.45);
+\fill[blue] (197.440,69.55) rectangle (198.520,76.45);
+\fill[blue] (198.520,69.55) rectangle (199.600,76.45);
+\fill[blue] (199.600,69.55) rectangle (200.680,76.45);
+\fill[blue] (200.680,69.55) rectangle (201.760,76.45);
+\fill[blue] (201.760,69.55) rectangle (202.840,76.45);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (237.000,73.00) {122};
+\draw[rust,line width=1.05bp] (268.000,73.00) -- (297.279,73.00);
+\fill[rust] (295.429,71.15) rectangle (299.129,74.85);
+\node[anchor=east,text=rust,font=\fontsize{8}{9.5}\selectfont] at (396.000,73.00) {1.220};
+\node[anchor=west,text=ink,font=\fontsize{8}{9.5}\selectfont] at (0.000,60.00) {Two};
+\draw[fine] (43.000,60.00) -- (209.320,60.00);
+\fill[blue] (135.880,56.55) rectangle (136.960,63.45);
+\fill[blue] (136.960,56.55) rectangle (138.040,63.45);
+\fill[blue] (138.040,56.55) rectangle (139.120,63.45);
+\fill[blue] (139.120,56.55) rectangle (140.200,63.45);
+\fill[blue] (140.200,56.55) rectangle (141.280,63.45);
+\fill[blue] (185.560,56.55) rectangle (186.640,63.45);
+\fill[blue] (186.640,56.55) rectangle (187.720,63.45);
+\fill[blue] (187.720,56.55) rectangle (188.800,63.45);
+\fill[blue] (188.800,56.55) rectangle (189.880,63.45);
+\fill[blue] (189.880,56.55) rectangle (190.960,63.45);
+\fill[blue] (190.960,56.55) rectangle (192.040,63.45);
+\fill[blue] (192.040,56.55) rectangle (193.120,63.45);
+\fill[blue] (193.120,56.55) rectangle (194.200,63.45);
+\fill[blue] (194.200,56.55) rectangle (195.280,63.45);
+\fill[blue] (195.280,56.55) rectangle (196.360,63.45);
+\fill[blue] (196.360,56.55) rectangle (197.440,63.45);
+\fill[blue] (197.440,56.55) rectangle (198.520,63.45);
+\fill[blue] (198.520,56.55) rectangle (199.600,63.45);
+\fill[blue] (199.600,56.55) rectangle (200.680,63.45);
+\fill[blue] (200.680,56.55) rectangle (201.760,63.45);
+\fill[blue] (201.760,56.55) rectangle (202.840,63.45);
+\fill[blue] (202.840,56.55) rectangle (203.920,63.45);
+\fill[blue] (203.920,56.55) rectangle (205.000,63.45);
+\fill[blue] (205.000,56.55) rectangle (206.080,63.45);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (237.000,60.00) {---};
+\draw[blue,line width=1.05bp] (268.000,60.00) -- (350.362,60.00);
+\fill[blue] (350.36200144,60) circle (2bp);
+\node[anchor=east,text=blue,font=\fontsize{8}{9.5}\selectfont] at (396.000,60.00) {3.432};
+\node[anchor=west,text=ink,font=\fontsize{8}{9.5}\selectfont] at (0.000,47.00) {Swap};
+\draw[fine] (43.000,47.00) -- (209.320,47.00);
+\fill[blue] (134.800,43.55) rectangle (135.880,50.45);
+\fill[blue] (136.960,43.55) rectangle (138.040,50.45);
+\fill[blue] (138.040,43.55) rectangle (139.120,50.45);
+\fill[blue] (139.120,43.55) rectangle (140.200,50.45);
+\fill[blue] (142.360,43.55) rectangle (143.440,50.45);
+\fill[blue] (185.560,43.55) rectangle (186.640,50.45);
+\fill[blue] (186.640,43.55) rectangle (187.720,50.45);
+\fill[blue] (187.720,43.55) rectangle (188.800,50.45);
+\fill[blue] (188.800,43.55) rectangle (189.880,50.45);
+\fill[blue] (189.880,43.55) rectangle (190.960,50.45);
+\fill[blue] (190.960,43.55) rectangle (192.040,50.45);
+\fill[blue] (192.040,43.55) rectangle (193.120,50.45);
+\fill[blue] (193.120,43.55) rectangle (194.200,50.45);
+\fill[blue] (194.200,43.55) rectangle (195.280,50.45);
+\fill[blue] (195.280,43.55) rectangle (196.360,50.45);
+\fill[blue] (196.360,43.55) rectangle (197.440,50.45);
+\fill[blue] (197.440,43.55) rectangle (198.520,50.45);
+\fill[blue] (198.520,43.55) rectangle (199.600,50.45);
+\fill[blue] (199.600,43.55) rectangle (200.680,50.45);
+\fill[blue] (200.680,43.55) rectangle (201.760,50.45);
+\fill[blue] (201.760,43.55) rectangle (202.840,50.45);
+\fill[blue] (202.840,43.55) rectangle (203.920,50.45);
+\fill[blue] (203.920,43.55) rectangle (205.000,50.45);
+\fill[blue] (205.000,43.55) rectangle (206.080,50.45);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (237.000,47.00) {---};
+\draw[blue,line width=1.05bp] (268.000,47.00) -- (351.429,47.00);
+\fill[blue] (351.4294,47) circle (2bp);
+\node[anchor=east,text=blue,font=\fontsize{8}{9.5}\selectfont] at (396.000,47.00) {3.476};
+\node[anchor=west,text=ink,font=\fontsize{8}{9.5}\selectfont] at (0.000,34.00) {Path};
+\draw[fine] (43.000,34.00) -- (209.320,34.00);
+\fill[blue] (43.000,30.55) rectangle (44.080,37.45);
+\fill[blue] (44.080,30.55) rectangle (45.160,37.45);
+\fill[blue] (45.160,30.55) rectangle (46.240,37.45);
+\fill[blue] (151.000,30.55) rectangle (152.080,37.45);
+\fill[blue] (184.480,30.55) rectangle (185.560,37.45);
+\fill[blue] (185.560,30.55) rectangle (186.640,37.45);
+\fill[blue] (186.640,30.55) rectangle (187.720,37.45);
+\fill[blue] (187.720,30.55) rectangle (188.800,37.45);
+\fill[blue] (188.800,30.55) rectangle (189.880,37.45);
+\fill[blue] (189.880,30.55) rectangle (190.960,37.45);
+\fill[blue] (190.960,30.55) rectangle (192.040,37.45);
+\fill[blue] (192.040,30.55) rectangle (193.120,37.45);
+\fill[blue] (193.120,30.55) rectangle (194.200,37.45);
+\fill[blue] (194.200,30.55) rectangle (195.280,37.45);
+\fill[blue] (195.280,30.55) rectangle (196.360,37.45);
+\fill[blue] (196.360,30.55) rectangle (197.440,37.45);
+\fill[blue] (197.440,30.55) rectangle (198.520,37.45);
+\fill[blue] (198.520,30.55) rectangle (199.600,37.45);
+\fill[blue] (199.600,30.55) rectangle (200.680,37.45);
+\fill[blue] (200.680,30.55) rectangle (201.760,37.45);
+\fill[blue] (201.760,30.55) rectangle (202.840,37.45);
+\fill[blue] (202.840,30.55) rectangle (203.920,37.45);
+\fill[blue] (203.920,30.55) rectangle (205.000,37.45);
+\fill[blue] (205.000,30.55) rectangle (206.080,37.45);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (237.000,34.00) {---};
+\draw[blue,line width=1.05bp] (268.000,34.00) -- (350.543,34.00);
+\fill[blue] (350.54320143999996,34) circle (2bp);
+\node[anchor=east,text=blue,font=\fontsize{8}{9.5}\selectfont] at (396.000,34.00) {3.439};
+\node[anchor=west,text=ink,font=\fontsize{8}{9.5}\selectfont] at (0.000,21.00) {Exact};
+\draw[fine] (43.000,21.00) -- (209.320,21.00);
+\fill[blue] (44.080,17.55) rectangle (45.160,24.45);
+\fill[blue] (45.160,17.55) rectangle (46.240,24.45);
+\fill[blue] (54.880,17.55) rectangle (55.960,24.45);
+\fill[blue] (135.880,17.55) rectangle (136.960,24.45);
+\fill[blue] (185.560,17.55) rectangle (186.640,24.45);
+\fill[blue] (186.640,17.55) rectangle (187.720,24.45);
+\fill[blue] (187.720,17.55) rectangle (188.800,24.45);
+\fill[blue] (188.800,17.55) rectangle (189.880,24.45);
+\fill[blue] (189.880,17.55) rectangle (190.960,24.45);
+\fill[blue] (190.960,17.55) rectangle (192.040,24.45);
+\fill[blue] (192.040,17.55) rectangle (193.120,24.45);
+\fill[blue] (193.120,17.55) rectangle (194.200,24.45);
+\fill[blue] (194.200,17.55) rectangle (195.280,24.45);
+\fill[blue] (195.280,17.55) rectangle (196.360,24.45);
+\fill[blue] (196.360,17.55) rectangle (197.440,24.45);
+\fill[blue] (197.440,17.55) rectangle (198.520,24.45);
+\fill[blue] (198.520,17.55) rectangle (199.600,24.45);
+\fill[blue] (199.600,17.55) rectangle (200.680,24.45);
+\fill[blue] (200.680,17.55) rectangle (201.760,24.45);
+\fill[blue] (201.760,17.55) rectangle (202.840,24.45);
+\fill[blue] (202.840,17.55) rectangle (203.920,24.45);
+\fill[blue] (203.920,17.55) rectangle (205.000,24.45);
+\fill[blue] (205.000,17.55) rectangle (206.080,24.45);
+\node[anchor=center,text=ink,font=\fontsize{8}{9.5}\selectfont] at (237.000,21.00) {121};
+\draw[blue,line width=1.05bp] (268.000,21.00) -- (351.453,21.00);
+\fill[blue] (351.45340006000004,21) circle (2bp);
+\node[anchor=east,text=blue,font=\fontsize{8}{9.5}\selectfont] at (396.000,21.00) {3.477};
+\draw[ax] (268.000,16.00) -- (364.000,16.00);
+\draw[ax] (43.000,16.00) -- (209.320,16.00);
+\end{tikzpicture}
+\end{document}

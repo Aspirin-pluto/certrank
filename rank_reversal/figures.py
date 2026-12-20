@@ -218,5 +218,5 @@ def margins():
 def main():
     if not __debug__:raise SystemExit('Enable assertions')
     timeline();event();exchange();margins()
-    print('PASS raw scores, exact endpoints, exchange example, profile transitions for Figures 1 to 4')
+    print('PASS raw scores, exact endpoints, exchange example, profile transitions for Figures 1 and 3-5')
 if __name__=='__main__':main()

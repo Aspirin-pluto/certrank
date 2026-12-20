@@ -59,8 +59,6 @@
   minimum disclosure, approximation algorithms}
 
 \newcommand{\Arc}{\mathcal A}
-\newcommand{\Rev}{\mathsf{R}}
-\newcommand{\Und}{\mathsf{?}}
 \newcommand{\eps}{\varepsilon}
 \makeatletter
 \newcommand{\tablerows}[1]{\@@input tables/#1.tex }
@@ -70,88 +68,74 @@
 \maketitle
 
 \begin{abstract}
-Two SAT solvers can trade places as the timeout changes. Given final outcomes and solve
-times through a checkpoint, we seek the shortest list of additional times that forces
-opposite PAR-2 wins at two limits by more than a prescribed margin.
+Two SAT solvers can exchange places when the timeout changes. Suppose final outcomes
+and exact solve times through a checkpoint are public. How many later times force both
+PAR-2 leads, whatever values the remaining times take?
 
-At a 60-second checkpoint and a one-second margin, a counting bound is exact on all
-280 pairs needing evidence for both wins in four SAT Competitions and all 38 in two
-later editions. Changing only the margin breaks equality on 185 and 26 of these pairs.
+Sort each solver's late successes by time. We construct a certificate within one record
+of minimum size in polynomial time, leaving at most two contiguous blocks hidden per
+solver. At fixed timeouts three blocks in total can cost linearly many extra records.
+With both timeouts free and any fixed block limit of at least four, deciding whether
+unrestricted selection saves the last record is NP-complete.
 
-Four quotas by solver and status at the earlier limit give a stronger bound. An exchange
-path comes within one record. On each maximal interval of constant path cost, the bound
-certifies optimality on at least half its length. This is sharp. Deciding whether the last
-record can be saved is NP-complete. Across the 102 eligible pairs in 2025 and 2026,
-the bound and path certify a minimum on an average of 99.83\% of the margin range requiring evidence for both wins.
+For 72 reversals at prescribed timeouts in the 2025 and 2026 SAT Competitions,
+one-second margins require 93.6\% of the late times in aggregate. Two blocks suffice for
+70 minima. At these minimum lengths, attaining the largest guaranteed margin requires
+four or more blocks in 29 cases, yet three blocks lose at most 0.626\,ms per instance.
 \end{abstract}
 
 \section{Introduction}
-A shorter timeout changed the parallel winner of the SAT Challenge
-2012~\cite[Section~6.2]{balint2015}. In the 2021 SAT Competition Cloud track, correcting
-the limit from 5\,000 to 1\,000 seconds swapped third and fourth place~\cite{correction2021,cloud2021}.
-How many solve times establish that change?
 
-With outcomes and times through 1\,000\,s public, SLIME wins at 1\,000\,s. At 5\,000\,s
-PMCOMSPS-MPI's total lead clears a one-second mean margin by 611.65\,s. Of 29 late
-solves, the four cheapest omissions cost 441.18\,s in total, the five cheapest 721.15\,s.
-Thus 25 times are needed for those limits. Yet PMCOMSPS-MPI wins at 60\,s, so the
-public data alone establish a reversal at the same margin.
-
-Which limits admit the shortest shared list? We count times disclosed from an
-existing log. A reader moves the other times against each winner. In the 2026 main track, Satsuma 9
-and 10~\cite{data2026} have 304 late solves on 400 instances at a 60\,s checkpoint.
-In $[30,5000]$\,s their largest PAR-2 leads occur just before 3\,519.11\,s and at 5\,000\,s,
-respectively. Proving both exceed one second per instance takes 289 records.
-Move only solver 10's limit to just before 72.88\,s. Its lead falls from 156.31 to
-1.10\,s, yet 254 records suffice.
-
-\begin{figure}[tb]
-\centering
-\includegraphics[width=\linewidth]{witnesses.pdf}
-\caption{Satsuma at a one-second margin. Each tick marks a late solve. The dashed lines
-mark the winning left limits. The 50 hidden times all fall between them.}\label{fig:times}
-\end{figure}
-
-All 50 omissions are solver 10's solves between the limits (Figure~\ref{fig:times}).
-At the first they time out. At the second even the earliest admissible times leave
-solver 9 ahead by over 1.135\,s per instance.
-
-\paragraph*{When is a short list shortest?}
-\emph{Tails} fixes one solver's times and a prefix and suffix of the other's. It finds
-these 254 records. On the 38 later pairs it discloses 10\,731 records against
-the minimum of 10\,724. It is optimal on 35 pairs, yet on 23 of these it fails at
-another margin. The question is when we can certify the list without searching
-over all choices of records.
-
-Counting can use different omissions for the two wins. Fix four quotas by solver
-and status at the earlier limit. In each solved group a unit saved at one win costs
-a unit at the other. Exchange runs along a path. If a step skips the target, the runs
-common to its two ends leave one size to test (Theorem~\ref{thm:one}).
-The bound certifies optimality on at least half of each maximal interval of constant
-path cost (Theorem~\ref{thm:profile}). Figure~\ref{fig:framework} shows what happens in the remaining part.
+Halving the SAT Challenge 2012 timeout to 450\,s changed the simulated Application
+Parallel winner~\cite[Table~17]{balint2015}. Correcting the 2021 Cloud limit from
+5\,000 to 1\,000\,s swapped third and fourth~\cite{cloud2021,correction2021}.
+How much of a run table must a reader inspect to establish both orders from
+individual times? Suppose the reader knows which runs succeeded and the exact times
+through 60\,s. The curator can cite any later times. Each cited measurement has
+to be checked once, even if it supports both wins. Neither aggregate scores nor the
+choice of records can constrain the missing values.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\linewidth]{framework.pdf}
-\caption{Satsuma 10 wins at $p$ and 9 at $q$ (left limits in seconds). At both highlighted
-margins the lower bound is $k_I=257$ and the path yields a list of $k_P=258$ records.
-Rank solver 10's nine solves between the checkpoint and $p$ by increasing $2p-t$.
-The path visits 15 of 36 pairs and skips $(7,8)$. That pair's loss $W=198.60$\,s (diamond) meets
-the target at 1.352\,s but misses at 1.354\,s. The exact minima are 257 and 258, respectively.}\label{fig:framework}
+\includegraphics[width=\linewidth]{selection.pdf}
+\caption{Five ways to disclose 291 of 315 solve times. Each row
+hides 24 times. Bars show their ranks on $A$, shading marks solves after 2\,500\,s.
+The next column gives the hidden rank on $B$, if any. The smaller guaranteed lead
+must exceed the dashed two-second threshold to certify both wins at that margin.}\label{fig:selection}
+\end{figure}
+
+Consider 2026 entries 6 and 12~\cite{data2026}. Entry 6 wins at 2\,500\,s and 12 at
+5\,000\,s. At a margin of one second per instance, 291 of 315 late times are
+necessary. Figure~\ref{fig:selection} fixes that length. One hidden block per solver (Split)
+guarantees about 1.220\,s. Both on the early winner (Two) give 3.432\,s.
+Two exchanges (Swap) come within 1.1\,ms of the optimum.
+
+Blocks restrict the curator's search. The reader checks both wins using just
+the public table and the cited times, without their ranks. We use the curator's
+full log to prove minimality. Theorem~\ref{thm:blocks} shows why
+four blocks suffice within one disclosure even when three perform poorly.
+
+\emph{Fixed} specifies both timeouts. \emph{Horizon} asks if some earlier timeout reverses
+the final order. \emph{Free} allows both to vary. For Satsuma entries 9 and 10,
+Horizon needs 289 records at one second, Free just 254. In Figure~\ref{fig:framework},
+a one-record saving depends on which two early solves are left hidden.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.99\linewidth]{framework.pdf}
+\caption{Free on Satsuma. Rank nine solves by increasing loss at $p$. The path
+visits 15 of 36 pairs. Pair $(7,8)$ hits the target at 1.352\,s but misses at
+1.354\,s. The minimum rises from 257 to 258 with the same bounds at both margins.}\label{fig:framework}
 \end{figure}
 
 \paragraph*{Related work.}
-SAT studies track leaders~\cite{vangelder2011}, rescore competitions~\cite{balint2015,mann}
-and compare solvers across limits~\cite{graham,wurth}. Active benchmarking selects runs~\cite{fuchs2025,iser2026}.
-Matricon et al.~\cite{matricon2025} reweight benchmarks. We keep runs and weights fixed.
-
-In offline verification~\cite{cheapest,schloeter} with priced information~\cite{charikar,erlebach2015},
-Sui and Tang~\cite[Theorem~2 and Corollary~3]{suitang} minimise observations for a top-$k$ set.
-Full-sample expected shortfall with adverse ties covers our one-budget, zero-margin mean
-test on disjoint rows. At two fixed limits, feasible lists are explanations of
-rejection~\cite{reject} (Section~\ref{sec:disclose}). A covering LP gives a one-record
-guarantee~\cite{pritchard,kubo}. Linking each run's losses across limits reveals
-where that record matters.
+Rankings depend on ties~\cite{vangelder2011}, time limits~\cite{balint2015,mann}, scoring~\cite{graham}
+and anytime quality~\cite{wurth}. Benchmark selection~\cite{fuchs2025,iser2026} and reweighting~\cite{matricon2025}
+estimate performance with fewer runs. Here all runs have taken place and retain
+their weights. In offline verification~\cite{cheapest,schloeter} with priced information~\cite{charikar,erlebach2015},
+Sui and Tang~\cite{suitang} certify one top-$k$ set. Our two opposite orders share
+one list. LP rounding already gives additive one for two unit-cost covers~\cite{pritchard,kubo}.
+We ask how many intervals in solve order suffice for that guarantee.
 
 \section{Certifying a reversal over a budget interval}\label{sec:cert}
 
@@ -169,11 +153,11 @@ $D(p;\mathbf t)>\eps$ and $D(q;\mathbf t)<-\eps$ for budgets in either order.
 
 A completion of the public table $\Arc$ chooses one time per record independently from
 its closed interval $[l_j,u_j]\subseteq[0,H]\cup\{\infty\}$. A solve after checkpoint $c$ lies in
-$[c+\delta,H]$ for tick $\delta$. At $H$, PAR-2 charges $2H$ for failure and $H$ for a last-tick solve.
+$[c+\sigma,H]$ for tick size $\sigma$. At $H$, PAR-2 charges $2H$ for failure and $H$ for a last-tick solve.
 
 \begin{figure}[b]
 \centering
-\includegraphics[width=\linewidth]{event.pdf}
+\includegraphics[width=.91\linewidth]{event.pdf}
 \caption{Total PAR-2 gap $G(z)=nD(z)$, v3 minus v1. Open circles mark left limits,
 filled circles event values. Positive values favour v1, which leads for 179.8\,ms.
 At $z=41.3$\,s the total gap is $0.489$\,s.}\label{fig:event}
@@ -186,42 +170,34 @@ and find both budgets in $O(n\log n)$ arithmetic operations and $O(n)$ space.
 \end{theorem}
 
 \begin{proof}
-For fixed $z$ each cost is nondecreasing in $t$. Let $\mathbf l^s$
-and $\mathbf u^s$ be the lower and upper endpoints for solver $s$.
-Then
+Cost is nondecreasing in $t$. With endpoint vectors $\mathbf l^s,\mathbf u^s$ for solver $s$,
 \begin{equation}\label{eq:LU}
  L(z)=D(z;\mathbf u^A,\mathbf l^B)
  \ \le\ D(z;\mathbf t)\ \le\
  U(z)=D(z;\mathbf l^A,\mathbf u^B).
 \end{equation}
-The two endpoint vectors are completions. If both reverse, their respective $A$ and
-$B$ wins hold throughout $\Arc$ by~\eqref{eq:LU}. It suffices to test $\sup L>\eps$ and $\sup(-U)>\eps$.
-
-Let $F$ contain $a,H$ and all finite endpoints in the window. Between consecutive
-events $x<y$ each $g\in\{L,-U\}$ is affine on $[x,y)$, so its supremum is the
-maximum over the \emph{sites} $E=F\cup\{y^-:y\in F,\ y>a\}$. A winning event is a
-witness. If $g(x)\le\eps<g(y^-)$, the midpoint between the crossing of $\eps$ and $y$ wins.
-
-Sweep the four sorted endpoint lists. With $j$ solves of sum $P_j$, each costs
-$P_j+\lambda(n-j)z$ or $-j$ for solved count. Evaluate left limits before processing
-ties, then the event. Each list advances at most $n$ times.
+Both extremes are completions, so by~\eqref{eq:LU} reversal for all is equivalent to $\sup L>\eps$
+and $\sup(-U)>\eps$. Let $F$ contain $a,H$ and the finite endpoints in the window. Between
+events $x<y$, $L,-U$ are affine on $[x,y)$. Test $E=F\cup\{y^-:y\in F,\ y>a\}$.
+For a winning left limit use $x$ if it wins, else the midpoint from the crossing to $y$.
+Sweep four sorted lists, processing ties after testing the left limit. Each advances at
+most $n$ times and costs $P_j+\lambda(n-j)z$ for $j$ solves of sum $P_j$, or $-j$ for solved count.
 \end{proof}
 
-In 2022~\cite{data2022}, \texttt{kissat-els-v3} beats \texttt{kissat-els-v1} at every solve event of the pair in
-$[30,5000]$\,s. Yet just before 41.3983\,s, v1's lead approaches 1.079\,s in total, or
-2.70\,ms per instance (Figure~\ref{fig:event}).
+In 2022~\cite{data2022}, \texttt{kissat-els-v3} beats \texttt{kissat-els-v1} at every solve event on
+$[30,5000]$\,s. Just before 41.3983\,s, v1 leads by nearly 2.70\,ms per instance (Figure~\ref{fig:event}).
 
 \section{Minimum disclosure}\label{sec:disclose}
-
-The curator knows a reversing table $\mathbf t\in\Arc$ with $m$ uncertain records indexed by $J$.
-Fixing the times in $S\subseteq J$ gives bounds $L_S,U_S$. By Theorem~\ref{thm:exact},
+A curator knows $\mathbf t\in\Arc$ with $m$ uncertain times indexed by $J$.
+Revealing $S\subseteq J$ gives bounds $L_S,U_S$. By Theorem~\ref{thm:exact}, the minimum is
 \begin{equation}\label{eq:opt}
  k^*=\min\bigl\{|S|:\ \exists p,q\in[a,H],\
  L_S(p)>\eps,\ U_S(q)<-\eps\bigr\}.
 \end{equation}
-A \emph{certificate} $(p,q,S)$ charges one unit per listed time. The reader takes these
-times as given and checks both adverse endpoints. The curator tests minimality on
-the full table since a shorter list may use unseen times.
+This defines Free. Horizon fixes $B$ as final winner and $q=H$. Fixed also prescribes $p<H$.
+We minimise only for reversals of the full log. Each record counts once. The reader
+checks both wins by~\eqref{eq:LU}. For a budget $k$, maximise the smaller guaranteed
+lead over lists of size $k$ and allowed sites. This ceiling exceeds $\eps$ iff $k^*\le k$.
 
 Write $G(z)=nD(z;\mathbf t)$ for the observed total gap. Leaving a
 record $j$ of $A$ hidden reduces the two guaranteed leads by
@@ -235,65 +211,56 @@ $R=J\setminus S$ the guaranteed total leads are
  nL_S(p)=G(p)-\sum_{j\in R}x_j(p),\qquad
  -nU_S(q)=-G(q)-\sum_{j\in R}y_j(q).
 \end{equation}
-In PAR-2, first loss jumps from zero to $2p-t_j\ge p$ when $t_j\le p<u_j$
-for an $A$ solve. A cluster of solves can thus produce a large lead that is costly to prove.
+For PAR-2, hiding an $A$ solve at $t_j\le p<u_j$ costs $2p-t_j\ge p$.
 
 \begin{theorem}\label{prop:peak}
-For every even $m\ge4$ there is a PAR-2 archive with a common checkpoint
-and neither win certified. One disclosure certifies a reversal. Requiring
-the win of $A$ at its unique largest lead forces all $m$ disclosures,
-even with the budget for $B$ free.
+For every even $m\ge4$ there are single-checkpoint PAR-2 tables with neither win public exhibiting the following separations. (i) Free costs one but requiring $A$'s unique peak costs $m$.
+(ii) Free costs two but Horizon costs $m$.
 \end{theorem}
 \begin{proof}
-Take $n=2m+3$, $a=c=6m+10$, $H=c+n-1+m(c-1)/2$ and $\eps=1$.
-All $B$ runs solve at $c$. On $A$, $m+2$ solve at 4, one fails and
-the $m$ late solves occur once at $t=c+3$ and otherwise at $v=c+6m$.
-Charging all late runs $2h$ at budget $h$ gives total gap
-$n-1-2(m+1)(h-c)$. This equals $nL$ below $H$ and $nU$ before
-$c+1$. From $c+1$ onwards $nU$ decreases to $1-n$ at $H$.
-Thus neither win is public. Revealing $t$ gives $nL_S(t)=n+6$ and
-$nU_S(H)=-n-1$. The observed gap decreases between jumps, with
-$G(c),G(t),G(v)$ equal to $n-1,n+6,n+4m-4$. At the unique peak $v$,
-each omission loses at least $v>4m-4$.
+Take $n=2m+3$, $a=c=6m+10$, $\eps=1$, unit ticks. All $B$ runs solve at $c$.
+On $A$, $m+2$ solve at 4, one fails and $m$ solve late. Charging the latter $2z$
+gives $D_0(z)=n-1-2(m+1)(z-c)$, equal to $nL$ below $H$ and $nU$ before $c+1$.
+
+(i) Set $H=c+n-1+m(c-1)/2$. One late solve is at $t=c+3$, the rest at $v=c+6m$.
+From $c+1$ on, $nU$ decreases to $1-n$ at $H$. Revealing $t$ gives $nL_S(t)=n+6$
+and $nU_S(H)=-n-1$. The gap decreases between jumps, reaching $n-1,n+6,n+4m-4$
+at $c,t,v$. Each omission at the peak $v$ costs at least $v>4m-4$.
+
+(ii) Set $H=c+2m^2+4m+3$. One late solve is at $T=H-1$, the rest at $t=c+2$.
+Now $G(H)=-n-1$, so hiding any time costs $B$ at least one and loses the strict win.
+Reveal $T$ and one $t$. Then $nL_S(t)=D_0(t)+t>n$ and
+$nU_S(T^-)=G(H)+2-T+m-2<-n$. Revealing only $T$ gives $nL_S=D_0$ below $T$ and $G(z)\le G(T)=1-n$ thereafter. Even revealing all but $T$ leaves no $B$ win.
+$nU_S=D_0$ before $c+1$, $D_0+2z-c-1>0$ until $t$, then decreases on $[t,H]$ to $G(H)+T-c-1>-n$. Thus two are necessary.
 \end{proof}
 
-Add all finite observed times in the window to $F$ to form $F^+$. The resulting sites
-$E^+$ work in~\eqref{eq:opt} for every $S$. Scale rational times to integer ticks but
-keep budgets continuous. With $\eps$ in ticks or solved fractions, the least qualifying
-integer total is $\theta=\lfloor n\eps\rfloor+1$. Apply this threshold before relaxing
-either constraint. Since each disclosure restores both losses, the test is
+Add observed events to $F$ to obtain sites $E^+$ valid for every list. Use integer
+ticks for times and prescribed sites, including $p$ in Fixed. Free budgets remain
+continuous. At event sites and left limits the least winning total in ticks or counts is $\theta=\lfloor n\eps\rfloor+1$. Each disclosure restores both losses, so require
 \begin{equation}\label{eq:cover}
  \sum_{j\in S}x_j(p)\ge r_1(p)=[\theta-nL(p)]_+,\qquad
  \sum_{j\in S}y_j(q)\ge r_2(q)=[\theta+nU(q)]_+ .
 \end{equation}
-Here $[b]_+=\max(0,b)$.
-When $n\eps$ is integral, a qualifying PAR-2 site $z^-$ can always
-be realised at $z-1/(2n+1)$ ticks. The slack is at least one tick,
-and the total gap changes at rate at most $2n$ on the preceding piece.
+Here $[b]_+=\max(0,b)$. For integral $n\eps$ a winning PAR-2 left limit
+$z^-$ gives a win at $z-1/(2n+1)$ ticks by unit slack and slope at most $2n$ in magnitude.
 
-For a feasible pair set $u=G(p)-\theta$, $v=-G(q)-\theta$.
-Give feature $j$ value zero and range $[-x_j(p),y_j(q)]$.
-Fixing the features in $S$ forces their full sum into
-$(-u-\tfrac12,v+\tfrac12)$ exactly under~\eqref{eq:cover}, since the
-extrema $-\sum_{j\in R}x_j(p)$ and $\sum_{j\in R}y_j(q)$ are integers.
-Thus feasible lists at fixed sites coincide with explanations of
-rejection for a linear score~\cite[Definition~3]{reject}. Varying the sites
-changes both feature ranges and thresholds.
+For Cloud, mask 29 solves past 1\,000\,s at 0.01\,s resolution. At $\eps=1$\,s proving
+both specified orders needs 25 times. The cheapest four and five omissions cost
+441.18 and 721.15\,s against 611.65\,s slack at 5\,000\,s. Free needs none by the
+public reversal from 60 to 1\,000\,s.
 
-At each site a shortest prefix by decreasing gain covers one deficit optimally.
-Minimising over sites gives $k_+,k_-$. If one win is public, the other prefix is optimal.
-\emph{Union} combines these prefixes at cost at most $k_++k_-\le2k^*$.
-\emph{Reuse} credits one prefix at every site for the other win, takes a shortest extension
-and keeps the better order. Both break length ties by earliest site and gain ties by index. Reuse never
-costs more than Union since the unused part of the second prefix suffices.
+At feasible sites put $u=G(p)-\theta$, $v=-G(q)-\theta$. Give each run a zero feature
+ranging over $[-x_j(p),y_j(q)]$. By integrality of extreme sums, fixing $S$ forces the sum
+into $(-u-\tfrac12,v+\tfrac12)$ iff~\eqref{eq:cover} holds. This explains rejection~\cite[Definition~3]{reject} for site-dependent ranges.
+
+Decreasing gains give shortest one-sided prefixes of minimum lengths $k_+,k_-$ over sites.
+A public win leaves just the other prefix. \emph{Union} joins both. \emph{Reuse} extends one optimally
+over opposite sites and tries both orders. Break ties by site then index.
 
 \subsection{Committing to one win}\label{sec:sep}
-
-Call~\eqref{eq:opt} $\mathrm{Free}$. $\mathrm{Separate}$ restricts $p,q$ to budgets where $k_+,k_-$ records
-respectively suffice, allowing all ties and any joint list.
-
-A \emph{single-checkpoint} release gives all outcomes and solve times through $c$.
-Later successes share $[\ell,H]$ with $\ell=c+1$ on an integer clock. Both $c,H$ are inputs.
+\emph{Separate} restricts Free to limits attaining $k_+,k_-$, retaining ties and optimising
+the joint list. A single checkpoint makes outcomes and times through $c$ public.
+Later solves share $[\ell,H]$, $\ell=c+1$ in ticks. Both $c,H$ are inputs.
 
 \begin{theorem}\label{thm:reuse}
 Reuse costs at most $2k^*$. Under single-checkpoint PAR-2 with
@@ -302,20 +269,15 @@ one-sided sets of size $k$ each. Starting with either set and
 extending optimally costs $2k$, while $k^*=k+2$.
 \end{theorem}
 \begin{proof}
-Union gives the upper bound. Set $n=8k-2$, $a=c=4$, $H=10k^3$.
+Union costs at most $k_++k_-\le2k^*$. Set $n=8k-2$, $a=c=4$, $H=10k^3$.
 Solver $B$ solves $6k-3$ at 4. Solver $A$ solves $4k-2$ at 2 and
 has late groups $X,Z,Y$ of sizes $k,k-2,k$ at $7,z=7k,y=H-4k^2$.
 All other runs fail. Reveal $i,j,r$ from these groups, totalling at most
 $2k-1$. Charging all late runs $2h$ gives gap $-(4k-2)(h-4)$.
 Below $H$, $nL_S(h)\le2k-1$ since each disclosure saves at most $[2h-7]_+$.
-At $H$,
-\[
- nL_S(H)-n=(i+j-k)H+8k-6-7i-7kj+4k^2r .
-\]
-Hence $i+j\ge k$, with only $X$ sufficient at size $k$.
-Before 5 the gap exceeds $-n$. On $[5,7)$ at least $k-1$ hidden runs can solve
-at 5, keeping $nU_S>-n$.
-For $h\ge7$,
+At $H$, $nL_S(H)-n=(i+j-k)H+8k-6-7i-7kj+4k^2r$. Hence $i+j\ge k$,
+with only $X$ sufficient at size $k$. Before 5 the gap exceeds $-n$. On $[5,7)$ at
+least $k-1$ hidden runs can solve at 5, keeping $nU_S>-n$. For $h\ge7$,
 \[
  nU_S(h)+n\ge 2(z-h-i)+(k-j-r)(2h-5)+j(2h-z)\mathbf1_{h\ge z},
 \]
@@ -331,8 +293,7 @@ the optimal sites qualify. Otherwise the union of two shortest lists suffices.
 
 \subsection{Hardness with a single checkpoint}
 
-With fixed sites and omission count, maximising the smaller lead is two-scenario
-min--max selection with offsets~\cite{kasperski}. Complementary costs can force a
+Fixed sites and size give two-scenario min--max selection with offsets~\cite{kasperski}. Complementary costs can force a
 subset sum~\cite{kulik}. Here one PAR-2 log must generate both costs and force the sites.
 
 \begin{theorem}\label{thm:checkpoint}
@@ -345,54 +306,30 @@ it is NP-hard to distinguish optimum $K$ from optimum $K+1$.
 \end{theorem}
 
 \begin{proof}
-Take a subset sum instance~\cite{karp} with $r$ positive integer weights,
-sum $V$, and target $0<b<V$. Append $8r$ zeros to obtain
-$w_1,\ldots,w_{9r}$. Put $n=30r-1$, $K=6r$, and
-\[
- M=1000r(V+1),\quad \ell=3M,\quad c=\ell-1,\quad a=c-1,\quad
- H=6M-25,\quad \tau=H-3.
-\]
-Solver $B$ has $27r$ solves at $a$. Solver $A$ has $13r$ solves at 1
-and $r$ at $c-40$, followed by $9r$ solves at $t_i=\ell+P+3r w_i$
-with $P=M+76-(V-b)$ and $3r$ at $\tau$. All unlisted runs fail.
-Only the last two groups of $A$ are uncertain. We have
-$0.9M\le P\le t_i-\ell\le1.1M$. All realised solves precede $H$,
-while each public interval $[\ell,H]$ still admits a solve at $H$.
+Pad $r$ positive subset sum weights~\cite{karp} of sum $V$ and target $0<b<V$ with
+$8r$ zeros to get $w_1,\ldots,w_{9r}$. Set $n=30r-1$, $K=6r$, $M=1000r(V+1)$, $\ell=3M$,
+$c=\ell-1$, $a=c-1$, $H=6M-25$, $\tau=H-3$. Solver $B$ solves $27r$ at $a$. Solver $A$
+solves $13r$ at 1 and $r$ at $c-40$, then $9r$ at $t_i=\ell+P+3r w_i$ with $P=M+76-(V-b)$
+and $3r$ at $\tau$. Only these last two groups are uncertain, with $0.9M\le P\le t_i-\ell\le1.1M$.
+All other runs fail.
 
-Charging each uncertain run $2z$ gives the gap sum $B_0(z)=-26r(z-c)$.
-For $a\le z<\ell$ both bounds in total cost equal $B_0(z)$, so their
-absolute values are at most $26r<n$. In the complete table
-\[
- G(\tau^-)=B_0(\tau)+9r(2\tau-\ell-P)-3rV=-30r-6rP-3rb<-n.
-\]
-At $\tau$ the gap jumps up by $3r\tau$, then decreases with slope
-$-2r$. Thus $G(z)\ge G(H)=G(\tau^-)+3r\tau-6r>n$ on $[\tau,H]$.
+Charging uncertain runs $2z$ gives $B_0(z)=-26r(z-c)$, equal to both total bounds
+for $a\le z<\ell$ with $|B_0|\le26r<n$. The complete gap at $\tau^-$ equals
+$B_0(\tau)+9r(2\tau-\ell-P)-3rV=-30r-6rP-3rb<-n$. It jumps by $3r\tau$, then
+falls with slope $-2r$, giving $G(z)\ge G(H)=G(\tau^-)+3r\tau-6r>n$ on $[\tau,H]$.
 
-We localise the two wins for all lists of size at most $K$ at once.
-Write $\rho\ge6r$ for the number hidden and $j$ for the number hidden
-at $\tau$. The bounds below also hold for fractional disclosures
-by interpolating each run's contribution between its hidden and
-disclosed values and counting mass in place of cardinality.
-
-Until the first $t_i$, $nL_S=B_0$. For $\ell+P\le z<H$ at most
-$6r$ units of disclosed mass can save anything, so
-\[
- nL_S(z)\le B_0(z)+6r(2z-\ell-P)
- \le -26r+18rM-20rP<0 .
-\]
-Thus $A$ needs $H$. On $[\ell,\max_i t_i]$ the hidden mass gives
-\[
- nU_S(z)\ge B_0(z)+6r(2z-\ell)
- =-26r+18rM-14r(z-\ell)>0 .
-\]
+For cost at most $K$, let $\rho\ge6r$ be the hidden mass and $j$ its part at $\tau$, allowing
+fractions by interpolating each contribution between hidden and disclosed values.
+Until the first $t_i$, $nL_S=B_0$. For $\ell+P\le z<H$ the $6r$ units available give
+$nL_S(z)\le B_0(z)+6r(2z-\ell-P)\le -26r+18rM-20rP<0$. Thus $A$ needs $H$.
+On $[\ell,\max_i t_i]$ hidden mass gives $nU_S(z)\ge B_0(z)+6r(2z-\ell)
+=-26r+18rM-14r(z-\ell)>0$.
 On $[\max_i t_i,\tau)$ the slope is $-26r+2(9r+j)<0$.
 Thereafter $nU_S\ge G>n$. Hence $B$ can win exactly when
 $nU_S(\tau^-)<-n$.
 
-A hidden variable record costs $H-t_i$ of the first lead and
-$t_i-\ell$ of the second. For a hidden record at $\tau$ the two
-losses sum to $(H-\tau)+(2\tau-\ell)=H-\ell+\tau$. Subtracting
-the two worst gaps gives
+Hidden variables lose $H-t_i$ and $t_i-\ell$. A hidden solve at $\tau$ loses
+$(H-\tau)+(2\tau-\ell)=H-\ell+\tau$ in total. Hence
 \begin{equation}\label{eq:balance}
 \begin{aligned}
  nL_S(H)-nU_S(\tau^-)
@@ -402,101 +339,69 @@ the two worst gaps gives
 \end{equation}
 For integral lists each lead must reach $\theta=n+1=30r$.
 Thus $\rho=6r$, $j=0$ and both leads must equal $30r$.
-Writing $s$ for the sum of hidden weights and adding back the
-hidden losses at $\tau^-$ yields
-\[
- nU_S(\tau^-)=-30r+3r(s-b),\qquad nL_S(H)=30r+3r(s-b).
-\]
-Both wins hold exactly for $s=b$. Any subset can be padded to
-$6r$ hidden variables with zeros. Conversely, removing the zeros
-recovers a subset of weight $b$.
+For hidden weight sum $s$, $nU_S(\tau^-)=-30r+3r(s-b)$ and $nL_S(H)=30r+3r(s-b)$.
+Thus $s=b$ suffices and is necessary. Pad a solution with zeros to $6r$ or drop them to recover one.
 
-One extra entry always suffices. Hide only $6r-1$ zero-weight runs.
-Then $nU_S(\tau^-)=-30r-3rb-P$ and
-$nL_S(H)=30r-3rb+H-\ell-P>n$, since $H-\ell-P>3rb$.
-The slope bound converts either strict left-limit win to one at $\tau-1/(2n+1)$.
-The converse follows from monotonicity just before $\tau$. The input has polynomial
-bit length. Theorem~\ref{thm:exact} gives membership in NP.
+Hiding $6r-1$ zeros gives $nU_S(\tau^-)=-30r-3rb-P$ and
+$nL_S(H)=30r-3rb+H-\ell-P>n$ since $H-\ell-P>3rb$. The slope bound converts
+either left-limit win to one at $\tau-1/(2n+1)$, with the converse by monotonicity.
+The input has polynomial bit length. Theorem~\ref{thm:exact} gives NP membership.
 \end{proof}
 
-At each feasible pair, start with the empty list. Skip each record or add both gains.
-For each size and first gain clipped at $r_1$, keep the greatest second gain since
-future gains add. Return the least feasible size. As $r_1\le2mH$, two layers use
+At fixed sites skip or disclose each record. For each size and first gain clipped at $r_1$,
+keep the largest second gain since future gains add. As $r_1\le2mH$, two layers use
 $O((m+1)(1+2mH))$ space and all pairs take $O(n^2(m+1)^2(1+2mH))$ operations.
-At prescribed rational $q$ retain exact second gains and test $-nU_S(q)>n\eps$ directly.
+For the off-tick $q$ of Theorem~\ref{thm:checkpoint} retain exact rational second gains and
+test $-nU_S(q)>n\eps$ directly.
 
 \section{From a short list to a proof of minimality}\label{sec:search}
 
 \subsection{Why a prefix and a suffix often suffice}
 
-Consider single-checkpoint PAR-2 with neither win public. Order $t^-<t$, using
-the event time but the pre-event solve status at $t^-$. Name the earlier winner $A$,
-so $\ell\le p<q$ in $E^+$. For eligible sites $u=G(p)-\theta$ and $v=-G(q)-\theta$
-are nonnegative. Put $D_p=2p-\ell$ and split the late records into
-\[
- E_p=\{A\text{ solved by }p\}\cup\{B\text{ unfinished at }p\},
- \qquad R_p=J\setminus E_p .
-\]
-On $E_p$ a solved $A$ loses $2p-t$ then $t-\ell$, an unfinished $B$ already loses
-$D_p$ at $p$. Thus $x_j(p)\ge p$ and $x_j(p)+y_j(q)\ge D_p$. A solve of $A$ in $(p,q]$
-instead loses zero then $t-\ell$.
+Use single-checkpoint PAR-2 with neither win public. At $t^-$ use time $t$ with pre-event
+status. Call the earlier winner $A$. Include prescribed sites. At $\ell\le p<q$ put $u=G(p)-\theta$,
+$v=-G(q)-\theta$ and $D_p=2p-\ell$. Let $E_p$ contain late $A$ solves completed by $p$ and
+late $B$ solves unfinished then. Put $R_p=J\setminus E_p$.
+On $E_p$, $x_j(p)\ge p$ and $x_j(p)+y_j(q)\ge D_p$ by~\eqref{eq:gains}. A solve of $A$
+in $(p,q]$ loses zero then $t-\ell$.
 
 \emph{Tails} fixes all late times of $B$. In $A$'s sorted late times disclose the shortest
-prefix forcing a win for $A$ somewhere, then the shortest suffix of the remainder forcing
-a win for $B$ somewhere. Try both choices of fixed solver and keep the smaller size $k_T$.
+prefix forcing an $A$ win, then the shortest remaining suffix forcing a $B$ win.
+Try both fixed solvers and take the smaller size $k_T$.
 
 \begin{theorem}\label{thm:tails}
-Tails takes $O(n\log n)$ time and $O(n)$ space. For a list feasible at these sites with
- $h$ records hidden, let $e$ of them belong to $E_p$.
-Let $d$ count late solves of $A$ in $(p,q]$, counting only those
-with $t\le H-p+\ell$ if $q$ is the event $H$. Put
-$\delta=\max\{e,h-d\}$. Let $w$ count how many of these $d$ records
-belong to the first prefix chosen by Reuse when starting with $A$.
-Then
-\[
- \mathrm{Tails}\le m-h+\delta,\qquad
- \mathrm{Reuse}\le m-h+\delta+w .
-\]
+Tails takes $O(n\log n)$ time and $O(n)$ space. Of $h$ feasible omissions, let $e$ lie in $E_p$.
+Let $d$ count $A$ solves in $(p,q]$, requiring $t\le H-p+\ell$ when $q$ is the event $H$.
+Put $\delta=\max\{e,h-d\}$. If Reuse starts with $A$ and its first prefix includes $w$ of
+these $d$ solves, then $\mathrm{Tails}\le m-h+\delta$ and $\mathrm{Reuse}\le m-h+\delta+w$.
 \end{theorem}
 \begin{proof}
-Among runs of $A$, first loss is nonincreasing and second loss
-nondecreasing in solve time. Prefix sums and binary search for
-each site give both passes in the stated time and space.
-The $d$ runs cost zero at $p$. At $q<H$ or $H^-$ their second
-loss is at most $q-\ell$. Other members of $R_p$ cost $2q-\ell$
-or at least $2q-p$. At the event $H$ a solve of $B$ by $p$ costs
-at least $H-p$, explaining the cutoff on $t$.
+In solve order on $A$, first loss is nonincreasing and second loss nondecreasing.
+Prefix sums and binary search per site give the time and space bounds. The $d$ solves
+cost zero at $p$. Up to $H^-$ they lose at most $q-\ell$ at $q$, others in $R_p$ at least $2q-p$.
+At $H$, solved $B$ runs lose at least $H-p$, giving the cutoff.
 
-Thus the earliest $\min(d,h-e)$ of the $d$ runs fit the second
-allowance. With $B$ fixed, disclosing the solves of $A$ through
-$p$ proves its win, so Tails ends its prefix no later. Shifting
-the block just after that prefix can only reduce its second loss.
-This leaves at least $h-\delta$ times free. For Reuse, keep the
-unshifted block and disclose everything else. Adding the chosen
-prefix fixes at most $w$ more runs, and Reuse chooses a cheapest
-extension.
+Thus the earliest $\min(d,h-e)$ of the $d$ solves fit both allowances. With $B$ fixed,
+disclosing $A$ through $p$ proves its win. Tails stops its prefix no later. Shifting the
+block left to follow it cannot raise the second loss, so $h-\delta$ omissions remain.
+For Reuse disclose everything outside the unshifted block. The first prefix fixes
+at most $w$ more records and the extension is cheapest possible.
 \end{proof}
 
 \subsection{A bound from two counts}\label{sec:bound}
 
 For $W=E_p$ or $R_p$ write $X_W(i)$ for the sum of the $i$ smallest
 first losses in $W$ and $Y_W(i)$ for its second-loss counterpart.
-To leave $h$ records hidden
-at an eligible pair, some integer $e$ with
-$0\le e\le |E_p|$ and $0\le h-e\le |R_p|$ must satisfy
+To hide $h$ records at eligible sites,
+some $0\le e\le |E_p|$ with $0\le h-e\le |R_p|$ must satisfy
 \begin{equation}\label{eq:group}
-\begin{aligned}
- X_{E_p}(e)+X_{R_p}(h-e)&\le u,\\
- Y_{R_p}(h-e)+[eD_p-u]_+&\le v .
-\end{aligned}
+ X_{E_p}(e)+X_{R_p}(h-e)\le u,\qquad Y_{R_p}(h-e)+[eD_p-u]_+\le v .
 \end{equation}
-The $e$ runs cost at least $eD_p$ in total and at most $u$ at $p$. The remaining
-$h-e$ cost at least their respective minima. Sorting and prefix sums test all $e$
-in $O(m\log(m+1))$ time per pair. Reducing either count preserves feasibility.
-
-Let $h_c$ be the largest passing $h$ over both orders and all eligible pairs.
-The \emph{count bound} $k_c=m-h_c$ can fall below $k^*$ because the two $R_p$
-minima can use different runs or the $e$ runs can lose more than $[eD_p-u]_+$ at $q$.
+The $e$ runs lose at least $eD_p$ in total and at most $u$ at $p$. Prefix sums test all
+$e$ in $O(m\log(m+1))$ per pair. Decreasing either count preserves feasibility.
+Write $h_c$ for the largest passing $h$ over all sites and orders. The bound $k_c=m-h_c$
+can be loose since the $R_p$ minima can use different records and $[eD_p-u]_+$ can
+underestimate the second loss.
 
 \subsection{One interval for both wins}\label{sec:interval}
 
@@ -515,13 +420,10 @@ The losses follow from~\eqref{eq:gains}.
 \bottomrule
 \end{array}
 \]
-A \emph{split} assigns integer counts within the four group sizes
-with $i+j+\alpha+\beta=h$ and $i+\beta=e$. In the last two groups
-the first loss is constant. Take the smallest second losses, with
-sums $P_A(\alpha),P_B(\beta)$. In the first two groups the sum of
-the losses is constant, respectively $D_p,D_q$. Write $W$ for the sum
-of first losses of the $i+j$ chosen runs in these groups.
-The split works exactly when some such $W$ satisfies
+A \emph{split} fixes counts within group sizes with $i+j+\alpha+\beta=h$, $i+\beta=e$.
+In the last two groups first losses are constant, so take the least second losses,
+totalling $P_A(\alpha),P_B(\beta)$. In the solved groups each run loses $D_p$ or $D_q$
+in total. Thus a split works iff the selected solved runs have first-loss sum $W$ with
 \begin{equation}\label{eq:target}
    W_-=iD_p+jD_q+P_A(\alpha)+P_B(\beta)-v
        \ \le\ W\ \le\ W_+=u-\beta D_p .
@@ -543,46 +445,32 @@ Given overlap, any one of $M\ge W_-$, $N\le W_+$ or $\omega\ge\Delta$
 suffices. A single such split at $h=h_c$ proves $k^*=k_c$.
 \end{theorem}
 \begin{proof}
-Every possible sum lies in $[M,N]$, and both extremes are attainable.
-Suppose $M<W_-\le W_+<N$. Adapt the adjacent exchanges in the proof of
-Nathanson's restricted sumset bound~\cite[proof of Theorem~1]{nathanson}.
-In the first list start with the prefix. Move the rightmost selected
-index one position at a time to the last position, the penultimate
-one to the next-to-last, and so on. Do the same in the other list.
-Each move replaces one record by its neighbour, allowing zero steps
-for ties. The sum goes from $M$ to $N$ in steps of at most $\Delta$.
-The first sum at least $W_-$ is at most $W_--1+\Delta\le W_+$ when
-$\omega\ge\Delta$. Equation~\eqref{eq:target} gives the two wins.
-At $h_c$ the lower bound proves minimality.
+The extremes $M,N$ are attainable. Suppose $M<W_-\le W_+<N$. Adapt
+Nathanson's adjacent exchanges~\cite[proof of Theorem~1]{nathanson}. From the first prefix move its last index
+one step at a time to the end, the penultimate to the next-to-last, and so on. Repeat
+in the other list. The sum rises from $M$ to $N$ by at most $\Delta$ per step. For $\omega\ge\Delta$
+the first sum reaching $W_-$ is at most $W_--1+\Delta\le W_+$. Thus~\eqref{eq:target} holds and
+at $h_c$ the count bound proves minimality.
 \end{proof}
 
-This \emph{path} moves $A$ first. For quota $k$ in a list of length
-$l$, write a step before the suffix as $t=a'(l-k)+r'$ with
-$0\le r'<l-k$. Take the first $k-a'-1$ entries, position
-$k-a'+r'$ (one-based) and the last $a'$. Prefix sums give constant
-time per probe for binary search. Adjacent sets intersect in a path
-state for one fewer hidden run. Deleting the pivot leaves a prefix
-and suffix, the other list at its required end. On stationary paths
-shorten a full list at the appropriate end or trim a remaining group.
-With just one active list and one entry selected or omitted there,
-every sum is visited.
+This \emph{path} moves $A$ first. For quota $k$ in a list of length $l$, at step $a'(l-k)+r'$
+before the suffix, $0\le r'<l-k$, take the first $k-a'-1$ entries, position $k-a'+r'$
+(one-based) and the last $a'$. Prefix sums give constant time per binary search probe.
+Adjacent sets intersect in a path state for one fewer omission. Dropping the pivot leaves
+a prefix and suffix with the other list at its required end. On stationary paths trim a
+full list at the appropriate end or a remaining group. With one active list and one entry
+selected or omitted there, the path visits every sum.
 
 If~\eqref{eq:group} holds with $e=0$ and $d\ge h$ as in Theorem~\ref{thm:tails}, the $h$ earliest
 of those $d$ middle solves attain $Y_{R_p}(h)$ and cost zero at $p$.
-At $h_c$ this proves Tails optimal, as for the 50 omissions in Figure~\ref{fig:times}.
+At $h_c$ this proves Tails optimal, as for the 50 Satsuma omissions at one second under Free.
 
-\paragraph*{When both solvers matter.}
-At 7.75\,s on Satsuma, the 14 smallest $x_j(p)+y_j(q)$ sum to more than $u+v$
-at all $3\cdot332=996$ eligible pairs. So do the 13 smallest for either solver alone.
-At 3\,508.62 and 5\,000\,s, eight runs of solver 9 and five of solver 10 fit.
-Thus 291 records suffice and mixing is necessary. Hiding solver 10's twelve earliest
-late solves costs 292. Tails hides eleven since its prefix alone must prove a win.
 
 \subsection{Can we beat Tails by one record?}
 
 \begin{figure}[htb]
 \centering
-\includegraphics[width=\linewidth]{exchange.pdf}
+\includegraphics[width=.91\linewidth]{exchange.pdf}
 \caption{Theorem~\ref{thm:one} with weight 2 and target 1 in Theorem~\ref{thm:checkpoint}.
 Six hidden variables of weight sum $s$ give leads of $33-3s$ and $27+3s$ ticks.
 Both reach 30 only at the fractional choice $s=1$ (open circle). Hiding just the five common runs $C$ secures both wins.}\label{fig:exchange}
@@ -600,62 +488,43 @@ $b+1$ in polynomial time. We have
 \]
 Both $k_c$ and $b$ can lie strictly below $k_I$ and $k_I-k_c$ is unbounded.
 Deciding whether $k^*<k_T$ is NP-complete even on integer inputs
-with $k_c=b=k_I=k_T-1=k_P-1$.
+with $k_c=b=k_I=k_T-1=k_P-1$. The excess $k_T-k^*$ can grow linearly in $m$ even for Horizon.
 \end{theorem}
 \begin{proof}
-Enumerate site pairs and take an optimal vertex of a cheapest LP (successive coordinate
-minimisation suffices). At most two entries are fractional since a perturbation on three
-could preserve both sums. Rounding up adds less than two, so $k^*\le b+1$~\cite{pritchard,kubo}.
+Enumerate site pairs and take an optimal vertex of the cheapest LP~\cite{pritchard,kubo}. At most two
+entries are fractional since three allow a perturbation preserving both sums.
+Rounding up costs less than two extra units, hence $k^*\le b+1$.
 
-Within integral quotas, interpolation attains $[M,N]$ fractionally. The prefix
-and suffix extrema still apply, so overlap tests this relaxation exactly. These
-choices satisfy~\eqref{eq:group} by the same minima and total-loss argument. Dropping
-quotas gives the LP, hence $k_I\ge\max\{k_c,b\}$.
+At fixed quotas, interpolating prefixes and suffixes realises $[M,N]$ fractionally
+and satisfies~\eqref{eq:group} by the same minima and total. Dropping quotas gives the LP,
+so $k_I\ge\max\{k_c,b\}$. If the path skips the target, intersect the straddling sets
+(Figure~\ref{fig:exchange}). One meets each loss limit. Their intersection meets both and lies
+on the path for one fewer omission.
 
-If the path skips the target at a maximising split, intersect the straddling sets
-(Figure~\ref{fig:exchange}). The lower sum meets the first loss limit, the higher sum the
-second. Deletion cannot increase either loss. The intersection is a path state for one
-fewer omission, proving $k_P\le k_I+1$.
+In Theorem~\ref{thm:checkpoint} write $b_0$ for the target. With $B$ first at $\tau^-$ and $A$ at $H$,
+hiding $6r$ variables requires $6rP+3rb_0$, between $6rP$ and $6rP+3rV$. Interpolation
+gives $k_I\le K$. Even fractional cost $K-1$ violates~\eqref{eq:balance}, so $b\ge K$. If the count test
+allowed $K-1$, hiding the least first losses in each class would prove the earlier win.
+This must be $B$ after the last variable and before $\tau$. Its lead increases up to $\tau^-$,
+allowing at most $6rP+3rb_0$ loss. Each of $6r+1$ omissions costs at least $P>3rb_0$.
+Thus $k_c=b=k_I=K$.
 
-Return to Theorem~\ref{thm:checkpoint}, writing $b_0$ for the subset
-target. With $B$ first at $\tau^-$ and $A$ at $H$, hiding $6r$ variables
-requires the single sum $6rP+3rb_0$ between $6rP$ and $6rP+3rV$.
-Interpolation gives $k_I\le K$. Even a fractional list of cost at most $K-1$ violates~\eqref{eq:balance}, so $b\ge K$. If the count test allowed
-$K-1$, hiding the runs of least first loss in each class would
-prove the earlier win. In the original labelling this must be $B$, after the last variable
-and before $\tau$. Its observed lead increases up to $\tau^-$, giving
-an allowance of at most $6rP+3rb_0$, but each of $6r+1$ hidden runs
-costs at least $P>3rb_0$. Thus $k_c=b=k_I=K$.
+Fixing $A$ costs Tails $12r$. Fix $B$ instead and disclose the first $d\le3r+1$ late solves
+of $A$, all weight zero. Only $H$ works. With $D=H-\ell-P>3r(V+3)$ we have
+$nL_S(H)-30r=(d-3r)D+3r(V-b_0-3)$. The shortest prefix has length $3r$
+or $3r+1$. Hiding the next $6r$ includes all positive weights ($V>b_0$) or a run at
+$\tau$, violating~\eqref{eq:balance}. Hiding $6r-1$ after either prefix preserves the win at $H$ and gives
+$nU_S(\tau^-)\le-30r-P+3r(V-b_0)<-30r$. Thus $k_T=K+1$. Neither win is public
+since $A$ needs that prefix and $B$ fails even with it.
 
-For Tails, fixing all of $A$ costs $12r$. Instead fix $B$ and take
-the first $d\le3r+1$ late times of $A$, all of weight zero. By
-localisation $A$ can win only at $H$. With $D=H-\ell-P$, its guaranteed
-lead there minus $30r$ is
-\[
- B_0(H)+12rH+dD-30r=(d-3r)D+3r(V-b_0-3).
-\]
-Since $D>3r(V+3)$, the shortest prefix has length $3r$ or $3r+1$.
-A list of size $K$ would have to hide the next $6r$ records. After a prefix of $3r$
-these include every positive weight, giving sum $V>b_0$. After $3r+1$ they include
-a run at $\tau$, violating~\eqref{eq:balance}. In either case the first $6r-1$ after the prefix
-are variables. Hiding just these preserves the win at $H$ and gives
-$nU_S(\tau^-)\le-30r-P+3r(V-b_0)<-30r$. Thus $k_T=K+1$.
-Neither win is public since $A$ needs a nonempty prefix and $B$
-fails even with that prefix.
-
-To force the same cost on the path, first
-transform the source instance with weights $v_i$ and target $d$.
-Use $2v_i$, two more weights $1,2d+2$ and target $b_0=2d+1$.
-Parity forces the unit and size excludes $2d+2$. Apply the construction
-to this equivalent instance. At cost $K$, equality in~\eqref{eq:balance}
-and the strict slope force $(\tau^-,H)$ and $6r$ hidden variables.
-Their first losses increase with weight. Starting with $6r$ of the
-$8r$ zeros, the path selects at most one positive weight until the
-first pivot reaches the end. None equals $b_0$. Thereafter a largest
-weight stays selected and exceeds $b_0$. Thus $k_P=K+1$ on both
-answers. The bounds and the restriction are polynomial to check.
-A shorter list is verifiable by Theorem~\ref{thm:exact} and exists
-exactly for a yes instance. This also proves hardness of testing $k^*=k_I$.
+To force $k_P=K+1$, replace weights $v_i$ and target $d$ by $2v_i$, two extra weights
+$1,2d+2$ and target $b_0=2d+1$. Parity forces the unit and size excludes $2d+2$.
+In this equivalent instance,~\eqref{eq:balance} and the strict slope force sites $(\tau^-,H)$ and $6r$
+hidden variables at cost $K$. First losses increase with weight. From $6r$ zeros the path
+takes at most one positive weight until the first pivot reaches the end. None equals
+$b_0$. Thereafter a largest weight stays selected and exceeds $b_0$. Thus $k_P=K+1$ on
+both answers. The restriction is polynomial to check. A shorter list is verifiable by
+Theorem~\ref{thm:exact} and exists iff the instance is positive, also proving hardness of $k^*=k_I$.
 
 Finally take odd $r\ge1$, $n=15r-1$, $a=c=3$, $H=15$, $\eps=1$.
 Give $A$ $11r$ solves at 11 and $3r$ at 14, $B$ $11r$ at 10. The rest fail.
@@ -667,9 +536,51 @@ costs four except for at most $3r$ solves at 14 that save three each. Hence $18u
 Adding three times the latter gives $u'+v'\le7r$, with equality only at
 $(11r/2,3r/2)$, attained by hiding all 14s first. These masses are separate quotas.
 Thus $b=18r$ but integer quotas exclude equality. Rounding both down gives
-$k_I=k^*=18r+1$. All late runs lie in $E_p$. At $(11^-,15)$ the $11r$ solves of $B$ each
-cost 12 in first loss. Hence $h=\lfloor139r/18\rfloor$ passes~\eqref{eq:group} since
-$12h\le117r$ and $18h\le139r$, giving an unbounded gap.
+$k_I=k^*=18r+1$. Relabel at $(11^-,15)$ since $B$ wins first. All late runs
+lie in $E_p$ and the original $B$'s $11r$ solves each cost 12 at the first site. Hence
+$h=\lfloor139r/18\rfloor$ passes~\eqref{eq:group} since $12h\le117r$ and $18h\le139r$.
+
+Tails omits from just one solver, hence at most $117r/18$ runs of $A$ or
+$22r/6$ of $B$. Its excess is linear for both protocols.
+\end{proof}
+
+\subsection{How many hidden blocks suffice?}
+
+A block consists of consecutive late times of one solver, with ties broken by row.
+Let $k_{[d]}$ minimise disclosures subject to at most $d$ hidden blocks in total.
+
+\begin{theorem}[Four blocks]\label{thm:blocks}
+In polynomial time we can disclose at most $k_I+1$ records leaving at most two
+blocks hidden per solver. At fixed deadlines $k_{[3]}-k^*$ can grow linearly in $m$.
+For Free and every fixed $d\ge4$, deciding $k^*<k_{[d]}$ is NP-complete.
+\end{theorem}
+\begin{proof}
+Take a split attaining overlap at $h=m-k_I$. In each solved group slide a
+window of the prescribed length from prefix to suffix, first on $A$, then on $B$.
+Keep the cheapest unfinished runs, a prefix on $A$ and a suffix on $B$.
+The sum moves from $M$ to $N$. A hit suffices. Otherwise intersect the two
+windows straddling the target, retaining all unchanged groups. One omission
+is lost, both allowances hold by nonnegativity, and each group still uses one
+block. Call this construction Window. Unlike Path, it may jump by more than $\Delta$.
+
+For $s\ge1$ take $n=33s-1$, $a=c=2$, $\ell=3$, $p=27$, $q=H=44$, $\eps=1$.
+Give $A$ multiplicities $(s,5s,s)$ at $(15,27,28)$ and $B$ multiplicities
+$(s,7s,s)$ at $(27,28,36)$. The other runs fail. Leads $147s,95s$ allow
+losses $114s,62s$. Hiding both outer groups on each solver uses both allowances
+exactly. Each outer run costs $x+3y=75$, each middle run 99, so $4s$ omissions
+are optimal. For $h\le4s$, three blocks hiding $h$ runs contain at least $h-3s$ middle runs.
+Indeed they miss an outer group or span an entire middle group. Thus
+$75h+24(h-3s)\le300s$, giving $h\le124s/33$. At $h=4s$ the excess weighted loss is
+at least $24s$, reducing the smaller total lead by at least $6s$.
+
+For hardness apply Theorem~\ref{thm:checkpoint} to modified weights. Multiply the positive
+weights by $D=2^{2d-1}$, add $2^j$ for $0\le j\le2d-2$, and replace target $b$
+by $Db+\sum_{i=1}^{d-1}2^{2i-1}$. Now $r$ counts all positive weights. At cost $K$,~\eqref{eq:balance} forces a solution.
+Its residue selects exactly the odd exponents. The $d-1$ isolated runs, at least
+one padded zero and a positive multiple of $D$ require $d+1$ blocks. Conversely
+any original solution extends by those powers and zeros. Hiding $6r-1$ zeros
+uses one block, so $k_{[d]}=K+1$ on both answers. Enumerating block ends takes
+polynomial time for fixed $d$, giving membership in NP.
 \end{proof}
 
 \section{Certifying shortest lists across margins}\label{sec:margin}
@@ -679,57 +590,48 @@ In ticks put $\eta=n\eps$, assume $a\le c$ and $\ell=c+1<H$, and define
  R_0=\min\{\sup G,\sup(-G)\},\qquad
  F_c=\max\left\{\sup_{a\le t<\ell}|G(t)|,\ nL(H),\ -nU(H)\right\}.
 \end{equation}
-On the \emph{joint domain} $[F_c,R_0)$ the table reverses and neither win is public.
-Indeed before $\ell$ both public bounds equal $G$ in total units. The adverse leads
-can only jump down at $\ell$, are affine until $H$ and can only jump up there.
-Thus $F_c$ is the greatest public lead, nondecreasing as the checkpoint advances.
+The \emph{joint domain} $[F_c,R_0)$ requires evidence for both wins. Before $\ell$
+both public bounds equal $G$ in total units. Adverse leads jump only down at
+$\ell$, are affine until $H$ and jump only up there. Thus $F_c$ is the greatest public lead.
+
+For Horizon put $J_0=[a,H)$ and $R_0=\min\{\sup_{J_0}G,-G(H)\}$.
+The floor is $F_c=\max\{0,\sup_{J_0}nL,-nU(H)\}$. Restrict $B$ to $H$ throughout,
+including in Tails. Keep $O(n)$ site pairs, including $(H^-,H)$. For Fixed retain only $(p,H)$, with
+$R_0=\min\{G(p),-G(H)\}$ and $F_c=\max\{0,nL(p),-nU(H)\}$. Assume $F_c<R_0$.
 
 \subsection{The cost of Tails}
 
-Sort solver $X$'s $b_X$ late times and fix the other solver's times.
-Let $V_r$ be the supremum of $X$'s guaranteed total lead with its
-first $r$ times fixed and the rest hidden, and $Q_{r,h}$ the opponent's with just positions
-$r+1,\ldots,r+h$ of $X$ hidden. Each uses its own budget.
+Sort $X$'s $b_X$ late solves and fix the other solver. Let $V_r$ be $X$'s best guaranteed total
+lead with only the first $r$ disclosed, $Q_{r,h}$ the opponent's with only positions $r+1,\ldots,r+h$ hidden.
 
 \begin{theorem}[Tails at every margin]\label{thm:tailcurve}
-For $0\le h\le m$ on the joint domain, Tails hides at least $h$ runs exactly
-when $\eta<T_h$, where
-\[
- T_h=\max\bigl(\{F_c\}\cup
- \{\min(V_r,Q_{r,h}):X\in\{A,B\},\ 0\le r\le b_X-h\}\bigr).
-\]
-All thresholds take $O(n^2)$ time and $O(n)$ space.
+On the joint domain Tails hides at least $h$ runs iff
+$\eta<T_h=\max(\{F_c\}\cup\{\min(V_r,Q_{r,h}):X\in\{A,B\},\,0\le r\le b_X-h\})$.
+All $m+1$ thresholds take $O(n^2)$ time and $O(n)$ space.
 \end{theorem}
 \begin{proof}
-Disclosure makes $V_r$ nondecreasing in $r$. Moving a hidden block right can only
-hurt the opponent at each site, so $Q_{r,h}$ is nonincreasing. If any prefix works,
-the shortest winning one works. Conversely, Tails may disclose excess omissions
-from the right.
-
-Test the first $r$ with $V_r\ge Q_{r,h}$ and its predecessor, using $b_X-h+1$
-for no crossing and skipping invalid indices. One maximises the minimum.
-As $h$ grows, $Q_{r,h}$ cannot increase and the range shrinks. Cap the crossing at
-the new sentinel and scan left. This takes $O(n)$ probes in total. Each scans $E^+$
-once using prefix sums and the last solved index at each site.
+As the block moves right, $V_r$ increases weakly and $Q_{r,h}$ decreases weakly.
+Thus the shortest winning prefix works whenever any does. Trim extra omissions on
+the right. Probe the first $r$ with $V_r\ge Q_{r,h}$ (sentinel $b_X-h+1$) and its predecessor.
+One valid probe maximises the minimum. Larger $h$ cannot raise $Q_{r,h}$, so cap the
+crossing at the new sentinel and scan left. Each of $O(n)$ probes scans $E^+$ once with
+prefix sums and solved counts.
 \end{proof}
 
 \subsection{How much margin can a list guarantee?}
 
-For a nonempty joint domain, enumerate opposite sites $p<q$ with
-$A_0=G(p)>F_c$, $B_0=-G(q)>F_c$ after relabelling. For $h$ hidden
-records the count threshold $C_h$ maximises over sites and counts $e$
+For $h$ omissions maximise over counts $e$ and eligible $p<q$ with $A_0=G(p)>F_c$
+and $B_0=-G(q)>F_c$ after relabelling. Expanding~\eqref{eq:group}, $C_h$ is the maximum of
 \begin{equation}\label{eq:countcap}
  \min\left\{ A_0-X_{E_p}-X_{R_p},\
              B_0-Y_{R_p},\
              \left\lfloor\frac{A_0+B_0-Y_{R_p}-eD_p}{2}\right\rfloor
       \right\},
 \end{equation}
-by expanding~\eqref{eq:group} with unchanged sum arguments.
-Clip all maxima, including empty ones, from below at $F_c$.
+with the same count arguments. Clip maxima, even empty ones, from below at $F_c$.
 
-For a split put $f=A_0-\beta D_p$ and $g=B_0-iD_p-jD_q-P_A(\alpha)-P_B(\beta)$.
-Over attainable sums $\mathcal W$ the smaller lead is $z(W)=\min\{f-W,g+W\}$.
-Write $P$ for its maximum on the path. For extremes, overlap, spacing and exact sums,
+Put $f=A_0-\beta D_p$, $g=B_0-iD_p-jD_q-P_A(\alpha)-P_B(\beta)$. The smaller lead is
+$z(W)=\min\{f-W,g+W\}$. Write $P$ for its path maximum. For attainable sums $\mathcal W$, put
 \begin{equation}\label{eq:cap}
 \begin{aligned}
  E&=\max\{z(M),z(N)\},\\
@@ -739,12 +641,11 @@ Write $P$ for its maximum on the path. For extremes, overlap, spacing and exact 
    =\tfrac12\bigl(f+g-\min_{w\in\mathcal W}|2w-(f-g)|\bigr).
 \end{aligned}
 \end{equation}
-Maximise over sites and splits of size $h$ and clip to obtain
-$E_h,I_h,S_h,P_h,Z_h$. Set all thresholds at $m+1$ to $F_c$.
+For $h$, maximise over sites and splits with floor $F_c$. At $m+1$ all thresholds equal $F_c$.
 
 \begin{theorem}[Certification across margins]\label{thm:profile}
-On the joint domain the count bound is $m-h$ on $[C_{h+1},C_h)$
-and is exact there precisely for $\eta<Z_h$. For $0\le h\le m$,
+On the joint domain $k^*=m-h$ exactly on $[Z_{h+1},Z_h)$. The count bound is
+$m-h$ on $[C_{h+1},C_h)$ and is tight there iff $\eta<Z_h$. For $0\le h\le m$,
 \begin{equation}\label{eq:interleave}
  S_h\le P_h\le Z_h\le I_h\le C_h,\qquad T_h\le Z_h,\qquad
  2I_h\le P_{h-1}+P_h\quad(h\ge1).
@@ -759,214 +660,265 @@ Computing $C,I,E,S$ takes $O(n^2(m+1)^4)$ arithmetic operations,
 and including $P$ costs a further factor $O(\log(m+2))$.
 \end{theorem}
 \begin{proof}
-At demand $\theta$ the target is $[\theta-g,f-\theta]$.
-Overlap holds through $I$. The width $f+g-2\theta+1$ gives $S$
-by Theorem~\ref{thm:width}, using only path states. Thus $E\le S\le
-P\le Z\le I$. The formula for $S$ gives $S\ge I-\lfloor\Delta/2\rfloor$,
-also at a split attaining $I_h$. Fractional choices at integer quotas
-pass the count test. Tails gives feasible lists.
+At demand $\theta$ the target $[\theta-g,f-\theta]$ overlaps $[M,N]$ through $I$.
+Its width $f+g-2\theta+1$ gives $S$ by Theorem~\ref{thm:width} using path states. Thus
+$E\le S\le P\le Z\le I$ and $S\ge I-\lfloor\Delta/2\rfloor$, also at a split attaining $I_h$.
+Integer quotas allow interpolation subject to the count bound. Tails is feasible.
 
-The path thresholds are nonincreasing by deletion. Suppose $P_h<I_h$.
-At a split attaining $I_h$ the path skips the entire target. Take
-consecutive sums $w_l<I_h-g$ and $w_r>f-I_h$. Then
-$g+w_l\le P_h$ and $f-w_r\le P_h$. Their common hidden set is on
-the path for $h-1$ runs. Its losses are no greater than those of
-either neighbour, so
-\[
- P_{h-1}\ge\min\{f-w_l,g+w_r\}\ge f+g-P_h\ge 2I_h-P_h .
-\]
-For $P_h=I_h$ monotonicity suffices. Thus $I_{h+1}\le P_h$.
-Since $\theta=\lfloor\eta\rfloor+1$, a threshold must strictly exceed
-$\eta$. Count and exact feasibility persist under deletion. This
-gives the split at $Z_h$ and the intervals cover $[F_c,R_0)$
-since $P_0=R_0$ and $P_m=F_c$. For each of $O(n^2)$ site pairs,
-sort once and test at most $(m+1)^4$ splits by prefix sums.
-For $P$ binary search the two sums bracketing $(f-g)/2$, or use
-the nearest endpoint.
+Deletion makes $P_h$ nonincreasing. If $P_h<I_h$, at a split attaining $I_h$ take
+consecutive path sums $w_l<I_h-g$, $w_r>f-I_h$. Then $g+w_l,f-w_r\le P_h$.
+Their intersection at $h-1$ gives $P_{h-1}\ge\min\{f-w_l,g+w_r\}\ge f+g-P_h\ge 2I_h-P_h$.
+For $P_h=I_h$ use monotonicity. Thus $I_{h+1}\le P_h$. Since $\theta=\lfloor\eta\rfloor+1$ and deletion
+preserves feasibility, $m-h$ times suffice iff $\eta<Z_h$. This gives both intervals since
+$P_0=R_0$, $P_m=F_c$. At $O(n^2)$ site pairs sort once, test $(m+1)^4$ splits by prefix sums
+and binary search the path around $(f-g)/2$.
 
-For integer $d\ge1$ set $a=c=2d-1$, $H=6d$,
-$A=(2d,4d,\infty)$ and $B=(4d,6d,6d)$. Solver $A$ leads by
-$2z-2d$ on $[2d,6d)$ and $B$ wins only at $H$ by $2d$.
-Hiding either $4d$ costs $B$ its lead. Hiding any other solve
-erases $A$'s win. Thus $F_c=P_1=Z_1=0$ and $P_0=2d$.
-At $(4d,H)$ the two losses of $A$'s solves are $(6d,0),(4d,2d)$.
-Hiding half of each in one group secures $d$ on both sides.
-Hence $I_1=d$ and $\Delta_1=2d$, attaining both bounds.
+For $d\ge1$ integral set $a=c=2d-1$, $H=6d$, $A=(2d,4d,\infty)$, $B=(4d,6d,6d)$.
+$A$ leads by $2z-2d$ on $[2d,6d)$ and $B$ wins only at $H$ by $2d$. Hiding either $4d$
+erases $B$'s win, any other solve erases $A$'s. Thus $F_c=P_1=Z_1=0$ and $P_0=2d$.
+At $(4d,H)$ the losses of $A$'s solves are $(6d,0),(4d,2d)$. Hiding half of each secures
+$d$ on both sides. Hence $I_1=d$ and $\Delta_1=2d$, attaining both bounds.
 \end{proof}
 
-\paragraph*{The two-count bound combined with the LP.}
-Take integers $d\ge2$, $a=c=4d-1$, $H=19d+252d^2$, four public
+\noindent\textbf{Counting with the LP.} Take an integer $d\ge2$, $a=c=4d-1$, $H=19d+252d^2$, four public
 pairs $(1,3d+1)$ and four more instances with
 $A=(19d,19d,19d,\infty)$ and $B=(4d,19d,20d,H)$.
 At $4d,19d,20d,H$, $G$ changes from $12d$ successively to
 $16d-2z,2z-22d,-2d,-H-2d$. The joint domain is $[12d,18d)$.
 
-With integer quotas a hidden unit lies in one group. Solver $A$ must win in
-$[19d,20d)$. If $B$ wins first at $z<19d$, hiding its $4d$ or a
-unit of $A$ costs $2z-4d$ there. The remaining group costs $A$
-at least $15d$. If $B$ wins at $H$, only its first two solves can
-be hidden without erasing $A$'s win. Each costs $H-4d$ in total,
-leaving at most $24d$ for both leads even by interpolation.
-Thus $k_I=k^*=k_P=7$ throughout.
+One hidden unit stays in one group. $A$ must win in $[19d,20d)$. For $B$ to win first at
+$z<19d$, hiding its $4d$ or a unit of $A$ costs $2z-4d$ there. The other group costs $A$
+at least $15d$. For $B$ to win at $H$, only its first two solves can be hidden without erasing
+$A$'s win. Each costs $H-4d$ in total, leaving at most $24d$ even by interpolation.
+Thus $k_I=k^*=k_P=7$. At $((20d)^-,H)$ with $h=1,e=0$, counting uses different
+runs for minima $0,H-19d$. Hiding $1/(21d)$ of one $A$ solve and the rest on $B$'s $4d$
+gives $18d-1,18d$ in the LP. Reaching $18d$ requires $(20d)^-$ and zero first loss.
+Only $B$'s $4d$ can stay hidden, leaving $B$ at most $6d$. Thus $\max\{k_c,b\}$ falls short
+on fraction $1-1/(6d)$.
 
-At $((20d)^-,H)$ with $h=1,e=0$, counting uses different runs for
-minima $0,H-19d$. In the LP, hiding $1/(21d)$ of one $A$ solve and the rest
-on $B$'s $4d$ gives $18d-1,18d$. Reaching $18d$ requires $(20d)^-$ and zero loss there. Only $B$'s $4d$
-can then stay hidden, leaving $B$ at most $6d$. Thus $\max\{k_c,b\}$ falls short
-on a fraction $1-1/(6d)$ of the domain.
+\noindent\textbf{Can the curator stop?} On $[T_h,T_{h-1})$ Tails costs $m-h+1$. A shorter list exists
+iff $\eta<Z_h$. Only $[P_h,I_h)$ remains open, with $k_T=k_P=k_I+1$ on the intersection
+by~\eqref{eq:interleave}. Theorem~\ref{thm:one} holds for Horizon since its construction uses $H$. Two early
+omissions are the first case where the path can miss a feasible sum.
 
-For $V=C,I,P,Z,T$ write $k_V$ for $k_c,k_I,k_P,k^*,k_T$ respectively. Then
-$k_V=m-\sum_{h=1}^m\mathbf1[\eta<V_h]$. Integrating these indicators over $[F_c,R_0)$
-gives $\int_{F_c}^{R_0}(k^*-k_V)\,d\eta=\sum_{h=1}^m(V_h-Z_h)$.
+\begin{theorem}[Two early omissions]\label{thm:two}
+Let $Q_h$ be the maximum of $Z$ for $i+j\le2$ and $C'_h$ the maximum in~\eqref{eq:countcap}
+for $\max\{e,h-d\}>2$, with $d$ from Theorem~\ref{thm:tails}. Then $Q_h\le Z_h\le\max\{Q_h,C'_h\}\le C_h$.
+All $Q_h,C'_h$ take $O((m+1)^2)$ time and $O(m+1)$ space per site pair.
+\end{theorem}
+\begin{proof}
+If $j>0$ and $\alpha<d$, exchange an omitted early $B$ solve for an unused middle
+solve of $A$. Both lie in $R_p$. The new first loss is zero.
+The second is at most $c_q(H)-p$, a lower bound for the replaced run. Repeat until $j\le[h-e-d]_+$.
+Then $i+j\le e+[h-e-d]_+=\max\{e,h-d\}$. Thus any score above $C'_h$ can
+be matched with at most two early omissions.
 
-\paragraph*{When to search.}
-If $d=k_T-k_I$ is zero, Tails is shortest. For $d\ge2$ the path saves at least $d-1$
-records. For $d=1$ it saves one or matches Tails. If $k_P=k_T=k_I+1$ and $h=m-k_I$,
-a shorter list exists exactly for $\eta<Z_h$.
+Scan counts for $C'_h$. For $Q_h$ fix $h,i,j$ and increase $\beta$ with $\alpha=h-i-j-\beta$.
+Here $f$ drops by $D_p$ per step and $g$ is concave by the sorted increments of $P_A,P_B$.
+Stop at its first maximum since neither lead can improve thereafter. An extreme
+attains $Z$ unless $2M<f-g<2N$. Before stopping, $f-g$ drops by at least $D_p$
+per step. Since $N-M\le2(p-\ell)<D_p$, at most two values of $\beta$ need a search.
+Scan a list for one choice. For two, start at opposite ends, keeping distinct
+ordered indices within one list. If $2W\le f-g$, advance the left index since
+decreasing the other cannot improve $z(W)$. Otherwise retreat the right index
+symmetrically. All six quota pairs thus take linear time per $h$ after sorting.
+\end{proof}
 
-Start at $P_h$ and skip splits with no larger $I$. In each sorted active list
-store attainable offsets from the prefix sum at each size, initially zero at size zero.
-For entry $v_j$ update sizes $i$ downwards, adjoining offsets at $i-1$ plus $v_j-v_i$.
-Seed size zero of the second list with the first list's quota offsets. Induction gives
-$\mathcal W-M$. Use bitsets in pseudo-polynomial time, scaling by the gcd of active
-differences. Test $M$ alone if constant, otherwise the sums nearest balance.
+\noindent\textbf{What changes at the final timeout?}
+A loss pair is nondominated if neither loss can fall without raising the other.
+
+\begin{theorem}[Loss totals at the endpoint]\label{thm:fold}
+Fix $p,q,e,r=h-e$. Mark the $e$ smallest second losses in $E_p$ and the $r$ smallest
+in $R_p$, preferring $A$ on ties. Let $s_e$ count marked $B$ runs with positive second loss
+in $E_p$, $t_r$ all marked $B$ runs in $R_p$. At most $(s_e+1)(t_r+1)$ fixed-total cases
+cover the nondominated pairs. Before the event $H$, including at $H^-$, one total
+suffices. At $H$ the bound can be attained with $\Theta(m^2)$ distinct totals.
+\end{theorem}
+\begin{proof}
+Append each $B$ run with losses $(D_p,0)$ in $E_p$ as an entry $D_p$ to the sorted
+first losses of solved $A$ runs. If more than $s_e$ hidden $B$ runs in $E_p$ have $y>0$, swap
+an unmarked one for an unused mark. Its first loss is at most $D_p$. In $R_p$, if $j>t_r$,
+swap an unmarked $B$ for an unused marked $A$ with first loss zero. Neither swap raises
+second loss. Both increase the number of marks hidden.
+
+For $\nu\le s_e$ hidden $B$ runs with $y>0$ in $E_p$ and $j\le t_r$, take the $\nu$ cheapest such
+runs and the $r-j$ cheapest unfinished $A$ runs by second loss. Select $e-\nu$ augmented
+entries and $j$ solved $B$ entries. For $z$ entries appended in all,~\eqref{eq:cap} uses $f=A_0-\nu D_p$
+and $g=B_0-(e-\nu)D_p-jD_q-P_A(r-j)-P_B(z+\nu)$, fixing total loss.
+
+Before $H$, each of the $\nu$ runs loses $(D_p,y)$ with $y\ge q$. Every augmented entry
+has $x\le D_p$ and $y\le p-\ell$, forcing the least feasible $\nu$. In $R_p$ take as many $A$
+solves in $(p,q]$ as possible, cheapest first. They have $x=0$, $y\le q-\ell$. All other
+members have $y\ge q$ and total $D_q$. Thus only the division of loss can vary.
+
+For integer $d\ge1$ take $a=c=1$, $p=(d+2)^2+2$, $q=H=2p$, $e=r=d$.
+$A$ solves $3d$ runs at $d+4$, $2d$ at $H-1$ and fails on $4d$. $B$ solves $d$ at $p$
+and $8d$ at $H-d-1$. For $0\le\nu,j\le d$, losses are
+$d(2p-d-4,H+d-1)+\nu(d+2,-1)+j(p-2,3-p)$.
+Both leads stay positive since $G(p)=d(5p-3d-12)$ and $-G(H)=d(2H-p+11d+18)$.
+In lexicographic $(j,\nu)$ order first loss rises strictly and second loss falls strictly.
+The excess totals $(d+1)\nu+j$ are distinct, with $s_e=t_r=d$ and $m=14d$.
+At $H^-$ the observed leads are unchanged, yet only one total remains.
+\end{proof}
+
+\begin{theorem}[Exchange depth]\label{thm:layers}
+Orient a case with prefix $M$ nearer balance. Let $z_0$ match or beat both extremes.
+If the cheapest $t$ replacements cost at least $f-M-z_0$ in displacement, so do all deeper
+layers. Searching through fixed depth $d\ge1$ takes $O_d((m+1)^d\log(m+2))$ arithmetic
+operations per case. No fixed depth suffices in general.
+\end{theorem}
+\begin{proof}
+If $f-g>M+N$, complement both selections. For total list sum $V$, use
+$(W,f,g)\gets(V-W,V+g,f-V)$ and recompute $M,N$. Improving $z_0$ requires
+$z_0-g-M<W-M<f-M-z_0$. In a sorted list $v$ with quota $k$, the cheapest $u$
+replacements drop the largest $u$ prefix entries for the smallest $u$ outside. Their
+successive costs $v_{k+i}-v_{k+1-i}$ are nonnegative and nondecreasing. The $t$ least
+increments across lists, taking ties in prefix order, give this minimum, nondecreasing in $t$.
+
+For each allocation of $t$ replacements to lists, sum removal penalties $v_k-v_a$
+for $a\le k$ and addition penalties $v_b-v_k$ for $b>k$ separately. Any two halves with
+this allocation combine, their penalties summing to $W-M$. Sort and scan towards
+balance as in Theorem~\ref{thm:two} (meet-in-the-middle~\cite{horowitz}). Each half determines its
+allocation, giving at most $\binom mt$ subsets per side per layer and the stated bound.
+
+In Theorem~\ref{thm:checkpoint} take $r=2d$ for $d\ge2$, with $d$ weights 1, $d$ weights $d+1$ and target $d$.
+The forced $6r$ variables at $(\tau^-,H)$ must include all units and no larger weights.
+The prefix contains only zeros and the suffix all larger weights. Either needs at least $d$ changes.
+\end{proof}
+
+Reduction (Theorem~\ref{thm:fold}) may change the path and interpolation. We use the originals
+in~\eqref{eq:interleave}. For surviving cases fix the number of appended entries used, bounding the
+score on the gcd grid of active differences. Our reference bitsets store prefix offsets.
+For $v_j$ shift size $i-1$ by $v_j-v_i$ into size $i$, descending. Carry final offsets to the next list.
 
 \section{Evidence from the SAT Competitions}\label{sec:exp}
-We rescore 400 runs per solver on $[30,5000]$\,s. We count disclosures separately per pair.
-We mask solve times after 60\,s by
-$[60\,\mathrm{s}+1\,\mu\mathrm{s},5000\,\mathrm{s}]$. Development uses 45, 50, 42 and 14 main-track
-configurations in 2021--2024~\cite{data2021,data2022,data2023,data2024}. Pairs share solvers and instances.
 
-We checked 22 curves against the 2025 SAT and UNSAT plots~\cite{data2025,slides2025}, padding
-6\,676 solves with failures. Instance keys are absent but permutations within a column
-preserve sums and relabel lists. Reuse breaks ties in plot order. Corrected 2026 scores~\cite{data2026,fix2026}
-give 4\,445 solves in 19 \texttt{[main]} columns including both reinstatements.
-Zero-based indices follow plot order in 2025 and sorted identifiers in 2026. The
-\href{https://satcompetition.github.io/2025/downloads/SC2025.uri}{2025} and
-\href{https://satcompetition.github.io/2026/downloads/track_main_2026.uri}{2026} lists share 29 and 52 hashes with development. Excluding 2021--2025 hashes leaves 340 instances for $2026^*$.
+We rescore 400 runs per solver on $[30,5000]$\,s and mask every solve after 60\,s
+by $[60\,\mathrm{s}+1\,\mu\mathrm{s},5000\,\mathrm{s}]$. The lower endpoint models public information.
+The 2021--2024 main tracks~\cite{data2021,data2022,data2023,data2024} give 45, 50, 42 and 14 entries.
+We reconstructed 22 columns from 2025 plots~\cite{slides2025,data2025} (6\,676 solves, padding
+failures). Permutations within columns only relabel certificates. Corrected 2026
+scores~\cite{fix2026,data2026} give 19 \texttt{[main]} columns and 4\,445 solves. We number entries
+from zero in plot or sorted ID order. All comparisons are retrospective.
 
-\subsection{What does choosing the time limits buy?}
-\begin{table}[htb]
-\caption{Reversals at one second after a 60\,s checkpoint. Joint pairs need evidence for
-both wins. At $k_c$ End tests extreme sums. One adds sums with one early entry selected or
-omitted across active lists. Gap adds spacing to End. All joint pairs attain $k_c$.}\label{tab:later}
+\subsection{How many blocks does a prescribed reversal need?}
+Keep $H=5\,000$\,s and set $p$ to 1\,000 or 2\,500\,s, one fifth or half the final limit.
+For each pair and $p$ take every joint reversal at one second per instance.
+This gives 529 tasks on 390 pairs in 2021--2024 and 72 on 49 pairs in 2025--2026.
+For each task fix the budget $K$ at its unrestricted one-second minimum.
+A rule succeeds at $t$ if both leads strictly exceed $t$ at this same $K$.
+Summed over tasks, these minima require 212\,052 of 225\,236 late times (94.1\%)
+and 24\,833 of 26\,529 (93.6\%), respectively.
+
+\begin{table}[!htb]
+\caption{Fixed. Counts at $K$ and, for the later editions, matches to the exact ceiling
+and largest shortfall in seconds per instance. All tests precede rounding.}\label{tab:fixed}
 \centering\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
-Edition & Pairs & Rev & Joint & End & One & Gap & $\sum k^*$\\\midrule
-\tablerows{later}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+ &\multicolumn{2}{c}{2021--2024}&\multicolumn{4}{c}{2025--2026}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Rule & $>1$ & $>2$ & $>1$ & $>2$ & Matches & Max.\ loss\\\midrule
+Split &325&185&43&25&13&13.49670\\
+Two   &525&306&70&50&33&0.59085\\
+Swap  &528&308&71&50&34&0.02345\\
+Window&525&303&71&48&32&0.49770\\
+Path  &527&308&72&50&35&0.07033\\
+Exact &529&308&72&50&72&0\\
 \bottomrule\end{tabular*}
 \end{table}
 
-At one second, four of 1\,173 earlier reversals are public, 889 need one win proved
-and 280 need both, as do 38 later pairs (Table~\ref{tab:later}). At zero margin none
-of 1\,397 earlier reversals needs both.
+Split maximises the smaller lead with one block per solver, allowing empty
+blocks. Two also tries both blocks on one solver, keeping Split on ties. Swap
+starts from Two and repeats the best strictly improving exchange of one hidden
+and one disclosed time, breaking ties by record IDs. Window and Path maximise
+over their respective sequences for every split.
 
-\begin{table}[htb]
-\caption{Joint pairs at one second. Restricted takes the cheaper of Peak and Separate per pair.
-Gain counts pairs where Free beats both, Hit those gains matched by Tails, Opt all Tails optima.}\label{tab:choices}
+Tails attains 25 later minima. Split needs 48 extra records overall but misses
+29 minima. Two recovers 27 (Table~\ref{tab:fixed}). At two seconds it succeeds whenever
+a list of size $K$ can, and attains all 70 minima if we reset the budget for two
+seconds. Even Swap misses one strict one-second decision. On 2025 entries
+10 and 17 at 2\,500\,s, 345 records give 0.996475\,s with Swap, 1.000075\,s with
+Path and 1.000550\,s at best.
+
+For all 72 later tasks Path meets the overlap bound at one second, certifying
+$K$ without knowing it in advance. Computing the entire exact curve from $K$
+to $m$ took 4.01\,ms median CPU time per task (maximum 51.53\,ms), including
+the search for $K$. Two plus Swap at a supplied $K$ took 1.65\,ms
+median. We used per-task medians of five runs on one Xeon 8573C core.
+
+\begin{table}[!htb]
+\caption{Fewest hidden blocks at $K$ on the 72 later tasks. The last row changes the
+earliest possible hidden time $\ell$ to match the centisecond grid of the two archives.}\label{tab:frag}
 \centering\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
-Edition & Joint & Restricted & Reuse & Tails & Free & Gain & Hit & Opt\\\midrule
-\tablerows{choices_full}
-\bottomrule\end{tabular*}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+Guarantee & $\ell$ (s) & 1 & 2 & 3 & 4 & 5\\\midrule
+Both leads above 1\,s &60.000001&25&45&2&0&0\\
+Exact ceiling &60.000001&10&23&10&25&4\\
+Exact ceiling &60.01&10&23&13&23&3\\\bottomrule
+\end{tabular*}
 \end{table}
 
-Peak maximises each lead and Separate minimises each one-sided cost. Both retain
-ties and optimise the shared list. For $\ell\le z<H$ the gain classes in descending
-order are unfinished loser, solved winner, solved loser, unfinished winner.
-Within each class the order is fixed. The best lead for a given prefix length is
-therefore affine. For Separate we keep the subinterval where a minimum-size prefix
-wins, including inward limits. To exclude shorter lists we bound losses below and
-allowances above on rectangles of site pairs, prune by nonnegative weighted sums,
-subdivide and branch on records at surviving sites.
+\noindent\textbf{How much do three blocks lose?}
+For each split take the first $\alpha$ unfinished runs on $A$, which can only improve
+adjacency. On $B$ the last $\beta$ suffice unless one block joins the solved runs.
+Also try the first $\beta$ to cover that case. Search solved runs backwards from $p$,
+counting new blocks and pruning by extreme sums and the gcd of remaining
+differences. Independent enumeration from the logs checks all 72 minima,
+ceilings and minimum block counts at the ceiling.
 
-Free saves 8\,500 records over Restricted in 2021--2024 and 1\,277 in 2025--2026
-(Table~\ref{tab:choices}). Tails matches 217 of 228 and 27 of 30 gains. Free saves 30 and
-seven records over Tails, or 15 and four over the better of Tails and Reuse per pair.
+At $K$, 29 tasks (23 pairs) require at least four blocks for the exact ceiling.
+Bisecting on total ticks with at most three blocks gives a maximum loss of
+0.62503\,ms per instance. Over all 1\,768 task--budget combinations from $K$
+to $m$, 249 require at least four blocks and 25 at least five. The largest loss
+with three is 4.05\,ms. These budgets reuse the same 72 tasks.
 
-At Reuse's greatest guaranteed leads in 2021--2024, 35\,660 of 35\,967 hidden runs belong
-to the earlier winner and fall between wins. Optimising first-site and prefix ties cuts the excess from
-804 (0.91\% of the optimum) to 800. At a tied cutoff we favour the larger opposite gain, preserving the
-first win. Allowing any first limit but retaining its shortest prefix cuts the excess to 26. Even with free record choice,
-retaining one individually cheapest limit costs 449 extra records across 117 pairs.
+In Figure~\ref{fig:selection} the ceiling is $1\,390\,890\,001/400$ microseconds.
+Only $(4,1,19,0)$ and $(5,0,19,0)$ pass overlap. The latter misses
+$[21\,471\,849\,977,21\,471\,849\,999]$ since $W$ is a multiple of $10\,000$.
+For the former none of $49\,281\cdot122$ placements with at most four blocks works.
+Ranks $2$--$3$, $12$, $87$, $133$--$151$ on $A$ and $121$ on $B$ attain the ceiling.
 
-Middle solves certify 218 of 262 earlier and 31 of 35 later Tails optima. Testing single-solver splits and contiguous blocks on the 21 misses shows that
-ten require omissions from both solvers, ten allow one solver but no contiguous block
-and one admits a shifted block. Spacing adds five earlier pairs to End and none later.
+\noindent\textbf{Precision.}
+Increasing $\ell$ by $\delta$ up to 60.01\,s raises each guaranteed total by at most
+$h\delta$ for $h$ omissions, by~\eqref{eq:gains}. Even granting both leads $(h+1)\delta$,
+overlap excludes $h+1$ omissions at $h=m-K$ on all 72 tasks. Thus $K$ stays
+fixed throughout. At 60.01\,s, 56 ceilings rise and 11 block counts change
+(Table~\ref{tab:frag}). The example in Figure~\ref{fig:selection} now needs four blocks for 3.477525\,s.
 
-\subsection{What changes with the margin?}
-We average within-pair fractions of the joint domain (Figure~\ref{fig:bands}). The path leaves
-$\sum_{h=1}^m(I_h-P_h)/(R_0-F_c)$ uncertified (Theorem~\ref{thm:profile}). We computed
-paths independently of exact optima and checked 11\,562 above-floor witnesses
-against the original costs. On each constant-$k_I$ interval, $b\in\{k_I-1,k_I\}$ is nondecreasing. We test fractional feasibility at $k_I-1$ to locate the boundary.
+\subsection{What does the final time limit cost?}
+At one second 102 of 402 later pairs reverse against $H$. Free saves records on
+72 of them, cutting 27\,859 to 24\,607. For 42 the earlier win is public under Horizon.
+On the other 60 Tails is optimal on 52, just 18 records over in total. Middle solves
+alone explain 45 optima by Theorem~\ref{thm:tails}. Of the 52, 41 lose optimality at
+other margins. Under Free, Tails attains 262 of 280 earlier and 35 of 38 later
+joint minima at one second. Of the 35, 23 fail elsewhere (Figure~\ref{fig:bands}).
 
-\begin{figure}[htb]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=\linewidth]{margins.pdf}
-\caption{Satsuma 9 and 10 in 2026. (a) At 6\,s $k_T=k_I=288$.
+\includegraphics[width=.91\linewidth]{margins.pdf}
+\caption{Free on Satsuma 9 and 10. (a) At 6\,s $k_T=k_I=288$.
 At 7.75\,s $k_P=k_I=291<k_T=293$. (b) At both dots $k_c=b=k_I=256$ and
-$k_T=257$. The path finds 256 records at 1.220\,s. In the shaded $[P_{48},I_{48})$ in mean seconds, Tails is shortest.}\label{fig:bands}
+$k_T=257$. Path finds 256 records at 1.220\,s. In the shaded $[P_{48},I_{48})$ in mean seconds,
+Tails is shortest.}\label{fig:bands}
 \end{figure}
 
-At $\theta=C_h$ on 9\,026 nonempty intervals for the original 280 pairs, 83 pairs
-fail overlap somewhere, 102 more lack an attainable sum and 95 always attain $k_c$.
-Mean coverage ranges from 96.44\% (One and Gap) to 96.85\% (overlap).
+Averaging fractions of each nonempty joint domain, Path meets $k_I$ on 99.73\%
+under Horizon (108 pairs) and 99.83\% under Free (102 pairs). In Figure~\ref{fig:framework}
+just one of 5\,540 site pairs permits overlap at 47 omissions in the marked band.
+Pair $(7,8)$ gives $Q_{47}=\min\{740.02-198.60,343.950047+198.60\}=541.42$\,s.
+Since $C'_{47}=494.61$\,s, the minimum rises at 1.35355\,s.
 
-Of the 38 later pairs selected at one second, 26 lose equality elsewhere. Adding 64 whose domains start above
-one second gives 77 failures in 102 pairs, 39 at overlap. Quotas cut the worst deficits
-from 16 and ten in 2025 and 2026 to one each and the means from 0.114 and 0.515 to
-0.00067 and 0.00136.
-
-\begin{table}[htb]
-\centering\small
-\caption{Mean coverage per joint domain (\%). Fixed selects pairs at one second.
-$L=\max\{k_c,b\}$. Basic (One and Gap) and Path certify by meeting $k_I$ before exact search.}\label{tab:performance}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr*{7}{r}@{}}\toprule
-& & \multicolumn{4}{c}{Bound equals minimum} & \multicolumn{2}{c}{Certified minimum} & Tails\\
-\cmidrule(lr){3-6}\cmidrule(lr){7-8}
-Sample & Pairs & $k_c$ & $b$ & $L$ & $k_I$ & Basic & Path & optimal\\\midrule
-\tablerows{path}
-\bottomrule\end{tabular*}
-\end{table}
-
-\paragraph*{When can we stop?}
-Averaging $k_T-k^*$ first over each domain and then over the 102 pairs gives 1.83
-extra records. The means are 2.31 in 2025 and 0.44 in 2026, with maxima of 30 and six. Tails is optimal on 81.25\%
-of the fixed domains and 72.73\% of all 102 on average (Table~\ref{tab:performance}).
-Counting certifies Tails on 70.48\%, adding the LP on 71.83\% and quotas on 72.65\%.
-On 16.75\% the gap $d=k_T-k_I$ exceeds one. Of the 10.60\% with $d=1$, the path saves one on 10.45 percentage
-points. This settles whether Tails can be shortened on 99.85\%.
-
-The four-group bound is tight on 99.92\% compared with 97.64\% for $\max(k_c,b)$,
-improving 38 pairs.
-The path improves on the basic tests for 64 pairs, raising certification from 99.35\%
-to 99.83\% (72.65\% for Tails and 27.18\% for a shorter optimum).
-
-\paragraph*{Where the optimum changes.}
-On Satsuma, $k_c=b=k_I=257$ and $k_P=k_T=258$ throughout $[1.35105,1.3549625575)$\,s.
-For 47 omissions just one of 5\,540 site pairs survives. Split $(1,0,45,1)$
-guarantees at most 540.400046\,s in total. For $(2,0,45,0)$ the path jumps from
-195.65 to 199.60\,s, missing the target. Among the 36 sums, $W=198.60$ maximises
-$\min\{740.02-W,343.950047+W\}$ (Figure~\ref{fig:framework}). Thus 257 records suffice below $541.42/400=1.35355$\,s
-in this interval and 258 are necessary from that point. Equality at the cutoff fails
-because the required lead is strict.
-
-Of 871 intervals with $k_c=b=k_I=k_T-1$, 708 contain a change
-of optimum. Requiring $k_P=k_T$ leaves 712 nonempty intervals.
-In 428 of them, on 61 pairs, the answer still changes.
-The 712 cover 0.142\% of the domain on average.
-
-With a 300-second checkpoint, 85 later pairs have joint domains,
-none containing one second. On $2026^*$ at 60 seconds all 17 joint
-pairs attain $k_c$ at one second. Fifteen lose equality elsewhere.
-Mean count coverage on all 33 domains is 78.34\%.
+The layer search agrees with bitsets on all 10\,789 Horizon and 11\,576 Free
+thresholds, reaching depth six. Keeping only the least total loss at each $p,q,e,r$
+retains every Free threshold but lowers 23 Horizon thresholds on 11 pairs.
+On 2026 entries 0 and 1 with 313 records this drops the ceiling from 16.4982
+to 11.3797\,s. No one-second minimum changes.
 
 \section{Conclusion}
-At one second, choosing both limits jointly saves 1\,277 records over the better
-restricted strategy per pair in 2025--2026. Tails captures 1\,270 of them. The
-remaining question is when to stop searching. On each maximal interval of constant
-path cost, the four quotas certify a minimum on at least half its length. Where
-the bounds differ, saving one record requires a sum missed by the path.
+At prescribed timeouts the one-second reversals typically need most of the late
+times. Two blocks usually suffice. Four give a worst-case guarantee within one
+record. In our later sample, changing the public lower endpoint preserves $K$ yet alters the
+structure of the lists maximising the guaranteed lead.
 
 \par\smallskip\noindent\textbf{Acknowledgements.}
 Generative AI assisted with drafting, proofs, code, analysis and plots.

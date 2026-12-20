@@ -1,0 +1,4 @@
+winner guo_kissat-ae-hucb[main] at 2500 seconds. Guaranteed lead 1390890001 total us or 3.4772250025 s per instance
+winner yalun_kissat-eda-1[main] at 5000 seconds. Guaranteed lead 1390890023 total us or 3.4772250575 s per instance
+upper bounds (total us) for h = 24, 25 1390890012 -1049854988
+PASS all 492607 Split placements (one per solver). Best 487980023 total us. Mixed witness at least 2 s with 291, 290 impossible even at one second.

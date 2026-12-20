@@ -71,8 +71,9 @@ for k in [(2022,4,44),(2022,6,26)]:
    for j in range(n-1,-1,-1):
     for _ in range(len(nums)-n):
      a[j]+=1; vals.append(sum(nums[t] for t in a))
-   assert next(i for i,t in enumerate(vals) if L<=t<=U)==574 and vals[574]==4181258500
-   print('intervals (a): first hit at exchange 574',vals[574]/S)
+   hits=[i for i,t in enumerate(vals) if L<=t<=U]
+   assert hits==list(range(574,579)) and vals[hits[0]]==4181258500
+   print('intervals (a): hits at exchanges 574-578, first at 574 (s)',vals[574]/S)
   else:
    matches=sorted(sum(h)-L for h in combinations(nums,n) if L<=sum(h)<=U)
    assert U-L==386380 and matches==([] if r['left_p'] else [122381,181681,371081])
@@ -97,4 +98,4 @@ for f,known in [('peak',(259,155)),('individual',(245,205)),('reuse',(186,26)),(
  vals=[int(z[f])-int(z['free']) for z in r]
  assert min(vals)==0 and (sum(t>0 for t in vals),max(vals))==known
  print('excess',f,'count above zero and maximum',known)
-print('PASS nine legacy figures. Numerical checks use a mix of released scores, witness lists, proof parameters and archived tables.')
+print('PASS Figures 1 and 3-10. Numerical checks use a mix of released scores, witness lists, proof parameters and archived tables.')

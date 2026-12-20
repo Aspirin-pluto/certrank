@@ -1,0 +1,7 @@
+PASS direct pair-of-block enumeration on 1000 small inputs
+p 0 tails optimal only None n 60 strictly better 13 mean margin gain 0.11883707170833333 max 3.5895250075 2s flips 1
+p 0 tails optimal only 1 n 52 strictly better 9 mean margin gain 0.03766681591346154 max 0.65482494 2s flips 1
+p 1000 tails optimal only None n 39 strictly better 28 mean margin gain 1.6935006474358973 max 13.68145 2s flips 4
+p 1000 tails optimal only 1 n 16 strictly better 10 mean margin gain 0.34196876609375 max 1.8036250675 2s flips 2
+p 2500 tails optimal only None n 33 strictly better 25 mean margin gain 1.299387120909091 max 4.9356999925 2s flips 1
+p 2500 tails optimal only 1 n 9 strictly better 5 mean margin gain 0.5643916602777778 max 2.257274945 2s flips 1

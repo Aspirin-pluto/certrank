@@ -1,0 +1,5 @@
+PASS 1000 exhaustive small comparisons
+range(2021, 2025) 1 N 529 one per solver 325 minimum blocks [(0, 5), (1, 187), (2, 333), (3, 4)] distribution [((0, 0), 5), ((0, 1), 1), ((1, 0), 186), ((1, 1), 133), ((1, 2), 2), ((2, 0), 200), ((3, 0), 2)]
+range(2021, 2025) 2 N 507 one per solver 317 minimum blocks [(0, 2), (1, 190), (2, 313), (3, 2)] distribution [((0, 0), 2), ((0, 1), 3), ((1, 0), 187), ((1, 1), 125), ((2, 0), 188), ((3, 0), 2)]
+range(2025, 2027) 1 N 72 one per solver 43 minimum blocks [(1, 25), (2, 45), (3, 2)] distribution [((1, 0), 25), ((1, 1), 18), ((1, 2), 1), ((2, 0), 27), ((2, 1), 1)]
+range(2025, 2027) 2 N 70 one per solver 43 minimum blocks [(1, 28), (2, 42)] distribution [((1, 0), 28), ((1, 1), 15), ((2, 0), 27)]

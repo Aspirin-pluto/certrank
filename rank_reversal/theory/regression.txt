@@ -1,0 +1,13 @@
+PASS exhaustive logs 1725
+PASS 150 deterministic random logs
+frontiers at H 107428
+frontiers at H- 88266
+frontiers earlier 189932
+frontiers requiring extra totals 748
+logs 1875
+logs with duplicate times 1715
+logs with last-tick solves 1319
+site pairs 36508
+subsets scored over site pairs 1576220
+PASS Horizon full [5, 4, 0, 0, 0, 0] minimum total [5, 3, 0, 0, 0, 0]
+PASS Free full [5, 4, 0, 0, 0, 0] minimum total [5, 3, 0, 0, 0, 0]

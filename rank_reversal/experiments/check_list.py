@@ -1,4 +1,4 @@
-"""The same certificate on two different complete tables (Supplement C).
+"""The same certificate on two different complete tables.
 All extrema occur at an event or its left limit. Enumerate all subsets.
 Also check the Tails case where witnesses straddle the last jump at H.
 """

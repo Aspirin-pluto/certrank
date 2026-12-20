@@ -1,0 +1,6 @@
+crossing 2025 1 5 1000 budget 382 reuse at 2s 387 leads [2517920000, 2517910026]
+crossing 2025 3 6 1000 budget 387 reuse at 2s 389 leads [1664180000, 1664180019]
+crossing 2025 3 7 1000 budget 374 reuse at 2s 377 leads [1275880000, 1136860027]
+crossing 2025 10 17 1000 budget 310 reuse at 2s 324 leads [856490000, 856480059]
+crossing 2026 6 12 2500 budget 291 reuse at 2s 295 leads [1390890001, 1390890023]
+PASS 72 fixed budgets. Inclusion and exclusion at adjacent microseconds. Block optima verified.

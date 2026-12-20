@@ -1,0 +1,6 @@
+Each pair of numbers gives a witness at h and an upper bound at h+1
+on sites with complete earlier lead > 400000000 total microseconds.
+(2021, 15, 18) m 462 cells 1455 full h 7 [722754225, 0] restricted h 6 [818327928, 262914329]
+(2021, 15, 21) m 477 cells 528 full h 5 [416578218, 0] restricted h 4 [795621783, 135868222]
+(2022, 18, 32) m 443 cells 910 full h 6 [816890119, 0] restricted h 5 [1690880120, 363530003]
+PASS three one-record losses at a strict one-second margin

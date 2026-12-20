@@ -1,0 +1,53 @@
+1000 5000 reversals 39 joint 39 late records 14382
+  exact 13063 equal 39
+  tails 13198 equal 16
+  reuse 13252 equal 4
+  block 13186 equal 16
+  best_simple 13113 equal 18
+  one_solver 13145 equal 35
+  horizon 10391 equal 0
+  free 9212 equal 0
+2500 5000 reversals 33 joint 33 late records 12147
+  exact 11770 equal 33
+  tails 11824 equal 9
+  reuse 11850 equal 4
+  block 11810 equal 9
+  best_simple 11802 equal 9
+  one_solver 11783 equal 29
+  horizon 9920 equal 1
+  free 8413 equal 0
+1000 4999 reversals 39 joint 39 late records 14382
+  exact 13108 equal 39
+  tails 13198 equal 16
+  reuse 13281 equal 3
+  block 13191 equal 16
+  best_simple 13158 equal 17
+  one_solver 13151 equal 35
+  horizon 10391 equal 0
+  free 9212 equal 0
+2500 4999 reversals 33 joint 33 late records 12147
+  exact 11782 equal 33
+  tails 11828 equal 10
+  reuse 11862 equal 4
+  block 11818 equal 10
+  best_simple 11813 equal 10
+  one_solver 11792 equal 30
+  horizon 9920 equal 1
+  free 8413 equal 0
+
+real	0m9.861s
+user	0m4.364s
+sys	0m0.282s
+1000 5000 reversals 39 count tight 34 tested 260221 3233 2887
+2500 5000 reversals 33 count tight 13 tested 29450 5481 1386
+1000 4999 reversals 39 count tight 36 tested 164138 2766 2766
+2500 4999 reversals 33 count tight 31 tested 9776 812 812
+PASS 1608 pair classifications, 144 optima, 1008 witnesses
+
+real	0m20.362s
+user	0m8.739s
+sys	0m0.436s
+PASS preset.csv
+PASS preset_4999.csv
+PASS preset_bounds.csv
+PASS preset_witnesses.jsonl

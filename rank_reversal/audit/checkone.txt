@@ -1,0 +1,6 @@
+2026 Counter({'solver-timeout': 3145, 'sat-verified': 2392, 'unsat-verified': 2053, 'checker-timeout': 8, 'checker-memout': 1, 'solver-memout': 1})
+2025 exact profile alignment 6 zeros
+2026 exact profile alignment 0 zeros
+Counter({('Free', 'public'): 66, ('Horizon', 'joint'): 60, ('Horizon', 'public'): 42, ('Free', 'joint'): 38})
+matched aggregate 27859 24606
+common keys 206 delta set() [(('Free', 2025, 16, 18), 204, 205)]

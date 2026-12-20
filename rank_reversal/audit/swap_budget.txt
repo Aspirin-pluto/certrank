@@ -1,0 +1,20 @@
+Tasks 72 distinct pairs 49
+both_blocks above 2s 62 equal exact 19 mean, median, max deficit (s) 1.512865281111111 0.6324375275 13.68145
+reuse_envelope above 2s 48 equal exact 16 mean, median, max deficit (s) 3.3487604204166668 2.07398748875 13.68145
+swap above 2s 65 equal exact 32 mean, median, max deficit (s) 0.7435871553472222 0.00053749625 13.61585
+path above 2s 67 equal exact 37 mean, median, max deficit (s) 0.007637499722222223 0.0 0.11179998
+exact above 2s 67 equal exact 72 mean, median, max deficit (s) 0.0 0.0 0.0
+swap vs both_blocks wins/ties/losses 45 27 0 mean and median gain (s) 0.769278125763889 0.22826246125
+path vs swap wins/ties/losses 22 33 17 mean and median gain (s) 0.735949655625 0.0
+path vs both_blocks wins/ties/losses 52 19 1 mean and median gain (s) 1.505227781388889 0.62300004375
+path vs reuse_envelope wins/ties/losses 55 16 1 mean and median gain (s) 3.341122920694444 2.07219999125
+Path beats Swap by >=1s 14 max Swap gain over Path (s) 0.11122498
+Reuse envelope beats Two Blocks 0
+Exact above both Swap and Path 34 max remaining gap (s) 0.0379249425
+Swaps total, maximum 89 7
+Two-second crossings beyond Two Blocks, in seconds
+(2025, 1, 5, 1000) budget 382 Reuse length 387 swaps 1 both_blocks=1.246700065 reuse_envelope=1.246700065 swap=2.444475065 path=6.282825065 exact=6.294775065
+(2025, 3, 6, 1000) budget 387 Reuse length 389 swaps 1 both_blocks=1.6717500475 reuse_envelope=1.6717500475 swap=2.1820500475 path=4.1574250475 exact=4.16045
+(2025, 3, 7, 1000) budget 374 Reuse length 377 swaps 0 both_blocks=1.038525 reuse_envelope=1.038525 swap=1.038525 path=2.8421500675 exact=2.8421500675
+(2025, 10, 17, 1000) budget 310 Reuse length 324 swaps 1 both_blocks=1.6435001475 reuse_envelope=1.6435001475 swap=2.1409251475 path=2.137875 exact=2.1412001475
+(2026, 6, 12, 2500) budget 291 Reuse length 295 swaps 2 both_blocks=1.2199500575 reuse_envelope=-6.0654249725 swap=1.7523000025 path=3.43930006 exact=3.4772250025

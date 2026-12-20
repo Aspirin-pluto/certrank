@@ -1,0 +1,9 @@
+Linux x86_64 3.12.16 2.3.5
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+c++ (Debian 14.2.0-19) 14.2.0
+Path and overlap certify the minimum 72 72
+Two median max CPU ms 0.437848 4.954861
+Swap extra median max CPU ms 0.24645499999999998 3.962668
+Two+Swap median max CPU ms 1.650807 5.847438
+Exact curve median max CPU ms 4.0078914999999995 51.527807
+Peak RSS KiB (whole process) 35672

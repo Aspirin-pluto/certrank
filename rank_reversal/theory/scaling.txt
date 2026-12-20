@@ -1,0 +1,15 @@
+s 1 full 38 restricted 41 cost at left limit 41
+s 2 full 75 restricted 81 cost at left limit 81
+s 3 full 112 restricted 121 cost at left limit 121
+s 4 full 149 restricted 161 cost at left limit 161
+s 5 full 186 restricted 201 cost at left limit 201
+s 6 full 223 restricted 241 cost at left limit 241
+s 7 full 260 restricted 281 cost at left limit 281
+s 8 full 297 restricted 321 cost at left limit 321
+s 9 full 334 restricted 361 cost at left limit 361
+s 10 full 371 restricted 401 cost at left limit 401
+s 11 full 408 restricted 441 cost at left limit 441
+s 12 full 445 restricted 481 cost at left limit 481
+s 20 full 741 restricted 801 cost at left limit 801
+s 40 full 1481 restricted 1601 cost at left limit 1601
+PASS 14 scales, both orders from full scores, all count choices and eligible sites.

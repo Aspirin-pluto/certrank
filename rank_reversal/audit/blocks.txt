@@ -1,0 +1,15 @@
+PASS exhaustive block pairs on 1000 small inputs
+2025 1000 26 blocks missed 12 best missed 12 best excess 30
+2025 2500 20 blocks missed 10 best missed 10 best excess 10
+2026 1000 13 blocks missed 3 best missed 3 best excess 4
+2026 2500 13 blocks missed 4 best missed 4 best excess 4
+20260 1000 15 blocks missed 4 best missed 4 best excess 6
+20260 2500 14 blocks missed 3 best missed 3 best excess 3
+2021 1000 85 blocks missed 49 best missed 49 best excess 113
+2021 2500 69 blocks missed 17 best missed 17 best excess 17
+2022 1000 109 blocks missed 51 best missed 51 best excess 95
+2022 2500 65 blocks missed 20 best missed 20 best excess 21
+2023 1000 117 blocks missed 37 best missed 37 best excess 57
+2023 2500 47 blocks missed 15 best missed 15 best excess 15
+2024 1000 21 blocks missed 12 best missed 12 best excess 33
+2024 2500 16 blocks missed 3 best missed 3 best excess 4

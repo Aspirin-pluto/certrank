@@ -1,0 +1,4 @@
+Free reversals, fixed, retimed, unchanged minimum 104 10 100 101
+Horizon reversals, fixed, retimed, unchanged minimum 102 15 102 102
+Matched strict savings, Horizon total, Free total 72 27859 24610
+PASS rounding.csv 206 rows
