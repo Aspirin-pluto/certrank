@@ -23,7 +23,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
         dest = stage/'study'
-        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns('__pycache__', '.git', '*.so'))
+        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns('__pycache__', '.git', '*.so', '.venv*'))
         for name in OUTPUTS:
             (dest/name).unlink()
 

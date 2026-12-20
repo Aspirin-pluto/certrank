@@ -1,7 +1,12 @@
 """Compact exhaustive exclusion of <=4 omission blocks for 2026 entries 6 / 12."""
-from five import inputs,rows,splits
+from pathlib import Path
+import sys
+from five import ROOT, claims, inputs, raw, splits
+
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT
+rows = claims(root)
 row=next(r for r in rows if r['year']=='2026' and r['i']=='6' and r['j']=='12' and r['p']=='2500')
-g,f,p,h,z,r,groups=inputs(row)
+g,f,p,h,z,r,groups=inputs(row, raw(root))
 assert (g,f,h,z)==(22862740000,69587930000,24,1390890001)
 choices=list(splits(g,f,p,h,z,groups))
 print('Quotas, W interval and solved extremes:',choices)

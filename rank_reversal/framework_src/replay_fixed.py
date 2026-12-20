@@ -13,13 +13,19 @@ def replay(root):
     from profiles import load,S,H
     from three_blocks import raw, ELL, Side, solve,verify
     from fragmentation import kernel, solve as segments
-    def tables(name):
+    def table(name, include):
+        selected = {}
         with (root/'audit'/name).open(newline='') as f:
-            return list(csv.DictReader(f))
-    def key(r):return tuple(int(r[k]) for k in ['year','i','j','p'])
-    direct={key(r):r for r in tables('direct_fixed.csv') if r['year'] in ('2025','2026')}
-    low={key(r):r for r in tables('three_blocks.csv') if r['margin']=='1' and key(r) in direct}
-    high={key(r):r for r in tables('fragmentation.csv') if key(r) in direct and r['k']==direct[key(r)]['exact1']}
+            for row in csv.DictReader(f):
+                k = tuple(int(row[field]) for field in ('year','i','j','p'))
+                if k[0] in (2025, 2026) and include(k, row):
+                    if k in selected:
+                        raise ValueError(f"Duplicate task {k} in {name}")
+                    selected[k] = row
+        return selected
+    direct = table('direct_fixed.csv', lambda k, r: True)
+    low = table('three_blocks.csv', lambda k, r: r['margin'] == '1')
+    high = table('fragmentation.csv', lambda k, r: r['k'] == direct[k]['exact1'])
     assert len(direct)==72 and direct.keys()==low.keys()==high.keys()
     # Reconstruct eligible tasks with the raw scores and adverse endpoint fills.
     allowed={}
@@ -52,7 +58,11 @@ def replay(root):
             for d,nblocks,need in [(low[task],'min_blocks',threshold),(high[task],'segments',top)]:
                 ids=list(map(int,d['hidden_ids'].split()))
                 witness=verify(t,p,ids,h,need-1,int(d[nblocks]))
-                if need==top:assert min(witness[2:])==top
+                if nblocks == 'min_blocks':
+                    assert witness == [int(d[k]) for k in ('A_blocks','B_blocks','lead_p_us','lead_q_us')]
+                else:
+                    assert witness[:2] == [int(d['A_count']), int(d['B_count'])]
+                    assert min(witness[2:]) == top
             def least(hidden,goal):
                 # Set a nonbinding limit so infeasibility returns None.
                 return segments(fn,t,p,first,last,hidden,goal,limit=hidden)

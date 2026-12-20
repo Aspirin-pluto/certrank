@@ -2,7 +2,7 @@
 
 ## Reproduction
 
-Run from the extracted supplement root with Python assertions enabled. The [environment notes](README.md) cover NumPy and the C++17 compiler. The full replay verifies every file in `SHA256SUMS`, runs in a temporary copy and checks regenerated outputs against the archive.
+Run from `rank_reversal/` with Python assertions enabled. The [environment notes](../README.md) cover NumPy and the C++17 compiler. The full replay verifies every file in `SHA256SUMS`, runs in a temporary copy and checks regenerated outputs against the archive.
 
 ```sh
 sha256sum -c --quiet SHA256SUMS
@@ -31,7 +31,7 @@ The two small-instance checks compare the release calculation and the margin ban
 
 ## Published data
 
-All inputs are local. The manifest records SHA-256 digests for the source files and outputs. The links below identify the public sources. For 2021–24 see [README.md](README.md).
+All inputs are local. The manifest records SHA-256 digests for the source files and outputs. The links below identify the public sources. For 2021–24 see [README.md](../README.md).
 
 **2025.** The [organisers' slides](https://satcompetition.github.io/2025/satcomp25slides.pdf) report 400 instances. The 22 configurations plotted on the sequential track supply the timing profiles. Under `data/raw/sc2025/`, [main-ALL.tex](https://satcompetition.github.io/2025/slides/plots/main-ALL.tex), [main-SAT.tex](https://satcompetition.github.io/2025/slides/plots/main-SAT.tex) and [main-UNSAT.tex](https://satcompetition.github.io/2025/slides/plots/main-UNSAT.tex) give CPU times and cumulative solve ranks. The parser follows legend order, checks successive ranks, drops each terminal horizontal extension at 10,000 seconds and retains the 6,676 solves at published precision, including six zeros. It fills each column to 400 with failures. Each full curve agrees exactly with the sorted union of its SAT and UNSAT curves. The first three award scores and solve counts agree at the displayed precision.
 
@@ -41,7 +41,9 @@ These profiles lack instance identifiers. Within each solver the row number labe
 
 **Overlap.** The [2025](https://satcompetition.github.io/2025/downloads/SC2025.uri) and [2026](https://satcompetition.github.io/2026/downloads/track_main_2026.uri) benchmark lists are archived with their editions. Of 1,559 distinct hashes in 2021–24, 29 recur in 2025 and 52 in 2026. Eight hashes occur in both later years. Code `20260` denotes the 340 rows of 2026 absent from all five preceding editions. This subset is reported separately and never added to the full 2026 counts. Shared solvers and instances make comparisons dependent.
 
-## Fixed protocol
+## Free at a one-second margin
+
+Both timeouts are chosen by the search. The 38 pairs selected here are the Free (1 s) subset. See [Fixed](../FIXED.md) for the separate experiment with two preassigned timeouts.
 
 Each result uses zero-based solver indices `i,j` within `year`. The scoring window is 30–5,000 seconds. The public archive keeps final outcomes and solves through the checkpoint. Each later solve can move independently from one microsecond after the checkpoint through the horizon. Microseconds are the analysis unit. Source precision is unchanged.
 
@@ -58,7 +60,7 @@ For mean margin ε in seconds on n instances let η = n × 1,000,000 × ε. A wi
 * The supporting split for `spacing` has earlier winner `first`, sites `p,q` in microseconds and left-limit flags `lp,lq`. Its four hidden counts are `na, nb, h-e-nb, e-na` in the order of [INTERVALS.md](INTERVALS.md). Missing support fields are −1.
 * `coverage.csv` gives each eligible solver pair equal weight. For each pair sum the covered lengths across its bands and divide by R−F. Average the resulting fractions as percentages. `end,one` denote extreme and single. `combined` uses the larger of the spacing and single endpoints per band. `adds_end,adds_one` count pairs gaining length from spacing over extremes and from combined over single. `fail,below` count pairs with incomplete exact and overlap coverage, respectively. The summary also checks the one-second slice against the independent search and writes `tables/later.tex` and `tables/bands.tex`.
 
-For the optional fixed-protocol diagnostic, `faces.csv` examines minimum total loss at each maximising triple. `X,N` bound first loss among minimum-total choices, `Y` is the minimum second loss, and `common` indicates Y is attained on that face. `ticks` and `delta` record inclusive interval width and largest active tie gap. `feasible` is 1 for a certificate, 0 for exclusion and −1 for an unresolved case. The direct tie enumeration is limited to one million choices.
+For the optional one-second Free diagnostic, `faces.csv` examines minimum total loss at each maximising triple. `X,N` bound first loss among minimum-total choices, `Y` is the minimum second loss, and `common` indicates Y is attained on that face. `ticks` and `delta` record inclusive interval width and largest active tie gap. `feasible` is 1 for a certificate, 0 for exclusion and −1 for an unresolved case. The direct tie enumeration is limited to one million choices.
 
 ## Exact costs and matched comparisons
 
@@ -66,4 +68,4 @@ For the optional fixed-protocol diagnostic, `faces.csv` examines minimum total l
 * `costs.py` merges the breakpoints. For each interval [low, high) the file `costs.csv` records the count bound, four-quota overlap bound and true minimum. The 9,480 rows include the 340-instance subset and both checkpoints. `measure.py` checks the integral identity for both bounds by summing the areas from the step functions and the ceiling differences independently.
 * `check_examples.py` recomputes 158 selected optima and replays each witness. Of these, 153 use integer exclusion with the loss rows, the other five use a direct rounding argument near the boundary in the figure. The field `theta` in `boundary_checks.csv` is the least required integer lead. The two ordinary budgets are p/801 and q/801 in microseconds. The hidden field lists free record indices. Selection includes four points of maximum shortfall. These targeted checks address implementation correctness, and are not an additional evaluation sample.
 * `matched.py` retains exactly the 280 development pairs that required both wins at one second. At a fixed h, it suffices to test the highest integer threshold in each count interval. An overlap failure is marked `range`. With full overlap, an unattainable threshold is marked `discrete`. The file records one failure per such pair. In the other two categories, all thresholds work. `covered` means endpoints, single choice and spacing suffice. `exhaustive` uses additional fixed-quota decisions at interval tops. Residual search branches on inclusion with exact prefix, suffix and gcd pruning. The node limit would give `open`. No pair was left open. The procedure decides whether equality holds everywhere, without measuring the exact width of every failure in the development editions.
-* `measure.py` also checks the 60-second fixed cohort, computes the separate mean lengths and reports which original and later pairs gain coverage from spacing. All comparisons are deterministic finite-population descriptions.
+* `measure.py` also checks the Free cohort at the 60-second checkpoint, computes the separate mean lengths and reports which original and later pairs gain coverage from spacing. All comparisons are deterministic finite-population descriptions.

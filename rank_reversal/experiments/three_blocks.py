@@ -113,7 +113,7 @@ def raw(t, p, hidden):
 
 def verify(t, p, hidden, h, threshold, blocks):
     assert len(set(hidden)) == len(hidden) == h
-    assert all(ELL <= t.flat[i] <= H for i in hidden)
+    assert all(0 <= i < t.size and ELL <= t.flat[i] <= H for i in hidden)
     lengths = []
     for s in (0, 1):
         ordered = sorted((v, 2*r+s) for r,v in enumerate(t[:, s]) if ELL <= v <= H)

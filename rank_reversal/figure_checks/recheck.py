@@ -27,7 +27,7 @@ assert all(j%2==1 and 75.96*S<=sat.times[j]<=324.72*S for j in hidden)
 earlier=(72880000,True);later=(3519110000,True)
 leads=[((1-2*i)*sat.gap[t]-sum(sat.losses(t,i)[j] for j in hidden)) for t,i in [(earlier,1),(later,0)]]
 assert leads==[438930000,454020050]
-print('witnesses: 50 of 304 omitted, 254 disclosed. Mean guaranteed leads',*[x/D for x in leads])
+print('Supplementary Free timeline: 50 of 304 omitted, 254 disclosed. Mean guaranteed leads',*[x/D for x in leads])
 data={k:(names,d) for k,names,d in read(root) if k[0]==2022 and (k in [(2022,4,44),(2022,6,26),(2022,12,43)] or set(names)==set(['kissat-els-v1','kissat-els-v3']))}
 names,times=next(v for v in data.values() if 'kissat-els-v1' in v[0]);u,v=[times[names.index('kissat-els-v'+n)] for n in '13']
 events=sorted({30*S,H}|{t for t in u+v if 30*S<=t<=H})
@@ -98,4 +98,4 @@ for f,known in [('peak',(259,155)),('individual',(245,205)),('reuse',(186,26)),(
  vals=[int(z[f])-int(z['free']) for z in r]
  assert min(vals)==0 and (sum(t>0 for t in vals),max(vals))==known
  print('excess',f,'count above zero and maximum',known)
-print('PASS Figures 1 and 3-10. Numerical checks use a mix of released scores, witness lists, proof parameters and archived tables.')
+print('PASS Figures 3–10 and the supplementary Free timeline. Numerical checks use a mix of released scores, witness lists, proof parameters and archived tables.')

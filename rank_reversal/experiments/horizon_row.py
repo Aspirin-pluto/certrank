@@ -3,6 +3,10 @@ from csv import DictReader
 from fractions import Fraction
 from pathlib import Path
 
+
+if not __debug__:
+    raise SystemExit('Enable Python assertions.')
+
 root = Path(__file__).resolve().parents[1]
 with (root / 'results/anchor_lp.csv').open(newline='') as f:
     stats, = [r for r in DictReader(f) if r['group']=='All']
@@ -21,7 +25,7 @@ print(row)
 
 # Make the four Free samples explicit in the article, retaining the source table.
 lines = (root/'tables/path.tex').read_text(encoding='utf-8').splitlines()
-assert [s.split(' & ')[0] for s in lines]==['Fixed',r'\midrule','2025','2026','All']
-for i,label in ((0,'Free (1 s)'), (2,'Free 2025'), (3,'Free 2026'), (4,'Free')):
+assert [s.split(' & ')[0] for s in lines]==['Free (1 s)',r'\midrule','2025','2026','All']
+for i,label in ((2,'Free 2025'), (3,'Free 2026'), (4,'Free')):
     lines[i]=label+' & '+lines[i].split(' & ',1)[1]
 (root/'tables/protocols.tex').write_text('\n'.join(lines+[r'\midrule',row])+'\n',encoding='utf-8')

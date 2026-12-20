@@ -10,7 +10,7 @@ An arithmetic step operates on total score ticks. For an average margin e in sec
 
 ## Reproduction map
 
-Use the full command in README.md to generate the input profiles and exact data first. The following commands can also be run directly in a working copy containing those files.
+Use `python -B run.py --workers 4` from `rank_reversal/` to generate the input profiles and exact data first. The following commands can also be run directly in a working copy containing those files.
 
 ```sh
 python -B experiments/check_tails_profile.py

@@ -37,7 +37,7 @@ def main():
     opt=p.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         dest=Path(tmp)/'study'
-        shutil.copytree(ROOT,dest,ignore=shutil.ignore_patterns('__pycache__','.git','*.so'))
+        shutil.copytree(ROOT,dest,ignore=shutil.ignore_patterns('__pycache__','.git','*.so','.venv*'))
         files=['results/two_early.csv','results/two_windows.csv','results/after_split.csv',TABLE]
         for f in files:(dest/f).unlink()
         def run(script,*args):

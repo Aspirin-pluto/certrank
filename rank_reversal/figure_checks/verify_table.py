@@ -93,7 +93,7 @@ all_pairs, = (r for r in data("results/decision_rates") if r["sample"] == "All")
 assert int(all_pairs["pairs"]) == 102
 assert [round(float(all_pairs[k]), 2) for k in
         ("d0_pct","shortest_improvement_pct","certified_pct")] == [72.65,27.18,99.83]
-print("Fixed margin: 35/38. Across 102 pairs: 72.65% + 27.18% = 99.83%.")
+print("Free at one second: 35/38. Across 102 pairs: 72.65% + 27.18% = 99.83%.")
 for name in ("verify_switch.py", "examples/verify.py"):
     out = subprocess.check_output([sys.executable, "-B", name], cwd=root, text=True)
     assert "PASS" in out

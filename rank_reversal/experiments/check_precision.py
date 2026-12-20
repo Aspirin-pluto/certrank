@@ -1,7 +1,14 @@
 """Prove stability of the one-second minimum for an interval of public lower endpoints."""
-from five import inputs,splits,rows,root,csv
+import csv
+from pathlib import Path
+import sys
+from five import ROOT, claims, inputs, raw, splits
 from collections import Counter
 from fractions import Fraction as Q
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT
+rows = claims(root)
+times = raw(root)
+
 def key(r): return tuple(int(r[s]) for s in ('year','i','j','p'))
 cent={key(r):r for r in csv.DictReader((root/'audit/cent.csv').open())}
 assert len(cent)==len(rows)==72
@@ -19,7 +26,7 @@ def tick_test():
 tick_test()
 out=[];d=9999
 for r in rows:
-    g,f,p,h,z,seg,groups=inputs(r)
+    g,f,p,h,z,seg,groups=inputs(r, times)
     c=cent[key(r)]
     assert int(c['old_ceiling'])==z and int(c['old_segments'])==seg
     assert min(t[4] for a in groups for t in a)>=60010000

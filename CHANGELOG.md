@@ -2,6 +2,8 @@
 
 ## F5 — 2026-12-21
 
+- [Rebuild the main tables](rank_reversal/FIXED.md) with `make rebuild-fixed`. `make check` validates the release, including rejection tests for incomplete proofs and figure data. `make benchmark` keeps new CPU samples under `build/`.
+- [Fixed results](rank_reversal/audit/report_records.txt) distinguish exchanges from Split and Two. The [Free explorer](rank_reversal/docs/margins.html) identifies the one-second subset separately from fixed timeouts.
 - [Paper](sat2027/manuscript.pdf) and [sources](sat2027/SAT2027_F5_Overleaf.zip). The proof of Theorem 8 gives equality cases for the three-block bounds. Section 6 separates the two cohorts in the test of minimum total loss.
 - [Figure 2](sat2027/framework.pdf) follows the same omissions through Path and Window. The [Satsuma diagram](rank_reversal/plots/satsuma_detail.pdf) accompanies the transition in Section 6.2.
 - The [72-task comparison](rank_reversal/results/fixed_72.csv) groups the six selection rules by the number of disclosed times. The original competition tables and measurement files are unchanged.

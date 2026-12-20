@@ -174,7 +174,7 @@ def report(label, sample, expected):
     percentages = tuple(tuple(round(float(100*x),6) for x in group)
                         for group in (regimes, gaps, conditional))
     assert percentages == {
-        'Fixed': ((78.693028,2.459359,0.094400,18.753214),
+        'Free (1 s)': ((78.693028,2.459359,0.094400,18.753214),
                   (81.152387,9.990043,8.857571), (99.055060,0.944940)),
         'All': ((70.480885,2.167264,0.084401,27.267450),
                 (72.648149,10.601733,16.750118), (99.203892,0.796108)),
@@ -271,7 +271,7 @@ def main():
           'bound and optimal, max count deficit / four-group deficit / Tails excess, '
           'pairs with count deficit / four-group deficit / added certification / '
           'optimal Tails missed by four groups')
-    report('Fixed', [curve[k] for k in fixed], (38,93.07,99.91,78.69,81.15,81.25,10,1,17,26,24,11,24))
+    report('Free (1 s)', [curve[k] for k in fixed], (38,93.07,99.91,78.69,81.15,81.25,10,1,17,26,24,11,24))
     report('All', list(curve.values()), (102,92.65,99.92,70.48,72.65,72.73,16,1,30,77,69,30,68))
     report('2025', [v for k,v in curve.items() if k[0]==2025],
            (76,94.10,99.93,69.14,70.77,70.83,16,1,30,54,47,19,46))

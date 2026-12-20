@@ -1,67 +1,81 @@
-(2025, 2026) K1 72
-blocks shortfalls 59 max 13.496700005 mean 1.90071389 median 0.684737486 pass 43 25
-swap shortfalls 47 max 12.1311001 mean 1.04158855 median 0.002825007 pass 56 35
-two shortfalls 39 max 0.590850057 mean 0.01915625 median 0.001437515 pass 70 50
-local shortfalls 38 max 0.023450017 mean 0.00216494 median 0.000162561 pass 71 50
-window shortfalls 40 max 0.4977 mean 0.02575451 median 0.003350001 pass 71 48
-path shortfalls 37 max 0.070325 mean 0.00801077 median 0.000287513 pass 72 50
-exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 72 50
-upper shortfalls 0 max 0.0 mean -0.00084757 median -4.5e-08 pass 72 50
-segments [(1, 10), (2, 23), (3, 10), (4, 25), (5, 4)]
-over three,over four (unique pairs) 23 4
-over three,over four (tasks) 29 4
-(2025, 2026) ALL 1768
-blocks shortfalls 524 max 14.587100005 mean 0.81421243 median 0.0 pass 1720 1637
-swap shortfalls 436 max 13.61585 mean 0.53136915 median 0.0 pass 1738 1655
-two shortfalls 370 max 0.590850057 mean 0.00345011 median 0.0 pass 1766 1687
-local shortfalls 361 max 0.0605 mean 0.00092813 median 0.0 pass 1767 1687
-window shortfalls 381 max 0.4977 mean 0.00844716 median 0.0 pass 1767 1685
-path shortfalls 373 max 0.155 mean 0.00325785 median 0.0 pass 1768 1687
-exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 1768 1687
-upper shortfalls 0 max 0.0 mean -0.00100529 median 0.0 pass 1768 1687
-segments [(0, 72), (1, 1051), (2, 275), (3, 121), (4, 224), (5, 21), (6, 4)]
-over three,over four (unique pairs) 32 10
-over three,over four (tasks) 43 12
-blocks 1 [(1, 25), (2, 45), (3, 2)]
-blocks 2 [(1, 28), (2, 42)]
-range(2021, 2025) K1 529
-blocks shortfalls 397 max 17.246420333 mean 1.68699162 median 0.642072497 pass 325 185
-swap shortfalls 309 max 17.001597 mean 0.88436862 median 0.00040025 pass 427 253
-two shortfalls 275 max 0.23295956 mean 0.00840403 median 0.0002125 pass 525 306
-local shortfalls 272 max 0.081726005 mean 0.00171683 median 3e-05 pass 528 308
-window shortfalls 280 max 0.46988291 mean 0.01902421 median 0.00163575 pass 525 303
-path shortfalls 274 max 0.136997 mean 0.00635993 median 0.0002245 pass 527 308
-exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 529 308
-upper shortfalls 0 max 0.0 mean -0.00257805 median -7e-08 pass 529 308
-range(2021, 2025) ALL 13713
-blocks shortfalls 3820 max 17.246420333 mean 0.54455361 median 0.0 pass 13358 12856
-swap shortfalls 3166 max 17.001597 mean 0.29703947 median 0.0 pass 13505 12994
-two shortfalls 2848 max 1.872287258 mean 0.00425809 median 0.0 pass 13709 13188
-local shortfalls 2796 max 0.580550002 mean 0.00076209 median 0.0 pass 13712 13190
-window shortfalls 2878 max 0.887297922 mean 0.01132918 median 0.0 pass 13709 13185
-path shortfalls 2846 max 0.3391535 mean 0.00276735 median 0.0 pass 13711 13190
-exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 13713 13190
-upper shortfalls 0 max 0.0 mean -0.00068222 median 0.0 pass 13713 13190
-blocks 1 [(0, 5), (1, 187), (2, 333), (3, 4)]
-blocks 2 [(0, 2), (1, 190), (2, 313), (3, 2)]
-(20260,) K1 29
-blocks shortfalls 19 max 7.093088265 mean 1.27177789 median 0.630617547 pass 22 12
-swap shortfalls 16 max 2.190647059 mean 0.21749595 median 5.8829e-05 pass 28 16
-two shortfalls 14 max 0.068558824 mean 0.00826471 median 0.0 pass 29 18
-local shortfalls 14 max 0.063147062 mean 0.0046278 median 0.0 pass 29 18
-window shortfalls 14 max 0.168176471 mean 0.02069879 median 0.0 pass 29 18
-path shortfalls 14 max 0.219676471 mean 0.01651217 median 0.0 pass 29 18
-exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 29 18
-upper shortfalls 0 max 0.0 mean -0.00619878 median -2.6e-08 pass 29 18
-(20260,) ALL 625
-blocks shortfalls 128 max 7.093088265 mean 0.27491045 median 0.0 pass 616 604
-swap shortfalls 96 max 2.639999974 mean 0.0392088 median 0.0 pass 624 611
-two shortfalls 89 max 0.116764706 mean 0.00314475 median 0.0 pass 625 614
-local shortfalls 88 max 0.070235297 mean 0.00140471 median 0.0 pass 625 614
-window shortfalls 92 max 0.333088329 mean 0.00969445 median 0.0 pass 625 614
-path shortfalls 89 max 0.219676471 mean 0.00448409 median 0.0 pass 625 614
-exact shortfalls 0 max 0.0 mean 0.0 median 0.0 pass 625 614
-upper shortfalls 0 max 0.0 mean -0.00142673 median 0.0 pass 625 614
-blocks 1 []
-blocks 2 []
+Fixed timeouts. K is the shortest length for a strict one-second margin.
+Matches count exact ceilings. Loss is the ceiling minus the rule score in seconds per instance.
+Table 1 uses Swap (from Two), stored in column local of flexible.csv.
+Exchange from Split uses column swap of local_records.csv at the same budgets.
+
+2025-26 at K, 72 tasks
+Rule                    >1 s   >2 s  Matches      Max loss     Mean loss   Median loss
+Split                     43     25       13  13.496700005    1.90071389   0.684737486
+Two                       70     50       33   0.590850057    0.01915625   0.001437515
+Swap (from Two)           71     50       34   0.023450017    0.00216494   0.000162561
+Window                    71     48       32   0.497700000    0.02575451   0.003350001
+Path                      72     50       35   0.070325000    0.00801077   0.000287513
+Exact                     72     50       72   0.000000000    0.00000000   0.000000000
+Exchange from Split       56     35       25  12.131100100    1.04158855   0.002825007
+Overlap upper bound minus Exact (s per instance), mean 0.00084757, median 0.000000045, max 0.017787510
+Minimum blocks at the ceiling, 1 block = 10, 2 blocks = 23, 3 blocks = 10, 4 blocks = 25, 5 blocks = 4
+At least 4 blocks in 29 rows, 29 tasks, 23 pairs
+At least 5 blocks in 4 rows, 4 tasks, 4 pairs
+
+2025-26 over K through full disclosure, 1768 task-budget combinations
+Rule                    >1 s   >2 s  Matches      Max loss     Mean loss   Median loss
+Split                   1720   1637     1244  14.587100005    0.81421243   0.000000000
+Two                     1766   1687     1398   0.590850057    0.00345011   0.000000000
+Swap (from Two)         1767   1687     1407   0.060500000    0.00092813   0.000000000
+Window                  1767   1685     1387   0.497700000    0.00844716   0.000000000
+Path                    1768   1687     1395   0.155000000    0.00325785   0.000000000
+Exact                   1768   1687     1768   0.000000000    0.00000000   0.000000000
+Exchange from Split     1738   1655     1332  13.615850000    0.53136915   0.000000000
+Overlap upper bound minus Exact (s per instance), mean 0.00100529, median 0.000000000, max 0.298600003
+Minimum blocks at the ceiling, 0 blocks = 72, 1 block = 1051, 2 blocks = 275, 3 blocks = 121, 4 blocks = 224, 5 blocks = 21, 6 blocks = 4
+At least 4 blocks in 249 rows, 43 tasks, 32 pairs
+At least 5 blocks in 25 rows, 12 tasks, 10 pairs
+Minimum blocks at the shortest length for >1 s, 1 block = 25, 2 blocks = 45, 3 blocks = 2
+Minimum blocks at the shortest length for >2 s, 1 block = 28, 2 blocks = 42
+
+2021-24 at K, 529 tasks
+Rule                    >1 s   >2 s  Matches      Max loss     Mean loss   Median loss
+Split                    325    185      132  17.246420333    1.68699162   0.642072497
+Two                      525    306      254   0.232959560    0.00840403   0.000212500
+Swap (from Two)          528    308      257   0.081726005    0.00171683   0.000030000
+Window                   525    303      249   0.469882910    0.01902421   0.001635750
+Path                     527    308      255   0.136997000    0.00635993   0.000224500
+Exact                    529    308      529   0.000000000    0.00000000   0.000000000
+Exchange from Split      427    253      220  17.001597000    0.88436862   0.000400250
+Overlap upper bound minus Exact (s per instance), mean 0.00257805, median 0.000000070, max 0.231364922
+
+2021-24 over K through full disclosure, 13713 task-budget combinations
+Rule                    >1 s   >2 s  Matches      Max loss     Mean loss   Median loss
+Split                  13358  12856     9893  17.246420333    0.54455361   0.000000000
+Two                    13709  13188    10865   1.872287258    0.00425809   0.000000000
+Swap (from Two)        13712  13190    10917   0.580550002    0.00076209   0.000000000
+Window                 13709  13185    10835   0.887297922    0.01132918   0.000000000
+Path                   13711  13190    10867   0.339153500    0.00276735   0.000000000
+Exact                  13713  13190    13713   0.000000000    0.00000000   0.000000000
+Exchange from Split    13505  12994    10547  17.001597000    0.29703947   0.000000000
+Overlap upper bound minus Exact (s per instance), mean 0.00068222, median 0.000000000, max 0.435707868
+Minimum blocks at the shortest length for >1 s, 0 blocks = 5, 1 block = 187, 2 blocks = 333, 3 blocks = 4
+Minimum blocks at the shortest length for >2 s, 0 blocks = 2, 1 block = 190, 2 blocks = 313, 3 blocks = 2
+
+2026 subset (340 instances, separate) at K, 29 tasks
+Rule                    >1 s   >2 s  Matches      Max loss     Mean loss   Median loss
+Split                     22     12       10   7.093088265    1.27177789   0.630617547
+Two                       29     18       15   0.068558824    0.00826471   0.000000000
+Swap (from Two)           29     18       15   0.063147062    0.00462780   0.000000000
+Window                    29     18       15   0.168176471    0.02069879   0.000000000
+Path                      29     18       15   0.219676471    0.01651217   0.000000000
+Exact                     29     18       29   0.000000000    0.00000000   0.000000000
+Exchange from Split       28     16       13   2.190647059    0.21749595   0.000058829
+Overlap upper bound minus Exact (s per instance), mean 0.00619878, median 0.000000026, max 0.137779435
+
+2026 subset (340 instances, separate) over K through full disclosure, 625 task-budget combinations
+Rule                    >1 s   >2 s  Matches      Max loss     Mean loss   Median loss
+Split                    616    604      497   7.093088265    0.27491045   0.000000000
+Two                      625    614      536   0.116764706    0.00314475   0.000000000
+Swap (from Two)          625    614      537   0.070235297    0.00140471   0.000000000
+Window                   625    614      533   0.333088329    0.00969445   0.000000000
+Path                     625    614      536   0.219676471    0.00448409   0.000000000
+Exact                    625    614      625   0.000000000    0.00000000   0.000000000
+Exchange from Split      624    611      529   2.639999974    0.03920880   0.000000000
+Overlap upper bound minus Exact (s per instance), mean 0.00142673, median 0.000000000, max 0.137779435
 PASS direct minima, block counts, score ranges and score inequalities.

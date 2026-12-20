@@ -1,8 +1,11 @@
 """Produce positions of the 24 hidden records for the fixed 2026 example."""
 import csv, json, numpy as np
-from profiles import ROOT,H,S,load
+from profiles import ROOT,S,load
 from swap_budget import costs
-from itertools import groupby
+
+if not __debug__:
+    raise SystemExit('Enable assertions for the Figure 1 replay.')
+
 p=2500*S
 _,names,w=load(2026)
 t=w[:,[6,12]]
@@ -12,7 +15,6 @@ for s in (0,1):
     ix=np.flatnonzero(ids%2==s)
     orders.append(ix[np.argsort(t.ravel()[ids[ix]],kind='stable')])
 a,b=orders
-r,=[z for z in csv.DictReader((ROOT/'audit'/'swap_budget.csv').open()) if (z['year'],z['i'],z['j'],z['preset_s'])==('2026','6','12','2500')]
 def show(name,ix,value):
     assert len(set(ix))==len(ix)==24
     ix=np.array(sorted(ix),dtype=np.int64)

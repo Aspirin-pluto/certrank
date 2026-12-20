@@ -35,7 +35,7 @@ def main():
     t = time.monotonic()
     with TemporaryDirectory() as tmp:
         dest = Path(tmp)/'study'
-        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns('__pycache__','.git','*.so'))
+        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns('__pycache__','.git','*.so','.venv*'))
         outputs = [name for _,files in TESTS for name in files]
         for name in outputs:
             (dest/name).unlink()

@@ -1,36 +1,35 @@
-# Reproducing a result
+# Checking a result
 
-Run the following commands from the repository root with Python 3.12. The [paper](sat2027/manuscript.pdf) uses PAR-2. The [earlier study](archive/fixed_archive/) uses mean-capped time and has its own input tables.
-
-## Check the current paper
+Run these commands at the repository root with Python 3.12.
 
 ~~~sh
-python -B rank_reversal/example_291/read.py
-python -B rank_reversal/experiments/fixed_summary.py
-python -B sat2027/check.py
+make check
 ~~~
 
-These checks use the Python standard library. The reader checks both wins without seeing the 24 omitted times. The summary joins five archived tables at the minimum length for each task. The paper check also compares the TeX inputs with the Overleaf archive and runs the checks for the two constructions.
+The checks use the Python standard library and compare the manuscript, Overleaf files, data inventory, figures and certificates. Temporary copies exercise invalid witnesses and missing figure files. For an individual certificate run `python -B rank_reversal/example_291/read.py`.
 
-Use `make pdf` to compile the article with latexmk. `sat2027/main.pdf` is a local build. The checked-in PDF and the Overleaf archive are listed in [SHA256SUMS](sat2027/SHA256SUMS). Keep the two in sync when publishing a revision.
+## Recompute an experiment
 
-## Recompute PAR-2 results
-
-For the two main tables start with [Fixed](rank_reversal/FIXED.md). The commands below require Linux or WSL, Python 3.12 and a C++17 compiler with signed 128-bit integers. The explorer uses Node.js.
+Install [the numerical dependency](rank_reversal/requirements.txt) and a C++17 compiler with signed 128-bit integers on Linux or WSL. [The study guide](rank_reversal/) maps each paper result to its command.
 
 ~~~sh
 python -m pip install -r rank_reversal/requirements.txt
-make rank-smoke
-make rank-figures
-node rank_reversal/docs/check_query.js
+make rebuild-fixed
+make benchmark
 ~~~
 
-[Reproduction guide](rank_reversal/REPRODUCING.md) lists each protocol and the corresponding script. [Figure sources](rank_reversal/FIGURES.md) explains how to edit the illustrations. Work on a copy when regenerating plots and tables. Keep competition inputs and recorded timings byte-exact. If derived files change, update [the study manifest](rank_reversal/SHA256SUMS) and run the checks again.
+The new results and local timings go into separate directories under `build/`. Run `make check` again to confirm that the reference files did not change. For the other protocols use `make rebuild-free`, `make rebuild-horizon` and `make rebuild-search`. To run all four studies in order, use `make reproduce-full`. The offline explorer has a separate test, `node rank_reversal/docs/check_query.js`.
+
+## Updating the paper or figures
+
+Run `make pdf` with latexmk and the [TeX dependencies](sat2027/). The local output is `sat2027/main.pdf`. Compare it with the manuscript before replacing any release file. Keep the [Overleaf project](sat2027/SAT2027_F5_Overleaf.zip) and [paper checksums](sat2027/SHA256SUMS) in sync.
+
+Use the [figure index](rank_reversal/FIGURES.md) in a separate working copy for redraws. For a deliberate change to derived files, inspect the diff and update [the study inventory](rank_reversal/SHA256SUMS). Do not change the reference digest to resolve a failed reproduction. Competition inputs and historical measurements are preserved verbatim.
 
 ## Earlier study
 
-The original code, input hashes, host measurements and results now travel together under [archive/fixed_archive](archive/fixed_archive/). The root commands `python run.py verify`, `python run.py full` and `python replicate.py verify` still work. The first two also run the paper check and the PAR-2 demo. Use the archived [timing instructions](archive/fixed_archive/LIVE.md) for fresh measurements.
+The [mean-capped study](archive/fixed_archive/) has separate data, code and host measurements. Use `make archive-verify`, `make archive-full` or `make live-verify`. The original root wrappers `python run.py verify`, `python run.py full` and `python replicate.py verify` remain available.
 
 ## Reporting a discrepancy
 
-Include the commit, command, working directory, expected and observed results. For a solver comparison include the competition year, configuration indices, timeouts and margin. For a rounding issue give the integer total before conversion to mean seconds.
+Include the commit, command, environment and expected and observed results. For a solver comparison give the competition year, configuration indices, protocol, timeouts and margin. For a rounding issue include the integer total before conversion to mean seconds.

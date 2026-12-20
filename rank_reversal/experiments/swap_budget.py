@@ -1,4 +1,4 @@
-"""Fixed-budget single-exchange audit. Run with Python 3 and NumPy.
+"""Exchange from Split with the length set by Tails. Run with Python 3 and NumPy.
 
 python -B experiments/swap_budget.py [--root /path/to/rank_reversal] [--out FILE]
 
@@ -220,33 +220,37 @@ def evaluate(r, ref, t, path):
 
 
 def summarize(rows):
+    print('Fixed timeouts, Tails length at one second. Exchange from Split starts with at most one hidden block per solver.')
+    print('For Swap starting from Two at the shortest length K, see audit/report_records.txt.')
+    label = {'both_blocks': 'Split', 'reuse_envelope': 'Reuse envelope',
+             'swap': 'Exchange from Split', 'path': 'Path', 'exact': 'Exact'}
     print('Tasks', len(rows), 'distinct pairs', len({key(r)[:3] for r in rows}))
     for name in ('both_blocks', 'reuse_envelope', 'swap', 'path', 'exact'):
         above = sum(r[name] > 2*UNIT for r in rows)
         deficits = [r['exact']-r[name] for r in rows]
-        print(name, 'above 2s', above, 'equal exact', deficits.count(0),
+        print(label[name], 'above 2s', above, 'equal exact', deficits.count(0),
               'mean, median, max deficit (s)', sum(deficits)/len(rows)/UNIT,
               median(deficits)/UNIT, max(deficits)/UNIT)
     for left, right in [('swap', 'both_blocks'), ('path', 'swap'),
                         ('path', 'both_blocks'), ('path', 'reuse_envelope')]:
         g = [r[left]-r[right] for r in rows]
-        print(left, 'vs', right, 'wins/ties/losses', sum(v>0 for v in g),
+        print(label[left], 'vs', label[right], 'wins/ties/losses', sum(v>0 for v in g),
               g.count(0), sum(v<0 for v in g), 'mean and median gain (s)',
               sum(g)/len(rows)/UNIT, median(g)/UNIT)
-    print('Path beats Swap by >=1s', sum(r['path']-r['swap'] >= UNIT for r in rows),
-          'max Swap gain over Path (s)', max(r['swap']-r['path'] for r in rows)/UNIT)
-    print('Reuse envelope beats Two Blocks',
+    print('Path beats Exchange from Split by >=1s', sum(r['path']-r['swap'] >= UNIT for r in rows),
+          'max gain of Exchange from Split over Path (s)', max(r['swap']-r['path'] for r in rows)/UNIT)
+    print('Reuse envelope beats Split',
           sum(r['reuse_envelope'] > r['both_blocks'] for r in rows))
     gaps = [r['exact']-max(r['path'], r['swap']) for r in rows]
-    print('Exact above both Swap and Path', sum(g > 0 for g in gaps),
+    print('Exact above both Exchange from Split and Path', sum(g > 0 for g in gaps),
           'max remaining gap (s)', max(gaps)/UNIT)
     print('Swaps total, maximum', sum(r['swaps'] for r in rows),
           max(r['swaps'] for r in rows))
-    print('Two-second crossings beyond Two Blocks, in seconds')
+    print('Cases where Split misses two seconds and Exact clears it, scores in seconds')
     for r in rows:
         if r['both_blocks'] <= 2*UNIT < r['exact']:
             print(key(r), 'budget', r['budget'], 'Reuse length', r['reuse_2s_records'],
-                  'swaps', r['swaps'], *(f'{k}={r[k]/UNIT}' for k in
+                  'swaps', r['swaps'], *(f'{label[k]}={r[k]/UNIT}' for k in
                   ('both_blocks', 'reuse_envelope', 'swap', 'path', 'exact')))
 
 

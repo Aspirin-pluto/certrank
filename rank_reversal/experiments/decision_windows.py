@@ -64,6 +64,8 @@ def main():
         wr=csv.writer(f)
         wr.writerow('year i j kT low cutoff high'.split())
         wr.writerows(sorted(windows))
+    # Preserve the published CSV category. The one-second filter selects Free
+    # pairs, independently of the Fixed protocol with two prescribed timeouts.
     groups=[('Fixed',fixed),('2025',[k for k in cl if k[0]==2025]),
             ('2026',[k for k in cl if k[0]==2026]),('All',list(cl))]
     with (ROOT/'results/decision_rates.csv').open('w',newline='') as f:
@@ -75,7 +77,7 @@ def main():
             mix=[r for r in obs if r[4]<r[5]<r[6]]
             avg=lambda name:sum(Fraction(100*values[k][name],values[k]['domain']) for k in keys)/len(keys)
             row=[label,len(keys)]+[decimal(avg(c)) for c in cols]+[len(obs),len(mix),len({tuple(x[:3]) for x in mix})]
-            print(*row)
+            print('Free (1 s)' if label == 'Fixed' else label, *row[1:])
             wr.writerow(row)
     print('PASS interval intersection, independent clipping and paired averages')
 if __name__=='__main__':

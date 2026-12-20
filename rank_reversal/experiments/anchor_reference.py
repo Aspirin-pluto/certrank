@@ -88,7 +88,9 @@ def write_csv(path,rows):
         writer.writerows(rows)
 
 def run(out):
-    assert __debug__ and (C,H,T,DEN)==(60*S,5000*S,400*S,801)
+    if not __debug__:
+        raise SystemExit("Enable Python assertions.")
+    assert (C,H,T,DEN)==(60*S,5000*S,400*S,801)
     out.mkdir(exist_ok=True,parents=True)
     rows=[]; witnesses=[]; order=[]
     with TemporaryDirectory() as tmp:

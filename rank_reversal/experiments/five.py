@@ -1,37 +1,81 @@
 """Independent fixed-deadline checks, using only raw profiles and the claims CSV."""
-from pathlib import Path
-import csv,re,sys
-from decimal import Decimal
-from itertools import accumulate
-from collections import Counter,defaultdict
 from bisect import bisect_right, bisect_left
-S=10**6; H=5000*S; E=60*S+1
-root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]
+from collections import Counter, defaultdict
+import csv
+from decimal import Decimal
+from functools import lru_cache
+from itertools import accumulate, islice
+from pathlib import Path
+import re
+import sys
 
-def raw():
-    columns=defaultdict(dict)
-    with (root/'data/raw/sc2026/scores.csv').open() as src:
+# The search uses assertions for proof obligations. This must also hold
+# when imported by case291.py, check_precision.py or check_paper.py.
+if not __debug__:
+    raise SystemExit("Enable Python assertions (remove -O and PYTHONOPTIMIZE).")
+
+S=10**6; H=5000*S; E=60*S+1
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def raw(root):
+    """Read the two competition profiles independently of the search code."""
+    columns = defaultdict(dict)
+    with (root / 'data/raw/sc2026/scores.csv').open(newline='') as src:
         for rec in csv.DictReader(src):
-            name=rec['solverid']
-            if not name.endswith('[main]'):continue
-            t=int(Decimal(rec['score'])*S)
-            if t<=H:assert t==Decimal(rec['runtime'])*S
-            else:assert t==2*H
-            columns[name][rec['instanceid']]=t
-    times={2026:[list(map(c.get,sorted(c))) for _,c in sorted(columns.items())]}
-    curves=[]
-    for line in (root/'data/raw/sc2025/main-ALL.tex').read_text().splitlines():
-        if not line.startswith(r'\addplot[color='):continue
-        runs=[int(Decimal(x)*S) for x in re.findall(r'\(([\d.]+),\s*\d+\)',line)]
-        assert runs.pop()==2*H
-        curves.append(runs+[2*H]*(400-len(runs)))
-    times[2025]=curves
-    for y,c,num in [(2025,22,6676),(2026,19,4445)]:
-        assert len(times[y])==c and all(len(a)==400 for a in times[y])
-        assert sum(t<=H for a in times[y] for t in a)==num
+            name = rec['solverid']
+            if not name.endswith('[main]'):
+                continue
+            instance = rec['instanceid']
+            score = Decimal(rec['score']) * S
+            assert instance and instance not in columns[name]
+            assert score == int(score)
+            if rec['status'] in ('sat-verified', 'unsat-verified'):
+                assert 0 <= score <= H and score == Decimal(rec['runtime']) * S
+            else:
+                assert score == 2*H
+            columns[name][instance] = int(score)
+
+    ids = sorted(set().union(*columns.values()))
+    assert len(ids) == 400
+    times = {2026: [[col[key] for key in ids] for _, col in sorted(columns.items())]}
+    curves = []
+    for line in (root / 'data/raw/sc2025/main-ALL.tex').read_text().splitlines():
+        if not line.startswith(r'\addplot[color='):
+            continue
+        points = re.findall(r'\(([\d.]+),\s*(\d+)\)', line)
+        endpoint, count = points.pop()
+        assert Decimal(endpoint) * S == 2*H and int(count) == len(points)
+        runs = []
+        for time, index in points:
+            score = Decimal(time) * S
+            assert int(index) == len(runs) + 1
+            assert 0 <= score <= H and score == int(score)
+            runs.append(int(score))
+        assert runs == sorted(runs)
+        curves.append(runs + [2*H] * (400 - len(runs)))
+    times[2025] = curves
+    for y, c, num in [(2025, 22, 6676), (2026, 19, 4445)]:
+        assert len(times[y]) == c and all(len(a) == 400 for a in times[y])
+        assert sum(t <= H for a in times[y] for t in a) == num
     return times
-times=raw()
-def inputs(row):
+
+
+def claims(root):
+    """The first batch of fragmentation.csv contains one candidate per task at K."""
+    with (root / 'audit/fragmentation.csv').open(newline='') as src:
+        reader = csv.DictReader(src)
+        fields = 'year i j p h k exact segments A_count B_count hidden_ids'.split()
+        if reader.fieldnames != fields:
+            raise ValueError('Unexpected fragmentation.csv header')
+        rows = list(islice(reader, 72))
+    keys = {(row['year'], row['i'], row['j'], row['p']) for row in rows}
+    if len(keys) != 72 or any(None in row or None in row.values() for row in rows):
+        raise ValueError('Expected 72 distinct complete claims at K')
+    return rows
+
+
+def inputs(row, times):
     yr,i,j,p,h,k,z,r=map(int,[row[x] for x in ('year','i','j','p','h','k','exact','segments')])
     p*=S
     a,b=times[yr][i],times[yr][j]
@@ -69,8 +113,8 @@ def splits(g,f,p,h,z,groups):
                 if M>U:continue
                 L=i*(2*p-E)+j*(H-E)+Y[0][l]+Y[1][m]+z-f
                 if max(M,L)<=min(N,U):yield (i,j,l,m),L,U,M,N
-rows=list(csv.DictReader((root/'audit/fragmentation.csv').open()))[:72]
-from functools import lru_cache
+
+
 def unrestricted(groups,i,j,L,U):
     """Is a solved selection possible? Enumerate its next-smallest index."""
     a,b=groups[:2]
@@ -159,21 +203,26 @@ def fewer_windows(groups,h,u,v,cap):
                     if bisect_left(T,-v-y,start)<bisect_right(R,u-x):return True
     return False
 
-def audit(row):
-    g,f,p,h,z,r,groups=inputs(row)
+def audit(row, times):
+    g,f,p,h,z,r,groups=inputs(row, times)
     assert all(v[4]%10000==0 for group in groups for v in group)
-    hidden=set(map(int,row['hidden_ids'].split()))
-    selected=[v for group in groups for v in group if v[3] in hidden]
-    assert len(hidden)==len(selected)==h and min(g-sum(v[0] for v in selected),f-sum(v[1] for v in selected))==z
+    ids = list(map(int, row['hidden_ids'].split()))
+    hidden = set(ids)
+    selected = [v for group in groups for v in group if v[3] in hidden]
+    if not (0 < h == len(ids) == len(hidden) == len(selected)):
+        raise ValueError('Expected h distinct hidden late records')
+    leads = g - sum(v[0] for v in selected), f - sum(v[1] for v in selected)
+    if min(leads) != z or z <= 400*S:
+        raise ValueError('Witness fails the claimed ceiling or strict one-second margin')
     B=[]
     for j in (0,1):
         ranks={v[2] for v in selected if v[3]%2==j}
         B.append(sum(t-1 not in ranks for t in ranks))
-    assert sum(B)==r,(row,B)
+    if sum(B) != r or B != [int(row['A_count']), int(row['B_count'])]:
+        raise ValueError('Incorrect hidden block counts')
     assert not list(splits(g,f,p,h+1,400*S+1,groups))
     for (i,j,l,m),L,U,M,N in splits(g,f,p,h,z+1,groups):
         assert not unrestricted(groups,i,j,L,U)
-    assert z>400*S and h>0
     if r in [2,3]:assert not fewer_windows(groups,h,g-z,f-z,r-1)
     eligible=list(splits(g,f,p,h,z,groups))
     quant=[]
@@ -183,8 +232,11 @@ def audit(row):
         if r<=3:continue
         assert not any_shorter(groups,i,j,l,m,L,U,r-1)
     print(*[row[k] for k in ('year','i','j','p')],h,z,r,'overlap',len(eligible),'lattice',quant,'PASS',flush=True)
-if __name__=='__main__':
-    assert __debug__
+
+
+def main(root):
+    times = raw(root)
+    rows = claims(root)
     keys=set()
     for year,cols in times.items():
         for p in [1000,2500]:
@@ -198,6 +250,10 @@ if __name__=='__main__':
     assert len(keys)==len(rows)==72
     assert keys=={tuple(int(row[k]) for k in ('year','i','j','p')) for row in rows}
     for row in sorted(rows,key=lambda x:-int(x['segments'])):
-        audit(row)
+        audit(row, times)
     print("Verified 72 raw-log reversals, minimum one-second sizes, exact fixed-size ceilings and minimum block counts.")
     print("Minimum number of blocks, frequency:", sorted(Counter(int(row['segments']) for row in rows).items()))
+
+
+if __name__ == '__main__':
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT)

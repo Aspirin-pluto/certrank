@@ -1,128 +1,57 @@
-# Minimum disclosure for SAT solver rank reversals
+# Certifying a PAR-2 rank reversal
 
-[F5 paper](../sat2027/manuscript.pdf) · [CertRank](../README.md) · [中文导读](GUIDE.zh-CN.md) · [Methods and sources](REPRODUCING.md) · [Figures](FIGURES.md)
+[Paper](../sat2027/manuscript.pdf) · [中文导读](GUIDE.zh-CN.md) · [Results by task](results/fixed_72.csv) · [Figures](FIGURES.md) · [Data sources](REPRODUCING.md#development-data-and-population)
 
-The public table gives every final outcome and the solve times through a checkpoint. For the main comparison, each later success can occur independently between 60.000001 and 5,000 seconds. Both scores include every instance. A certificate discloses some of those times and specifies two budgets. At one budget solver A must win, at the other B must win, whatever values the undisclosed times take.
+How many late solve times must a reader know to establish that A beats B at one timeout and B beats A at another? PAR-2 charges the time taken for a solve within the limit and twice the limit otherwise. A lower mean wins.
 
-Under PAR-2 a run costs its solve time if it finishes by the budget and twice the budget otherwise. A lower mean wins. The margin is a **strict** difference in mean score, in seconds per instance. The cost of a certificate is the number of additional times disclosed, counting a record used twice only once.
+The reader knows every final outcome and every solve time up to 60 seconds. A list discloses some of the remaining solve times. Both wins must hold under every allowed completion of the undisclosed times. A record used in both comparisons costs one disclosure.
 
 [![The four hidden counts, guaranteed leads and two constructions for a PAR-2 reversal.](framework_src/framework_paths.svg)](../sat2027/framework.pdf)
 
-*Figure 2.* The exchange path moves one omission at a time. Window moves an entire block. [Check the illustrative log](framework_src/check_example.py) · [See the 72 fixed comparisons](results/fixed_72.csv)
+*Figure 2.* Path exchanges one hidden record at a time. Window moves a whole block. The diagram uses a [small example](framework_src/check_example.py). Its bottom row summarises [72 fixed-timeout tasks](results/fixed_72.csv) across 49 pairs.
 
-## Fixed timeouts
+## Reproduce the main result
 
-The first limit is 1,000 or 2,500 seconds and the final limit is 5,000. In 2025–26, 72 comparisons on 49 solver pairs require both leads to be demonstrated. The shortest lists for one second contain 24,833 of 26,529 late times. At those lengths, allowing two hidden blocks anywhere attains 70 minima. The exchange path and the overlap bound certify all 72. [Table checks, raw replay and precision](FIXED.md)
-
-The reader can check Figure 1 using only the public table and the 291 disclosed times. Run this from this directory.
+Run from the **repository root** with Python 3.12 and assertions enabled.
 
 ~~~sh
-python -B example_291/read.py
-python -B experiments/fixed_summary.py
-python -B experiments/check_paper.py
+python -B rank_reversal/example_291/read.py
+make check
 ~~~
 
-## Which time limits must the evidence cover?
+The first command reads a public table and 291 disclosed times. It never sees the 24 withheld values. The second verifies the archive and the paper. It independently checks 72 proposed solutions against the competition scores, including exclusions of better solutions. Both commands need only the Python standard library.
 
-**Horizon** keeps the 5,000-second PAR-2 order and asks whether a shorter timeout reverses it. **Free** allows both limits to move. At a strict one-second margin, dropping the final-win requirement reduces the minimum on 72 of the same 102 reversing pairs. Among the 60 that require evidence for both wins at Horizon, Tails is optimal for 52. For 41 of those 52 it fails at a different margin. [Evidence and cohort definitions](ANCHORED.md)
-
-## What changes at 5,000 seconds?
-
-Before the endpoint, all nondominated pairs of losses have the same sum at fixed limits and omission counts. At the endpoint, a hidden success is guaranteed to finish. Minimising that sum first can miss the best balance. On 2026 entries 0 and 1, 313 disclosed times support margins strictly below 16.4981750175 s per instance, compared with 11.379725 s under the restriction. [Proof and example](FOLD.md#why-the-last-timeout-changes-the-optimisation) · [All results](results/min_total.csv)
-
-## Why Tails works at one second
-
-In 45 of the 52 shortest cases, the early winner has enough solves after its win that can be omitted together. They already incur a timeout at the early limit. Even the adverse costs at 5,000 seconds leave the final winner ahead. Counting excludes another omission. The Tails list meets the count bound on four further pairs and the quota bound on three more. Of the 45 middle cases, 35 lose optimality at another margin. [Derivation](ANCHORED.md#when-tails-is-shortest) · [Per-pair test](results/horizon_middle.csv)
+For a new search, use Linux or WSL with a C++17 compiler supporting signed 128-bit integers.
 
 ~~~sh
-python -B experiments/horizon_middle.py
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r rank_reversal/requirements.txt
+make rebuild-fixed
 ~~~
 
-## What can lists of equal length prove?
+The [driver](rebuild_fixed.py) starts with source files and competition inputs in a temporary directory. It reconstructs Tables 1 and 2, the Figure 1 trace, TikZ and certificate, and the 72-row summary. It checks the outputs against the archived digests and writes a new directory under `build/fixed/`. See [Fixed](FIXED.md) for field definitions and the reconstruction order.
 
-Keep the number of records used by Tails at one second and give every consecutive block of omissions on either solver a chance. The best block falls short of the exact margin ceiling on 15 of 60 joint Horizon pairs. Nine of these 15 occur where Tails is already shortest at one second. The other 43 of the 52 shortest cases tie the unrestricted ceiling. [All 60 comparisons](results/horizon_budget.csv) · [Method](ANCHORED.md#equal-length-comparisons)
+## Which comparison should I run?
 
-In 2026, configurations 6 and 14 need at least 274 records at a strict one-second margin. With that many records, the best single block cannot prove a two-second margin. [Two lists](examples/README.md) do so by changing which records are shown. The minimum rises to 275 at 2.02815 seconds.
-
-## Can Tails be shortened?
-
-Theorem 11 looks for a shorter list by testing up to two omissions among the runs already solved at the earlier limit. It decides Tails optimality over 93.54% of the Horizon joint domain on average. In the small region where three matching bounds still leave a one-record gap to both Tails and the exchange path, the test settles 343 of 616 intervals. [Derivation, results and counterexample](TWO_EARLY.md)
-
-Theorems 12 and 13 handle the remaining 273 Horizon intervals and their 298 Free counterparts. The reduction discards a quota choice only when retained choices can match or improve both guaranteed leads. On 241 and 284 intervals, respectively, every count choice still in contention leaves at most one list to search. The exact thresholds agree with the bitset calculation. [Reduction, search depth and timings](FOLD.md)
-
-## Verification commands
-
-Run the commands below from this directory. From the package root, first run `cd rank_reversal`.
-
-| Purpose | Command | Required inputs |
+| Question | Time limits | Command from the repository root |
 |---|---|---|
-| Check the two 274-record lists without the raw log | `python -B examples/check_horizon.py` | Python standard library, three files named Horizon_6_14_*.json |
-| Verify the minimum and margin ceiling from the original scores | `python -B experiments/check_equal_length.py` | Python standard library and the 2026 main scores |
-| Recompute the block comparison and check exact ceilings | `python -B experiments/horizon_budget.py --verify` | NumPy, C++17 and the Horizon data |
-| See the Free results | `python -B demo.py` | Python standard library and the archived tables |
-| Check both cohorts and both optima | `python -B experiments/horizon_audit.py` | Python standard library and the stored profiles |
-| Verify both wins as a reader | `python -B examples/verify.py` | [Public checkpoint and three separate lists](examples/) |
-| Determine whether 257 entries suffice | `python -B verify_switch.py` | [Corrected 2026 scores](data/raw/sc2026/scores.csv) |
-| Recompute the supplementary mean Tails excess | `python -B excess.py` | [Interval costs](results/tails_costs.csv) and [per-pair summaries](results/tails_summary.csv) |
-| Check all ten figures | `bash check_figures.sh` | Bash, Python, NumPy and the [drawing inputs](FIGURES.md) |
-| Check the parametric separation on 100 small tables | `python -B experiments/check_combined.py` | Python standard library |
-| Redraw the Satsuma transition | `python -B docs/render_transition.py` | [Decision windows](results/decision_windows.csv) and [path thresholds](results/path_caps.csv) |
+| How short can the list be, and how strong is it at that length? | **Fixed** · 1,000 or 2,500 s against 5,000 s | `make rebuild-fixed` |
+| How much evidence does the final order require? | **Horizon** · choose the first limit, keep 5,000 s | `make rebuild-horizon` |
+| Can the order reverse anywhere in the window? | **Free** · choose both limits | `make rebuild-free` |
+| Which quotas and exchanges close the last gap? | Horizon and Free | `make rebuild-search` |
+| How long do the Fixed searches take on this host? | Fixed · 72 tasks | `make benchmark` |
 
-A reader checks a win by setting the winner's remaining times as late as possible and the opponent's as early as possible. Establishing minimality uses the full table. Each certificate is checked on its own.
+`make reproduce-full` runs the checks and the four numerical replays. The benchmark is separate. It compares answers with the archive and saves 360 new measurements under `build/benchmark/`. The article reports the [original measurements](audit/measure_fixed.csv).
 
-## A one-second lead on the 2026 Satsuma runs
+## Reading the results
 
-For Satsuma 9 and 10, fixing both sites at their full-log peak leads requires **289** disclosures at a one-second margin. Horizon also requires **289**, with Tails using 293. Under Free, moving one time limit to just before 72.88 s brings the cost down to **254**. That shorter list no longer needs to prove the order at 5,000 s. Separate and Tails both attain 254 here. In the recorded table, the 50 undisclosed solves all belong to configuration 10 and fall between the two limits. Moving them earlier can only help 10 at the short limit. Even at their earliest allowed time, configuration 9 still wins at the long limit.
+At each task’s shortest length K for a strict one-second margin, Two succeeds on 70 of 72 tasks. Only 33 of those lists achieve the best possible guarantee at K. Path certifies the minimum length in all 72 cases and reaches the ceiling in 35. In 29 cases the ceiling needs at least four hidden blocks. Limiting the list to three blocks costs at most 0.62503 ms per instance at K.
 
-![Late solve times ordered on a log scale. Satsuma 10 has 50 hidden runs between the two chosen budgets.](plots/witnesses.svg)
+- [Fixed](FIXED.md) maps the two objectives to six selection rules and the integer scores behind Tables 1 and 2.
+- [Horizon and Free](docs/PROTOCOLS.md) explains the changing time limits, the Satsuma example and the 38-pair Free subset.
+- [Reproduction index](REPRODUCING.md) links the paper, each input archive and the supplementary analyses.
+- [Supporting analyses](docs/) collects the tests of individual bounds, exchange rules and alternative protocols.
+- [Figure sources](FIGURES.md) lists the checks and rendering tools for all ten figures.
 
-The remaining Satsuma examples use Free. Peak fixes the largest leads. Separate minimises the cost of each win in isolation. Both then optimise the common list over the eligible time limits. We compare against the better restriction per pair. Tails fixes one solver's late times and discloses a prefix and a suffix of the other. The quota bound counts hidden runs by solver and by status at the earlier budget. The exchange path swaps selected runs while maintaining those counts.
-
-| Required lead (s per instance) | Tails | Quota bound | Exchange path | Exact minimum |
-|---:|---:|---:|---:|---:|
-| 1.220 | 257 | 256 | 256 | 256 |
-| 1.227 | 257 | 256 | 257 | 257 |
-| 1.352 | 258 | 257 | 258 | **257** |
-| 1.354 | 258 | 257 | 258 | **258** |
-| 5.900 | 288 | 288 | 288 | 288 |
-| 7.750 | 293 | 291 | 291 | 291 |
-
-At 1.352 s the path skips a feasible choice of two runs. The [raw-score replay](verify_switch.py) narrows 5,540 candidate site pairs to one and checks 45 choices across two quota allocations. The minimum changes at exactly 1.35355 s. [The Satsuma example](plots/satsuma_detail.pdf) shows which pair is missed on the path. To try these margins, open the [offline explorer](docs/margins.html) in a browser.
-
-## Rebuild the results
-
-Use Linux or WSL, Python 3.12, NumPy 2.3.5 and a C++17 compiler with signed 128-bit integers. Keep assertions enabled. These commands use a temporary working copy and compare regenerated tables with the archive. The replay uses recorded scores and does not run the competition solvers.
-
-~~~sh
-python -m venv ../.venv-certrank
-. ../.venv-certrank/bin/activate
-python -m pip install -r requirements.txt
-python -B run.py --smoke
-python -B run.py --workers 4
-python -B run_horizon.py
-python -B run_two.py --workers 4
-python -B run_fold.py
-~~~
-
-| Focus | Command | Inspect |
-|---|---|---|
-| Two early omissions | <code>python -B run_two.py</code> | [Intervals](results/after_split.csv) · [Breakdown](tables/two.tex) |
-| Reduced quotas and exchange layers | <code>python -B run_fold.py</code> | [Thresholds](results/fold.csv) · [Search breakdown](tables/search.tex) |
-| Fixed final limit and Tails decisions | `python -B run_horizon.py` | [Matched pairs](results/anchor_reference.csv) · [All domains](results/anchor_widths.csv) |
-| Exchange thresholds and decision windows | `python -B run.py --path --workers 4` | [Per-pair windows](results/decision_windows.csv) · [Summary](results/decision_rates.csv) |
-| LP and counting bounds | `python -B run.py --bounds --workers 4` | [Method](LP.md) · [Breakpoints](lp/breaks.csv) |
-| Nine TikZ plots | `python -B plot.py` | [TeX dependencies and figure sources](FIGURES.md) |
-| Explorer regression checks | `node docs/check_query.js` | [Browser-independent tests](docs/check_query.js) |
-
-The plotting command writes to `plots/`. Use a separate copy if you want to keep the archived files untouched. The replay verifies `SHA256SUMS` before running. On success the full command ends with `PASS full`.
-
-## Data and comparisons
-
-The first three links below concern Free. The corresponding Horizon outputs, record identifiers and additional checks are indexed in [ANCHORED.md](ANCHORED.md).
-
-- [One-second comparisons](tables/choices_full.tex) use 280 development pairs and 38 later pairs. The 2025 observations come from the published solve curves. The 2026 scores come from the corrected table. [Data conventions and overlap](MARGINS.md)
-- [All margins](results/decision_rates.csv) cover 102 later pairs with a nonempty range in which both wins need evidence. Proving the exact minimum covers 99.83% on average. Deciding whether Tails can be shortened covers 99.85%. The second question can be settled without determining the exact size.
-- [Boundary cases](results/decision_windows.csv) contain 712 intervals where three lower bounds agree and Tails and the path are one larger. The minimum changes inside 428 intervals across 61 pairs. All 712 together cover just 0.142% of the eligible margin range on average.
-- [Cloud correction](CLOUD.md) distinguishes certifying the order at two specified limits from demonstrating a change somewhere in a window. This example is excluded from the main-track totals.
-
-The [MIT license](LICENSE) covers the project code. The data retain their providers’ terms. Please cite the relevant [competition releases](REPRODUCING.md#development-data-and-population) and [later editions](MARGINS.md).
+The [MIT license](LICENSE) covers the code. Competition data retain their providers’ terms. Please cite the original [2021–24](REPRODUCING.md#development-data-and-population) and [2025–26](docs/MARGINS.md#published-data) releases.

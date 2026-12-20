@@ -3,6 +3,10 @@ from collections import defaultdict
 from fractions import Fraction as F
 from pathlib import Path
 import csv
+
+if not __debug__:
+    raise SystemExit('Enable Python assertions.')
+
 root=Path(__file__).resolve().parent
 by=defaultdict(list)
 for row in csv.DictReader((root/'results/tails_costs.csv').open()):
@@ -30,5 +34,5 @@ def line(group,keys):
 if __name__=='__main__':
     fixed=[key for key,rows in by.items() if rows[0][0]<=400000000<rows[-1][1]]
     assert len(by)==102 and len(fixed)==38
-    data=[line('Fixed',fixed),r'\midrule']+[line(str(y),[k for k in by if k[0]==y]) for y in (2025,2026)]+[line('All',list(by))]
+    data=[line('Free (1 s)',fixed),r'\midrule']+[line(str(y),[k for k in by if k[0]==y]) for y in (2025,2026)]+[line('All',list(by))]
     (root/'tables/decision.tex').write_text('\n'.join(data)+'\n')

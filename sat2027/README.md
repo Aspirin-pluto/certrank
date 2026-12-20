@@ -15,4 +15,6 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 
 The reference build has 20 pages. The main text ends on page 15. References occupy pages 16–17 and the three appendices occupy pages 18–20. All thirteen proofs appear in the main text.
 
-Figure 2 illustrates the decision rule and the two list constructions. The Satsuma transition is explained on page 15. The figure source and the worked example are provided separately in the outer archive.
+Figure 1 compares five lists of 291 records. Figure 2 shows how Path and Window construct a shared list. The Satsuma example on page 15 concerns the separate Free protocol.
+
+In the CertRank repository, see `rank_reversal/FIGURES.md` for the figure index, `rank_reversal/framework_src/` for Figure 2 and `rank_reversal/example_291/` for the certificate. The Overleaf project includes all ten compiled figures and builds independently of the experiment code.

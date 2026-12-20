@@ -2,6 +2,10 @@
 from collections import defaultdict,Counter
 from pathlib import Path
 import csv
+
+if not __debug__:
+    raise SystemExit('Enable Python assertions.')
+
 root=Path(__file__).resolve().parents[1]
 def read(file):
     with (root/file).open() as f:
@@ -37,7 +41,7 @@ for line in orig:
         result.append(line)
         continue
     parts=line.split(' & ')
-    row=d[{'All':'all','Fixed':'fixed38'}.get(parts[0],parts[0])]
+    row=d[{'All':'all','Free (1 s)':'fixed38'}.get(parts[0],parts[0])]
     assert parts[2]==fmt(row['kc_tight_pct']) and parts[3]==fmt(row['kI_tight_pct'])
     assert parts[4]==fmt(row['kc_cert_pct']) and parts[5]==fmt(row['kI_cert_pct'])
     result.append(' & '.join(parts[:3]+[fmt(row['base_tight_pct'])]+parts[3:5]+[fmt(row['base_cert_pct'])]+parts[5:]))

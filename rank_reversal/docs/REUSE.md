@@ -1,6 +1,6 @@
 # How to reproduce the reuse comparison
 
-Use the full command in README.md. The input panel is the 280 main-track pairs with two strict one-second reversals in the full table and neither win forced by the 60-second release. The same four tables informed the design and the evaluation. All comparisons are paired by year and two solver columns. All totals count entries once per solver pair.
+Use `python -B run.py --workers 4` from `rank_reversal/`. The input panel is the 280 main-track pairs with two strict one-second reversals in the full table and neither win forced by the 60-second release. The same four tables informed the design and the evaluation. All comparisons are paired by year and two solver columns. All totals count entries once per solver pair.
 
 ## How the first win is chosen
 

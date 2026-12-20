@@ -171,7 +171,8 @@ def compare(fun,cols,c,H,stats):
         stats['overlap_shortfall']+=int(test[2]<row[0])
 
 def main(src):
-    assert __debug__
+    if not __debug__:
+        raise SystemExit("Enable Python assertions.")
     stats=Counter()
     with tempfile.TemporaryDirectory() as d:
         fun=library(d,src)

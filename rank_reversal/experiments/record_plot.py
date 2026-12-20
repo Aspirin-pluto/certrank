@@ -1,9 +1,16 @@
 """TikZ figure of the example; use the same fonts as the other plots."""
 from pathlib import Path
-import json
+import json, sys
 d=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(d))
+from plate import FRONT
+
+if not __debug__:
+    raise SystemExit('Enable assertions for Figure 1.')
 v=json.loads((d/'audit/trace291.json').read_text())
-out=(d/'plots/witnesses.tex').read_text().split(r'\path[use as bounding box]')[0]
+assert [row['label'] for row in v['records']] == ['Split', 'Two', 'Swap', 'Path', 'Exact']
+assert v['counts'] == [154, 161] and v['by_p'] == [132, 122]
+out = FRONT + '\n'
 def put(text):
     global out
     out+=text+'\n'

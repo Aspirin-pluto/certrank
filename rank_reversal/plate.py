@@ -72,23 +72,28 @@ class Plate:
         self.raw('\\end{tikzpicture}\n\\end{document}\n')
         source=PLOT/(self.name+'.tex')
         source.write_text('\n'.join(self.lines))
-        if os.getenv('TEX_ONLY')=='1':return
-        with tempfile.TemporaryDirectory() as temp:
-            src=Path(temp)/source.name
-            shutil.copyfile(source,src)
-            env={**os.environ,'SOURCE_DATE_EPOCH':'1735689600','FORCE_SOURCE_DATE':'1'}
-            result=subprocess.run(['pdflatex','-halt-on-error','-interaction=nonstopmode',src.name],cwd=temp,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-            if result.returncode:raise RuntimeError(result.stdout.decode(errors='replace')[-1900:])
-            pdf=PLOT/(self.name+'.pdf')
-            shutil.copyfile(src.with_suffix('.pdf'),pdf)
-        try:import fitz
-        except ImportError:
-            print('PDF done. Install PyMuPDF for SVG export.');return
-        with fitz.open(pdf) as doc:
-            page=doc[0]
-            assert len(doc)==1 and abs(page.rect.width-396)<.25 and abs(page.rect.height-self.h)<.25,(self.name,page.rect)
-            assert not page.get_images()
-            svg=page.get_svg_image(text_as_path=1)
-            assert '<image' not in svg
-            pdf.with_suffix('.svg').write_text(svg)
-        print('Rendered',self.name)
+        render(source, self.h)
+
+
+def render(source, height):
+    """Compile one standalone TikZ source unless only TeX was requested."""
+    if os.getenv('TEX_ONLY')=='1':return
+    with tempfile.TemporaryDirectory() as temp:
+        src=Path(temp)/source.name
+        shutil.copyfile(source,src)
+        env={**os.environ,'SOURCE_DATE_EPOCH':'1735689600','FORCE_SOURCE_DATE':'1'}
+        result=subprocess.run(['pdflatex','-halt-on-error','-interaction=nonstopmode',src.name],cwd=temp,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        if result.returncode:raise RuntimeError(result.stdout.decode(errors='replace')[-1900:])
+        pdf=source.with_suffix('.pdf')
+        shutil.copyfile(src.with_suffix('.pdf'),pdf)
+    try:import fitz
+    except ImportError:
+        print('PDF done. Install PyMuPDF for SVG export.');return
+    with fitz.open(pdf) as doc:
+        page=doc[0]
+        assert len(doc)==1 and abs(page.rect.width-396)<.25 and abs(page.rect.height-height)<.25,(source.stem,page.rect)
+        assert not page.get_images()
+        svg=page.get_svg_image(text_as_path=1)
+        assert '<image' not in svg
+        pdf.with_suffix('.svg').write_text(svg)
+    print('Rendered',source.stem)

@@ -1,8 +1,11 @@
 """CPU checks on the later Fixed sample. Input = two 400-element score vectors, p and H.
 Separate targets: solve the unrestricted minimum from scratch and return the whole
-feasible curve, or score one budget supplied to Two and Swap. No speedup claim.
+feasible curve, or score one budget supplied to Two and Swap.
+Local timings go to build/benchmark/measure_fixed.csv at the repository root.
 """
 import sys, os, tempfile, csv, resource, time, statistics as st, platform, subprocess
+if not __debug__:
+    raise SystemExit('Enable Python assertions.')
 import numpy as np
 from profiles import ROOT,H,S,load
 from swap_budget import costs, improve
@@ -45,43 +48,57 @@ def two(w,p,h,fun,other):
     return best,(ids,lead,loss,mask)
 
 def main():
-    assert __debug__
+    output = ROOT.parent/'build'/'benchmark'/'measure_fixed.csv'
+    output.parent.mkdir(parents=True, exist_ok=True)
     print(platform.system(),platform.machine(),platform.python_version(),np.__version__)
-    print(next(z for z in open('/proc/cpuinfo') if 'model name' in z).strip())
+    with open('/proc/cpuinfo') as info:
+        print(next((z.strip() for z in info if 'model name' in z), platform.processor()))
     print(subprocess.check_output([os.getenv('CXX','c++'),'--version'],text=True).splitlines()[0])
     c=time.process_time_ns
-    with tempfile.TemporaryDirectory() as tmp,(ROOT/'audit/measure_fixed.csv').open('w',newline='') as f:
-        fold.build(tmp)
-        opt=tick_search(min_total_dev.build(tmp));fun=block_score.engine(tmp);other=flexible.lib(tmp)
-        sets={y:load(y)[2] for y in (2025,2026)}
-        tests={key(v):v for v in rows('direct_fixed')}
-        heur={key(v):v for v in rows('flexible')}
-        targets={k:[] for k in tests}
-        for v in rows('record_curve'):targets[key(v)].append(v['exact'])
-        out=csv.writer(f,lineterminator='\n')
-        out.writerow('year i j p trial h upper_h path_matches_min two_ns swap_incr_ns exact_curve_ns'.split())
-        times={k:[] for k in tests}
-        for trial in range(6):
-            hits=0
-            for k in (list(tests) if trial%2 else reversed(tests)):
-                d=tests[k]; w=sets[k[0]][:,[d['A'],d['B']]];p=d['p']*S
-                h=d['m']-d['exact1']
-                t0=c()
-                best,args=two(w,p,h,fun,other)
-                t1=c()
-                _,leads,_=improve(*args)
-                t2=c()
-                u,limit,pat,exact=curve(w,p,opt)
-                t3=c()
-                assert best==heur[k]['two'] and min(leads)==heur[k]['local']
-                assert u==h and exact==targets[k]
-                if limit==h and pat>400*S:hits+=1
-                if trial:
-                    times[k].append((t1-t0,t2-t1,t3-t2))
-                    out.writerow([*k,trial,h,limit,int(limit==h and pat>400*S),*times[k][-1]])
-        print('Path and overlap certify the minimum',hits,len(tests))
-        z=np.array([np.median(j,axis=0) for j in times.values()])/1e6
-        for name,v in [('Two',z[:,0]),('Swap extra',z[:,1]),('Two+Swap',np.array([np.median([t[0]+t[1] for t in arr]) for arr in times.values()])/1e6),('Exact curve',z[:,2])]:
-            print(name,'median max CPU ms',st.median(v),max(v))
-        print('Peak RSS KiB (whole process)',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        pending = os.path.join(tmp, output.name)
+        with open(pending, 'w', newline='') as f:
+            measure(tmp, f, c)
+        os.replace(pending, output)
+    print('Local CPU measurements:', output)
+
+
+def measure(tmp, f, c):
+    fold.build(tmp)
+    opt=tick_search(min_total_dev.build(tmp));fun=block_score.engine(tmp);other=flexible.lib(tmp)
+    sets={y:load(y)[2] for y in (2025,2026)}
+    tests={key(v):v for v in rows('direct_fixed')}
+    heur={key(v):v for v in rows('flexible')
+          if v['h'] == tests[key(v)]['m'] - tests[key(v)]['exact1']}
+    targets={k:[] for k in tests}
+    for v in rows('record_curve'):targets[key(v)].append(v['exact'])
+    assert len(tests)==72 and tests.keys()==heur.keys()
+    out=csv.writer(f,lineterminator='\n')
+    out.writerow('year i j p trial h upper_h path_matches_min two_ns swap_incr_ns exact_curve_ns'.split())
+    times={k:[] for k in tests}
+    for trial in range(6):
+        hits=0
+        for k in (list(tests) if trial%2 else reversed(tests)):
+            d=tests[k]; w=sets[k[0]][:,[d['A'],d['B']]];p=d['p']*S
+            h=d['m']-d['exact1']
+            t0=c()
+            best,args=two(w,p,h,fun,other)
+            t1=c()
+            _,leads,_=improve(*args)
+            t2=c()
+            u,limit,pat,exact=curve(w,p,opt)
+            t3=c()
+            assert best==heur[k]['two'] and min(leads)==heur[k]['local']
+            assert u==h and exact==targets[k]
+            if limit==h and pat>400*S:hits+=1
+            if trial:
+                times[k].append((t1-t0,t2-t1,t3-t2))
+                out.writerow([*k,trial,h,limit,int(limit==h and pat>400*S),*times[k][-1]])
+        assert hits == len(tests)
+    print('Path and overlap certify the minimum',hits,len(tests))
+    z=np.array([np.median(j,axis=0) for j in times.values()])/1e6
+    for name,v in [('Two',z[:,0]),('Swap extra',z[:,1]),('Two+Swap',np.array([np.median([t[0]+t[1] for t in arr]) for arr in times.values()])/1e6),('Exact curve',z[:,2])]:
+        print(name,'median max CPU ms',st.median(v),max(v))
+    print('Peak RSS KiB (whole process)',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+
 if __name__=='__main__':main()

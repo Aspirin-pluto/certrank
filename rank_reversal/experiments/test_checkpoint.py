@@ -159,5 +159,6 @@ def main():
 
 
 if __name__ == '__main__':
-    assert __debug__, 'Assertions are required'
+    if not __debug__:
+        raise SystemExit("Enable Python assertions.")
     main()

@@ -6,7 +6,25 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  fixed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the paper and reject invalid certificates and missing figures
+        run: make check
+      - name: Install the numerical dependency
+        run: python -m pip install -r rank_reversal/requirements.txt
+      - name: Rebuild Tables 1–2 and the Figure 1 example from competition inputs
+        run: make rebuild-fixed
+
   rank-reversal:
     runs-on: ubuntu-latest
     steps:

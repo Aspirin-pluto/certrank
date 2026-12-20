@@ -1,6 +1,6 @@
 # Which omissions matter after the two-run test?
 
-[Study index](README.md) · [Search breakdown](tables/search.tex) · [Per-size results](results/fold.csv) · [Exchange layers](LAYERS.md) · [Two early omissions](TWO_EARLY.md)
+[Study index](../README.md) · [Search breakdown](../tables/search.tex) · [Per-size results](../results/fold.csv) · [Exchange layers](LAYERS.md) · [Two early omissions](TWO_EARLY.md)
 
 At a fixed pair of sites, different sets of hidden records can give exactly the same two guaranteed leads. Theorem 12 discards redundant quota choices before searching the remaining sums. It preserves every nondominated pair of leads. This gives another way to compute the exact thresholds previously obtained with bitsets.
 
@@ -35,9 +35,9 @@ At the final event a hidden success must have finished. Its largest possible cos
 
 ### Can we keep just the smallest total?
 
-[The controlled comparison](experiments/min_total.py) keeps all ties for the least x + y **within each cell**, balances the leads among them, then optimises over the cells. It changes 23 of 10,789 Horizon ceilings on 11 of 108 pairs and none of 11,576 Free ceilings on 102 pairs. Free permits q = H. Its observed agreement is empirical. Neither protocol changes its one-second minimum on the joint cohort. See [all ceilings](results/min_total.csv). The gap column is exact minus restricted in total microseconds. Divide by 400,000,000 for seconds per instance in these tracks.
+[The controlled comparison](../experiments/min_total.py) keeps all ties for the least x + y **within each cell**, balances the leads among them, then optimises over the cells. It changes 23 of 10,789 Horizon ceilings on 11 of 108 pairs and none of 11,576 Free ceilings on 102 pairs. Free permits q = H. Its observed agreement is empirical. Neither protocol changes its one-second minimum on the joint cohort. See [all ceilings](../results/min_total.csv). The gap column is exact minus restricted in total microseconds. Divide by 400,000,000 for seconds per instance in these tracks.
 
-On 2026 entries 0 and 1, a 313-record list omits 12 of 325 late times. At the unrestricted optimum the cell has e = r = 6. Its least total loss is 67,444,679,988 microseconds. The winning quota (6,5,1,0) uses 69,225,199,988 and attains a ceiling of 16.4981750175 seconds per instance. The best restricted cell instead has e = 9 and r = 3, with quota (9,0,3,0) and ceiling 11.379725. The sites in both cases are 3426.47 from the left and 5000. The [independent check](experiments/check_total_case.py) bounds all 2,457 cells and exhibits attaining lists. For a strict 15-second margin chosen to illustrate this gap, the shortest lengths are 317 for Tails, 314 for the restriction and 313 for the unrestricted search. At one second all three use 302.
+On 2026 entries 0 and 1, a 313-record list omits 12 of 325 late times. At the unrestricted optimum the cell has e = r = 6. Its least total loss is 67,444,679,988 microseconds. The winning quota (6,5,1,0) uses 69,225,199,988 and attains a ceiling of 16.4981750175 seconds per instance. The best restricted cell instead has e = 9 and r = 3, with quota (9,0,3,0) and ceiling 11.379725. The sites in both cases are 3426.47 from the left and 5000. The [independent check](../experiments/check_total_case.py) bounds all 2,457 cells and exhibits attaining lists. For a strict 15-second margin chosen to illustrate this gap, the shortest lengths are 317 for Tails, 314 for the restriction and 313 for the unrestricted search. At one second all three use 302.
 
 ### Why the path and interpolation are recomputed
 
@@ -47,6 +47,8 @@ The program uses the new interpolation to screen candidates. For survivors it fi
 
 ## Reading the search breakdown
 
+Here Two refers to the two early omissions of Theorem 11. The [Fixed rule Two](../FIXED.md) instead limits the number of hidden blocks.
+
 [Theorem 11](TWO_EARLY.md) gives the columns **Two** and **Open**. **After** measures the alternative test with a complete quota scan. Open always means the intervals left by Two, so subtract Two from Intervals. One list and depth at most three are overlapping properties of that same open set.
 
 | Protocol | Intervals | Two | After | Open | One list | Depth ≤ 3 | Max depth |
@@ -54,7 +56,7 @@ The program uses the new interpolation to screen candidates. For survivors it fi
 | Horizon | 616 | 343 | 371 | 273 | 241 | 255 | 6 |
 | Free | 712 | 414 | 426 | 298 | 284 | 269 | 6 |
 
-“One list” requires sₑ = tᵣ = 0 in **every** cell (p,q,e,r) whose count cap exceeds the interval's lower endpoint. Equivalently, the largest cap from the other cells (`exceptional` in [fold.csv](results/fold.csv)) is at most `low` in [after_split.csv](results/after_split.csv). Join on mode, year, i, j, h. Here i and j identify solver columns. Depth is the largest layer actually paired for that h after pruning. Depth zero means bounds suffice. In both protocols the depth-six case is the same 2025 pair (13,17) at h = 52. No universal depth limit follows from these logs.
+“One list” requires sₑ = tᵣ = 0 in **every** cell (p,q,e,r) whose count cap exceeds the interval's lower endpoint. Equivalently, the largest cap from the other cells (`exceptional` in [fold.csv](../results/fold.csv)) is at most `low` in [after_split.csv](../results/after_split.csv). Join on mode, year, i, j, h. Here i and j identify solver columns. Depth is the largest layer actually paired for that h after pruning. Depth zero means bounds suffice. In both protocols the depth-six case is the same 2025 pair (13,17) at h = 52. No universal depth limit follows from these logs.
 
 ## What was counted
 
@@ -70,17 +72,17 @@ For the 2025 and 2026 inputs at 60 seconds, keep every omission count with a cou
 | Subsequent checks fixing zero multiplicity | 815 | 1,871 |
 | Splits reaching exact search after reduction | 782 | 1,109 |
 
-[fold.cpp](experiments/fold.cpp) computes the first three rows by counting feasible ranges. The next two rows count actual inner-loop visits in separate scans, each using its own best attainable lead so far. [fold.py](experiments/fold.py) performs the additional checks, including the single case when z = 0. These counts omit site generation, sorting and other shared work.
+[fold.cpp](../experiments/fold.cpp) computes the first three rows by counting feasible ranges. The next two rows count actual inner-loop visits in separate scans, each using its own best attainable lead so far. [fold.py](../experiments/fold.py) performs the additional checks, including the single case when z = 0. These counts omit site generation, sorting and other shared work.
 
-A separate [comparison](results/exchange_layers.csv) held the **original** candidate splits fixed across the two exact searches for all 761 Horizon and 843 Free rows with P_h < I_h. Median residual search times in three alternating single-process runs were 6.30 s for exchange layers and 1.96 s for gcd-scaled bitsets. The bitsets were faster here. These measurements exclude common preparation and file I/O. They give no end-to-end timing for the quota reduction. Layer search scales with the depth explored without allocating a vector indexed by the time span.
+A separate [comparison](../results/exchange_layers.csv) held the **original** candidate splits fixed across the two exact searches for all 761 Horizon and 843 Free rows with P_h < I_h. Median residual search times in three alternating single-process runs were 6.30 s for exchange layers and 1.96 s for gcd-scaled bitsets. The bitsets were faster here. These measurements exclude common preparation and file I/O. They give no end-to-end timing for the quota reduction. Layer search scales with the depth explored without allocating a vector indexed by the time span.
 
 ### Complete scans
 
-[time_grid.py](experiments/time_grid.py) rotates the four combinations of original or reduced scans and bitsets or layers. Each trial covers raw input, site preparation, scanning and search on a single worker. Compilation, reference validation and writing results are excluded. Four rotations on a shared Xeon 8573C gave median process CPU times of 19.30 and 20.37 seconds for original and reduced bitsets, and 27.52 and 27.96 seconds for original and reduced layers. All 16 threshold maps matched. The scan reduction did not speed up this workload. Counts of searched splits can depend on the traversal order of tied candidates.
+[time_grid.py](../experiments/time_grid.py) rotates the four combinations of original or reduced scans and bitsets or layers. Each trial covers raw input, site preparation, scanning and search on a single worker. Compilation, reference validation and writing results are excluded. Four rotations on a shared Xeon 8573C gave median process CPU times of 19.30 and 20.37 seconds for original and reduced bitsets, and 27.52 and 27.96 seconds for original and reduced layers. All 16 threshold maps matched. The scan reduction did not speed up this workload. Counts of searched splits can depend on the traversal order of tied candidates.
 
 ## Reproduce
 
-From the study root with [the replay dependencies](REPRODUCING.md), run
+From the study root with [the replay dependencies](../REPRODUCING.md), run
 
 ~~~sh
 python -B run_fold.py
@@ -91,4 +93,4 @@ python -B experiments/check_total_case.py
 python -B experiments/time_grid.py
 ~~~
 
-[check_fold.py](experiments/check_fold.py) compares all nondominated lead pairs by direct enumeration on 287 small logs, covering 1,112 site pairs and 10,992 fixed-count cells. [check_layers.py](experiments/check_layers.py) compares both searches with enumeration on 10,644 small queries and tests four scaled instances. The [driver](run_fold.py) moves results, LP outputs and tables out of the temporary study tree before running the reduced scan. It restores the reference files for the matched study and [score_fold.py](experiments/score_fold.py), then compares both regenerated CSV files and the supplementary search table byte for byte with the archive. For local timings run `python -B experiments/exchange_layers.py --repeat 3` in a working copy. The timing command regenerates the ordinary-split CSV. Elapsed times vary by machine.
+[check_fold.py](../experiments/check_fold.py) compares all nondominated lead pairs by direct enumeration on 287 small logs, covering 1,112 site pairs and 10,992 fixed-count cells. [check_layers.py](../experiments/check_layers.py) compares both searches with enumeration on 10,644 small queries and tests four scaled instances. The [driver](../run_fold.py) moves results, LP outputs and tables out of the temporary study tree before running the reduced scan. It restores the reference files for the matched study and [score_fold.py](../experiments/score_fold.py), then compares both regenerated CSV files and the supplementary search table byte for byte with the archive. For local timings run `python -B experiments/exchange_layers.py --repeat 3` in a working copy. The timing command regenerates the ordinary-split CSV. Elapsed times vary by machine.

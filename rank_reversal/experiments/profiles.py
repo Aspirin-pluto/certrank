@@ -4,6 +4,10 @@ import csv,re
 from decimal import Decimal
 from collections import Counter
 from itertools import combinations
+# The profile parser and all Fixed stages use assertions to validate the data.
+if not __debug__:
+    raise SystemExit("Enable Python assertions (remove -O and PYTHONOPTIMIZE).")
+
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/'data/raw'

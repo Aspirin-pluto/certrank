@@ -77,9 +77,14 @@ def main():
         require((framework / name).read_bytes() == (STUDY / "plots" / name).read_bytes(),
                 f"Framework source differs from {name}")
     for script in ("experiments/check_paper.py", "example_291/read.py",
+                   "figure_checks/selection.py",
                    "framework_src/check_example.py", "framework_src/check_counts.py",
                    "experiments/check_tight.py", "experiments/check_scope.py"):
         subprocess.run([sys.executable, "-B", script], cwd=STUDY, check=True)
+
+    check = subprocess.run([sys.executable, "-B", "experiments/five.py"],
+                           cwd=STUDY, check=True, stdout=subprocess.PIPE, text=True)
+    print("\n".join(check.stdout.splitlines()[-2:]))
 
     # Compare the displayed columns with the counts recomputed from the five input tables.
     output = subprocess.check_output([sys.executable, "-B", "experiments/fixed_summary.py"],

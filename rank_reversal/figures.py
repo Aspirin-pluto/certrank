@@ -1,4 +1,4 @@
-"""Generate the main figures from raw scores and exact profiles."""
+"""Generate Figures 3–5, or the separate Satsuma timeline with --satsuma."""
 from pathlib import Path
 from fractions import Fraction
 from itertools import combinations
@@ -216,7 +216,22 @@ def margins():
     g.finish()
 
 def main():
-    if not __debug__:raise SystemExit('Enable assertions')
-    timeline();event();exchange();margins()
-    print('PASS raw scores, exact endpoints, exchange example, profile transitions for Figures 1 and 3-5')
-if __name__=='__main__':main()
+    if not __debug__:
+        raise SystemExit('Enable assertions for figure generation.')
+    event()
+    exchange()
+    margins()
+    print('Generated TikZ sources for Figures 3–5.')
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--satsuma', action='store_true', help='draw only the supplementary Free timeline')
+    if not __debug__:
+        raise SystemExit('Enable assertions for figure generation.')
+    if parser.parse_args().satsuma:
+        timeline()
+        print('Generated the supplementary Satsuma timeline (witnesses.tex).')
+    else:
+        main()

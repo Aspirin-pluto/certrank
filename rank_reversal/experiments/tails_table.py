@@ -4,6 +4,10 @@ from collections import Counter,defaultdict
 from fractions import Fraction
 from statistics import fmean
 from pathlib import Path
+
+if not __debug__:
+    raise SystemExit('Enable Python assertions.')
+
 root=Path(__file__).resolve().parents[1]
 def rows(name):
     with (root/('results/'+name+'.csv')).open() as f:
@@ -42,7 +46,7 @@ with (root/'tables/tails.tex').open('w') as f:
                 obs.append([measure(lambda r:r['tails']==r[z]) for z in ['kc','kI','optimum']]+[measure(gap),max(map(gap,x))])
             vals=list(zip(*obs))
             assert sum(g==0 for g in vals[4])=={(True,2025):9,(True,2026):3,(False,2025):17,(False,2026):4}[keep,y]
-            line=['Fixed' if keep else 'All',str(y),str(len(obs))]+[f'{100*fmean(v):.2f}' for v in vals[:3]]+[f'{fmean(vals[3]):.2f}',str(max(vals[4]))]
+            line=['Free (1 s)' if keep else 'All',str(y),str(len(obs))]+[f'{100*fmean(v):.2f}' for v in vals[:3]]+[f'{fmean(vals[3]):.2f}',str(max(vals[4]))]
             print(' & '.join(line)+r' \\',file=f)
         if keep:print(r'\midrule',file=f)
 print('PASS Tails performance table')

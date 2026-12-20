@@ -2,16 +2,33 @@
 
 [F5 paper](../sat2027/manuscript.pdf) · [Figure 2 (PDF)](plots/framework.pdf) · [Editable SVG](framework_src/framework.svg) · [Source data](framework_src/flow.json)
 
-Figure 1 uses Fixed. Figure 2 shows the search and the two Fixed objectives. Figure 5 uses Free. The separate Horizon example for the same configurations is documented in [ANCHORED.md](ANCHORED.md). The plots directory includes the ten vector figures, the Satsuma detail and an earlier Satsuma plot. Figures 1 and 3–10 have self-contained TikZ sources. Figure 2 has a data-driven SVG source. The article includes only the PDFs. To adjust an individual TikZ diagram, compile its TeX file with pdfLaTeX in a separate directory. To rebuild the nine TikZ plots from data, run the following commands at the root of this supplement with assertions enabled.
+## Verify the published figures
 
-    python -B figures.py     # Figures 3–5 and the earlier Satsuma plot
-    python -B plot.py        # Figures 3–10 and the earlier Satsuma plot
-    python -B experiments/trace291.py > audit/trace291.json
-    python -B experiments/record_plot.py  # Figure 1, compile plots/selection.tex
+Run these commands from `rank_reversal/` in the original checkout with assertions enabled.
 
-NumPy is required. Set TEX_ONLY=1 to emit just the TeX files. For the PDFs install pdfLaTeX with standalone, TikZ, Latin Modern, amsmath and booktabs. PyMuPDF is optional for exporting glyphs as paths in SVG. The tested versions were pdfTeX 1.40.26 and PyMuPDF 1.26.6. If a dependency is absent, do not assume any older files left in plots were updated. The numerical replay via run.py does not need TeX or PyMuPDF.
+~~~sh
+python -B figure_checks/selection.py
+bash check_figures.sh
+~~~
 
-The drawing utilities in plate.py use PDF points. The source values remain in integer ticks until conversion to display units. Plot coordinates are rounded for typesetting. Computations use the underlying data rather than the rendered coordinates. For a fresh numerical check, keep the archived directory intact and regenerate artwork in a copy.
+The first command uses only the Python standard library. It replays the five lists in Figure 1 from the 2026 scores for entries 6 and 12. For each list it reconstructs the 24 hidden ranks and scores both adverse completions at 2,500 and 5,000 seconds. The smaller lead must agree with the [72-task summary](results/fixed_72.csv). It also checks the archived hashes of the ten PDFs, the nine TikZ sources, the trace and the framework and preview assets. The shell command includes that check, the Figure 2 example, the Fixed counts and the remaining numerical checks.
+
+## Redraw the plots
+
+Work in a **separate copy** of `rank_reversal/`. Install [NumPy](requirements.txt) and use the archived result tables or freshly computed equivalents. To redraw just Figure 1 from scratch, start with the [Fixed computations](FIXED.md).
+
+~~~sh
+TEX_ONLY=1 python -B plot.py       # Figure 1 and Figures 3–10
+TEX_ONLY=1 python -B figures.py    # Figures 3–5 only
+~~~
+
+The first command rebuilds [the trace](audit/trace291.json) from the score file and the record_curve, flexible and fragmentation tables before drawing Figure 1. [plate.py](plate.py) supplies the shared TikZ preamble. Each TeX file is self-contained. Coordinates are rounded only for display.
+
+Omit `TEX_ONLY=1` to also generate PDFs with pdfLaTeX, standalone, TikZ, Latin Modern, amsmath and booktabs. PyMuPDF optionally exports SVGs. The reference build used pdfTeX 1.40.26 and PyMuPDF 1.26.6. Locally compiled PDF metadata can change file hashes even when the printed pages agree. Compare the regenerated TeX and trace with the originals and run the release checks in the untouched checkout.
+
+Figure 2 has its own [SVG builder](#framework). The [Satsuma timeline](plots/witnesses.pdf) shows a separate Free example with 254 disclosures. Rebuild that supplement alone with `python -B figures.py --satsuma`.
+
+## Figure index
 
 | Figure | File stem | Source and interpretation |
 |---|---|---|
@@ -30,7 +47,7 @@ The drawing utilities in plate.py use PDF points. The source values remain in in
 
 In the drawing, A wins at the earlier limit. The curves are affine in W at fixed counts. The two markers on the horizontal threshold delimit the interval where both wins hold. The picture traces one group. Each unit of W costs one unit of the first guarantee and restores one of the second.
 
-The illustrative log has 21 rows, c = 19, p = 26, q = H = 268 and a required mean margin of two ticks. Both total guarantees must reach 43. Each solver has ten late solves. The four counts are (2, 1, 2, 2). The B solve hidden by p costs zero at that site. For the four early A solves, first losses in increasing order are 26, 28, 30, 32. Hence [M,N] = [54,62], whereas the target is [55,57]. The plot of the two leads zooms in on [54,58].
+The illustrative log has 21 rows, c = 19, p = 26, q = H = 268 and a required mean margin of two ticks. Both total guarantees must reach 43. Each solver has ten late solves. The four counts are (2, 1, 2, 2). Hiding the earliest late B solve incurs zero loss at p. For the four early A solves, first losses in increasing order are 26, 28, 30, 32. Hence [M,N] = [54,62], whereas the target is [55,57]. The plot of the two leads zooms in on [54,58].
 
 Path visits 54, 56, 58, 60, 62 within this group. The second selection gives 44 ticks on both sides and discloses 13 times. Window crosses the target in one move. Its two selections have a common solve. Retaining that omission and disclosing the others gives 72 and 48 ticks at length 14. These are example states on one split. Another split may yield a different Window result.
 
@@ -41,7 +58,6 @@ From the study root, run the following in a copy.
     python -B framework_src/check_example.py
     python -B framework_src/check_counts.py audit
     python -B framework_src/replay_fixed.py . --out /tmp/replay_fixed.csv
-    bash check_figures.sh
 
 Use Node.js 18 or later and Inkscape for editing. Install IBM Plex Sans and Lora from the fonts directory. Export with all glyphs converted to paths. The supplied framework_paths.svg and framework.pdf work without the typefaces.
 
@@ -49,13 +65,13 @@ Use Node.js 18 or later and Inkscape for editing. Install IBM Plex Sans and Lora
     cp framework_src/framework.svg plots/framework.svg
     inkscape plots/framework.svg --export-text-to-path --export-filename=plots/framework.pdf
     cp plots/framework.pdf framework_src/framework.pdf
-    cp plots/framework.pdf ../sat2027/framework.pdf
+    inkscape plots/framework.svg --export-text-to-path --export-plain-svg --export-filename=framework_src/framework_paths.svg
 
 ## Satsuma at the transition
 
 [Worked example](plots/satsuma_detail.pdf) · [Coordinates and labels](satsuma_src/data.json) · [Raw score check](verify_switch.py)
 
-This supplementary diagram shows why the path skips a feasible pair in Section 6.2. At a mean margin of 1.35355 seconds the total threshold is strictly above 541.42 seconds on 400 instances. The list of 257 times then stops working. The drawing can be regenerated with node draw.js stick from satsuma_src/.
+This supplementary diagram shows why the path skips a feasible pair in Section 6.2. At a mean margin of 1.35355 seconds the total threshold is strictly above 541.42 seconds on 400 instances. The list of 257 times then stops working. Regenerate it with `(cd satsuma_src && node draw.js stick)`. See [Horizon](docs/ANCHORED.md) for the comparison with a fixed final timeout.
 
 ## Repository preview
 

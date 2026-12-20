@@ -26,41 +26,42 @@ Run `python -B experiments/fixed_summary.py` to verify the CSV in memory and pri
 
 Divide total lead values in microseconds by 400,000,000 for seconds per instance on the full archive. Year code 20260 denotes a 340-row subset, excluded from both tables. In Fixed witness files, ID 2r is row r of the early winner and 2r+1 is the same row of the final winner. In 2025 r identifies a position in the reconstructed column. No cross-solver identity is inferred from a plot. Rows in the 2026 certificate use instance IDs.
 
-Split keeps one window per solver, possibly empty. The field blocks is its score. Two tries both on the same solver as well, keeping the first best placement, Split before A before B. For Swap, local is the score after steepest strict single exchanges from Two. Ties use the IDs of the newly disclosed and newly hidden records, in that order. Columns called swap in local_records.csv and swap_budget.csv use the older Split start. The two starts are different. Window is the construction of Theorem 8. Path follows adjacent exchanges as in Section 4.3. The file audit/summary.txt tests the historical Split comparison. Use audit/report_records.txt for the stronger comparison.
+## Names used in the source tables
 
-## Replay
+| Reported rule | Stored score | How the list is chosen |
+|---|---|---|
+| Split | `record_curve.csv → blocks` | At most one hidden block on each solver. |
+| Two | `flexible.csv → two` | Allow both blocks on one solver too. Prefer Split on a tie. |
+| Swap | `flexible.csv → local` | Start from Two and repeat the best strictly improving single exchange. |
+| Window | `record_curve.csv → window` | Slide contiguous blocks as in Theorem 8. |
+| Path | `record_curve.csv → path` | Move by adjacent exchanges at fixed quotas. |
+| Exact | `record_curve.csv → exact` | Maximise the smaller of the two guaranteed leads. |
 
-Run from rank_reversal on Linux or WSL. The first commands require only Python 3.12 and read the shipped files.
+The public summary uses `swap_s` for the paper’s Swap. Its ties are resolved by the newly disclosed ID and then the newly hidden ID. At K it clears one second on 71 tasks. The supplementary **Exchange from Split** uses `local_records.csv → swap` and clears 56 at K. The [comparison at the Tails budget](docs/SWAP_BUDGET.md) also starts from Split, at a different length. The [score report](audit/report_records.txt) identifies the starting lists.
 
-~~~sh
-python -B example_291/read.py
-python -B experiments/check_paper.py
-python -B experiments/five.py
-python -B experiments/case291.py
-python -B experiments/report_records.py
-~~~
+## Four ways to inspect a claim
 
-To rebuild the results, work in a separate copy. Install the pinned NumPy version and use a C++17 compiler. No network is needed once dependencies are installed. The final group writes timing data, so run it separately from the numerical checks. Reruns change the hashes of generated files. The table checker compares the original timing sample.
+Run the commands below from **the repository root**.
 
-~~~sh
-python -m pip install -r requirements.txt
-python -B experiments/direct_fixed.py
-python -B experiments/records.py
-python -B experiments/local_records.py
-python -B experiments/flexible.py
-python -B experiments/three_blocks.py
-python -B experiments/fragmentation.py
-python -B experiments/ceiling_blocks.py
-python -B experiments/three_loss.py
-python -B experiments/check_three.py
-python -B experiments/tolerance.py
-python -B experiments/cent.py
-python -B experiments/check_precision.py
-python -B experiments/trace291.py > audit/trace291.json
-python -B experiments/record_plot.py
-python -B example_291/make.py
-python -B experiments/check_paper.py
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B experiments/measure_fixed.py
-~~~
+| Command | Inputs | What it establishes |
+|---|---|---|
+| `python -B rank_reversal/example_291/read.py` | Public statuses, early times and 291 disclosures | Both wins hold for every completion. |
+| `python -B rank_reversal/experiments/five.py` | Official late profiles and the 72 proposed K rows in `fragmentation.csv` | The lengths are minimal, the guarantees are optimal at K and the claimed block counts are necessary at the ceiling. |
+| `make rebuild-fixed` | Raw competition files and code | Recompute the six rules, Tables 1–2, the Figure 1 example and the per-task summary. |
+| `make benchmark` | Raw profiles and archived numerical targets | Time the searches locally. The 360 new samples go to `build/benchmark/measure_fixed.csv`. |
 
-The figure script reuses the TeX preamble of plots/witnesses.tex. Compile plots/selection.tex with pdfLaTeX. The older Satsuma plot and data remain in plots/. Earlier results for a movable early timeout and for two free timeouts have [separate reproduction commands](REPRODUCING.md).
+The two Python commands require only the standard library. For the other two use [the environment in the study guide](README.md#reproduce-the-main-result). The default is two parallel workers for the ceiling search. Set `make rebuild-fixed WORKERS=4` to use four. All stages run offline.
+
+For a sense of scale, one Linux x86-64 run with three workers took 6 min 17 s, including compilation and verification (Python 3.12.16, NumPy 2.3.5, GCC 14.2). This measures elapsed time for the whole reconstruction. The CPU times in the paper cover individual searches.
+
+## Reconstruction order
+
+The [driver](rebuild_fixed.py) copies only code and `data/raw/` into its computation directory. It starts with empty output directories. The code reads integer microseconds from the competition files.
+
+1. `direct_fixed.py` searches the one- and two-second minima. Separately, `records.py` computes the full budget curves. The 16,106 rows include 625 sensitivity rows for the 340-instance subset. Neither paper table includes that subset.
+2. `three_blocks.py` and `ceiling_blocks.py` test block restrictions. `local_records.py` and `flexible.py` score exchanges from Split and Two. `fragmentation.py` finds the minimum block counts at the exact ceilings.
+3. `three_loss.py`, `tolerance.py`, `cent.py` and `check_precision.py` quantify the loss and sensitivity to timestamp resolution. Independent checks replay the witnesses and the exclusions.
+4. `trace291.py` reconstructs the five lists. `record_plot.py` uses [plate.py](plate.py) to write `plots/selection.tex`. `example_291/make.py` exports the certificate from the 2026 scores and the new fragmentation results.
+5. The table checker reads the manuscript after the search. It derives the Tails count from the original scores. The driver compares every output with [SHA256SUMS](SHA256SUMS) and any shipped copies before exporting a new run under `build/fixed/`.
+
+The numerical check uses `check_paper.py --recomputed` inside the isolated run. In the original checkout `make check` also checks the paper’s CPU figures against the 360 archived observations. Local timing differences have no effect on either test. [Figure rendering](FIGURES.md) and [variable-timeout comparisons](docs/PROTOCOLS.md) have separate instructions.

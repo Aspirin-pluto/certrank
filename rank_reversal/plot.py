@@ -1,6 +1,8 @@
 """Draw appendix Figures 6-10. Running this file typesets all nine TikZ plots (1 and 3-10)."""
 import csv
 import json
+import subprocess
+import sys
 from collections import Counter
 from itertools import combinations, groupby
 from math import log, sqrt
@@ -8,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from par2.check_witnesses import C, H, read
-from plate import Plate, scale, pt
+from plate import Plate, scale, pt, render
 
 ROOT = Path(__file__).resolve().parent
 UNIT = 400 * 10**6
@@ -242,7 +244,23 @@ def appendices():
     gaps()
 
 
+def selection():
+    """Rebuild the five Fixed lists before drawing Figure 1."""
+    def run(script):
+        return [sys.executable, '-B', str(ROOT / 'experiments' / script)]
+
+    data = subprocess.check_output(run('trace291.py'))
+    (ROOT / 'audit' / 'trace291.json').write_bytes(data)
+    subprocess.run(run('record_plot.py'), check=True)
+    render(ROOT / 'plots' / 'selection.tex', 93)
+    print('Figure 1: wrote audit/trace291.json and plots/selection.tex')
+
+
 if __name__ == '__main__':
-    appendices()
+    if not __debug__:
+        raise SystemExit('Enable assertions for figure generation.')
     import figures
+    selection()
     figures.main()
+    appendices()
+    print('Generated TikZ sources for Figures 1 and 3–10.')

@@ -2,7 +2,7 @@
 
 Run python -B experiments/path_summary.py from the supplement directory.
 Only the 60-second checkpoint of the full 2025 and 2026 editions is used.
-Fixed is the subset whose joint domains contain one second per instance.
+Free (1 s) selects pairs whose joint domains contain one second per instance.
 
 All widths use integer eta on half-open intervals. Percentages give the
 equal-pair mean of each width divided by the entire joint domain, even for
@@ -196,7 +196,7 @@ def summarise(group, keys, widths, counts, reference):
     for col, alias in [('pairs', 'pairs'), ('levels', 'promise_levels'), ('changes', 'interior_transitions'),
                        ('changes_pairs', 'transition_pairs')]:
         assert result[col] == int(reference[alias])
-    label = {'fixed38': 'Fixed', 'all': 'All'}.get(group, group)
+    label = {'fixed38': 'Free (1 s)', 'all': 'All'}.get(group, group)
     line = ' & '.join([label, str(len(keys))] + [decimal(mean[col], 2) for col in fields[:7]]) + r' \\'
     return result, line
 

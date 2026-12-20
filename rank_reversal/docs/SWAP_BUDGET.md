@@ -1,6 +1,8 @@
-# Fixed-budget exchanges
+# Exchange from Split at the Tails budget
 
-Run `python -B experiments/swap_budget.py` from the package root. The default
+The exchange rule on this page starts from Split and uses the length of Tails. [Table 1](../FIXED.md) evaluates Swap from Two at the shortest length K. The two comparisons use different starting lists and can use different lengths.
+
+Run `python -B experiments/swap_budget.py` from `rank_reversal/`. The default
 input root is the parent of the script's directory, independent of the shell's
 working directory. Use `--root DIR` and `--out FILE` for other locations.
 The only external Python dependency is NumPy. Assertions must be enabled.
@@ -41,17 +43,17 @@ A negative score means the list does not guarantee both wins.
 | Method | Equal to exact | Strictly above 2 s | Mean shortfall (s) | Maximum shortfall (s) |
 |---|---:|---:|---:|---:|
 | Reuse envelope | 16 | 48 | 3.348760 | 13.681450 |
-| Two Blocks | 19 | 62 | 1.512865 | 13.681450 |
-| Two Blocks plus exchanges | 32 | 65 | 0.743587 | 13.615850 |
+| Split | 19 | 62 | 1.512865 | 13.681450 |
+| Exchange from Split | 32 | 65 | 0.743587 | 13.615850 |
 | Path | 37 | 67 | 0.007637 | 0.111800 |
 | Exact | 72 | 67 | 0 | 0 |
 
 Exchanges improve 45 tasks in 89 moves, with at most seven moves per task.
-They recover three of the five two-second crossings missed by Two Blocks.
+They recover three of the five two-second crossings missed by Split.
 Path wins 22 comparisons against exchanges, ties 33, and loses 17. Its
 median gain is zero. Its gain is at least one second on 14 tasks, while
 the largest opposing gain is 0.111225 seconds. Path also trails unmodified
-Two Blocks on one task. Taking the better of Path and exchanges leaves
+Split on one task. Taking the better of Path and exchanges leaves
 34 scores strictly below exact, by at most 0.037925 seconds. These are
 retrospective comparisons at equal disclosure cost. Computational work
 differs between methods.

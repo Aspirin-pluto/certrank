@@ -1,4 +1,4 @@
-"""Verify the archived tables using a fresh working copy. Run python -B run.py."""
+"""Verify the archive or replay Free and its supporting analyses in a temporary copy."""
 import argparse, hashlib, os, sys, subprocess, time, tempfile, shutil, json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
@@ -10,27 +10,44 @@ def verify():
     entries = manifest.read_text(encoding='utf-8').splitlines()
     if not entries:
         raise SystemExit('Empty rank_reversal/SHA256SUMS. Restore the archive before replay.')
+    seen=set()
     for line in entries:
         expected, path = line.split('  ', 1)
-        if digest(ROOT / path) != expected:
+        if path in seen or Path(path).is_absolute() or '..' in Path(path).parts:
+            raise SystemExit(f'Invalid archive entry: {path}')
+        seen.add(path)
+        if not (ROOT / path).is_file() or digest(ROOT / path) != expected:
             raise SystemExit(f'Archive mismatch in {path}')
+    required = {'audit/fragmentation.csv', 'plots/selection.tex', 'plots/selection.pdf',
+                'audit/trace291.json', 'results/fixed_72.csv', 'example_291/certificate.json',
+                'audit/measure_fixed.csv', 'framework_src/flow.json', 'plots/framework.pdf'}
+    if required - seen:
+        raise SystemExit(f'Missing inventory entries: {sorted(required - seen)}')
     print(f'Verified {len(entries)} archive files')
 def run():
     if not __debug__:raise SystemExit('Please enable Python assertions.')
     ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--verify-only',action='store_true',help='Check the file inventory without running the searches')
     ap.add_argument('--workers',type=int,default=3)
     ap.add_argument('--smoke',action='store_true')
     ap.add_argument('--path',action='store_true',help='Rebuild and check the exchange path thresholds and summary alone')
     ap.add_argument('--bounds',action='store_true',help='Rebuild the single-checkpoint LP profiles and group comparisons alone')
-    ap.add_argument('--core' ,action='store_true',help='Run the main study without the supplementary historical comparisons')
+    ap.add_argument('--core' ,action='store_true',help='Run the Free study without the supplementary historical comparisons')
     opts=ap.parse_args()
+    if opts.workers < 1:
+        ap.error('--workers must be positive')
+    if opts.verify_only:
+        if any((opts.path, opts.bounds, opts.smoke, opts.core)):
+            ap.error('--verify-only cannot be combined with a replay')
+        verify()
+        return
     if (opts.bounds or opts.path) and (opts.smoke or opts.core or (opts.bounds and opts.path)):
         ap.error('--path and --bounds are separate runs')
     os.environ['LP_WORKERS']=str(opts.workers)
     verify();start=time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)/'study'
-        shutil.copytree(ROOT,folder,ignore=shutil.ignore_patterns('__pycache__','.git','*.so'))
+        shutil.copytree(ROOT,folder,ignore=shutil.ignore_patterns('__pycache__','.git','*.so','.venv*'))
         workers=['--workers',str(opts.workers)]
         flag=['--smoke'] if opts.smoke else []
         def call(name,*args,report=None):
@@ -180,5 +197,5 @@ def run():
         if not opts.core:
             call('experiments/check_disclosure.py',*workers,*flag)
             if not opts.smoke:same(*['results/disclosure/'+x for x in ['capped_mixed.csv','par2_fixed.csv','solved.csv','summary.json']])
-    print('PASS',('smoke' if opts.smoke else 'core' if opts.core else 'full'),round(time.monotonic()-start,1),'s')
+    print('PASS',('smoke' if opts.smoke else 'Free core' if opts.core else 'Free and supplementary comparisons'),round(time.monotonic()-start,1),'s')
 if __name__=='__main__':run()
